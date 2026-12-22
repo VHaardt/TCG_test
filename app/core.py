@@ -24,15 +24,17 @@ from sim.v02.config import PRESETS, rules_from
 from sim.v02.engine import CARDS, LEADERS, G1, G2, COMBAT_CONDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHARED = "/mnt/project-files/tcg/set/finale"
-NOMI_SHARED = "/mnt/project-files/tcg/set/nomi/nomi_v02.json"
+DATI = os.path.join(HERE, "dati")
+# Fonte unica: app/dati/versione.json dice quale versione del gioco serve l'app; i file che nomina sono
+# copie byte per byte della cartella congelata (SHA256SUMS, controllato dai test). Niente altre fonti.
+with open(os.path.join(DATI, "versione.json"), encoding="utf-8") as _f:
+    VERSIONE = json.load(_f)
 # Titoli e descrizioni dei mazzi per i giocatori (solo testo, non tocca le liste)
 try:
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dati", "mazzi_presentazione.json"), encoding="utf-8") as _f:
+    with open(os.path.join(DATI, "mazzi_presentazione.json"), encoding="utf-8") as _f:
         PRESENTAZIONE = json.load(_f)
 except (OSError, ValueError):
     PRESENTAZIONE = {}
-B0C05 = "/mnt/project-files/tcg/swarm/questioni/Q-026_feedback_playtest/liste_B0c05/mazzi.json"
 COLORI = {"R": "Rosso", "B": "Blu", "K": "Nero", "G": "Verde"}
 TIPI = {"unit": "Unità", "tactic": "Tattica", "reaction": "Reazione", "relic": "Reliquia"}
 FASI = {
@@ -51,27 +53,17 @@ DRAFT_OFFERTA = 3
 DRAFT_RARITA = (("C", 0.55), ("NC", 0.3), ("R", 0.3), ("E", 0.12), ("L", 0.03))
 
 
-def _first(*paths):
-    for p in paths:
-        if p and os.path.exists(p):
-            return p
-    return None
-
-
 class Dati:
     """Set, regole e mazzi di riferimento caricati all'avvio del server."""
 
     def __init__(self):
-        self.set_path = _first(os.environ.get("CICATRICI_SET"), os.path.join(SHARED, "set_v02.json"),
-                               os.path.join(HERE, "dati", "set_v02.json"))
-        spec = os.environ.get("CICATRICI_REGOLE")
-        if not spec:
-            spec = next((p for p in ("V10", "V0212", "V027", "V026") if p in PRESETS), os.path.join(HERE, "dati", "regole_V026.json"))
-        self.regole_spec = spec
+        self.versione = VERSIONE
+        self.set_path = os.environ.get("CICATRICI_SET") or os.path.join(DATI, VERSIONE["file"]["set"])
+        self.regole_spec = spec = os.environ.get("CICATRICI_REGOLE") or VERSIONE["regole"]
         self.rules = rules_from(spec)
         self.limiti = decks.limits(self.rules)
         engine.load_cards(self.set_path)
-        self.nomi_path = _first(os.environ.get("CICATRICI_NOMI"), NOMI_SHARED, os.path.join(HERE, "dati", "nomi_v02.json"))
+        self.nomi_path = os.environ.get("CICATRICI_NOMI") or os.path.join(DATI, VERSIONE["file"]["nomi"])
         self.nomi = applica_nomi(self.nomi_path)
         with open(self.set_path, encoding="utf-8") as f:
             raw = json.load(f)
@@ -84,11 +76,9 @@ class Dati:
                 self.rarity[cid] = r
                 engine.META.setdefault(cid, {})["rarity"] = r
         self.info = decks.card_info()
-        # mazzi di riferimento: il primo file che ne ha di legali con le regole in vigore
-        # (dal ciclo 04 i mazzi del set sono le liste rif_ a 2 copie; le liste B0c05 di Q-026 restano di riserva)
+        # mazzi di riferimento: quelli del set legali con le regole in vigore (CICATRICI_MAZZI li sostituisce)
         self.riferimento, self.mazzi_path = [], None
-        for path in (os.environ.get("CICATRICI_MAZZI"), os.path.join(SHARED, "mazzi_v02.json"),
-                     os.path.join(HERE, "dati", "mazzi_v02.json"), B0C05, os.path.join(HERE, "dati", "mazzi_B0c05.json")):
+        for path in (os.environ.get("CICATRICI_MAZZI"), os.path.join(DATI, VERSIONE["file"]["mazzi"])):
             if not path or not os.path.exists(path):
                 continue
             with open(path, encoding="utf-8") as f:
@@ -126,7 +116,7 @@ class Dati:
     def catalogo(self):
         r = self.rules
         return {
-            "set": self.set_info, "set_file": os.path.relpath(self.set_path, HERE) if self.set_path.startswith(HERE)
+            "set": self.set_info, "versione": VERSIONE["versione"], "etichetta": VERSIONE.get("etichetta"), "set_file": os.path.relpath(self.set_path, HERE) if self.set_path.startswith(HERE)
             else self.set_path, "regole": os.path.basename(str(self.regole_spec)),
             "costruzione": {"carte": self.limiti["deck_size"], "copie": self.limiti["max_copies"],
                             "per_nome": self.limiti["copies_by_name"], "copie_rarita": self.limiti["max_copies_rarity"],

@@ -1,21 +1,21 @@
 #!/bin/sh
-# Copia nell'app il set e i mazzi in vigore dalla cartella condivisa del progetto.
-# Serve solo per l'app pubblicata fuori dal cloud del progetto: lì la cartella condivisa non c'è
-# e il server usa app/dati. Dopo la copia: commit e nuovo deploy.
+# Copia in app/dati i file della versione del gioco nominata in app/dati/versione.json, presi dalla
+# cartella congelata ("cartella"), insieme alle impronte SHA256SUMS, e il regolamento illustrato in app/static.
+# Per passare a un'altra versione: modifica versione.json (versione, regole, cartella, file), lancia questo
+# script, poi python tests/test_app.py, commit e nuovo deploy. I file copiati non si correggono mai a mano.
 set -e
-SRC=${1:-/mnt/project-files/tcg/set/v1.0}
-B0C05=${2:-/mnt/project-files/tcg/swarm/questioni/Q-026_feedback_playtest/liste_B0c05/mazzi.json}
-NOMI=${3:-$SRC/nomi_v1.0.json}
-DST=$(dirname "$0")/dati
-# Il set congelato 1.0 ha i file *_v1.0.json; l'app li legge coi nomi storici *_v02.json.
-if [ -f "$SRC/set_v1.0.json" ]; then
-  cp "$SRC/set_v1.0.json" "$DST/set_v02.json"; cp "$SRC/mazzi_v1.0.json" "$DST/mazzi_v02.json"
-else
-  cp "$SRC/set_v02.json" "$SRC/mazzi_v02.json" "$DST/"
-fi
-cp "$B0C05" "$DST/mazzi_B0c05.json"
-cp "$NOMI" "$DST/nomi_v02.json"
-# il regolamento illustrato servito dall'app (link «Regolamento»)
-REGOLAMENTO=$(dirname "$0")/../docs/manuale/build/regolamento_illustrato.html
-[ -f "$REGOLAMENTO" ] && cp "$REGOLAMENTO" "$(dirname "$0")/static/regolamento.html"
-echo "copiati set_v02.json e mazzi_v02.json da $SRC, mazzi_B0c05.json da $B0C05, nomi_v02.json da $NOMI"
+DIR=$(cd "$(dirname "$0")" && pwd)
+DATI="$DIR/dati"
+eval "$(python3 - "$DATI/versione.json" <<'PY'
+import json, shlex, sys
+v = json.load(open(sys.argv[1]))
+print("SRC=" + shlex.quote(v["cartella"]))
+print("FILES=" + shlex.quote(" ".join(v["file"].values())))
+PY
+)"
+SRC=${1:-$SRC}
+for f in $FILES SHA256SUMS; do cp "$SRC/$f" "$DATI/$f"; done
+(cd "$DATI" && sha256sum -c SHA256SUMS)
+REGOLAMENTO="$DIR/../docs/manuale/build/regolamento_illustrato.html"
+[ -f "$REGOLAMENTO" ] && cp "$REGOLAMENTO" "$DIR/static/regolamento.html"
+echo "copiati da $SRC: $FILES SHA256SUMS (e il regolamento illustrato)"

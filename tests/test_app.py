@@ -1,4 +1,5 @@
 """Checks of the online app (app/): rooms, deck building, draft and full games through the API."""
+import json
 import os
 import sys
 
@@ -507,6 +508,33 @@ def test_ldr06_base_two_ways_to_pay_are_two_labelled_entries():
     s.p[1 - q].units = [E.Unit(960, "NEW-V05", True)]
     pag = sorted(core.etichetta(s, q, a)["pagamento"] for a in s.legal_actions() if a[0] == "ability" and a[1] == "L")
     assert pag == ["Stanca " + s.describe(q, 950), "perdi 1 Vita"], pag
+
+
+def test_single_source_app_data_match_the_frozen_version():
+    """app/dati holds byte copies of the frozen set named in versione.json: SHA256SUMS must match,
+    and when the shared frozen folder is reachable the two SHA256SUMS must be the same file."""
+    import hashlib
+    v, dati = core.VERSIONE, core.DATI
+    somme = {}
+    with open(os.path.join(dati, "SHA256SUMS"), encoding="utf-8") as f:
+        for riga in f:
+            h, nome = riga.split()
+            somme[nome] = h
+    assert set(v["file"].values()) <= set(somme), "versione.json nomina file senza impronta"
+    for nome in v["file"].values():
+        with open(os.path.join(dati, nome), "rb") as f:
+            assert hashlib.sha256(f.read()).hexdigest() == somme[nome], f"app/dati/{nome} diverge dal set congelato: usa app/aggiorna_dati.sh"
+    with open(os.path.join(dati, v["file"]["set"]), encoding="utf-8") as f:
+        assert json.load(f)["version"] == v["versione"]
+    with open(os.path.join(dati, v["file"]["regole"]), encoding="utf-8") as f:
+        assert json.load(f)["base"] == v["regole"]
+    D = core.dati()
+    assert D.set_path.endswith(v["file"]["set"]) and D.regole_spec == v["regole"]
+    assert core.dati().catalogo()["versione"] == v["versione"]
+    congelata = os.path.join(v["cartella"], "SHA256SUMS")
+    if os.path.exists(congelata):
+        with open(congelata, "rb") as a, open(os.path.join(dati, "SHA256SUMS"), "rb") as b:
+            assert a.read() == b.read(), "app/dati non è la versione congelata: usa app/aggiorna_dati.sh"
 
 
 def teardown_module():

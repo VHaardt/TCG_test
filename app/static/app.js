@@ -167,8 +167,9 @@ async function avvio() {
   CAT = await call("/api/catalogo");
   CAT.carte.forEach((c) => (CARTA[c.id] = c));
   CAT.leader.forEach((l) => (LEAD[l.id] = l));
-  $("#info-set").textContent = `Set ${CAT.set.version || ""} (${CAT.set.data || ""}), regole ${CAT.regole}. ` +
-    `Mazzo: ${limitiTesto()}.`;
+  $("#info-set").textContent = `CICATRICI ${CAT.etichetta || CAT.versione || ""}. Mazzo: ${limitiTesto()}.`;
+  $("#info-set").title = `set ${CAT.set.version || ""} del ${CAT.set.data || ""}, regole ${CAT.regole}`;
+  $("header h1 small").textContent = CAT.etichetta || "online";
   document.body.classList.toggle("rar-vecchie", CAT.carte.some((c) => c.rarita === "NC"));
   $("#nome").value = localStorage.getItem("cic_nome") || "";
   const qs = new URLSearchParams(location.search);
