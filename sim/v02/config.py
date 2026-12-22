@@ -80,7 +80,7 @@ class Rules2:
     # Q-034: Reazioni giocate poco (spente per default)
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
-    reazione_paga: str = ""            # "cicatrice": una Cicatrice dritta paga 1 gemma di una Reazione; "mano": una carta scartata dalla mano; una volta per turno
+    reazione_paga: str = ""            # "cicatrice": una Cicatrice dritta paga 1 gemma di una Reazione; "mano": una carta scartata dalla mano; una volta per scontro, a scelta del difensore
     marea_round: int = 0               # da questo round ogni gemma d'attacco vale +2 come la Parata (0 = mai)
 
     # limits

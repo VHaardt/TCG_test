@@ -11,7 +11,8 @@ Formato di una patch:
   "nuove":  [carta, ...],                          # carte nuove (ID nuovi)
   "via":    ["ID", ...],                           # carte tolte dal set (e dalle liste)
   "mazzi":  {"nome": {"-": ["ID", ...], "+": ["ID", ...]}},   # una copia per voce
-  "nomi":   {"ID": "Nome"}
+  "nomi":   {"ID": "Nome"},
+  "razza":  {"ID": "Razza"}                          # Q-034: razza per lo sfondo dell'app ("—" = nessuna)
 }
 Scrive DIR/carte.json, DIR/mazzi.json, DIR/nomi.json e DIR/patch.json (le patch applicate, in ordine)."""
 import argparse
@@ -60,6 +61,7 @@ def apply(setd, mazzi, nomi, patch):
         if bad:
             raise ValueError(f"{d['name']}: carte tolte dal set ancora in lista: {bad}")
     nomi.setdefault("carte", {}).update(patch.get("nomi", {}))
+    nomi.setdefault("razza", {}).update(patch.get("razza", {}))
     return setd, mazzi, nomi
 
 

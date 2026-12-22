@@ -1468,15 +1468,26 @@ class GameState:
         return ctx
 
     def compute(self, a_gems, d_gems, react, opposer, count_mods=False, cb=None, trace=None):
-        """Q-034: a Relic broken in C4 stops giving its effects in that very combat."""
+        """Q-034, "prima si paga, poi si legge tutto": a Relic broken in C4 stops giving its effects in that very
+        combat, and the Scar that pays 1 gem of the Reaction is already on top of the Scarti (Scia, scars_ge)."""
         pd = self.p[1 - self.active]
-        if react and react[1] == "relic" and react[0] in pd.relics and self.react_paid(react, d_gems, opposer, cb):
-            pd.relics.remove(react[0])
-            try:
-                return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
-            finally:
-                pd.relics.append(react[0])
-        return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
+        undo = []
+        if react and self.react_paid(react, d_gems, opposer, cb):
+            if react[1] == "relic" and react[0] in pd.relics:
+                pd.relics.remove(react[0])
+                undo.append(lambda: pd.relics.append(react[0]))
+            if len(react) > 2 and self.r.reazione_paga == "cicatrice":
+                sc = next((x for x in pd.scars if x[0] == react[2] and not x[1]), None)
+                if sc is not None:
+                    i = pd.scars.index(sc)
+                    pd.scars.remove(sc)
+                    pd.discard.append(sc[0])
+                    undo.append(lambda: (pd.discard.pop(), pd.scars.insert(i, sc)))
+        try:
+            return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
+        finally:
+            for f in reversed(undo):
+                f()
 
     def _compute(self, a_gems, d_gems, react, opposer, count_mods=False, cb=None, trace=None):
         """(Fa, Db, modifiers) for given pugno contents. Pure: used by the engine and by the AI.
