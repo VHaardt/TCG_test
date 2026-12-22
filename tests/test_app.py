@@ -756,7 +756,7 @@ def test_rooms_survive_a_server_restart():
                 assert [r["testo"] for r in x["log"] if "torna indietro" not in r["testo"]] == [r["testo"] for r in y["log"]]
         # due giocatori: chi aspetta ritrova la stanza, l'amico entra dopo il riavvio
         a = _api("/api/stanza", {"nome": "A", "modalita": "costruito"})
-        busta = salvataggio.chiudi(server.REG.get(a["codice"]).salva(), False)
+        busta = salvataggio.chiudi(server.REG.get(a["codice"]).salva())
         server.REG.stanze.clear()
         _api("/api/riprendi", {"busta": busta, "token": a["token"]})
         b = _api("/api/entra", {"nome": "B", "codice": a["codice"]})
@@ -766,11 +766,58 @@ def test_rooms_survive_a_server_restart():
         assert "mulligan" in _api("/api/stato", b, "GET")["partita"]
         falsa = busta[:40] + ("A" if busta[40] != "A" else "B") + busta[41:]
         assert server.api("POST", "/api/riprendi", {}, {"busta": falsa, "token": a["token"]})[0] == 400
+        # in due: riprende per primo chi ha la busta vecchia, poi quella dell'altro riporta le mosse mancanti
+        for x in (a, b):
+            _api("/api/mulligan", {**x, "carte": []})
+
+        def con_busta(x):
+            return server.api("GET", "/api/stato", {"salvato": ["-"], "codice": [x["codice"]], "token": [x["token"]]}, {})[1]
+        vecchia = con_busta(a)["salvataggio"]["busta"]
+        for _ in range(6):
+            x = next(x for x in (a, b) if _api("/api/stato", x, "GET")["partita"]["tocca_a_te"])
+            v = _api("/api/stato", x, "GET")["partita"]
+            if v["azioni"]:
+                _api("/api/azione", {**x, "versione": v["versione"], "indice": v["azioni"][0]["i"]})
+            else:
+                _api("/api/bersaglio", {**x, "versione": v["versione"], "uid": v["bersaglio"]["cands"][0]["uid"]})
+        nuova = con_busta(b)
+        server.REG.stanze.clear()
+        _api("/api/riprendi", {"busta": vecchia, "token": a["token"]})
+        assert _api("/api/stato", b, "GET")["serve_busta"] and "serve_busta" not in _api("/api/stato", a, "GET")
+        _api("/api/riprendi", {"busta": nuova["salvataggio"]["busta"], "token": b["token"]})
+        dopo = _api("/api/stato", b, "GET")
+        assert dopo["partita"]["io"] == nuova["partita"]["io"] and "serve_busta" not in dopo
+        assert dopo["partita"]["versione"] > nuova["partita"]["versione"]
+        _api("/api/riprendi", {"busta": vecchia, "token": a["token"]})     # la busta si restituisce una volta sola
+        assert _api("/api/stato", b, "GET")["partita"]["avversario"] == nuova["partita"]["avversario"]
+        # la rivincita chiesta due volte non azzera la preparazione
+        _api("/api/resa", a)
+        _api("/api/rivincita", a)
+        _api("/api/mazzo/pronto", {**a, "nome": core.dati().riferimento[0]["nome"]})
+        assert _api("/api/rivincita", b)["giocatori"][0]["pronto"]
+        # chiave impostata dopo: valgono ancora le buste contro il computer, non quelle fra due persone
         del os.environ["CICATRICI_CHIAVE"]
+        due, una = ({"posti": [{"ia": False}, {"ia": x}]} for x in (False, True))
+        chiuse = [salvataggio.chiudi(x) for x in (due, una)]
+        assert [salvataggio.apri(x) for x in chiuse] == [due, una] or os.environ.get("CICATRICI_DIARIO_CHIAVE")
         if not os.environ.get("CICATRICI_DIARIO_CHIAVE"):
-            assert salvataggio.chiudi({}, False) is None and salvataggio.apri(salvataggio.chiudi({"x": 1}, True)) == {"x": 1}
+            os.environ["CICATRICI_CHIAVE"] = "arrivata dopo"
+            assert salvataggio.apri(chiuse[1]) == una
+            try:
+                salvataggio.apri(chiuse[0])
+                assert False
+            except ValueError:
+                pass
     finally:
         os.environ.pop("CICATRICI_CHIAVE", None)
+
+
+def test_malformed_requests_get_a_400():
+    a = _api("/api/stanza", {"nome": "A", "modalita": "costruito"})
+    for path, extra in (("/api/mazzo", {"leader": "LDR-01", "carte": [1]}), ("/api/mazzo", {"leader": "LDR-01", "carte": {"zz": float("inf")}}),
+                        ("/api/draft/leader", {"leader": "LDR-01"}), ("/api/draft/scelta", {"carta": "x"})):
+        assert server.api("POST", path, {}, {**a, **extra})[0] == 400, path
+    assert server.api("POST", "/api/entra", {}, {"codice": 5, "nome": "B"})[0] == 404
 
 
 def teardown_module():

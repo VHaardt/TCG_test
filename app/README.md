@@ -22,7 +22,7 @@ Il gioco nel browser, su computer e telefono, contro il computer o con un amico.
 
 **Fotogrammi**: il server conserva la vista di ogni passo della partita (anche tutti quelli dell'IA). Il client manda in `visto` l'ultimo numero ricevuto, riceve in `fotogrammi` i successivi con i loro `eventi`, li mostra uno alla volta e solo alla fine riapre le scelte.
 
-**Illustrazioni**: `app/dati/illustrazioni.json` dice quale figura di [game-icons.net](https://game-icons.net) (CC BY 3.0, citata nei Crediti) va a ogni carta, per nome, e a ogni Leader. Dopo una modifica: `tools/arte/genera_arte.py`, che riscrive `static/arte.json`. Una carta nuova senza figura usa quella della sua razza o del suo tipo.
+**Illustrazioni**: `app/dati/illustrazioni.json` dice quale figura di [game-icons.net](https://game-icons.net) (CC BY 3.0, citata nei Crediti) va a ogni carta, per ID (un cambio di nome non la tocca), e a ogni Leader. Dopo una modifica: `tools/arte/genera_arte.py`, che riscrive `static/arte.json`. Una carta nuova senza figura usa quella della sua razza o del suo tipo.
 
 ## Avvio in locale
 
@@ -96,4 +96,4 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
 
 ## Ripresa dopo un riavvio
 
-Le stanze sono in memoria, ma ogni client conserva una busta cifrata con mazzi, seme e mosse (`salvataggio.py`): se il server riparte, la restituisce e la partita viene rigiocata fino a quel punto. La chiave è `CICATRICI_CHIAVE` o, se manca, `CICATRICI_DIARIO_CHIAVE`; senza nessuna delle due si riprendono solo le partite contro il computer. Se nel frattempo sono cambiate regole o carte e le mosse non tornano più, il giocatore viene avvisato.
+Le stanze sono in memoria, ma ogni client conserva una busta cifrata con mazzi, seme e mosse (`salvataggio.py`): se il server riparte, la restituisce e la partita viene rigiocata fino a quel punto. La chiave è `CICATRICI_CHIAVE` o, se manca, `CICATRICI_DIARIO_CHIAVE`; senza nessuna delle due se ne usa una fissa scritta nel codice: la partita riprende lo stesso, ma chi ha il codice potrebbe leggere la propria busta (e il server lo ricorda all'avvio). In due, ognuno restituisce la sua busta una volta e vale quella più avanti. Se nel frattempo sono cambiate regole o carte e le mosse non tornano più, il giocatore viene avvisato.

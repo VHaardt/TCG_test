@@ -1,6 +1,6 @@
 """Prepara le illustrazioni dell'app (app/static/arte.json) dalle figure di game-icons.net (CC BY 3.0).
 
-Quale figura va a quale carta lo dice app/dati/illustrazioni.json (per nome della carta); qui si copiano solo
+Quale figura va a quale carta lo dice app/dati/illustrazioni.json (per ID della carta); qui si copiano solo
 le figure usate, così l'app non dipende da servizi esterni.
 
 Uso (dalla radice del repo):
@@ -25,7 +25,7 @@ def main():
     icone = leggi(sys.argv[1])
     ill, v = leggi(os.path.join(DATI, "illustrazioni.json")), leggi(os.path.join(DATI, "versione.json"))
     nomi = leggi(os.path.join(DATI, v["file"]["nomi"]))["carte"]
-    senza = sorted({n for n in nomi.values() if n not in ill["carte"]})
+    senza = sorted({n for i, n in nomi.items() if i not in ill["carte"]})
     if senza:
         print("carte senza figura propria (usano la riserva):", ", ".join(senza))
     usate = {x for g in ("leader", "carte", "riserva", "interfaccia") for x in ill[g].values()}

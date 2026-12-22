@@ -175,7 +175,7 @@ function filtri(cont, cambiato, leader = null) {
   const fila = (k, voci) => `<div class="fila" role="group">${voci.map(([v, t, cl]) => `<button data-f="${k}" data-v="${v}" class="${cl || ""}" aria-pressed="false">${t}</button>`).join("")}</div>`;
   cont.className = "filtri";
   cont.innerHTML = `<input type="search" placeholder="Cerca un nome, un effetto, una razza" aria-label="Cerca carte" list="parole-l"><datalist id="parole-l">${PAROLE.map((p) => `<option value="${p}">`).join("")}</datalist>
-    ${fila("colore", cols.map((c) => [c, c === "N" ? "Neutrale" : CAT.colori[c], `t-${c} pastiglia`]))}${fila("tipo", tipi.map((t) => [t, t]))}${fila("costo", [0, 1, 2, 3, 4, 5].map((n) => [n, n]).concat([[6, "6+"]]))}`;
+    ${fila("colore", cols.map((c) => [c, c === "N" ? "Neutrale" : CAT.colori[c], `t-${c} pastiglia`]))}${fila("tipo", tipi.map((t) => [t, ico(TIPO[t]) + t]))}${fila("costo", [0, 1, 2, 3, 4, 5].map((n) => [n, n]).concat([[6, "6+"]]))}`;
   $("input", cont).oninput = (e) => { s.testo = e.target.value.trim().toLowerCase(); cambiato(); };
   cont.onclick = (e) => {
     const b = e.target.closest("[data-f]");
@@ -269,7 +269,9 @@ function apriImpostazioni() {
 // ------------------------------------------------------------------ stanze
 function entraIn(r) {
   sess = { codice: r.codice, token: r.token };
+  salvata = {};
   localStorage.setItem("cic_sess", JSON.stringify(sess));
+  ricordaStanza();
   history.replaceState(null, "", `?stanza=${r.codice}`);
   return poll();
 }
@@ -280,9 +282,10 @@ async function nuovaStanza(modalita, ia, mazzo = null) {
   } catch (e) { avviso(e.message, "errore"); disegnaSchermata(); }
 }
 function esci() {
-  if (sess && stato && stato.partita && !stato.partita.fine) call("/api/esci", { ...sess }).catch(() => {});   // per il diario: partita abbandonata
+  if (sess && stato) call("/api/esci", { ...sess }).catch(() => {});   // per il diario: partita abbandonata
+  if (sess) dimenticaStanza(sess.codice);
   sess = null; stato = null; chiavePrep = "";
-  localStorage.removeItem("cic_sess");
+  $("#assente")?.remove();
   chiusuraTavolo();
   document.body.classList.remove("in-partita");
   history.replaceState(null, "", location.pathname);

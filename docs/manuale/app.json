@@ -199,7 +199,7 @@
   {
    "id": "rimargina",
    "titolo": "Riprendi una Cicatrice",
-   "testo": "**Rimarginare**: [[voce:Rimarginare]]. La Vita non torna, la carta sì. Il Leader si ruota, ma per il colpo finale hai la tua Unità.",
+   "testo": "Questo si chiama **Rimarginare**: ruoti il Leader, paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì. Per attaccare hai ancora la tua Unità.",
    "azione": "Tocca la Cicatrice illuminata.",
    "capitolo": "vite-e-cicatrici"
   },
@@ -240,7 +240,7 @@
   {
    "id": "crepuscolo",
    "titolo": "Se la partita si allunga",
-   "testo": "**Crepuscolo**: [[voce:Crepuscolo]]. Nessuna partita dura all'infinito.",
+   "testo": "Dal round {{crepuscolo_round}} arriva il **Crepuscolo**: a ogni round entrambi i Leader perdono {{crepuscolo_loss}} Vite, e chi è già Alle Corde perde. Nessuna partita dura all'infinito.",
    "indica": "rotta",
    "capitolo": "la-fine-della-partita"
   },

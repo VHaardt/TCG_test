@@ -6,8 +6,9 @@ mosse già giocate. Il client la conserva e, se la stanza non esiste più, la re
 mosse e la partita continua da lì.
 
 La busta è cifrata e firmata (HMAC-SHA256, solo libreria standard), perché contiene il seme e quindi le carte
-coperte. La chiave è CICATRICI_CHIAVE o, se manca, CICATRICI_DIARIO_CHIAVE; senza nessuna delle due si salvano
-solo le partite contro il computer, con una chiave fissa: lì si potrebbe barare solo contro l'IA."""
+coperte. La chiave è CICATRICI_CHIAVE o, se manca, CICATRICI_DIARIO_CHIAVE. Senza nessuna delle due si usa una
+chiave fissa scritta qui: la partita riprende comunque, ma chi legge questo codice potrebbe aprire la propria
+busta e vedere le carte coperte. Se poi la chiave si imposta, le buste vecchie valgono solo contro il computer."""
 import base64
 import hashlib
 import hmac
@@ -16,7 +17,7 @@ import os
 import secrets
 import zlib
 
-FISSA = "cicatrici: partite contro il computer"
+FISSA = "cicatrici: partite contro il computer"     # non è un segreto (vedi sopra)
 MASSIMO = 200_000          # byte di una busta e dei dati che contiene
 
 
@@ -24,11 +25,8 @@ def _chiave():
     return os.environ.get("CICATRICI_CHIAVE") or os.environ.get("CICATRICI_DIARIO_CHIAVE")
 
 
-def _chiavi(solo_ia):
-    k = _chiave()
-    if not k and not solo_ia:
-        return None
-    base = hashlib.sha256(("busta:" + (k or FISSA)).encode()).digest()
+def _chiavi(segreto):
+    base = hashlib.sha256(("busta:" + segreto).encode()).digest()
     return hmac.digest(base, b"cifra", "sha256"), hmac.digest(base, b"firma", "sha256")
 
 
@@ -45,11 +43,9 @@ def impronta(d):
     return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def chiudi(d, solo_ia):
-    """La busta per il client, o None se questa stanza non si può salvare."""
-    ks = _chiavi(solo_ia)
-    if ks is None:
-        return None
+def chiudi(d):
+    """La busta per il client."""
+    ks = _chiavi(_chiave() or FISSA)
     testo = zlib.compress(json.dumps(d, separators=(",", ":"), ensure_ascii=False).encode(), 6)
     nonce = secrets.token_bytes(16)
     corpo = b"\1" + nonce + _xor(testo, _flusso(ks[0], nonce, len(testo)))
@@ -66,12 +62,20 @@ def apri(busta):
     except Exception:
         raise errore from None
     corpo, firma = dati[:-32], dati[-32:]
-    ks = _chiavi(solo_ia=True)
-    if len(corpo) < 18 or corpo[:1] != b"\1" or not hmac.compare_digest(firma, hmac.digest(ks[1], corpo, "sha256")):
+    if len(corpo) < 18 or corpo[:1] != b"\1":
+        raise errore
+    for segreto in (_chiave(), FISSA):
+        ks = segreto and _chiavi(segreto)
+        if ks and hmac.compare_digest(firma, hmac.digest(ks[1], corpo, "sha256")):
+            break
+    else:
         raise errore
     nonce, cifrato = corpo[1:17], corpo[17:]
     d = zlib.decompressobj()
     testo = d.decompress(_xor(cifrato, _flusso(ks[0], nonce, len(cifrato))), MASSIMO)
     if d.unconsumed_tail:
         raise errore
-    return json.loads(testo)
+    out = json.loads(testo)
+    if segreto == FISSA and _chiave() and not any(p["ia"] for p in out["posti"]):
+        raise errore                                    # due persone: con la chiave impostata quella fissa non basta
+    return out

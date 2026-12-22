@@ -39,7 +39,7 @@ def api(method, path, q, body):
         return 404, {"errore": e.args[0] if e.args else "non trovato"}
     except PermissionError as e:
         return 403, {"errore": str(e)}
-    except (ValueError, TypeError) as e:
+    except (ValueError, TypeError, OverflowError) as e:
         return 400, {"errore": str(e)}
     except Exception as e:                          # un errore del motore non deve fermare il server
         traceback.print_exc()
@@ -62,10 +62,11 @@ def _api(method, path, q, body):
         st = REG.get(body.get("codice"))
         with st.lock:
             p = st.entra(_nome(body))
+            st.rev += 1
         return 200, {"codice": st.codice, "token": p.token}
 
     if path == "/api/riprendi" and method == "POST":
-        st = REG.riprendi(body.get("busta"))
+        st = REG.riprendi(body.get("busta"), body.get("token"))
         st.posto(body.get("token"))
         return 200, {"codice": st.codice}
 
@@ -103,10 +104,14 @@ def _api(method, path, q, body):
             st.lascia_guida()
         elif path == "/api/esci":
             st.registra_abbandono("uscito")
+            st.posti[i].visto = 0
+            return 200, {}
         elif path == "/api/questionario":
             st.questionario(i, body)
         else:
             return 404, {"errore": "chiamata sconosciuta"}
+        if path not in ("/api/stato", "/api/esci"):
+            st.rev += 1                                     # quale salvataggio è più recente lo dice questo numero
         visto = body.get("visto", q.get("visto", [None])[0])
         salvato = body.get("salvato", q.get("salvato", [None])[0])
         return 200, st.vista(i, None if visto in (None, "") else int(visto), salvato)
@@ -135,12 +140,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._static(url.path)
         body = {}
         if method == "POST":
-            n = int(self.headers.get("Content-Length") or 0)
+            lungo = self.headers.get("Content-Length") or "0"
+            n = int(lungo) if lungo.isdecimal() else -1
+            if n < 0:
+                self.close_connection = True
+                return self._send(400, {"errore": "richiesta non valida"})
             if n > 100_000:
                 return self._send(413, {"errore": "richiesta troppo grande"})
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")
-            except json.JSONDecodeError:
+            except (ValueError, RecursionError):
+                body = None
+            if not isinstance(body, dict):
                 return self._send(400, {"errore": "json non valido"})
         self._send(*api(method, url.path, parse_qs(url.query), body))
 
@@ -179,6 +190,8 @@ def main():
     d = core.dati()
     srv = ThreadingHTTPServer((host, port), Handler)
     print(f"CICATRICI online su http://{host}:{port}  set: {d.set_path}  regole: {d.regole_spec}", file=sys.stderr)
+    if not (os.environ.get("CICATRICI_CHIAVE") or os.environ.get("CICATRICI_DIARIO_CHIAVE")):
+        print("Nota: senza CICATRICI_CHIAVE i salvataggi delle partite usano la chiave fissa del codice.", file=sys.stderr)
     srv.serve_forever()
 
 

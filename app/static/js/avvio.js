@@ -3,22 +3,48 @@
 
 function aggiornaStato(st) {
   if (!sess || st.codice !== sess.codice) return;
-  if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; try { localStorage.setItem("cic_salvata", JSON.stringify(salvata)); } catch { /* memoria piena: si gioca lo stesso */ } }
+  // l'altro ha ripreso per primo: prima di accettare il suo salvataggio si restituisce il nostro, che può essere più avanti
+  if (st.serve_busta && salvata.busta && salvata.codice === st.codice && !resa) return restituisci();
+  if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; ricordaStanza(); }
+  const lontano = st.fase === "partita" && !st.partita.fine && st.giocatori.find((g, i) => i !== st.io && g.assente);
+  $("#assente")?.remove();
+  if (lontano) document.body.append(nodo(`<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.</div>`));
   stato = st;
   const inPartita = st.fase === "partita";
   document.body.classList.toggle("in-partita", inPartita);
   if (inPartita) { chiavePrep = ""; $("#schermo").innerHTML = ""; document.body.dataset.scena = "partita"; riceviPartita(); if (!PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee(); }
-  else { if (partitaId) chiusuraTavolo(); disegnaPreparazione(); }
+  else { $("dialog.fine")?.close(); if (partitaId) chiusuraTavolo(); disegnaPreparazione(); }
 }
 
 let inVolo = false, staccato = false;
 // se il server si è riavviato la stanza non c'è più: gli si restituisce il salvataggio e la partita riprende
-let salvata = leggiLocale("cic_salvata");
+let salvata = {}, resa = false;
+// le ultime stanze di questo browser, ognuna con il suo salvataggio: due schede non si disturbano
+function ricordaStanza() {
+  if (!sess) return;
+  const altre = leggiLocale("cic_stanze"), qui = { ...sess, quando: Date.now(), salvata: salvata.codice === sess.codice ? salvata : null };
+  delete altre[sess.codice];
+  const tutte = Object.fromEntries([[sess.codice, qui], ...Object.entries(altre).sort((a, b) => b[1].quando - a[1].quando).slice(0, 3)]);
+  try { localStorage.setItem("cic_stanze", JSON.stringify(tutte)); } catch { /* memoria piena: si gioca lo stesso */ }
+}
+function dimenticaStanza(codice) {
+  const s = leggiLocale("cic_stanze");
+  delete s[codice];
+  localStorage.setItem("cic_stanze", JSON.stringify(s));
+  if (leggiLocale("cic_sess").codice === codice) localStorage.removeItem("cic_sess");
+}
+async function restituisci() {
+  resa = true;
+  try { await call("/api/riprendi", { busta: salvata.busta, token: sess.token }); }
+  catch (e) { if (e.stato) salvata = {}; }                    // rifiutato: vale la stanza com'è
+  resa = false;
+  setTimeout(poll, 50);
+}
 const impronta = () => (salvata.codice === sess?.codice && salvata.impronta) || "-";
 async function riprendiStanza() {
   if (!salvata.busta || salvata.codice !== sess?.codice) throw new Error("La stanza non esiste più.");
   await call("/api/riprendi", { busta: salvata.busta, token: sess.token });
-  avviso("Il server si era riavviato: la partita riprende da qui.");
+  avviso("Il server si era riavviato: la partita riprende da qui. Se stavi scegliendo un bersaglio, rigioca la carta.");
 }
 
 async function poll() {
@@ -31,9 +57,9 @@ async function poll() {
     if (sess === mia && !inviando) aggiornaStato(st);
   } catch (e) {
     if (sess !== mia) return;
-    if (/inesistente|sconosciut|non trovat/i.test(e.message)) {
+    if (e.stato === 404 || e.stato === 403) {
       try { await riprendiStanza(); setTimeout(poll, 0); }
-      catch (x) { if (!/non risponde/.test(x.message)) { esci(); avviso(`Non riesco a riprendere la partita: ${x.message}`, "errore"); } }
+      catch (x) { if (x.stato || !salvata.busta) { esci(); avviso(`Non riesco a riprendere la partita: ${x.message}`, "errore"); } }
     }
     else { staccato = true; document.body.classList.add("staccato"); }
   } finally { inVolo = false; }
@@ -60,8 +86,9 @@ async function avvio() {
   addEventListener("hashchange", () => { nascondiAnteprima(); disegnaSchermata(); });
   addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
   const invito = (new URLSearchParams(location.search).get("stanza") || "").toUpperCase();
-  const ultima = leggiLocale("cic_sess");
-  if (ultima.token && (!invito || invito === ultima.codice)) {
+  const recente = leggiLocale("cic_sess"), ultima = leggiLocale("cic_stanze")[invito || recente.codice] || (invito && invito !== recente.codice ? {} : recente);
+  if (ultima.token) {
+    salvata = ultima.salvata || {};
     sess = { codice: ultima.codice, token: ultima.token };
     await poll();
   }

@@ -17,8 +17,10 @@ async function call(path, body) {
   const opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
   let r;
   try { r = await fetch(path, opt); } catch { throw new Error("Il server non risponde. Riprovo da solo fra poco."); }
-  const j = await r.json().catch(() => ({ errore: "risposta non valida" }));
-  if (!r.ok) throw new Error(j.errore || r.statusText);
+  const j = await r.json().catch(() => null);
+  // mentre si riavvia, l'hosting può rispondere con una sua pagina d'errore: vale come «non risponde»
+  if (!j || r.status >= 502) throw new Error("Il server non risponde. Riprovo da solo fra poco.");
+  if (!r.ok) throw Object.assign(new Error(j.errore || r.statusText), { stato: r.status });
   return j;
 }
 
@@ -68,7 +70,7 @@ function montaFigure() {
 }
 
 const TIPO = { "Unità": "unit", "Tattica": "tactic", "Reazione": "reaction", "Reliquia": "relic" };
-const figuraDi = (c) => ARTE.carte[c.nome] || ARTE.riserva[c.razza] || ARTE.riserva[TIPO[c.tipo]] || ARTE.riserva.tactic;
+const figuraDi = (c) => ARTE.carte[c.id] || ARTE.carte[c.nome] || ARTE.riserva[c.razza] || ARTE.riserva[TIPO[c.tipo]] || ARTE.riserva.tactic;
 
 // Fondali: pochi tagli di sgorbia per razza, in inchiostro (--i) e mezzatinta (--m). Il caso è fisso: stesso seme, stesso disegno.
 function caso(seme) { let x = seme; return () => ((x = (x * 16807) % 2147483647) / 2147483647); }
@@ -138,7 +140,7 @@ function cartaHTML(id, { cl = "", attr = "" } = {}) {
     <div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
     <div class="c-costo" title="Costo"><b>${c.costo}</b></div><div class="c-segno" title="${esc(c.tipo)}">${ico(TIPO[c.tipo])}</div>
     <div class="c-nome ${c.nome.length > 21 ? "stretto" : ""}">${esc(c.nome)}</div>
-    <div class="c-testo ${lungo > 150 ? "fitto" : lungo > 95 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
+    <div class="c-testo ${lungo > (c.tipo === "Reliquia" ? 130 : 150) ? "fitto" : lungo > 95 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
     <div class="c-piede"><span class="c-tacche r-${c.rarita || "C"}" title="${RARITA[c.rarita] || ""}">${"<i></i>".repeat(TACCHE[c.rarita] || 1)}</span>
       <span class="c-tipo">${esc(c.tipo)}${c.razza ? `, ${esc(c.razza)}` : ""}</span></div>
     ${c.forza != null ? `<div class="c-forza" title="Forza"><b>${c.forza}</b></div>` : ""}</div>`;
