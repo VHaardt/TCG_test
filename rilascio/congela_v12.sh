@@ -10,6 +10,10 @@ import json, shutil, sys
 src, dst = sys.argv[1:]
 s = json.load(open(f"{src}/set_v1.1.json")); s["version"] = "1.2"
 s["note"] = "CICATRICI 1.2 (Q-033): carte della 1.1 invariate; cambiano le regole (preset V12)"
+for ld in s.get("leaders", []):                     # testo allineato alla 1.2: Rimarginare non ruota più il Leader
+    for ab in ld.get("base", []) + ld.get("awakened", []):
+        if ab.get("text") == "Rimarginare non costa gemme (resta ⟳).":
+            ab["text"] = "Rimarginare non costa gemme."
 json.dump(s, open(f"{dst}/set_v1.2.json", "w"), ensure_ascii=False, indent=1)
 m = json.load(open(f"{src}/mazzi_v1.1.json")); m["nota"] = "Liste della 1.1, invariate (Q-033 cambia solo regole). " + m.get("nota", "")
 json.dump(m, open(f"{dst}/mazzi_v1.2.json", "w"), ensure_ascii=False, indent=1)
