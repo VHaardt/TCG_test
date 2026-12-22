@@ -305,7 +305,11 @@ def mossa_guida(s, testo):
     elif p[0] == "opponi":
         ok = lambda a: a == (("no_oppose",) if p[1] == "no" else ("oppose", pers(chi, p[1])))
     elif p[0] == "para":
-        ok = lambda a: a[0] == "parry" and a[1] == int(p[1]) and (a[2][0] if a[2] else None) == dopo("con")
+        ok = lambda a: a[0] == "parry" and a[1] == int(p[1]) and (a[2][0] if a[2] else None) == dopo("con") \
+            and (a[2][2] if a[2] and len(a[2]) > 2 else None) == dopo("paga")
+    elif p[0] == "spezza":
+        su = dopo("su")
+        ok = lambda a: a[0] == "spezza" and a[1] == p[1] and (su is None or a[2] in (pers(1 - chi, su), pers(chi, su)))
     elif p[0] == "rimargina":
         ok = lambda a: a[0] == "rim" and a[1] == p[1]
     else:
