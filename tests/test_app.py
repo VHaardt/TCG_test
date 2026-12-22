@@ -638,6 +638,41 @@ def test_end_numbers_come_from_the_log():
     assert n["avv"]["reazioni"] == 1 and n["io"]["vita"] == 1 and n["io"]["quando"] == [2] and n["avv"]["attacco"] == 1
 
 
+def test_guided_match_starts_as_written_in_the_data():
+    """Le carte nominate in guida.json esistono nei mazzi scelti e la partita comincia col giocatore, senza mulligan."""
+    s = core.Stanza("guidata", "V", True)
+    st, g = s.partita["s"], core.GUIDA
+    for pl, chi in ((st.p[0], "tu"), (st.p[1], "avversario")):
+        mazzo = [core.CARDS[c].name for c, n in core.Stanza._mazzo_guida(chi)["carte"].items() for _ in range(n)]
+        nominate = g[chi]["mano"] + g[chi]["pesca"] + g[chi]["vite"]
+        assert all(nominate.count(n) <= mazzo.count(n) for n in nominate), chi
+        mano = [core.CARDS[c].name for c in pl.hand]
+        assert all(mano.count(n) >= g[chi]["mano"].count(n) for n in g[chi]["mano"]), chi
+    v = s.vista(0)["partita"]
+    assert v["tocca_a_te"] and v["round"] == 1 and v["fase"] == "main" and "mulligan" not in v
+    assert any(a["gruppo"] == "gioca" for a in v["azioni"])
+    try:
+        core.Stanza("guidata", "V", False)
+    except ValueError:
+        return
+    assert False, "la partita guidata è solo contro il computer"
+
+
+def test_guided_lessons_use_known_conditions():
+    """Ogni lezione usa condizioni e punti dello schermo che guida.js conosce, e non restano segnaposto."""
+    r = json.load(open(os.path.join(core.HERE, "static", "regole.json"), encoding="utf-8"))
+    js = open(os.path.join(core.HERE, "static", "js", "guida.js"), encoding="utf-8").read()
+    stati = set(re.findall(r"^  (\w+): \(\) =>", js.split("const STATO")[1].split("};")[0], re.M))
+    punti = set(re.findall(r"[\"]?([\w-]+)[\"]?: \"#", js.split("const INDICA")[1].split("};")[0]))
+    capitoli = {c["id"] for c in r["sezioni"]}
+    assert len({l["id"] for l in r["lezioni"]}) == len(r["lezioni"]) >= 15
+    for l in r["lezioni"]:
+        assert set(l["quando"]) <= {"fase", "azione", "senza", "stato"}, l["id"]
+        assert l["quando"].get("stato") in stati | {None}, l["id"]
+        assert l["indica"] in punti and l.get("capitolo", r["sezioni"][0]["id"]) in capitoli, l["id"]
+        assert "{{" not in l["testo"] and "[[" not in l["testo"], l["id"]
+
+
 def teardown_module():
     E.load_cards()          # the app loads the set into the engine: restore the default for the other tests
 

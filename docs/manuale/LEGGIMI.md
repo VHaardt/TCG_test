@@ -8,7 +8,7 @@ Presentazione per giocatori del regolamento di CICATRICI: testo semplice, esempi
 |---|---|
 | `manuale.md` | Il testo. Front matter: `versione` del manuale, `basato_su` (versione del regolamento), `preset` del simulatore |
 | `figure/*.svg` | Gli schemi, SVG a mano con colori presi dal CSS (classi `riq-att`, `gemma`, `t-tenue`…) |
-| `app.json` | Le 7 idee e i suggerimenti che l'app mostra in partita, con gli stessi `{{numeri}}`; finiscono in `app/static/regole.json` insieme ai capitoli |
+| `app.json` | Le 7 idee, i suggerimenti e le lezioni della partita guidata che l'app mostra in partita, con gli stessi `{{numeri}}`; finiscono in `app/static/regole.json` insieme ai capitoli |
 | `stile.css`, `modello.html` | Grafica e impaginazione (tema chiaro/scuro, stampa A4) |
 | `build/` | Uscite generate: `regolamento_illustrato.html` (pagina completa), `.artifact.html` (per l'artifact su claude.ai), `.pdf` |
 | `../../tools/manuale/build.py` | Lo script di generazione |

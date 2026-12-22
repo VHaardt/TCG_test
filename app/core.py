@@ -50,6 +50,8 @@ FASI = {
 }
 FINE = {"colpo_finale": "colpo finale", "crepuscolo": "Crepuscolo", "non_conclusa": "partita non conclusa",
         "mazzo_vuoto": "mazzo finito", "resa": "resa"}
+with open(os.path.join(DATI, "guida.json"), encoding="utf-8") as _f:
+    GUIDA = json.load(_f)
 DRAFT_OFFERTA = 3
 # come l'Arena: le 3 carte di una scelta hanno la stessa rarità; pesi per le rarità che il set usa davvero
 DRAFT_RARITA = (("C", 0.55), ("NC", 0.3), ("R", 0.3), ("E", 0.12), ("L", 0.03))
@@ -238,6 +240,43 @@ class Draft:
 
 
 # ---------------------------------------------------------------------------- stanze
+class AgentePaziente:
+    """L'avversario della partita guidata: gioca come l'IA che contiene, ma si ferma dopo pochi attacchi."""
+    def __init__(self, agente, attacchi):
+        self.agente, self.attacchi, self.round, self.fatti = agente, attacchi, 0, 0
+
+    def act(self, s):
+        if s.round != self.round:
+            self.round, self.fatti = s.round, 0
+        a = self.agente.act(s)
+        if a[0] == "attack":
+            if self.fatti >= self.attacchi:
+                return ("end",)
+            self.fatti += 1
+        return a
+
+
+def ordina_guida(pl, cfg):
+    """Mette in mano, fra le Vite e in cima al mazzo le carte scelte per la partita guidata, prendendole
+    dal mazzo del giocatore: nessuna carta in più o in meno. I nomi che non ci sono si saltano."""
+    tutte = pl.hand + pl.deck
+    n = len(pl.hand)
+
+    def prendi(nomi):
+        out = []
+        for nome in nomi:
+            c = next((c for c in tutte if CARDS[c].name == nome), None)
+            if c:
+                tutte.remove(c)
+                out.append(c)
+        return out
+    mano, vite, pesca = prendi(cfg["mano"])[:n], prendi(cfg["vite"]), prendi(cfg["pesca"])
+    while len(mano) < n:
+        mano.append(tutte.pop())
+    pl.hand[:] = mano
+    pl.deck[:] = tutte + pesca[::-1] + vite                  # la cima del mazzo è in fondo alla lista; le Vite si prendono per prime
+
+
 class Posto:
     def __init__(self, nome, ia=False):
         self.nome = nome
@@ -253,7 +292,7 @@ class Posto:
 
 class Stanza:
     def __init__(self, modalita, nome, contro_ia=False):
-        if modalita not in ("costruito", "pronti", "draft"):
+        if modalita not in ("costruito", "pronti", "draft", "guidata"):
             raise ValueError("modalità sconosciuta")
         dati()
         self.codice = None
@@ -268,6 +307,8 @@ class Stanza:
         if contro_ia:
             ia = Posto("IA", ia=True)
             self.posti.append(ia)
+        elif modalita == "guidata":
+            raise ValueError("la partita guidata si gioca contro il computer")
         self._prepara()
 
     # preparation -------------------------------------------------------
@@ -279,6 +320,19 @@ class Stanza:
                 p.leader, p.carte = None, None
             if p.ia:
                 self._prepara_ia(p)
+            if self.modalita == "guidata":
+                m = self._mazzo_guida("avversario" if p.ia else "tu")
+                p.leader, p.carte, p.mazzo, p.pronto = m["leader"], dict(m["carte"]), m["nome"], True
+                if p.ia:
+                    p.nome = LEADERS[p.leader].name.split(",")[0]
+        if self.modalita == "guidata":
+            self.inizia()
+
+    @staticmethod
+    def _mazzo_guida(chi):
+        """Il mazzo della partita guidata; se il set non ce l'ha più, un mazzo iniziale."""
+        rif = dati().riferimento
+        return next((m for m in rif if m["nome"] == GUIDA[chi]["mazzo"]), rif[0])
 
     def _prepara_ia(self, p):
         if self.modalita == "draft":
@@ -353,11 +407,12 @@ class Stanza:
     def inizia(self):
         """Sorteggio di G1, poi il mulligan (§4.4): le mani si mostrano e ognuno sceglie da 0 a 3 carte.
         La partita vera nasce con lo stesso seme, applicando le scelte dentro setup()."""
-        first = self.rng.randrange(2)                       # chi è G1 si tira a sorte
+        guidata = self.modalita == "guidata"
+        first = 0 if guidata else self.rng.randrange(2)     # chi è G1 si tira a sorte
         seats = [first, 1 - first]                          # seats[q] = indice del posto che gioca come q
         mazzi = [(self.posti[i].leader, [cid for cid, k in self.posti[i].carte.items() for _ in range(k)])
                  for i in seats]
-        seed = self.rng.randrange(1 << 30)
+        seed = GUIDA["seme"] if guidata else self.rng.randrange(1 << 30)
         mani = [None, None]
 
         def guarda(s, q):
@@ -371,10 +426,14 @@ class Stanza:
         diario.scrivi("iniziata", **self._diario_base())
         if any(p.ia for p in self.posti):
             from sim.v02.agents import RuleAgent2
-            self.agente = RuleAgent2(seed=self.rng.randrange(1 << 30))
+            self.agente = RuleAgent2(seed=GUIDA["seme"] if guidata else self.rng.randrange(1 << 30))
+            if guidata:
+                self.agente = AgentePaziente(self.agente, GUIDA["avversario"]["attacchi_per_turno"])
         for q in (G1, G2):
             if self.posti[seats[q]].ia:                     # l'IA rimette in fondo le carte di costo ≥5, come nel simulatore
-                self.partita["mulligan"][q] = [c for c in mani[q] if CARDS[c].cost >= 5][:dati().rules.mulligan_max]
+                self.partita["mulligan"][q] = [] if guidata else [c for c in mani[q] if CARDS[c].cost >= 5][:dati().rules.mulligan_max]
+        if guidata:                                         # le mani sono già scelte: niente mulligan
+            self.partita["mulligan"] = [[], []]
         self._forse_parti()
 
     def q_di(self, i):
@@ -407,6 +466,8 @@ class Stanza:
 
         def applica(s, q):                                  # §4.4: in fondo al mazzo, poi si pesca dalla cima
             pl = s.p[q]
+            if self.modalita == "guidata":
+                ordina_guida(pl, GUIDA["avversario" if self._seat_ia(q) else "tu"])
             for c in scelte[q]:
                 pl.hand.remove(c)
                 pl.deck.insert(0, c)
