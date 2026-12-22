@@ -5,6 +5,8 @@
 
 Il client (app/static) interroga /api/stato una volta al secondo; nessun account, le stanze
 vivono in memoria finché il server è acceso (scadono dopo 6 ore senza visite)."""
+import gzip
+import hashlib
 import json
 import mimetypes
 import os
@@ -15,6 +17,8 @@ from urllib.parse import parse_qs, urlparse
 
 from . import core, diario
 
+mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("application/manifest+json", ".webmanifest")
 STATIC = os.path.join(core.HERE, "static")
 REG = core.Registro()
 
@@ -95,7 +99,8 @@ def _api(method, path, q, body):
             st.questionario(i, body)
         else:
             return 404, {"errore": "chiamata sconosciuta"}
-        return 200, st.vista(i)
+        visto = body.get("visto", q.get("visto", [None])[0])
+        return 200, st.vista(i, None if visto in (None, "") else int(visto))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -105,12 +110,13 @@ class Handler(BaseHTTPRequestHandler):
         if os.environ.get("CICATRICI_LOG"):
             super().log_message(fmt, *args)
 
-    def _send(self, code, payload, ctype="application/json; charset=utf-8"):
+    def _send(self, code, payload, ctype="application/json; charset=utf-8", testate=None):
         data = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        for k, v in (testate or {"Cache-Control": "no-store"}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
@@ -137,9 +143,19 @@ class Handler(BaseHTTPRequestHandler):
         with open(full, "rb") as f:
             data = f.read()
         ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
-        if ctype.startswith("text/") or ctype.endswith("javascript"):
+        testo = ctype.startswith("text/") or ctype.endswith(("javascript", "json", "svg+xml", "manifest+json"))
+        etag = '"' + hashlib.sha1(data).hexdigest()[:20] + '"'
+        # il browser tiene i file e chiede solo se sono cambiati: un aggiornamento si vede al primo ricarico
+        testate = {"ETag": etag, "Cache-Control": "public, max-age=31536000, immutable" if ctype.startswith("font/") else "no-cache"}
+        if self.headers.get("If-None-Match") == etag:
+            return self._send(304, b"", ctype, testate)
+        if testo:
             ctype += "; charset=utf-8"
-        self._send(200, data, ctype)
+            testate["Vary"] = "Accept-Encoding"
+            if "gzip" in (self.headers.get("Accept-Encoding") or ""):
+                data = gzip.compress(data, 6)
+                testate["Content-Encoding"] = "gzip"
+        self._send(200, data, ctype, testate)
 
     def do_GET(self):
         self._handle("GET")

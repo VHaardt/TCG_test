@@ -1,0 +1,20 @@
+{
+  "nota": "Testi brevi delle regole che l'app mostra durante la partita. I numeri sono parametri del preset, come nel manuale: tools/manuale/build.py li sostituisce e scrive tutto in app/static/regole.json.",
+  "idee": [
+    ["Leader e Vite", "vita", "Il tuo **Leader** è sempre in gioco. Ha di solito {{life}} **Vite**, coperte accanto a lui."],
+    ["Le Cicatrici", "sconfitta", "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua, e puoi usarla."],
+    ["Come si vince", "vittoria", "Senza Vite il Leader è **Alle Corde**. Il primo colpo a segno, se non ha già Cicatrici prese in questo turno, è il **colpo finale**."],
+    ["Le gemme", "gemma", "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}**."],
+    ["La Guardia", "tempra", "Le gemme che avanzi diventano **Guardia** (massimo {{guard_max}}). Nel turno avversario ognuna dà **+{{parata_per_gemma}}** alla difesa."],
+    ["Ruotarsi", "rinnovo", "Chi attacca si **ruota** e non può difenderti fino al tuo prossimo turno. Le Unità appena giocate entrano ruotate."],
+    ["Lo scontro", "forza", "Si attacca il Leader avversario, ma il difensore può **opporre** una sua Unità. Attacco **pari o superiore** alla difesa: a segno."]
+  ],
+  "aiuti": {
+    "main": {"testo": "Gioca le carte illuminate, attacca con le Unità dritte, poi passa il turno. Le gemme che avanzi diventano Guardia.", "capitolo": "il-turno"},
+    "gemme": {"testo": "Ogni gemma dà +{{forza_per_gemma}} all'attacco, ma quelle che spendi qui non finiscono in Guardia.", "capitolo": "lattacco"},
+    "opposizione": {"testo": "Se opponi un'Unità, il colpo lo prende lei: si ruota e, se perde lo scontro, va negli Scarti. Se non opponi, decidi dopo quanta Guardia usare.", "capitolo": "lattacco"},
+    "parata": {"testo": "Ogni gemma di Guardia dà +{{parata_per_gemma}}. La Guardia non usata torna comunque nella scorta all'inizio del tuo turno. In pareggio vince l'attacco.", "capitolo": "le-gemme"},
+    "mulligan": {"testo": "Puoi mettere in fondo al mazzo fino a {{mulligan_max}} carte e pescarne altrettante. Tieni qualche carta che costa poco.", "capitolo": "preparazione"},
+    "vite": {"testo": "", "capitolo": "vite-e-cicatrici"}
+  }
+}
