@@ -130,6 +130,8 @@ PRESETS = {
 # sicurezza sale a 18 round, perché Sanguinella (LDR-06, 6 Vite) con 6 Vite al round 15 perde al più
 # tardi nel Ripristino di G1 del round 18 (§9.10). Le partite che finiscono entro il round 17 sono identiche.
 PRESETS["V10"] = dict(PRESETS["V0212"], max_rounds=18)
+# CICATRICI 1.1 (2026-12-22, Q-032): regole della 1.0 invariate, cambia solo il set (tcg/set/v1.1/: R1 + C1).
+PRESETS["V11"] = dict(PRESETS["V10"])
 
 
 def rules_from(spec, base=B0):

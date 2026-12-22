@@ -1221,6 +1221,10 @@ def test_q032_defaults_leave_v10_unchanged():
     assert (r.rim_brace, r.rim_ruota, r.parata_unita) == (1, True, 0)
 
 
+def test_q032_v11_rules_equal_v10():
+    assert rules_from("V11") == rules_from("V10")
+
+
 def test_q032_rim_libero_once_per_turn_without_rotating():
     s = _arena()
     s.r = rules_from("V02").with_(rim_ruota=False)
