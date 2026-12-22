@@ -1,0 +1,63 @@
+{
+ "id": "C1",
+ "nota": "Q-032 C1: carte deboli confermate da più IA. In lista: NEW-V05 (giocata 20-29% con tutte e tre le IA) a costo 1; NER-012 (12-52%) con 1 Vita invece di 2. Fuori lista (vaglio con semplice e vita, Δ della lista ospite): NER-016 −10.8/−6.9 → +1.7 con costo 2 e bonus anche in attacco; NEU-014 −3.9/−5.3 → −1.2 a costo 2. Provati e scartati perché il vaglio non migliora: BLU-013 a costo 2, NEU-016 a costo 3 (le IA sembrano sottovalutare la pescata), BLU-006 Bracconiere 2, NER-004 con 1 Cicatrice.",
+ "carte": {
+  "NEW-V05": {
+   "cost": 1
+  },
+  "NER-012": {
+   "play": {
+    "costs": [
+     {
+      "lose_life": 1,
+      "floor": 1
+     }
+    ],
+    "do": [
+     {
+      "op": "draw",
+      "n": 2
+     }
+    ]
+   },
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. Pesca 2."
+  },
+  "NER-016": {
+   "cost": 2,
+   "abilities": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "opposing": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    }
+   ],
+   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano o si oppongono. Più copie non si sommano."
+  },
+  "NEU-014": {
+   "cost": 2
+  }
+ }
+}

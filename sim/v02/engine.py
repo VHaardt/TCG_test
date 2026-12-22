@@ -191,6 +191,10 @@ def new_stats():
         "scudo_opp": [0, 0], "scudo_opp_rep": [0, 0],
         "scudo_rimossa": [{}, {}],      # del proprietario: "scontro" / "caccia" / "attacco" / "sconfiggi" / "rimbalzo" / "sacrificio"
         # R-028 (Q-028): contatori di ritmo (solo lettura, non cambiano le partite)
+        # 1.1 (Q-040): uso delle meccaniche (solo lettura)
+        "react_by": [{}, {}],           # "<carta>|hand" / "<carta>|scar": Reazioni pagate, per carta e origine
+        "brace_persa": [0, 0],          # Brace non spesa e non diventata Guardia, nella Fine
+        "brace_presa": [0, 0],          # Brace presa nel Ripristino
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -218,6 +222,7 @@ class GameState:
         self.crep = {}
         self.track = None           # stato delle metriche M6/M7 (solo la partita vera, non i cloni)
         self.burned = False         # R-028: Bruciare già usato in questo turno
+        self.rimmed = False         # 1.1 (Q-032): Rimarginare già usato in questo turno (solo con rim_ruota falso)
         self.first_kw = {}          # R-031: parola chiave -> uid della prima Unità con essa che ha attaccato in questo turno
         self.pending = None         # R-028: carta in gioco in attesa della carta da bruciare (cid, bersaglio, piano)
         self._turn = None           # R-028: contatori del turno in corso (solo la partita vera)
@@ -231,6 +236,7 @@ class GameState:
         s.combat = self.combat.clone() if self.combat else None
         s.winner, s.end_reason, s.next_uid = self.winner, self.end_reason, self.next_uid
         s.burned, s.pending, s._turn = self.burned, self.pending, None
+        s.rimmed = self.rimmed
         s.first_kw = dict(self.first_kw)
         s.rng = random.Random(self.rng.random())
         s.stats = None
@@ -570,6 +576,7 @@ class GameState:
                     self.lose_life(a, "crepuscolo", ignore_saldo=True)
         pl.guard = 0                                        # 7c
         self.burned = False                                 # R-028: Bruciare, una volta per turno
+        self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.first_kw = {}                                  # R-031: primi attacchi per parola chiave, per turno
         if self.r.raddrizzo == "ripristino":                # 7d
             self._straighten(a)
@@ -578,6 +585,7 @@ class GameState:
             pl.brace += self.r.scintilla_g2_gems
         if a == G2 and (self.round == self.r.scintilla_extra_round or self.round in self.r.scintilla_extra_rounds):
             pl.brace += self.r.scintilla_extra_gems
+        self.stat_add("brace_presa", a, n=pl.brace)
         self.state_checks()
         if not (a == G1 and self.round == 1):               # 8
             self.draw(a)
@@ -679,6 +687,7 @@ class GameState:
         stored = min(pl.brace, self.guard_max(a))           # 10b
         if self.r.guardia_stop_round and self.round >= self.r.guardia_stop_round:
             stored = 0                                      # Q-019 C
+        self.stat_add("brace_persa", a, n=pl.brace - stored)
         pl.guard = stored
         if a == G2 and self.round == 1:
             pl.guard += self.r.scintilla_guardia_g2          # oltre il massimo, per gli attacchi di G1 nel round 2
@@ -797,8 +806,8 @@ class GameState:
                 acts += plays
             if burn:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
-        rim_cost = self.modifier(a, "rim_cost", 1)
-        if pl.l_ready and pl.brace >= rim_cost:
+        rim_cost = self.modifier(a, "rim_cost", self.r.rim_brace)
+        if (pl.l_ready if self.r.rim_ruota else not self.rimmed) and pl.brace >= rim_cost:
             for cid in sorted({sc[0] for sc in pl.scars if not sc[1]}):
                 acts.append(("rim", cid))
         if pl.l_ready:
@@ -965,9 +974,12 @@ class GameState:
             else:
                 self._play(a, act[1], act[2], act[3] if len(act) > 3 else None)
         elif k == "rim":
-            pl.l_ready = False
-            self._lrot(a, "rim")
-            pl.brace -= self.modifier(a, "rim_cost", 1)
+            if self.r.rim_ruota:
+                pl.l_ready = False
+                self._lrot(a, "rim")
+            else:
+                self.rimmed = True
+            pl.brace -= self.modifier(a, "rim_cost", self.r.rim_brace)
             for sc in pl.scars:
                 if sc[0] == act[1] and not sc[1]:
                     pl.scars.remove(sc)
@@ -1232,7 +1244,7 @@ class GameState:
         self.combat = Combat(att, hunted, self.unit(d, hunted).ready if hunted is not None else None)
         if att == "L":
             # Q-017 (Ne, An): attaccando, il Leader rinuncia a un Rimarginare legale?
-            self.combat.rim_legal = pl.brace >= self.modifier(a, "rim_cost", 1) and any(not sc[1] for sc in pl.scars)
+            self.combat.rim_legal = pl.brace >= self.modifier(a, "rim_cost", self.r.rim_brace) and any(not sc[1] for sc in pl.scars)
             pl.l_ready = False
             self._lrot(a, "atk")
             self.stat_add("leader_attacks", a)
@@ -1376,7 +1388,10 @@ class GameState:
                 mods += dm != 0
                 if src is not None and dm:
                     src.append((d, tu.cid))
-        db += parry * self.parata_per_gemma(d)
+        per = self.parata_per_gemma(d)
+        if tgt is not None and self.r.parata_unita:         # Q-032: Parata a due velocità (bersaglio Unità)
+            per += self.r.parata_unita - self.r.parata_per_gemma
+        db += parry * per
         mods += parry > 0
         for sid, ab in self.sources(d):
             if ab.get("static") == "combat" and ab.get("role") == "defense" \
@@ -1504,6 +1519,8 @@ class GameState:
                     if ok:
                         key = f"{src}|{lev}|{g}"
                         diag[key] = diag.get(key, 0) + 1
+            if paid:
+                self.stat_add("react_by", d, f"{cb.react[0]}|{cb.react[1]}")
             if paid:                                                    # M2: stesse gemme di Parata, senza Reazione
                 fa2, db2, _ = self.compute(cb.a, cb.d - r_cost, None, cb.opposer)
                 st_all["react_decisive"][d] += self.outcome(fa2, db2, cb.opposer) != (hit, att_dead, tgt_dead)

@@ -139,3 +139,21 @@ python3 -m sim.v02.run torneo --carte set.json --mazzi mazzi.json --incroci 20
 `--mazzi` accetta nomi di `sim/decks`, file `.json` con un mazzo (`cards` come `{id: copie}` o lista di id) o con più mazzi (`{"mazzi": [...]}`, anche `file.json#nome`); i mazzi si controllano sul database v0.2 caricato.
 
 Il report di `torneo` ha una tabella **M1–M15** (Reazioni disponibili/giocate/decisive, scontri decisi prima dell'impegno, Caccia, Unità ferme, colore minore e presenza degli slot nei mazzi vincenti, attivazioni per carta...). M4 usa la monotonia di Fa nelle gemme: 2 calcoli puri per ogni risposta del difensore (+~18% di tempo sul torneo). M10/M15 leggono i file dei mazzi; M15 usa il campo facoltativo `"slot"` delle carte.
+
+## Strumenti della 1.1 (Q-032)
+
+Per le meccaniche e le carte poco usate. Tutti in sola lettura sul set congelato: il set candidato è il set della 1.0 più una o più patch.
+
+```bash
+python3 -m sim.v02.uso --carte SET.json --mazzi MAZZI.json --ia semplice --incroci 300 --out DIR   # censimento d'uso
+python3 -m sim.v02.patch11 --patch sim/v02/v11/patch/R1_reazioni.json sim/v02/v11/patch/C1_carte_deboli.json --out DIR
+python3 -m sim.v02.ab11 --bracci base=sim/v02/v11/bracci/base.json B=braccio.json --ia forte:10 --incroci 20 --out DIR
+python3 -m sim.v02.vaglio11 --prove sim/v02/v11/prove_fuori_lista.json --ia vita --out DIR       # carte in nessuna lista
+```
+
+- `uso.py`: per carta % giocata (giocate / pescate, Reazioni comprese), vittorie quando giocata e quando pescata ma ferma; per mazzo l'uso delle meccaniche (Rimarginare, Reazioni e da Cicatrice, Guardia formata e impegnata, gemme in attacco, Caccia, opposizioni, costi in Vita, Brace persa, turni senza carte, Unità ferme, Reliquie, Crepuscolo).
+- `ab11.py`: A/B appaiato in cui ogni braccio è un file `{"regole", "carte", "mazzi", "solo_rif"}`; riporta vittorie per Leader, distanza dalla fascia 45–55, ritmo e meccaniche.
+- `patch11.py`: patch json con `carte`, `leader`, `nuove`, `via`, `mazzi`, `nomi`; scrive carte, mazzi, nomi e l'elenco delle patch.
+- `vaglio11.py`: una carta X al posto di Y in una lista ospite, stessa lista contro le altre rif_ con gli stessi semi.
+- Leve di nucleo come parametri, spente per default (replay di V10 identici): `rim_brace` (costo di Rimarginare), `rim_ruota` (falso: Rimarginare non ruota il Leader, una volta per turno), `parata_unita` (Parata per gemma quando il bersaglio è un'Unità). File di regole in `sim/v02/v11/regole/`.
+- Contatori nuovi (solo lettura): `react_by` (Reazioni pagate per carta e origine), `brace_presa`, `brace_persa`.

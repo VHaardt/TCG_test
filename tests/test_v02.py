@@ -1215,6 +1215,49 @@ def test_v0212_preset_is_v027_plus_tempra_tardo():
     assert 'default="V026"' not in src and src.count('default="V10"') == 3
 
 
+# ---------------------------------------------------------------------------- Q-032 (1.1): leve spente per default
+def test_q032_defaults_leave_v10_unchanged():
+    r = rules_from("V10")
+    assert (r.rim_brace, r.rim_ruota, r.parata_unita) == (1, True, 0)
+
+
+def test_q032_rim_libero_once_per_turn_without_rotating():
+    s = _arena()
+    s.r = rules_from("V02").with_(rim_ruota=False)
+    pl = s.p[0]
+    pl.brace, pl.l_ready = 2, True
+    pl.scars = [[c, False, "test"] for c in pl.life[:2]]
+    pl.life = pl.life[2:]
+    s.step([x for x in s.legal_actions() if x[0] == "rim"][0])
+    assert pl.l_ready and pl.brace == 1 and len(pl.scars) == 1
+    assert not [x for x in s.legal_actions() if x[0] == "rim"]          # una volta per turno
+    assert ("attack", "L") in s.legal_actions()                           # il Leader può ancora attaccare
+
+
+def test_q032_parata_unita_only_when_a_unit_is_the_target():
+    s = _arena()
+    s.r = rules_from("V02").with_(parata_unita=1)
+    s.p[0].units = [Unit(900, "t_r6", True)]
+    s.p[1].units = [Unit(901, "t_r6", True)]
+    s.p[1].guard = 2
+    s.step(("attack", 900))
+    s.step(("oppose", 901))
+    _, db_unit, _ = s.compute(0, 2, None, 901)
+    _, db_leader, _ = s.compute(0, 2, None, None)
+    assert db_unit == E.CARDS["t_r6"].power + 2 * 1
+    assert db_leader == s.tempra(1) + 2 * 2
+
+
+def test_q032_patch11_changes_only_what_the_patch_says():
+    from sim.v02.patch11 import apply
+    setd = {"cards": [{"id": "A", "cost": 2, "text": "x"}, {"id": "B", "cost": 1}], "leaders": [{"id": "L1"}]}
+    mazzi = {"mazzi": [{"name": "m", "leader": "L1", "cards": ["A", "A", "B"]}]}
+    out, mz, nm = apply(setd, mazzi, {"carte": {}}, {"carte": {"A": {"cost": 1}}, "via": [],
+                                                    "mazzi": {"m": {"-": ["B"], "+": ["A"]}}, "nomi": {"A": "Asso"}})
+    assert [c["cost"] for c in out["cards"]] == [1, 1] and out["cards"][0]["text"] == "x"
+    assert mz["mazzi"][0]["cards"] == ["A", "A", "A"] and nm["carte"]["A"] == "Asso"
+
+
 if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):

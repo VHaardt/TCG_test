@@ -1,0 +1,19 @@
+[
+ {"x": "ROS-022", "ospite": "rif_LDR01_puntata_e_preda", "via": ["ROS-021", "ROS-021"]},
+ {"x": "ROS-009", "ospite": "rif_LDR01_puntata_e_preda", "via": ["ROS-010", "ROS-010"]},
+ {"x": "ROS-012", "ospite": "rif_LDR01_puntata_e_preda", "via": ["NEW-V05", "NEW-V05"]},
+ {"x": "BLU-006", "ospite": "rif_LDR02_muro_di_parata", "via": ["BLU-007", "BLU-007"]},
+ {"x": "BLU-013", "ospite": "rif_LDR02_muro_di_parata", "via": ["BLU-017", "BLU-017"]},
+ {"x": "BLU-014", "ospite": "rif_LDR02_muro_di_parata", "via": ["NEU-002", "NEU-002"]},
+ {"x": "BLU-022", "ospite": "rif_LDR02_muro_di_parata", "via": ["BLU-002", "BLU-002"]},
+ {"x": "NEU-014", "ospite": "rif_LDR02_muro_di_parata", "via": ["NEU-002", "NEU-002"]},
+ {"x": "NEU-016", "ospite": "rif_LDR02_muro_di_parata", "via": ["BLU-017", "BLU-017"]},
+ {"x": "NER-004", "ospite": "rif_LDR03_sanguinare_per_accendere", "via": ["NER-006", "NER-006"]},
+ {"x": "NER-016", "ospite": "rif_LDR03_sanguinare_per_accendere", "via": ["ROS-013", "ROS-013"]},
+ {"x": "VER-016", "ospite": "rif_LDR04_stanca_e_smonta", "via": ["VER-014", "VER-014"]},
+ {"x": "VER-018", "ospite": "rif_LDR04_stanca_e_smonta", "via": ["VER-022", "VER-021"]},
+ {"x": "NEU-005", "ospite": "rif_LDR04_stanca_e_smonta", "via": ["VER-006", "VER-006"]},
+ {"x": "NER-019", "ospite": "rif_LDR06_ferite_e_caccia", "via": ["NER-011", "NER-011"]},
+ {"x": "NEU-017", "ospite": "rif_LDR06_ferite_e_caccia", "via": ["VER-021", "VER-021"]},
+ {"x": "NEU-018", "ospite": "rif_LDR06_ferite_e_caccia", "via": ["NER-022", "VER-003"]}
+]
