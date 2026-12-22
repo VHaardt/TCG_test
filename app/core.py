@@ -297,6 +297,7 @@ class Posto:
         self.draft = None
         self.mazzo = None           # nome del mazzo pronto scelto (per il diario)
         self.questionario = set()   # partite (n_partita) a cui ha già risposto
+        self.visto = time.time()    # ultima volta che il suo client si è fatto vivo
 
 
 class Stanza:
@@ -313,6 +314,8 @@ class Stanza:
         self.agente = None
         self.n_partita = 0
         self.libera = False                 # partita guidata: il giocatore è uscito dalla guida
+        self.rev = 0                        # cresce a ogni modifica: dice quale di due salvataggi è più recente
+        self.attese = set()                 # dopo una ripresa: chi non ha ancora restituito la sua busta
         self.ultimo = time.time()
         if contro_ia:
             ia = Posto("IA", ia=True)
@@ -375,6 +378,8 @@ class Stanza:
             raise ValueError("partita in corso")
         if self.modalita != "costruito":
             raise ValueError("in questa modalità non si costruisce il mazzo")
+        if not isinstance(carte or {}, dict):
+            raise ValueError("mazzo illegale")
         carte = {cid: int(k) for cid, k in (carte or {}).items() if int(k) > 0}
         pr = dati().problemi(leader, carte)
         if pr:
@@ -400,10 +405,16 @@ class Stanza:
         if not self.partita and self.modalita in ("costruito", "pronti"):
             self.posti[i].pronto = False
 
+    def _di_draft(self):
+        if self.modalita != "draft" or self.partita:
+            raise ValueError("adesso non si sceglie nessuna carta")
+
     def draft_leader(self, i, lid):
+        self._di_draft()
         self.posti[i].draft.scegli_leader(lid)
 
     def draft_scelta(self, i, cid):
+        self._di_draft()
         p = self.posti[i]
         p.draft.scegli(cid)
         if p.draft.completo:
@@ -699,6 +710,8 @@ class Stanza:
             self._scatta()
 
     def rivincita(self):
+        if self.partita is None:                            # l'altro l'ha già chiesta: si sta preparando
+            return
         if self.partita and (self.partita["s"] is None or not self.partita["s"].over):
             raise ValueError("la partita non è finita")
         self.registra_fine()
@@ -709,7 +722,7 @@ class Stanza:
     def salva(self):
         """Tutto ciò che serve a rifare la stanza, in JSON (vedi salvataggio.py)."""
         m = self.partita
-        out = {"codice": self.codice, "modalita": self.modalita, "n_partita": self.n_partita, "libera": self.libera,
+        out = {"codice": self.codice, "modalita": self.modalita, "n_partita": self.n_partita, "libera": self.libera, "rev": self.rev,
                "posti": [{"nome": p.nome, "token": p.token, "ia": p.ia, "leader": p.leader, "carte": p.carte,
                           "pronto": p.pronto, "mazzo": p.mazzo, "questionario": sorted(p.questionario),
                           "draft": p.draft and [p.draft.seme, p.draft.passi]} for p in self.posti]}
@@ -728,13 +741,14 @@ class Stanza:
         st.lock, st.rng, st.ultimo = threading.RLock(), random.Random(secrets.randbits(64)), time.time()
         st.libera = d.get("libera", False)
         st.partita = st.agente = None
-        st.ripresa = True
+        st.rev = st.ripresa = d.get("rev", 0)
+        st.attese = {x["token"] for x in d["posti"] if not x["ia"]}
         st.posti = []
         for x in d["posti"]:
             p = Posto(x["nome"], x["ia"])
             p.token, p.leader, p.carte, p.pronto, p.mazzo = x["token"], x["leader"], x["carte"], x["pronto"], x["mazzo"]
             p.questionario = set(x["questionario"])
-            if x["draft"]:
+            if x["draft"] and not d.get("partita"):          # a partita iniziata contano i mazzi, non le scelte
                 p.draft = Draft(x["draft"][0])
                 for k, c in enumerate(x["draft"][1]):
                     (p.draft.scegli if k else p.draft.scegli_leader)(c)
@@ -748,14 +762,22 @@ class Stanza:
             m = st.partita
             m["mulligan"] = g["mulligan"]
             st._forse_parti(gioca_ia=False)
-            for act, scelte in g["mosse"]:
+            umani = sum(not p.ia for p in st.posti)
+            for k, (act, scelte) in enumerate(g["mosse"]):
                 if act == "resa":
                     m["s"].lose(scelte, "resa")
                     continue
                 act = _tupla(act)
                 if act not in m["s"].legal_actions():
                     raise aggiornato
+                q = m["s"].decider()
+                if not st._seat_ia(q) and k >= len(g["mosse"]) - 60:     # per poter ancora tornare indietro
+                    i = g["seats"][q]
+                    m["storia"] = [h for h in m["storia"] if h["i"] == i][-STORIA_MAX + 1:]
+                    m["storia"].append({"i": i, "s": istantanea(m["s"]), "segreti": segreti(m["s"], q), "mosse": k})
                 esegui_con_scelte(m["s"], act, scelte)
+                if scelte and umani > 1:                    # forse ha risposto anche l'altro: non si torna indietro
+                    m["storia"] = []
         except ValueError:
             raise
         except Exception:
@@ -775,21 +797,24 @@ class Stanza:
         """visto = numero dell'ultimo fotogramma già mostrato dal client: la risposta porta i successivi."""
         self.ultimo = time.time()
         me = self.posti[i]
+        me.visto = self.ultimo
         out = {"codice": self.codice, "modalita": self.modalita, "io": i,
-               "giocatori": [{"nome": p.nome, "ia": p.ia, "pronto": p.pronto} for p in self.posti],
+               "giocatori": [{"nome": p.nome, "ia": p.ia, "pronto": p.pronto, "assente": not p.ia and p is not me and self.ultimo - p.visto > ASSENTE}
+                             for p in self.posti],
                "fase": "partita" if self.partita else "preparazione", "n_partita": self.n_partita}
+        if self.partita:
+            self.registra_fine()
+        if me.token in self.attese:
+            out["serve_busta"] = True
         d = self.salva()
         im = salvataggio.impronta(d)
         if salvato is not None and salvato != im:
-            busta = salvataggio.chiudi(d, solo_ia=any(p.ia for p in self.posti))
-            if busta:
-                out["salvataggio"] = {"impronta": im, "busta": busta}
+            out["salvataggio"] = {"impronta": im, "busta": salvataggio.chiudi(d)}
         if me.draft and not self.partita:
             out["draft"] = me.draft.vista()
         if not self.partita and self.modalita in ("costruito", "pronti") and me.carte:
             out["mio_mazzo"] = {"leader": me.leader, "carte": me.carte}
         if self.partita:
-            self.registra_fine()
             out["partita"] = vista_partita(self, i)
             if "fine" in out["partita"]:
                 out["partita"]["fine"]["questionario"] = not me.ia and self.n_partita not in me.questionario
@@ -829,7 +854,8 @@ def vista_partita(stanza, i, leggera=False):
         "nomi": {"io": nomi[q], "avversario": nomi[1 - q]},
         "combattimento": vista_scontro(s, q), "azioni": [],
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
-                   "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s)},
+                   "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
+                   "parata": s.parata_per_gemma(1 - s.active)},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -861,6 +887,7 @@ def vista_partita(stanza, i, leggera=False):
 
 
 STORIA_MAX = 30
+ASSENTE = 25                 # secondi senza notizie da un giocatore prima di dirlo all'altro
 FOTOGRAMMI_MAX = 120
 
 
@@ -1346,13 +1373,6 @@ def _etichetta(s, q, act):
 
 
 # ---------------------------------------------------------------------------- registry
-def _quanto(d):
-    """Quanto è avanti una stanza salvata, per confrontarne due."""
-    g = d.get("partita")
-    return (d["n_partita"], len(d["posti"]), sum(p["pronto"] for p in d["posti"]),
-            (sum(x is not None for x in g["mulligan"]), g["versione"]) if g else (-1, -1))
-
-
 class Registro:
     DURATA = 6 * 3600
 
@@ -1373,24 +1393,40 @@ class Registro:
         return st
 
     def get(self, code):
-        st = self.stanze.get((code or "").strip().upper())
+        st = self.stanze.get(str(code or "").strip().upper())
         if not st:
             raise KeyError("stanza inesistente o scaduta")
         return st
 
-    def riprendi(self, busta):
-        """Rimette in piedi una stanza salvata. Se l'altro giocatore l'ha già fatto, vale la busta con più mosse."""
+    def riprendi(self, busta, token):
+        """Rimette in piedi una stanza salvata. In due, ognuno restituisce la sua busta una volta sola: se quella
+        del secondo è più avanti del punto da cui si è ripreso, le mosse che contiene erano state fatte davvero
+        e vale quella, anche se nel frattempo il primo ha già giocato altro."""
         d = salvataggio.apri(busta)
+        if token not in [p["token"] for p in d["posti"]]:
+            raise PermissionError("giocatore sconosciuto in questa stanza")
         with self.lock:
             c = self.stanze.get(d["codice"])
-        if c and (not getattr(c, "ripresa", False) or _quanto(c.salva()) >= _quanto(d)
-                  or {p.token for p in c.posti} - {p["token"] for p in d["posti"]}):
-            return c
-        st = Stanza.riprendi(d)
-        with self.lock:
-            if self.stanze.get(d["codice"]) in (None, c):
+        if c is None:
+            st = Stanza.riprendi(d)
+            st.attese.discard(token)
+            with self.lock:
+                return self.stanze.setdefault(d["codice"], st)
+        with c.lock:
+            if token not in c.attese:
+                return c
+            c.attese.discard(token)
+            if d.get("rev", 0) <= c.ripresa or {p.token for p in c.posti} - {p["token"] for p in d["posti"]}:
+                return c
+            st = Stanza.riprendi(d)
+            st.attese = set(c.attese)
+            st.rev = max(c.rev, st.rev) + 1                 # le buste date dal ramo scartato restano più vecchie
+            if c.partita and st.partita:                    # i client devono accorgersi che lo stato è cambiato
+                for k in ("versione", "fot_n"):
+                    st.partita[k] = max(c.partita[k], st.partita[k]) + 1
+            with self.lock:
                 self.stanze[d["codice"]] = st
-            return self.stanze[d["codice"]]
+            return st
 
     def _pulisci(self):
         now = time.time()

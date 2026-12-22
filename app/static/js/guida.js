@@ -41,12 +41,13 @@ const Guida = {
   punto() {
     const l = this.ora, a = this.mossa;
     if (!l.fai) return $(INDICA[l.indica] || "#tavolo");
-    if (mira && a.bersaglio) return entita(a.bersaglio.lato, a.bersaglio.uid);
+    const quadro = (x) => $(".l-quadro", x || document.body) || x;      // del Leader si illumina il ritratto, non tutto il pannello
+    if (mira && a.bersaglio) return a.bersaglio.uid === "L" ? quadro(entita(a.bersaglio.lato, "L")) : entita(a.bersaglio.lato, a.bersaglio.uid);
     if (a.gruppo === "turno") return $("#fine-turno");
     if (a.gruppo === "gioca") return $(`[data-mano="${a.carta}"]`);
     if (a.gruppo === "rimargina") return $(`#leader-io [data-scar="${a.carta}"]`);
     if (["gemme", "parata", "opposizione"].includes(a.gruppo)) return $(`#foglio [data-i="${a.i}"]`);
-    return entita("io", a.sorgente);
+    return a.sorgente === "L" ? quadro(entita("io", "L")) : entita("io", a.sorgente);
   },
   // il riquadro va dove copre meno la cosa di cui parla (e il foglio delle scelte)
   disponi() {
