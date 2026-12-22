@@ -9,7 +9,7 @@
   [
    "Le Cicatrici",
    "sconfitta",
-   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua, e puoi usarla."
+   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, oppure usarla per pagare una carta."
   ],
   [
    "Come si vince",
@@ -19,7 +19,7 @@
   [
    "Le gemme",
    "gemma",
-   "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}**."
+   "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}** (+{{forza_marea}} dal round {{marea_round}})."
   ],
   [
    "La Guardia",
@@ -43,7 +43,7 @@
    "capitolo": "il-turno"
   },
   "gemme": {
-   "testo": "Ogni gemma dà +{{forza_per_gemma}} all'attacco, ma quelle che spendi qui non finiscono in Guardia.",
+   "testo": "Ogni gemma dà +{{forza_per_gemma}} all'attacco (+{{forza_marea}} dal round {{marea_round}}), ma quelle che spendi qui non finiscono in Guardia.",
    "capitolo": "lattacco"
   },
   "opposizione": {
@@ -174,13 +174,26 @@
   {
    "id": "ferito",
    "titolo": "La tua prima Cicatrice",
-   "testo": "Hai perso una Vita: la carta si è girata ed è diventata una **Cicatrice**. Resta tua. Alcune carte diventano più forti con le Cicatrici.",
+   "testo": "Hai perso una Vita: la carta si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: alcune carte diventano più forti con le Cicatrici, e puoi anche spenderla.",
    "indica": "vite-io",
    "quando": {
     "fase": [
      "main"
     ],
     "stato": "ferito"
+   },
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "paga",
+   "titolo": "Una Cicatrice paga",
+   "testo": "[[voce:Cicatrice che paga]]. Tocca una carta col bordo d'oro: se vuoi, tra le scelte trovi anche questa.",
+   "indica": "mano",
+   "quando": {
+    "fase": [
+     "main"
+    ],
+    "stato": "paga_cicatrice"
    },
    "capitolo": "vite-e-cicatrici"
   },
@@ -244,7 +257,8 @@
     "fase": [
      "main"
     ],
-    "azione": "rimargina"
+    "azione": "rimargina",
+    "stato": "due_cicatrici"
    },
    "capitolo": "vite-e-cicatrici"
   },
@@ -283,6 +297,16 @@
     "stato": "corde_avv"
    },
    "capitolo": "come-si-vince_1"
+  },
+  {
+   "id": "marea",
+   "titolo": "Sale la Marea",
+   "testo": "[[voce:Marea]]. Gli attacchi ora valgono di più, per entrambi: guarda bene i numeri quando difendi.",
+   "indica": "rotta",
+   "quando": {
+    "stato": "marea"
+   },
+   "capitolo": "le-gemme"
   },
   {
    "id": "crepuscolo",

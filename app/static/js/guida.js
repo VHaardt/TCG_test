@@ -10,6 +10,9 @@ const INDICA = {
 const STATO = {
   unita_ruotata: () => P.io.unita.some((u) => !u.pronta),
   ferito: () => P.io.cicatrici.length > 0,
+  due_cicatrici: () => P.io.cicatrici.length > 1,
+  paga_cicatrice: () => P.azioni.some((a) => a.cicatrice),
+  marea: () => P.regole.marea > 0 && P.round >= P.regole.marea,
   ferita_avversaria: () => P.avversario.vite < P.avversario.leader.vite_iniziali,
   respinto: () => Guida.esito === "respinto",
   scelta_gemme: () => P.azioni.filter((a) => a.gruppo === "gemme").length > 1,

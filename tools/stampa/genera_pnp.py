@@ -2,7 +2,7 @@
 e il tracciato del round.
 
 Niente è scritto a mano: carte, nomi, mazzi e titoli vengono dagli stessi dati dell'app (app/dati/versione.json,
-quindi oggi il set congelato 1.0), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
+quindi oggi il set 1.2), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
 Quando cambia la versione (per esempio alla 1.1) basta rilanciare lo script.
 
 Uso (dalla radice del repo):
@@ -72,7 +72,7 @@ def leader_html(L, lato, p, etichetta, colori_nomi):
   <div class="testa" style="background:{sfondo(L['colori'])}"><div class="nome">{e(L['nome'])}</div></div>
   <div class="tipo">Leader · {e(col)} · lato <b>{'Risvegliato' if risv else 'Base'}</b></div>
   <div class="stat"><span>Forza <b>{forza}</b></span><span>Tempra <b>{tempra}</b> <small>({p['tempra_tarda']} dal round {p['tempra_tardo']})</small></span><span>Guardia max <b>{guardia}</b></span></div>
-  <div class="testo">{abil}<p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="testo">{abil}<p class="rim"><b>Rimarginare</b>: 1 gemma, una volta per turno: riprendi in mano una tua Cicatrice dritta.</p></div>
   {vite}
   <div class="piede">{e(L['id'])} · {e(etichetta)}</div>
 </div>"""
@@ -131,7 +131,7 @@ def scheda_turno(p):
 <ol>
 <li><b>Ripristino</b>: (G1) avanza il round · Crepuscolo dal {p['crepuscolo_round']} · Guardia nella scorta · raddrizza · prendi la Brace (= round, max {p['brace_max']})</li>
 <li><b>Pesca</b> 1 (G1 non pesca nel round 1)</li>
-<li><b>Azioni</b>: Unità (max {p['max_units']}), Reliquie (max {p['max_relics']}), Tattiche, abilità ⟳, attacchi, Rimarginare (⟳ Leader + 1 gemma)</li>
+<li><b>Azioni</b>: Unità (max {p['max_units']}), Reliquie (max {p['max_relics']}), Tattiche, abilità ⟳, attacchi, Rimarginare (1 gemma, una volta per turno)</li>
 <li><b>Fine</b>: Brace avanzata → Guardia (max {p['guard_max']}/{p['guard_max_awakened']}, +{p['guard_alle_corde_bonus']} Alle Corde) · Cicatrici fresche dritte · mano max {p['hand_limit']}</li>
 </ol>
 <h3>L'attacco</h3>

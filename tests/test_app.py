@@ -136,7 +136,7 @@ def test_trigger_targets_are_asked_and_applied():
     """Players answer every trigger with several targets; the chosen Unit is the one affected."""
     import random
     rng = random.Random(7)
-    asked = 0
+    asked = pagate = 0
     for g in range(40):
         a = _api("/api/stanza", {"nome": "A", "modalita": "costruito", "contro_ia": True})
         mz = core.dati().catalogo()["mazzi"]
@@ -151,6 +151,13 @@ def test_trigger_targets_are_asked_and_applied():
             if v.get("bersaglio"):
                 d = st.partita["attesa"]["domanda"]
                 alt = next(u for u in d["cands"] if u != d["default"])
+                if d["tipo"] == "cicatrice":               # 1.2, §9.9: la Cicatrice che paga la sceglie il giocatore
+                    n0 = len(st.partita["s"].log)
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
+                    if not st.partita["attesa"]:          # può seguire un'altra domanda, per la carta giocata
+                        assert f"spende la Cicatrice {E.CARDS[alt].name}" in "\n".join(st.partita["s"].log[n0:])
+                        pagate += 1
+                    continue
                 cid = st.partita["s"].unit(d["side"], alt).cid
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
@@ -158,9 +165,26 @@ def test_trigger_targets_are_asked_and_applied():
                 asked += 1
                 continue
             _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
-        if asked >= 3:
+        if asked >= 3 and pagate >= 3:
             break
-    assert asked >= 3
+    assert asked >= 3 and pagate >= 3
+
+
+def test_marea_and_blood_are_shown_with_the_right_numbers():
+    """1.2: dal round della Marea il conto mostra le gemme d'attacco a +2, come le calcola il motore."""
+    st = core.Stanza("guidata", "V", True)
+    s = st.partita["s"]
+    m = s.r.marea_round
+    assert m and core.gemma_attacco(s) == s.r.forza_per_gemma
+    s.round, s.p[0].brace, s.active = m, 3, 0
+    s.step(("attack", "L"))
+    while s.phase != "pugno_att":
+        s.step(s.legal_actions()[0])
+    assert core.gemma_attacco(s) == s.parata_per_gemma(1)
+    s.combat.a = 2
+    conto = core.vista_scontro(s, 0)["conto"]
+    assert {"t": "2 gemme di Brace", "v": 2 * s.parata_per_gemma(1)} in conto["att"], conto
+    assert sum(x["v"] for x in conto["att"]) == conto["fa"]
 
 
 def test_premade_decks_mode():
@@ -456,14 +480,14 @@ def test_log_events_find_cards_by_their_q029_names():
     r0, r1 = d.riferimento[1], d.riferimento[3]
     L = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
     seen = {"gioca": 0, "scontro": 0}
-    for seed in range(6):
+    for seed in range(20):
         rng = random.Random(seed)
         s = E.new_game(r0["leader"], L(r0), r1["leader"], L(r1), rules=d.rules, seed=seed, log=True)
         for _ in range(3000):
             if s.over:
                 break
             acts = s.legal_actions()
-            core.passo(s, rng.choice([x for x in acts if x[0] != "end"] or acts))
+            core.passo(s, rng.choice(acts))
         ev = {e["n"]: e for e in core.eventi(s.log, 0, 0)}
         for n, ln in enumerate(s.log):
             if " gioca " in ln and ln.startswith("  P"):
@@ -671,6 +695,70 @@ def test_guided_lessons_use_known_conditions():
         assert l["quando"].get("stato") in stati | {None}, l["id"]
         assert l["indica"] in punti and l.get("capitolo", r["sezioni"][0]["id"]) in capitoli, l["id"]
         assert "{{" not in l["testo"] and "[[" not in l["testo"], l["id"]
+
+
+def test_rooms_survive_a_server_restart():
+    """La busta consegnata al client rifà la stanza identica: partita, mulligan, attesa dell'amico e draft."""
+    import random
+    from app import salvataggio
+    rng = random.Random(3)
+    os.environ["CICATRICI_CHIAVE"] = "prova"
+    try:
+        for modalita, ia, n in (("costruito", True, 60), ("costruito", True, 7), ("guidata", True, 9), ("draft", True, 0)):
+            a = _api("/api/stanza", {"nome": "A", "modalita": modalita, "contro_ia": ia})
+            if modalita == "costruito":
+                _api("/api/mazzo/pronto", {**a, "nome": core.dati().riferimento[n % 6]["nome"]})
+                _api("/api/mulligan", {**a, "carte": []})
+            if modalita == "draft":
+                _api("/api/draft/leader", {**a, "leader": _api("/api/stato", a, "GET")["draft"]["leader_offerta"][0]})
+                for _ in range(5):
+                    _api("/api/draft/scelta", {**a, "carta": _api("/api/stato", a, "GET")["draft"]["offerta"][0]})
+            for k in range(n):
+                v = _api("/api/stato", a, "GET")["partita"]
+                if "fine" in v:
+                    break
+                if v.get("bersaglio"):
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": rng.choice(v["bersaglio"]["cands"])["uid"]})
+                elif v["puoi_annullare"] and rng.random() < .3:
+                    _api("/api/annulla", a)
+                else:
+                    _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
+            for _ in range(5):                     # una domanda aperta non si salva: si rifà la mossa
+                v = _api("/api/stato", a, "GET").get("partita") or {}
+                if v.get("bersaglio"):
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": v["bersaglio"]["cands"][0]["uid"]})
+            prima = server.api("GET", "/api/stato", {"salvato": ["-"], "codice": [a["codice"]], "token": [a["token"]]}, {})[1]
+            busta = prima["salvataggio"]["busta"]
+            assert "salvataggio" not in server.api("GET", "/api/stato", {"salvato": [prima["salvataggio"]["impronta"]], "codice": [a["codice"]], "token": [a["token"]]}, {})[1]
+            server.REG.stanze.clear()
+            assert server.api("GET", "/api/stato", {"codice": [a["codice"]], "token": [a["token"]]}, {})[0] == 404
+            assert server.api("POST", "/api/riprendi", {}, {"busta": busta, "token": "altro"})[0] == 403
+            _api("/api/riprendi", {"busta": busta, "token": a["token"]})
+            dopo = _api("/api/stato", a, "GET")
+            assert dopo.get("draft") == prima.get("draft")
+            if prima.get("partita"):
+                x, y = prima["partita"], dopo["partita"]
+                assert y["versione"] > x["versione"] and y["n"] > x["n"]
+                for z in ("io", "avversario", "round", "fase", "azioni", "tocca_a_te", "combattimento"):
+                    assert x.get(z) == y.get(z), z
+                assert [r["testo"] for r in x["log"] if "torna indietro" not in r["testo"]] == [r["testo"] for r in y["log"]]
+        # due giocatori: chi aspetta ritrova la stanza, l'amico entra dopo il riavvio
+        a = _api("/api/stanza", {"nome": "A", "modalita": "costruito"})
+        busta = salvataggio.chiudi(server.REG.get(a["codice"]).salva(), False)
+        server.REG.stanze.clear()
+        _api("/api/riprendi", {"busta": busta, "token": a["token"]})
+        b = _api("/api/entra", {"nome": "B", "codice": a["codice"]})
+        for x in (a, b):
+            _api("/api/mazzo/pronto", {**x, "nome": core.dati().riferimento[0]["nome"]})
+        _api("/api/riprendi", {"busta": busta, "token": a["token"]})       # una busta vecchia non cancella la partita
+        assert "mulligan" in _api("/api/stato", b, "GET")["partita"]
+        falsa = busta[:40] + ("A" if busta[40] != "A" else "B") + busta[41:]
+        assert server.api("POST", "/api/riprendi", {}, {"busta": falsa, "token": a["token"]})[0] == 400
+        del os.environ["CICATRICI_CHIAVE"]
+        if not os.environ.get("CICATRICI_DIARIO_CHIAVE"):
+            assert salvataggio.chiudi({}, False) is None and salvataggio.apri(salvataggio.chiudi({"x": 1}, True)) == {"x": 1}
+    finally:
+        os.environ.pop("CICATRICI_CHIAVE", None)
 
 
 def teardown_module():

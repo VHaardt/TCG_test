@@ -1,7 +1,7 @@
 ---
-versione: 2.0
-basato_su: v1.0
-preset: V10
+versione: 2.1
+basato_su: v1.2
+preset: V12
 ---
 
 ## La partita in un minuto
@@ -126,13 +126,20 @@ Fai quante azioni vuoi, una alla volta e in qualsiasi ordine. Ogni azione si ris
 | Giocare una Reliquia | gemme di Brace | Massimo {{max_relics}} |
 | Giocare una Tattica | gemme di Brace | Si risolve e va negli Scarti |
 | Usare un'abilità :ruota: | ruotare la carta, più quanto stampato | Solo se la carta è dritta |
-| **Rimarginare** | :ruota: del Leader + 1 gemma di Brace | Riprendi in mano una tua Cicatrice dritta |
+| **Rimarginare** | {{rim_brace}} gemma di Brace | Riprendi in mano una tua Cicatrice dritta. Una volta per turno, e il Leader non si ruota |
 | **Attaccare** | ruotare l'attaccante | Con un tuo personaggio dritto. Mai nel round {{no_attack_round}} |
 
 Dopo un attacco torni alla fase principale: puoi giocare altre carte e attaccare ancora con un altro personaggio dritto.
 
 ::: attenzione Costi da pagare per intero
 Un'azione che non puoi pagare tutta non si può fare. Vale anche per i costi in Vita.
+:::
+
+::: ricorda Pagare con il sangue
+Due modi per trasformare le ferite in gemme:
+
+- **Il sangue paga**: ogni Vita che perdi **come costo** ti dà subito 1 gemma di Brace. I colpi subiti non danno gemme.
+- **Cicatrice che paga**: una volta per turno, quando giochi una carta, puoi mettere negli Scarti una tua Cicatrice **dritta** al posto di 1 gemma del costo.
 :::
 
 ### 4. Fine
@@ -151,7 +158,7 @@ Le gemme sono una sola risorsa con due usi: nel tuo turno sono **Brace** (attacc
 [[figura:gemme|Il giro delle gemme. Ogni gemma finisce sempre nella scorta comune.]]
 
 - **Spendere**: paghi carte e abilità con la Brace. Le abilità e le carte si pagano **sempre con la Brace**, mai con la Guardia.
-- **Impegnare in attacco**: ogni gemma di Brace che metti in un tuo attacco dà **+{{forza_per_gemma}}** alla Forza dell'attaccante. Dopo l'attacco torna nella scorta.
+- **Impegnare in attacco**: ogni gemma di Brace che metti in un tuo attacco dà **+{{forza_per_gemma}}** alla Forza dell'attaccante; dal round {{marea_round}} dà **+{{forza_marea}}** (è la **Marea**). Dopo l'attacco torna nella scorta.
 - **Guardia**: nella tua Fine sposti sul Leader la Brace avanzata, fino al massimo di Guardia. Nel turno avversario ogni gemma di Guardia che impegni dà **+{{parata_per_gemma}}** alla difesa (è la **Parata**) oppure paga il costo di una Reazione.
 
 ### Massimo di Guardia
@@ -175,7 +182,7 @@ Ogni carta in campo è **dritta** (pronta) o **ruotata** di 90°. Ruotata vuol d
 
 [[figura:pronto_ruotato|Lo stato di una carta si vede a colpo d'occhio.]]
 
-- Una carta si ruota quando **attacca**, quando **si oppone**, quando usa un'abilità :ruota: (anche Rimarginare) o quando un effetto la **Stanca**.
+- Una carta si ruota quando **attacca**, quando **si oppone**, quando usa un'abilità :ruota: o quando un effetto la **Stanca**.
 - Un personaggio ruotato non può attaccare, opporsi né usare abilità :ruota:.
 - Le Unità **entrano ruotate**. Con **Assalto** entrano dritte.
 - I tuoi personaggi si raddrizzano **solo nel tuo Ripristino**, salvo effetti che dicono altro.
@@ -195,7 +202,7 @@ Un attacco è un'azione della fase principale e si risolve in **sei passi**. Il 
 
 1. **Dichiarazione.** Scegli un tuo personaggio dritto e **ruotalo**. Si risolvono gli effetti "quando attacca".
 2. **Opposizione (difensore).** Il difensore può ruotare **una** sua Unità dritta: diventa lei il bersaglio al posto del Leader. Il Leader non può opporsi.
-3. **Impegno dell'attaccante.** Metti al centro da 0 a tutte le tue gemme di Brace, **scoperte**. Ognuna vale +{{forza_per_gemma}}.
+3. **Impegno dell'attaccante.** Metti al centro da 0 a tutte le tue gemme di Brace, **scoperte**. Ognuna vale +{{forza_per_gemma}}, e +{{forza_marea}} dal round {{marea_round}} (**Marea**).
 4. **Risposta del difensore.** Dopo aver visto le tue gemme, il difensore mette al centro da 0 a tutte le sue gemme di Guardia e può giocare **al massimo una Reazione**, dalla mano o da una sua Cicatrice dritta. Le sue gemme pagano prima il costo della Reazione (che si gioca solo se lo pagano e se vale la condizione che stampa, quando ne ha una); ognuna delle restanti vale +{{parata_per_gemma}} (**Parata**).
 5. **Confronto.** Si confrontano la Forza dell'attaccante e il valore di difesa del bersaglio.
 6. **Esiti.** Le Unità sconfitte vanno negli Scarti, il Leader colpito perde una Vita, tutte le gemme impegnate tornano nella scorta e si risolvono gli effetti "quando sconfigge" e "dopo lo scontro".
@@ -206,7 +213,7 @@ Un attacco è un'azione della fase principale e si risolve in **sei passi**. Il 
 <div markdown="1">
 #### <span class="att">Attacco</span>
 - Forza dell'attaccante
-- \+ {{forza_per_gemma}} per ogni gemma impegnata
+- \+ {{forza_per_gemma}} per ogni gemma impegnata (+{{forza_marea}} dal round {{marea_round}})
 - \+ bonus delle carte
 </div>
 <div markdown="1">
@@ -259,7 +266,7 @@ Quando il tuo Leader perde una Vita, la carta in cima alla pila delle Vite si gi
 ### Cicatrici fresche e dritte
 
 - Una Cicatrice **fresca** è nata in questo turno. Si tiene ruotata e si raddrizza nella **Fine** del turno.
-- Una Cicatrice **dritta** si può usare: puoi giocarla come **Reazione** (se è una carta Reazione) o riprenderla in mano con **Rimarginare**.
+- Una Cicatrice **dritta** si può usare: puoi giocarla come **Reazione** (se è una carta Reazione), riprenderla in mano con **Rimarginare** o scartarla per **pagare 1 gemma** di una carta.
 - Le Cicatrici fresche non si usano, ma proteggono: finché il Leader ne ha almeno una, l'avversario non può dargli il colpo finale.
 
 ### Il Saldo: quante ferite per turno
@@ -272,9 +279,15 @@ Round 6. G1 colpisce tre volte il Leader di G2. Il primo e il secondo colpo crea
 
 ### Rimarginare
 
-> :ruota: del Leader + 1 gemma di Brace: riprendi in mano una tua Cicatrice **dritta**.
+> {{rim_brace}} gemma di Brace, una volta per turno: riprendi in mano una tua Cicatrice **dritta**.
 
-Ogni Leader ha questa abilità. Siccome ruota il Leader, in un turno il tuo Leader **o attacca o Rimargina**. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con {{hand_limit}} o più carte in mano (l'eccesso si scarta nella Fine).
+Ogni Leader ha questa abilità. Non ruota il Leader: nello stesso turno può Rimarginare **e** attaccare. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con {{hand_limit}} o più carte in mano (l'eccesso si scarta nella Fine).
+
+### Cicatrice che paga
+
+> Una volta per turno, quando giochi un'Unità, una Reliquia o una Tattica che costa almeno 1: metti negli Scarti una tua Cicatrice **dritta** al posto di 1 gemma.
+
+La Cicatrice spesa è persa: non puoi più Rimarginarla né giocarla come Reazione, e non conta più per la Furia.
 
 ### Il Risveglio
 
@@ -437,7 +450,7 @@ Al più tardi, un giocatore perde nel Ripristino di G1 di questi round, a second
 #### Attacco
 1. Dichiara e ruota
 2. <span class="dif">Il difensore</span> può opporre un'Unità dritta
-3. <span class="att">Attaccante</span>: gemme a vista, +{{forza_per_gemma}}
+3. <span class="att">Attaccante</span>: gemme a vista, +{{forza_per_gemma}} (+{{forza_marea}} dal round {{marea_round}})
 4. <span class="dif">Difensore</span>: Guardia, +{{parata_per_gemma}} · max 1 Reazione
 5. Confronto: attacco ≥ difesa va a segno
 6. Esiti, gemme nella scorta
@@ -466,18 +479,21 @@ Al più tardi, un giocatore perde nel Ripristino di G1 di questi round, a second
 | **A segno** | Attacco al Leader pari o superiore alla sua difesa |
 | **Brace** | Le gemme che prendi nel tuo turno per giocare carte e attaccare |
 | **Cicatrice** | Una Vita persa, a faccia in su. **Fresca** (ruotata) nel turno in cui nasce, poi **dritta** |
+| **Cicatrice che paga** | Una volta per turno: una Cicatrice dritta negli Scarti al posto di 1 gemma della carta che giochi |
 | **Colpo finale** | Attacco a segno su un Leader Alle Corde senza Cicatrici fresche: vittoria |
 | **Crepuscolo** | Dal round {{crepuscolo_round}}, nel Ripristino di G1: chi è Alle Corde perde, altrimenti −{{crepuscolo_loss}} Vite a testa |
 | **Difensore** | Il giocatore che non è di turno |
 | **Guardia** | Gemme sul Leader, formate nella tua Fine e usate nel turno avversario |
 | **Impegno** | Gemme messe scoperte in un attacco, da attaccante e difensore |
+| **Marea** | Dal round {{marea_round}} ogni gemma d'attacco dà +{{forza_marea}}, come la Parata |
 | **Opposizione** | Il difensore ruota una sua Unità dritta, che diventa il bersaglio |
 | **Parata** | Ogni gemma di Guardia impegnata che non paga una Reazione: +{{parata_per_gemma}} alla difesa |
 | **Personaggio** | Un'Unità o un Leader |
-| **Rimarginare** | :ruota: del Leader + 1 Brace: riprendi in mano una Cicatrice dritta |
+| **Rimarginare** | {{rim_brace}} Brace, una volta per turno: riprendi in mano una Cicatrice dritta |
 | **Risveglio** | Il Leader passa al lato Risvegliato quando ha {{awaken_at_life}} Vite o meno |
 | **Round** | Un turno di G1 più un turno di G2 |
 | **Ruotato** | Ha già agito: non può attaccare, opporsi né usare :ruota: |
 | **Saldo** | Massimo di Cicatrici fresche: {{saldo}}, {{saldo_late}} dal round {{saldo_late_round}} |
+| **Sangue che paga** | Ogni Vita persa come costo dà subito 1 Brace |
 | **Scorta** | La riserva comune di gemme. Spendere = rimettere nella scorta |
 | **Tempra** | La difesa del Leader: {{tempra}}, {{tempra_tarda}} dal round {{tempra_tardo}} |

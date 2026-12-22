@@ -31,7 +31,7 @@ from sim.v02.config import rules_from  # noqa: E402
 
 SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
-REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.0.md")
+REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.2.md")
 NOME = "regolamento_illustrato"
 TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
 REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")
@@ -72,6 +72,7 @@ def parametri(preset):
     p["copie_leggendarie"] = dict(r.max_copies_rarity).get("L", r.max_copies)
     p["tempra_risv"] = r.tempra_awakened or r.tempra
     p["tempra_tarda"] = r.tempra - 1 if r.tempra_tardo else r.tempra   # v0.2.12: dal round tempra_tardo
+    p["forza_marea"] = max(r.forza_per_gemma, r.parata_per_gemma) if r.marea_round else r.forza_per_gemma
     p["gemme_leader_base"] = max(0, -(-(r.tempra - r.leader_power) // r.forza_per_gemma))
     p["gemme_leader_risv"] = max(0, -(-(p["tempra_risv"] - r.leader_power_awakened) // r.forza_per_gemma))
     extra = set(r.scintilla_extra_rounds)
@@ -113,6 +114,8 @@ def figura_tracciato(p):
     eventi = {p["saldo_late_round"]: f"Saldo {p['saldo_late']}",
               p["corde_one_life_round"]: "Alle Corde a 1 Vita",
               p["crepuscolo_round"]: "Crepuscolo"}
+    if p["marea_round"]:
+        eventi[p["marea_round"]] = "Marea" + (" · " + eventi[p["marea_round"]] if p["marea_round"] in eventi else "")
     out = [f'<svg viewBox="0 0 {larg} 176" role="img" aria-label="Tracciato del round" class="fig-svg">']
     for i in range(1, n + 1):
         x = 10 + (i - 1) * w
@@ -198,7 +201,7 @@ def front_matter(testo):
 
 def versione_regolamento():
     with open(REGOLAMENTO, encoding="utf-8") as fh:
-        m = re.search(r"^\| Versione \| (v[0-9.]+)", fh.read(), re.M)
+        m = re.search(r"^\| Versione \| \**(v[0-9.]+)", fh.read(), re.M)
     return m.group(1) if m else "?"
 
 
@@ -252,7 +255,7 @@ def costruisci(args):
     reg = versione_regolamento()
     if meta.get("basato_su") != reg:
         msg = (f"ATTENZIONE: manuale.md dice basato_su {meta.get('basato_su')}, "
-               f"ma docs/regolamento_v1.0.md è {reg}. Rileggi il registro modifiche del regolamento "
+               f"ma docs/regolamento_v1.2.md è {reg}. Rileggi il registro modifiche del regolamento "
                f"e aggiorna il testo (LEGGIMI.md, passo 2).")
         if args.rigido:
             raise SystemExit(msg)
