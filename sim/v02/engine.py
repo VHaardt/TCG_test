@@ -406,7 +406,9 @@ class GameState:
                 # Unità: è lei a opporsi; Reliquia o Leader del difensore (statiche combat): si oppone una tua Unità
                 me, opp = ctx.get("self"), ctx.get("opposer_uid")
                 ok = opp is not None and (me == opp or (me is not None and not isinstance(me, int) and me != "L"
-                                                      and ctx.get("role") == "defense"))
+                                                      and ctx.get("role") == "defense")
+                                          or (me is None and ctx.get("react_src") is not None))  # Q-034: in una Reazione
+                                                                                                # = si oppone una tua Unità
                 if ok != v:
                     return False
             if k == "react_from_scars" and (ctx.get("react_src") == "scar") != v:
@@ -781,34 +783,52 @@ class GameState:
     def _parry_options(self, d):
         g = self.p[d].guard
         acts = [("parry", k, None) for k in range(g + 1)]
-        for r in self.reaction_options(d):
-            for k in range(self.react_cost(*r), g + 1):
-                if self.react_paid(r, k, self.combat.opposer if self.combat else None):
-                    acts.append(("parry", k, r))
+        for r0 in self.reaction_options(d):
+            # Q-034: la Cicatrice che para è una scelta: (cid, src) paga tutto in gemme, (cid, src, cicatrice) ne paga 1 con quella
+            for r in [r0] + [r0 + (p,) for p in self.react_payers(*r0)]:
+                for k in range(self.react_cost(*r), g + 1):
+                    if self.react_paid(r, k, self.combat.opposer if self.combat else None):
+                        acts.append(("parry", k, r))
         return acts
 
-    def react_cost(self, cid, src="hand"):
+    def _mode_does_something(self, a, sp):
+        """Q-034: a Tactic (or a mode) made only of Esumare / Stritola una Reliquia / Sigilla can't be played to no effect."""
+        ops = sp.get("do", [])
+        new = [o for o in ops if o["op"] in ("reanimate", "defeat_relic", "seal")]
+        if "target" in sp or len(new) < len(ops):
+            return True
+        for o in new:
+            if o["op"] == "reanimate" and len(self.p[a].units) < self.r.max_units \
+                    and self.recover_choice(a, dict(o.get("sel", {}), kind="unit")) is not None:
+                return True
+            if o["op"] == "defeat_relic":
+                cl = o.get("sel", {}).get("cost_le")
+                if any(cl is None or CARDS[r].cost <= self.num(cl, a) for r in self.p[1 - a].relics):
+                    return True
+            if o["op"] == "seal" and self.p[1 - a].discard:
+                return True
+        return False
+
+    def react_cost(self, cid, src="hand", payer=None):
         """Gems the Reaction costs; from a Scar, reazione_da_cicatrice_costo more (R-027 P9b: -1), never under react_min_cost.
         Q-034: with reazione_paga, 1 gem less when a Scar (or a card in hand) can pay it."""
         if src == "relic":
             return self.r.spezza_c4_costo                   # Q-034: Spezza in C4 (0 = gratis; 1 = una gemma come una Reazione)
         base = max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if src == "scar" else 0), self.r.react_min_cost)
-        return base - (base >= 1 and self.react_payer(cid, src) is not None)
+        return base - (base >= 1 and payer is not None)
 
-    def react_payer(self, cid, src):
-        """Q-034: the card that pays 1 gem of the Reaction (the defender's cheapest to lose), or None."""
-        if not self.r.reazione_paga or self.rsconto:
-            return None
+    def react_payers(self, cid, src):
+        """Q-034: the cards that can pay 1 gem of the Reaction (straight Scars, or hand cards), one per distinct card."""
+        if src == "relic" or not self.r.reazione_paga or self.rsconto:
+            return []
+        base = max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if src == "scar" else 0), self.r.react_min_cost)
+        if base < 1:
+            return []
         pd = self.p[1 - self.active]
-        if self.r.reazione_paga == "cicatrice":
-            pool = [sc[0] for sc in pd.scars if not sc[1]]
-        else:
-            pool = list(pd.hand)
+        pool = [sc[0] for sc in pd.scars if not sc[1]] if self.r.reazione_paga == "cicatrice" else list(pd.hand)
         if cid in pool and (src == "scar" if self.r.reazione_paga == "cicatrice" else src == "hand"):
             pool.remove(cid)
-        if not pool:
-            return None
-        return min(pool, key=lambda x: (CARDS[x].type == "reaction", CARDS[x].cost, x))
+        return sorted(set(pool))
 
     def react_paid(self, react, d_gems, opposer, cb=None):
         """The Reaction is played: the committed gems pay its cost (C4 a) and its "play_if" holds (R-026)."""
@@ -853,6 +873,8 @@ class GameState:
             elif c.type == "tactic":
                 modes = spec.get("modes")
                 for i, sp in enumerate(modes or [spec]):    # Q-034 F10: una giocata per modo
+                    if not self._mode_does_something(a, sp):
+                        continue
                     for t in self._targets(a, sp.get("target")):
                         tt = ("modo", i, t) if modes else t
                         plays += [("play", cid, tt) + _plan(pp) for pp in plans
@@ -1497,9 +1519,9 @@ class GameState:
         parry = d_gems
         r_att = r_def = 0
         if played:
-            cid, rsrc = react
+            cid, rsrc = react[:2]
             c = CARDS[cid]
-            cost = self.react_cost(cid, rsrc)
+            cost = self.react_cost(*react)
             parry -= cost
             ops = c.react.get("do_from_scars", c.react["do"]) if rsrc == "scar" else c.react["do"]
             rctx = self.combat_ctx(cb, opposer, pugno=parry, react_src=rs)
@@ -1643,7 +1665,7 @@ class GameState:
                 self.stat_add("fa_alta_by", a, acid)
             if cb.react:
                 st_all["reactions"][d] += 1
-            if any(self.react_cost(c, src) <= pd.guard for c, src in self.reaction_options(d)):
+            if any(self.react_cost(c, src) - bool(self.react_payers(c, src)) <= pd.guard for c, src in self.reaction_options(d)):
                 st_all["react_avail"][d] += 1                          # M1
             opts = [x[2] for x in self._parry_options(d) if x[2]]
             if opts:
@@ -1683,13 +1705,15 @@ class GameState:
         rctx = self.combat_ctx(cb)
         late_ops = []
         if paid:
-            cid, rsrc = cb.react
-            payer = self.react_payer(cid, rsrc) if rsrc != "relic" and r_cost < max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if rsrc == "scar" else 0), self.r.react_min_cost) else None
+            cid, rsrc = cb.react[:2]
+            payer = cb.react[2] if len(cb.react) > 2 else None
             if payer is not None:                                       # Q-034: una carta paga 1 gemma della Reazione
                 if self.r.reazione_paga == "cicatrice":
                     pd.scars.remove(next(sc for sc in pd.scars if sc[0] == payer and not sc[1]))
+                    self.say(f"    P{d+1} spende la Cicatrice {CARDS[payer].name} per pagare 1 gemma")
                 else:
                     pd.hand.remove(payer)
+                    self.say(f"    P{d+1} scarta {CARDS[payer].name} per pagare 1 gemma")
                 pd.discard.append(payer)
                 self.rsconto = True
                 self.stat_add("reazioni_scontate", d)
@@ -1698,6 +1722,7 @@ class GameState:
             elif rsrc == "relic":                                       # Q-034: Spezza in C4
                 pd.relics.remove(cid)
                 self.stat_add("spezza", d, "c4")
+                self.say(f"    P{d+1} spezza {CARDS[cid].name} in difesa")
             else:
                 for sc in pd.scars:
                     if sc[0] == cid and not sc[1]:
