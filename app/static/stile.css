@@ -239,3 +239,14 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 @media (min-width: 861px) { .alzato .l-quadro { height: clamp(80px, 14dvh, 150px); } .alzato .leader { gap: 3px; } .alzato .l-dati { gap: 2px; } .l-quadro { transition: rotate .3s, filter .3s, height .2s; } }
 .colpisce #frecce { display: none; }
 .carta-in-scena.minuta .carta.grande { --l: 40vw; }
+/* Scia: la carta in cima ai tuoi Scarti accende gli effetti delle carte in mano */
+.cima { color: var(--oro); border: 1px solid currentColor; border-radius: 4px; padding: 0 .25em; align-self: center; }
+.scia-si::before { content: "Scia"; position: absolute; z-index: 3; top: -9px; left: 38%; padding: 1px 7px 2px; border-radius: 99px; background: var(--oro); color: #23180a; font: 700 11px/1.3 inherit; font-family: inherit; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.unita.reliquia.giocabile .u-corpo { box-shadow: 0 0 0 3px var(--oro), 0 0 18px rgba(230,176,76,.45); }
+/* difese: una linguetta per ogni modo di rispondere all'attacco */
+.difese { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .6rem; }
+.difese button { display: flex; align-items: center; gap: .45rem; padding: .35rem .7rem; border-radius: 10px; border: 1px solid var(--linea); text-align: left; font-weight: 700; line-height: 1.15; min-height: 44px; }
+.difese small { display: block; font-weight: 400; color: var(--tenue); } .difese b { color: #7ec8ff; }
+.difese [aria-selected="true"] { border-color: var(--oro); background: var(--rialzo); }
+.d-testo { margin: .6rem auto 0; max-width: 34rem; text-align: center; font-size: .95rem; line-height: 1.35; }
+@media (max-width: 860px) { .difese button { padding: .3rem .55rem; font-size: .9rem; } }

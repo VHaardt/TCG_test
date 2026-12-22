@@ -112,7 +112,7 @@ function testoCarta(t) {
   return mdish(String(t ?? "").replace(RX_SPIEGA, (_, frase) => {
     const k = taglioFrase(frase), f = frase.slice(k), lead = f.match(/^\s*/)[0];
     return `${frase.slice(0, k)}${lead}\u0001${f.trim()}\u0002`;
-  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>');
+  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>').replace(/\s*•\s*/g, "<br>• ");
 }
 function spiegazioni(t) {
   const out = [];
