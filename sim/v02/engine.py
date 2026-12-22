@@ -198,6 +198,8 @@ def new_stats():
         "ferita_gemme": [0, 0],         # Q-033: gemme prese perdendo Vita
         "slancio_gemme": [0, 0],        # Q-033: gemme prese colpendo l'avversario
         "cicatrici_spese": [0, 0],      # Q-033: Cicatrici dritte spese come gemma
+        "reazioni_scontate": [0, 0],
+        "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4    # Q-034: Reazioni con 1 gemma pagata da una carta
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -225,6 +227,7 @@ class GameState:
         self.crep = {}
         self.track = None           # stato delle metriche M6/M7 (solo la partita vera, non i cloni)
         self.burned = False         # R-028: Bruciare già usato in questo turno
+        self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
         self.sfregiato = False      # Q-033: Cicatrice che paga già usata in questo turno
         self.rimmed = False         # 1.1 (Q-032): Rimarginare già usato in questo turno (solo con rim_ruota falso)
         self.ferite = [0, 0]        # Q-033: gemme posate sulle Cicatrici nate nel turno avversario (ferita_brace "tutte")
@@ -243,6 +246,7 @@ class GameState:
         s.burned, s.pending, s._turn = self.burned, self.pending, None
         s.rimmed = self.rimmed
         s.sfregiato = self.sfregiato
+        s.rsconto = self.rsconto
         s.ferite = list(self.ferite)
         s.first_kw = dict(self.first_kw)
         s.rng = random.Random(self.rng.random())
@@ -423,6 +427,10 @@ class GameState:
                 att = ctx.get("attacker_uid")
                 if att is None or att == "L" or self.first_kw.get(KW_ALIAS.get(v, v)) != att:
                     return False
+            if k == "scia":                                 # Q-034: la carta in cima ai tuoi Scarti è di quel tipo
+                dis = self.p[q].discard
+                if not dis or CARDS[dis[-1]].type != v:
+                    return False
             if k not in CONDS:
                 raise ValueError(f"condizione sconosciuta in v0.2: {k}")
         return True
@@ -595,6 +603,7 @@ class GameState:
         self.burned = False                                 # R-028: Bruciare, una volta per turno
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
+        self.rsconto = False                                # Q-034: sconto della Reazione, una volta per turno
         self.first_kw = {}                                  # R-031: primi attacchi per parola chiave, per turno
         if self.r.raddrizzo == "ripristino":                # 7d
             self._straighten(a)
@@ -760,9 +769,10 @@ class GameState:
     def reaction_options(self, d):
         pl = self.p[d]
         out, seen = [], set()
-        for src, pile in (("hand", pl.hand), ("scar", [sc[0] for sc in pl.scars if not sc[1]])):
+        for src, pile in (("hand", pl.hand), ("scar", [sc[0] for sc in pl.scars if not sc[1]]),
+                          ("relic", [r for r in pl.relics if CARDS[r].react])):     # Q-034: Spezza in C4
             for cid in pile:
-                if CARDS[cid].type == "reaction" and (cid, src) not in seen:
+                if (CARDS[cid].type == "reaction" or src == "relic") and (cid, src) not in seen:
                     seen.add((cid, src))
                     out.append((cid, src))
         return out
@@ -777,8 +787,27 @@ class GameState:
         return acts
 
     def react_cost(self, cid, src="hand"):
-        """Gems the Reaction costs; from a Scar, reazione_da_cicatrice_costo more (R-027 P9b: -1), never under react_min_cost."""
-        return max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if src == "scar" else 0), self.r.react_min_cost)
+        """Gems the Reaction costs; from a Scar, reazione_da_cicatrice_costo more (R-027 P9b: -1), never under react_min_cost.
+        Q-034: with reazione_paga, 1 gem less when a Scar (or a card in hand) can pay it."""
+        if src == "relic":
+            return 0                                        # Q-034: Spezza non costa gemme
+        base = max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if src == "scar" else 0), self.r.react_min_cost)
+        return base - (base >= 1 and self.react_payer(cid, src) is not None)
+
+    def react_payer(self, cid, src):
+        """Q-034: the card that pays 1 gem of the Reaction (the defender's cheapest to lose), or None."""
+        if not self.r.reazione_paga or self.rsconto:
+            return None
+        pd = self.p[1 - self.active]
+        if self.r.reazione_paga == "cicatrice":
+            pool = [sc[0] for sc in pd.scars if not sc[1]]
+        else:
+            pool = list(pd.hand)
+        if cid in pool and (src == "scar" if self.r.reazione_paga == "cicatrice" else src == "hand"):
+            pool.remove(cid)
+        if not pool:
+            return None
+        return min(pool, key=lambda x: (CARDS[x].type == "reaction", CARDS[x].cost, x))
 
     def react_paid(self, react, d_gems, opposer, cb=None):
         """The Reaction is played: the committed gems pay its cost (C4 a) and its "play_if" holds (R-026)."""
@@ -830,6 +859,11 @@ class GameState:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
             if sfregio:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("cicatrice",) for x in plays]
+        for rid in sorted(set(pl.relics)):                 # Q-034: Spezza nella tua fase principale
+            sp = CARDS[rid].spezza
+            if sp:
+                for t in self._targets(a, sp.get("target")):
+                    acts.append(("spezza", rid, t))
         rim_cost = self.modifier(a, "rim_cost", self.r.rim_brace)
         if (pl.l_ready if self.r.rim_ruota else not self.rimmed) and pl.brace >= rim_cost:
             for cid in sorted({sc[0] for sc in pl.scars if not sc[1]}):
@@ -1017,6 +1051,13 @@ class GameState:
                 self.phase = "brucia"
             else:
                 self._play(a, act[1], act[2], act[3] if len(act) > 3 else None)
+        elif k == "spezza":                                 # Q-034: la Reliquia va negli Scarti per il suo effetto
+            pl.relics.remove(act[1])
+            self.stat_add("spezza", a, "main")
+            self.say(f"  P{a+1} spezza {CARDS[act[1]].name}")
+            sp = CARDS[act[1]].spezza
+            self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), act[2]))
+            pl.discard.append(act[1])                       # negli Scarti dopo il suo effetto, come una Tattica
         elif k == "rim":
             if self.r.rim_ruota:
                 pl.l_ready = False
@@ -1286,6 +1327,7 @@ class GameState:
 
     # ------------------------------------------------------------------ combat
     def _declare(self, a, att, hunted=None):
+        self.rsconto = False                                # Q-034: Cicatrice che para, una volta per scontro
         pl = self.p[a]
         d = 1 - a
         self.combat = Combat(att, hunted, self.unit(d, hunted).ready if hunted is not None else None)
@@ -1592,19 +1634,31 @@ class GameState:
         late_ops = []
         if paid:
             cid, rsrc = cb.react
+            payer = self.react_payer(cid, rsrc) if rsrc != "relic" and r_cost < max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if rsrc == "scar" else 0), self.r.react_min_cost) else None
+            if payer is not None:                                       # Q-034: una carta paga 1 gemma della Reazione
+                if self.r.reazione_paga == "cicatrice":
+                    pd.scars.remove(next(sc for sc in pd.scars if sc[0] == payer and not sc[1]))
+                else:
+                    pd.hand.remove(payer)
+                pd.discard.append(payer)
+                self.rsconto = True
+                self.stat_add("reazioni_scontate", d)
             if rsrc == "hand":
                 pd.hand.remove(cid)
+            elif rsrc == "relic":                                       # Q-034: Spezza in C4
+                pd.relics.remove(cid)
+                self.stat_add("spezza", d, "c4")
             else:
                 for sc in pd.scars:
                     if sc[0] == cid and not sc[1]:
                         pd.scars.remove(sc)
                         break
-            pd.discard.append(cid)
             c = CARDS[cid]
             ops = c.react.get("do_from_scars", c.react["do"]) if rsrc == "scar" else c.react["do"]
             ops = [o for o in ops if o["op"] not in ("att_mod", "def_mod")]
             late_ops = [o for o in ops if "target" in o]                # sulle Unità: dopo lo scontro (C6e)
             self.run_ops(d, [o for o in ops if "target" not in o], rctx)     # C4 (d): pesca
+            pd.discard.append(cid)                                      # Q-034: negli Scarti dopo il suo effetto (Scia)
             if self.over:
                 return
         att_unit = self.unit(a, cb.att) if cb.att != "L" else None
@@ -1679,7 +1733,7 @@ class GameState:
 def takes_from_scarti(c):
     """The card has an op that takes cards from the Scarti (G2)."""
     blocks = [ab.get("do", []) for ab in c.abilities] + [(c.play or {}).get("do", [])]
-    blocks += [(c.react or {}).get(k, []) for k in ("do", "do_from_scars")]
+    blocks += [(c.react or {}).get(k, []) for k in ("do", "do_from_scars")] + [(c.spezza or {}).get("do", [])]
     return any(o.get("op") == "recover" for ops in blocks for o in ops)
 
 

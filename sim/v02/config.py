@@ -77,6 +77,8 @@ class Rules2:
     rim_cura: bool = False             # Rimarginare rimette la Cicatrice in cima alla Vita invece che in mano
     cicatrice_paga: bool = False       # una volta per turno, una Cicatrice dritta va negli Scarti e paga 1 gemma della carta giocata
     slancio: bool = False              # quando un tuo attacco fa perdere Vita all'avversario, prendi 1 Brace subito
+    # Q-034: Reazioni giocate poco (spente per default)
+    reazione_paga: str = ""            # "cicatrice": una Cicatrice dritta paga 1 gemma di una Reazione; "mano": una carta scartata dalla mano; una volta per turno
     marea_round: int = 0               # da questo round ogni gemma d'attacco vale +2 come la Parata (0 = mai)
 
     # limits

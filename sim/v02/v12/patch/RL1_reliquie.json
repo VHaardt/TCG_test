@@ -1,0 +1,30 @@
+{
+ "id": "RL1",
+ "nota": "Q-034: Reliquie quasi assenti dalle liste (7 copie su 240) ma giocate all'86% quando pescate. Costi più bassi per le Reliquie care, due Reliquie comuni nuove (una lega Rimarginare, una la Furia) e 2 Reliquie in ogni lista al posto delle 2 Unità meno utili.",
+ "carte": {
+  "NER-021": {"cost": 3},
+  "VER-022": {"cost": 3},
+  "BLU-018": {"cost": 2},
+  "BLU-014": {"cost": 2},
+  "VER-018": {"cost": 2}
+ },
+ "nuove": [
+  {"id": "NEW-R01", "name": "Il Telaio delle Bende", "type": "relic", "cost": 2, "colors": [], "rarity": "C",
+   "abilities": [{"trigger": "on_rim", "do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}], "stack": false}],
+   "text": "Quando il tuo Leader Rimargina, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano.",
+   "intent": "Q-034: Reliquia comune neutra che rende Rimarginare un piccolo motore di carte."},
+  {"id": "NEW-R02", "name": "La Lapide Incisa", "type": "relic", "cost": 2, "colors": ["K"], "rarity": "C",
+   "abilities": [{"static": "furia_bonus", "value": 1, "stack": false}],
+   "text": "Le tue carte con Furia contano 1 Cicatrice in più. Più copie non si sommano.",
+   "intent": "Q-034: Reliquia comune nera per i mazzi Furia."}
+ ],
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {"-": ["ROS-005", "ROS-005"], "+": ["NEW-R01", "VER-018"]},
+  "rif_LDR02_muro_di_parata": {"-": ["BLU-005", "BLU-005"], "+": ["NEW-R01", "BLU-018"]},
+  "rif_LDR03_sanguinare_per_accendere": {"-": ["NER-010", "NER-010"], "+": ["NEW-R02", "NEW-R02"]},
+  "rif_LDR04_stanca_e_smonta": {"-": ["VER-006", "VER-006"], "+": ["NEW-R01", "BLU-014"]},
+  "rif_LDR05_scudi_armati": {"-": ["ROS-005", "ROS-005"], "+": ["BLU-018", "NEU-014"]},
+  "rif_LDR06_ferite_e_caccia": {"-": ["NEU-001", "NEU-001"], "+": ["NEW-R02", "NEW-R01"]}
+ },
+ "nomi": {"NEW-R01": "Il Telaio delle Bende", "NEW-R02": "La Lapide Incisa"}
+}

@@ -367,6 +367,10 @@ class RuleAgent2:
             threat = s.leader_power(a) + pl.brace >= s.tempra(1 - a) + 2 * op.guard - 1 and pl.brace >= s.r.leader_min_gems
             if threat or s.alle_corde(1 - a) or not rim or len(pl.life) >= 4:
                 return lead[0]
+        for act in by_kind.get("spezza", []):               # Q-034: Spezza in fase principale, con un bersaglio o a mano corta
+            sp = CARDS[act[1]].spezza
+            if act[2] is not None or (any(o["op"] in ("draw", "recover") for o in sp.get("do", [])) and len(pl.hand) <= 2):
+                return act
         if rim and len(pl.life) >= 1:
             rim.sort(key=lambda act: (CARDS[act[1]].type == "reaction", CARDS[act[1]].cost), reverse=True)
             return rim[0]
