@@ -22,6 +22,8 @@ Il gioco nel browser, su computer e telefono, contro il computer o con un amico.
 
 **Fotogrammi**: il server conserva la vista di ogni passo della partita (anche tutti quelli dell'IA). Il client manda in `visto` l'ultimo numero ricevuto, riceve in `fotogrammi` i successivi con i loro `eventi`, li mostra uno alla volta e solo alla fine riapre le scelte.
 
+**Computer**: `avversario.py` usa gli agenti di `sim/v02` e toglie gli attacchi che non possono dare niente. Due livelli: normale (agente semplice) e difficile (agente forte, al massimo 2 secondi di calcolo per turno).
+
 **Illustrazioni**: `app/dati/illustrazioni.json` dice quale figura di [game-icons.net](https://game-icons.net) (CC BY 3.0, citata nei Crediti) va a ogni carta, per ID (un cambio di nome non la tocca), e a ogni Leader. Dopo una modifica: `tools/arte/genera_arte.py`, che riscrive `static/arte.json`. Una carta nuova senza figura usa quella della sua razza o del suo tipo.
 
 ## Avvio in locale

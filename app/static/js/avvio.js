@@ -6,16 +6,22 @@ function aggiornaStato(st) {
   // l'altro ha ripreso per primo: prima di accettare il suo salvataggio si restituisce il nostro, che può essere più avanti
   if (st.serve_busta && salvata.busta && salvata.codice === st.codice && !resa) return restituisci();
   if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; ricordaStanza(); }
-  const lontano = st.fase === "partita" && !st.partita.fine && st.giocatori.find((g, i) => i !== st.io && g.assente);
+  const lontano = !(st.partita && st.partita.fine) && st.giocatori.find((g, i) => i !== st.io && g.assente);
   $("#assente")?.remove();
   if (lontano) document.body.append(nodo(`<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.</div>`));
   stato = st;
   const inPartita = st.fase === "partita";
   document.body.classList.toggle("in-partita", inPartita);
   if (inPartita) { chiavePrep = ""; $("#schermo").innerHTML = ""; document.body.dataset.scena = "partita"; riceviPartita(); if (!PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee(); }
-  else { $("dialog.fine")?.close(); if (partitaId) chiusuraTavolo(); disegnaPreparazione(); }
+  else {
+    $("dialog.fine")?.close();
+    if (partitaId) chiusuraTavolo();
+    disegnaPreparazione();
+    if (mazzoRivincita) { const m = mazzoRivincita; mazzoRivincita = null; if (!st.giocatori[st.io].pronto) mandaMazzo(m); }
+  }
 }
 
+let mazzoRivincita = null;       // col sì di entrambi la rivincita riparte con questo mazzo
 let inVolo = false, staccato = false;
 // se il server si è riavviato la stanza non c'è più: gli si restituisce il salvataggio e la partita riprende
 let salvata = {}, resa = false;
@@ -35,6 +41,7 @@ function dimenticaStanza(codice) {
 }
 async function restituisci() {
   resa = true;
+  avviso("Il server si era riavviato: la partita riprende.");
   try { await call("/api/riprendi", { busta: salvata.busta, token: sess.token }); }
   catch (e) { if (e.stato) salvata = {}; }                    // rifiutato: vale la stanza com'è
   resa = false;

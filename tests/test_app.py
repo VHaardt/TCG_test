@@ -72,7 +72,8 @@ def test_constructed_room_two_humans():
     assert "mano" in v["partita"]["io"] and "mano" not in v["partita"]["avversario"]
     p = _play_out(a["codice"], [a["token"], b["token"]])
     assert p[0]["fine"]["hai_vinto"] != p[1]["fine"]["hai_vinto"]
-    v = _api("/api/rivincita", a)
+    assert _api("/api/rivincita", a)["giocatori"][0]["rivincita"]        # serve il sì di tutti e due
+    v = _api("/api/rivincita", b)
     assert v["fase"] == "preparazione"
 
 
@@ -793,6 +794,7 @@ def test_rooms_survive_a_server_restart():
         # la rivincita chiesta due volte non azzera la preparazione
         _api("/api/resa", a)
         _api("/api/rivincita", a)
+        _api("/api/rivincita", b)
         _api("/api/mazzo/pronto", {**a, "nome": core.dati().riferimento[0]["nome"]})
         assert _api("/api/rivincita", b)["giocatori"][0]["pronto"]
         # chiave impostata dopo: valgono ancora le buste contro il computer, non quelle fra due persone
@@ -810,6 +812,63 @@ def test_rooms_survive_a_server_restart():
                 pass
     finally:
         os.environ.pop("CICATRICI_CHIAVE", None)
+
+
+def test_a_friend_can_leave_and_another_can_join():
+    a = _api("/api/stanza", {"nome": "A", "modalita": "costruito"})
+    b = _api("/api/entra", {"nome": "B", "codice": a["codice"]})
+    _api("/api/esci", b)
+    b = _api("/api/entra", {"nome": "B2", "codice": a["codice"]})
+    for x in (a, b):
+        _api("/api/mazzo/pronto", {**x, "nome": core.dati().riferimento[0]["nome"]})
+    for x in (a, b):
+        _api("/api/mulligan", {**x, "carte": []})
+    _api("/api/esci", b)                                                # a partita in corso è una resa
+    v = _api("/api/stato", a, "GET")
+    assert v["partita"]["fine"]["hai_vinto"] and v["giocatori"][1]["uscito"]
+    c = _api("/api/entra", {"nome": "C", "codice": a["codice"]})        # il posto è di nuovo libero
+    v = _api("/api/stato", c, "GET")
+    assert v["fase"] == "preparazione" and [g["nome"] for g in v["giocatori"]] == ["A", "C"]
+
+
+def test_announced_outcomes_match_the_fight():
+    """L'esito promesso a chi para (che decide per ultimo) è quello che succede davvero."""
+    import random
+    rng, visti = random.Random(5), 0
+    for n in range(25):
+        st = core.Stanza("costruito", "A", True)
+        st.scegli_pronto(0, core.dati().riferimento[n % len(core.dati().riferimento)]["nome"])
+        st.mulligan(0, [])
+        for _ in range(400):
+            v = st.vista(0)["partita"]
+            if "fine" in v:
+                break
+            if v.get("bersaglio"):
+                st.bersaglio(0, v["versione"], rng.choice(v["bersaglio"]["cands"])["uid"])
+                continue
+            x = rng.choice(v["azioni"])
+            s, k = st.partita["s"], len(st.partita["s"].log)
+            capo = x["gruppo"] == "parata" and s.combat.target() is None
+            st.azione(0, v["versione"], x["i"])
+            if capo and x["esito"]:
+                visti += 1
+                perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 6])
+                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 6])
+    assert visti > 40
+
+
+def test_the_computer_does_not_attack_for_nothing():
+    from app.avversario import Avversario, protetto
+    from sim.v02 import engine
+    rif = [m for m in core.dati().riferimento][:6]
+    for n in range(12):
+        mz = [(m["leader"], [c for c, k in m["carte"].items() for _ in range(k)]) for m in (rif[n % 6], rif[(n + 1) % 6])]
+        s, ia = engine.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=n), Avversario(seed=n)
+        while not s.over:
+            act = ia.act(s)
+            if act[0] == "attack" and len(act) == 2 and ia._senza_effetti(s, act) and len(ia._sensate(s)) < len(s.legal_actions()):
+                assert not protetto(s, 1 - s.active) and act in ia._sensate(s)
+            s.step(act)
 
 
 def test_malformed_requests_get_a_400():

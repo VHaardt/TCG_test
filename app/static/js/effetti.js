@@ -106,17 +106,31 @@ function schegge(x, y, n, colore) {
 // ------------------------------------------------------------------ scene del tavolo
 const fascia = (html, cl = "", tiene = 700) => appare(effimero(html, `fascia ${cl}`), tiene, { da: "scale(1.25)" });
 
-function mostraCarta(id, scritta, lato, tiene = 850) {
+function mostraCarta(id, scritta, lato, tiene = 850, su = null) {
   const el = effimero(`<p>${esc(scritta)}</p>${cartaHTML(id, { cl: "grande" })}`, `carta-in-scena ${lato}`);
   suono("carta");
+  // la freccia dice su chi agisce: la carta si mette di lato per non coprirlo
+  if (su) {
+    const [x, y] = centro(R(su)), destra = x < innerWidth / 2;
+    el.style.left = (destra ? Math.min(innerWidth - 150, x + innerWidth * 0.3) : Math.max(150, x - innerWidth * 0.3)) + "px";
+    if (innerWidth <= 860) { el.classList.add("minuta"); el.style.left = "50%"; el.style.top = y > innerHeight / 2 ? "26%" : "66%"; }
+    setTimeout(() => { if (el.isConnected) { su.classList.add("bersaglio"); lineaFreccia(innerWidth <= 860 ? centro(R(el)) : [R(el).left + (destra ? 10 : R(el).width - 10), R(el).top + R(el).height * 0.55], [x, y], "mira"); } }, 320 * ritmo());
+    setTimeout(() => { su.classList.remove("bersaglio"); $("#frecce").innerHTML = ""; }, (320 + tiene) * ritmo());
+  }
   return appare(el, tiene, { da: `translateY(${lato === "avv" ? -120 : 120}px) scale(.6)`, ms: 300 });
 }
 
 // l'attaccante si lancia sul bersaglio; al contatto si vedono i due numeri e l'esito
-async function animScontro(prima, e, ignorata) {
-  const cb = prima && prima.combattimento;
-  const colpo = +e.fa >= +e.db;
+async function animScontro(prima, e, ignorata, cadute = []) {
+  const cb = prima && prima.combattimento, unita = cb && cb.bersaglio_ref != null && cb.bersaglio_ref !== "L";
+  // contro un'Unità l'esito lo dicono le cadute (con Scudo il pareggio lo vince chi difende)
+  const chiAtt = cb && cb.attacca_tu ? "io" : "avv", cadeDif = cadute.some((x) => x.chi !== chiAtt), cadeAtt = cadute.some((x) => x.chi === chiAtt);
+  const colpo = unita ? cadeDif : +e.fa >= +e.db;
+  const esito = !unita ? (colpo ? "A segno" : "Respinto") : cadeDif ? (cadeAtt ? "Cadono entrambe" : "Sconfitta") : cadeAtt ? "L'attaccante cade" : "Resiste";
+  $("#frecce").innerHTML = "";
   if (!ritmo()) return;
+  document.body.classList.add("colpisce");                     // la freccia ha finito il suo lavoro
+  setTimeout(() => document.body.classList.remove("colpisce"), 1300 * ritmo());
   const io = cb && cb.attacca_tu, a = cb && entita(io ? "io" : "avv", cb.att_ref), d = cb && entita(io ? "avv" : "io", cb.bersaglio_ref ?? "L");
   if (e.carta) await mostraCarta(e.carta, "Reazione", io ? "avv" : "io", 750);
   let punto = [innerWidth / 2, innerHeight / 2];
@@ -133,8 +147,8 @@ async function animScontro(prima, e, ignorata) {
   if (d) scossa(d, colpo ? 10 : 4);
   if (colpo) scossa($("#tavolo"), Math.min(8, 3 + (+e.fa - +e.db)), 380);
   const el = effimero(`<div class="numeri"><span class="att">${e.fa}</span><i>contro</i><span class="dif">${e.db}</span></div>
-    <b class="${colpo ? "colpo" : "parato"}">${colpo ? "A segno" : "Respinto"}</b>${ignorata ? `<p>Nessuna Vita persa: ${esc(ignorata.perche)}.</p>` : ""}`, "esito-scontro");
-  await appare(el, ignorata ? 1900 : 780, { da: "scale(.4)" });
+    <b class="${colpo ? "colpo" : "parato"}">${esito}</b>${ignorata ? `<p>Nessuna Vita persa: ${esc(ignorata.perche)}.</p>` : ""}`, "esito-scontro", [Math.max(170, Math.min(innerWidth - 170, punto[0])), Math.max(110, Math.min(innerHeight - 130, punto[1]))]);
+  await appare(el, ignorata ? 1900 : 700, { da: "scale(.4)" });
 }
 
 async function animVita(lato, quante) {
