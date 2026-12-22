@@ -741,7 +741,7 @@
    "colors": [
     "R"
    ],
-   "power": 4,
+   "power": 5,
    "keywords": [
     "assalto"
    ],
@@ -1389,13 +1389,6 @@
    "play": {
     "do": [
      {
-      "op": "recover",
-      "sel": {
-       "kind": "reaction",
-       "cost_le": 2
-      }
-     },
-     {
       "op": "draw",
       "n": 1,
       "if": [
@@ -1403,10 +1396,17 @@
         "scia": "reaction"
        }
       ]
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "reaction",
+       "cost_le": 2
+      }
      }
     ]
    },
-   "text": "Riprendi in mano dai tuoi Scarti una Reazione con costo ≤2. **Scia Reazione:** pesca 1.",
+   "text": "**Scia Reazione:** pesca 1. Poi riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
    "intent": "Q-034 fix1 F5: riprende solo Reazioni con costo ≤2 (Risucchio dell'Abisso non torna ogni giro).",
    "vanilla_delta": "rif. Tattica: 3 gemme ≈ pesca 2"
   },
@@ -1718,7 +1718,7 @@
    "id": "BLU-024",
    "name": "Il Maroso",
    "type": "reaction",
-   "cost": 1,
+   "cost": 2,
    "colors": [
     "B"
    ],
@@ -1733,12 +1733,12 @@
       "op": "bounce",
       "target": "attacker",
       "sel": {
-       "cost_le": 3
+       "cost_le": 4
       }
      }
     ]
    },
-   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤4 ed è ancora in gioco, torna in mano al suo proprietario.",
    "intent": "Q-034 fix1 F6: la Reazione da 2 blu cambia il tavolo: rimanda in mano anche un attaccante grosso (era +4 e pesca, giocata 1–3%).",
    "vanilla_delta": "0 (2 gemme: ±5 + un effetto)"
   },
@@ -1746,7 +1746,7 @@
    "id": "BLU-025",
    "name": "Risucchio dell'Abisso",
    "type": "reaction",
-   "cost": 1,
+   "cost": 2,
    "colors": [
     "B"
    ],
@@ -1761,12 +1761,12 @@
       "op": "defeat",
       "target": "attacker",
       "sel": {
-       "cost_le": 2
+       "cost_le": 3
       }
      }
     ]
    },
-   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila.",
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3, sconfiggila.",
    "intent": "Q-034 fix1 F5: da −4 e sconfiggi ≤4 a −2 e sconfiggi ≤3 (validazione_carte §2).",
    "vanilla_delta": "0 sul numero (±5 + un effetto), ma l'effetto vale più di una pesca: da tenere d'occhio"
   },
@@ -2580,7 +2580,7 @@
    "name": "La Mannaia del Boia",
    "rarity": "R",
    "type": "reaction",
-   "cost": 1,
+   "cost": 2,
    "colors": [
     "K"
    ],
@@ -2598,13 +2598,13 @@
         "n": {
          "scars": "own"
         },
-        "plus": -2
+        "plus": -1
        }
       }
      }
     ]
    },
-   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo inferiore di almeno 2 alle tue Cicatrici, sconfiggila.",
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo inferiore alle tue Cicatrici, sconfiggila.",
    "intent": "Q-034 fix1 F6: la Reazione da 2 nera cambia il tavolo: più sei ferito, più grosso è ciò che abbatte (era −4 e pesca, giocata 12–16%).",
    "vanilla_delta": "k=2 NC: ±5 + effetto (pesca 3b)"
   },
@@ -3431,7 +3431,7 @@
      }
     ]
    },
-   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Sconfiggi la Reliquia avversaria più cara con costo ≤3.",
+   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Subito, sconfiggi la Reliquia avversaria più cara con costo ≤3.",
    "intent": "Q-034 fix1 F6/F8: la Reazione da 2 verde cambia il tavolo: rompe una Reliquia avversaria mentre para (era −4 e riprendi, giocata 25%, Δ −47).",
    "vanilla_delta": 0,
    "_r005": [
@@ -4892,7 +4892,7 @@
      ]
     }
    ],
-   "text": "**Scia Reliquia:** ha +1 Forza.",
+   "text": "**Scia Reliquia:** ha +1 negli scontri.",
    "intent": "Q-034 K2: Unità neutra accesa da Spezza: una Reliquia spezzata resta in cima agli Scarti finché non giochi altro."
   },
   {
