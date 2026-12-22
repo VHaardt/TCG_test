@@ -4,7 +4,7 @@
  "tu": {
   "mazzo": "rif_LDR01_puntata_e_preda",
   "mano": ["VER-004", "VER-002", "NEU-006", "ROS-005", "Q34-NEU-02"],
-  "pesca": ["ROS-010", "ROS-007", "Q34-NEU-03", "ROS-015", "ROS-021", "ROS-001"],
+  "pesca": ["ROS-010", "ROS-007", "Q34-NEU-03", "VER-003", "ROS-015", "ROS-021", "ROS-001"],
   "vite": ["VER-011", "ROS-020", "ROS-003", "VER-016"]
  },
  "avversario": {
@@ -15,7 +15,7 @@
  },
  "copione": [
   {"io": "gioca VER-004", "lezioni": ["leader", "obiettivo", "gemme", "gioca"]},
-  {"io": "fine", "lezioni": ["ruotata", "fine"]},
+  {"io": "fine", "lezioni": ["fine"]},
   {"avv": "gioca NEU-009"},
   {"avv": "fine"},
   {"io": "attacca L", "lezioni": ["attacca"]},
@@ -27,7 +27,7 @@
   {"avv": "gemme 1"},
   {"io": "para 1", "lezioni": ["parata"]},
   {"avv": "fine"},
-  {"io": "gioca VER-002 su NEU-009", "lezioni": ["parato", "tattica"]},
+  {"io": "gioca VER-002 su NEU-009", "lezioni": ["tattica"]},
   {"io": "attacca L", "lezioni": ["strada_libera"]},
   {"io": "gemme 2", "lezioni": ["abilita_leader"]},
   {"avv": "para 1"},
@@ -48,11 +48,11 @@
   {"avv": "para 0"},
   {"io": "fine", "lezioni": ["tieni"]},
   {"avv": "attacca L"},
-  {"avv": "gemme 1"},
-  {"io": "para 1 con NEU-006", "lezioni": ["reazione"]},
+  {"avv": "gemme 2"},
+  {"io": "para 0", "lezioni": ["non_basta"]},
   {"avv": "attacca BLU-006"},
-  {"avv": "gemme 3"},
-  {"io": "para 0"},
+  {"avv": "gemme 2"},
+  {"io": "para 1 con NEU-006", "lezioni": ["reazione"]},
   {"avv": "fine"},
   {"io": "gioca Q34-NEU-03", "lezioni": ["risveglio", "scia"]},
   {"io": "attacca ROS-005", "lezioni": ["unita_attacca"]},
@@ -71,8 +71,8 @@
   {"io": "para 0 con ROS-007 paga VER-011", "lezioni": ["cicatrice_paga"]},
   {"avv": "fine"},
   {"io": "rimargina ROS-020", "lezioni": ["rimargina"]},
-  {"io": "attacca L", "lezioni": ["crepuscolo", "finale"]},
-  {"io": "gemme 4"},
+  {"io": "attacca L", "lezioni": ["finale"]},
+  {"io": "gemme 4", "lezioni": ["tutte"]},
   {"avv": "para 0"}
  ]
 }

@@ -865,8 +865,8 @@ def test_announced_outcomes_match_the_fight():
                 st.bersaglio(0, st.partita["versione"], st.partita["attesa"]["domanda"]["cands"][0])
             if capo and x["esito"]:
                 visti += 1
-                perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 6])
-                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 6])
+                perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 7])
+                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 7])
     assert visti > 40
 
 
@@ -890,6 +890,41 @@ def test_malformed_requests_get_a_400():
                         ("/api/draft/leader", {"leader": "LDR-01"}), ("/api/draft/scelta", {"carta": "x"})):
         assert server.api("POST", path, {}, {**a, **extra})[0] == 400, path
     assert server.api("POST", "/api/entra", {}, {"codice": 5, "nome": "B"})[0] == 404
+
+
+def test_recovery_offers_see_the_real_top_of_the_discard():
+    """Il limite di costo di un recupero può dipendere dalla Scia: i candidati si cercano uno per uno, ma il
+    limite si legge dagli Scarti veri."""
+    mz = _due_mazzi()
+    s = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=1)
+    unita = sorted((c for c in E.CARDS.values() if c.type == "unit" and not E.takes_from_scarti(c)), key=lambda c: c.cost)
+    cara, cima = unita[-1], next(c for c in E.CARDS.values() if c.type == "reaction")
+    s.p[0].discard = [cara.id, cima.id]
+    flt = {"kind": "unit", "cost_le": {"n": cara.cost - 1, "plus": 1, "if": [{"scia": "reaction"}]}}
+    if E.GameState.recover_choice(s, 0, flt) == cara.id:       # il motore conosce la Scia
+        assert core.candidati_recupero(s, 0, flt) == [cara.id]
+    assert s.p[0].discard == [cara.id, cima.id]
+
+
+def test_computer_stops_the_final_blow_when_it_can():
+    """Se una difesa ferma il colpo che chiude la partita, il computer non ne sceglie una che lo lascia passare."""
+    from app.avversario import Avversario, protetto
+    casi, mz = 0, _due_mazzi()
+    for n in range(12):
+        s, ia = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=n), Avversario(seed=n)
+        while not s.over:
+            act, d = ia.act(s), 1 - s.active
+            if act[0] == "parry" and s.combat.target() is None and s.alle_corde(d) and not protetto(s, d):
+                esito = lambda x: s.outcome(*s.compute(s.combat.a, x[1], x[2], None)[:2], None, a_gems=s.combat.a)[0]
+                if any(x[0] == "parry" and not esito(x) for x in s.legal_actions()):
+                    casi += 1
+                    assert not esito(act), (n, act)
+            s.step(act)
+    assert casi
+
+
+def _due_mazzi():
+    return [(m["leader"], [c for c, k in m["carte"].items() for _ in range(k)]) for m in core.dati().riferimento[:2]]
 
 
 def teardown_module():

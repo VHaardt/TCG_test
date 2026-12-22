@@ -989,16 +989,43 @@ def segreti(s, q):
     return (tuple(len(p.deck) for p in s.p), tuple(len(p.life) for p in s.p), tuple(s.p[1 - q].hand))
 
 
+def _conto_a_parole(s, act):
+    """Da dove vengono i due numeri dello scontro che sta per risolversi, per il registro."""
+    cb = s.combat
+    if cb.a is None:
+        return None
+    prima = cb.d, cb.react
+    cb.d, cb.react = act[1], act[2]
+    try:
+        c = conto_scontro(s, cb, cb.a, act[1])
+    finally:
+        cb.d, cb.react = prima
+    if not c:
+        return None
+
+    def parti(xs):
+        t = ", ".join(x["t"] if x["v"] is None else f"{x['v']:+} {x['t']}" for x in xs)
+        for prima, dopo in ((r"\b1 gemme", "1 gemma"), (r"(\d+ gemm[ae]) di Brace", r"da \1"), (" stampata", ""), (r"(Tempra) del Leader", r"\1")):
+            t = re.sub(prima, dopo, t)
+        return t.lstrip("+").replace("-", "−")
+    return f"{c['fa']} = {parti(c['att'])}; {c['db']} = {parti(c['dif'])}"
+
+
 def passo(s, act):
     """s.step(act). Se un attacco va a segno sul Leader e non toglie Vite, il motore lo tace: l'app
     aggiunge al registro una riga che dice perché (Saldo raggiunto, §9.3, o 0 Vite con una Cicatrice
     fresca, §9.2 e §9.5), così al tavolo si capisce che è la regola e non un errore."""
     pre = [(len(p.life), p.fresh()) for p in s.p]
     cap, k = s.saldo_cap(), len(s.log)
+    conto = _conto_a_parole(s, act) if act[0] == "parry" else None
     s.step(act)
+    log = s.log
+    if conto:
+        n = next((n for n in range(k, len(log)) if EVENTI_RX["scontro"].search(log[n])), None)
+        if n is not None:
+            log.insert(n + 1, f"    conto: {conto}")
     if s.over:
         return
-    log = s.log
     for n in range(len(log) - 1, k - 1, -1):
         m = EVENTI_RX["scontro"].search(log[n])
         if not m or int(m["fa"]) < int(m["db"]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
@@ -1026,6 +1053,8 @@ def candidati_recupero(s, q, flt):
     provati carta per carta."""
     pl = s.p[q]
     orig, out = pl.discard, []
+    if "cost_le" in flt:                                    # il limite può dipendere dalla cima degli Scarti (Scia)
+        flt = {**flt, "cost_le": s.num(flt["cost_le"], q)}
     try:
         for cid in dict.fromkeys(orig):
             pl.discard = [cid]
@@ -1131,12 +1160,13 @@ def esegui_con_scelte(s, act, scelte):
 EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
-    ("paga_cicatrice", re.compile(r"^  P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
+    ("paga_cicatrice", re.compile(r"^ +P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
     ("oppone", re.compile(r"^    P(?P<p>[12]) oppone (?P<carta>.+)$")),
     ("scontro", re.compile(r"pugni: attaccante (?P<a>\d+), difensore (?P<d>\d+)(?: \+ (?P<carta>.+?))? -> (?P<fa>-?\d+) contro (?P<db>-?\d+)")),
+    ("conto", re.compile(r"^    conto: (?P<conto>.+)$")),
     ("vita", re.compile(r"^    P(?P<p>[12]) perde 1 Vita")),
     ("sconfitta", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]) è sconfitta")),
     ("risveglio", re.compile(r"^    P(?P<p>[12]): il Leader si Risveglia")),
@@ -1230,6 +1260,8 @@ def cronaca(log, nomi, q, ultime=160):
                 t = f"P{riga.strip()[1]} perde 1 Vita{CAUSE_VITA.get(causa[1], ' per un effetto')}: ne ha {causa[2]}"
                 if causa[1] == "costo" and dati().rules.ferita_brace:
                     t += ", e prende 1 Brace"
+        elif e["t"] == "conto":
+            t = e["conto"]
         elif re.search(r"P[12] perde \(", riga):
             motivo = re.search(r"\((\w+)\)", riga)
             t = f"P{re.search(r'P([12])', riga)[1]} perde: {FINE.get(motivo[1], motivo[1]) if motivo else ''}"
@@ -1410,7 +1442,18 @@ def _esito_gemme(s, q, n):
         g = s.p[1 - s.active].guard
         if any((x := _esito(s, q, n, k)) and not x["colpo"] for k in range(1, g + 1)):
             return {"t": "Può pararlo", "colpo": True}
+        if _reazione_possibile(s, 1 - s.active):
+            return {**e, "t": e["t"] + ", salvo Reazioni"}
     return e
+
+
+def _reazione_possibile(s, d):
+    """Per quello che si vede dal tavolo, d potrebbe rispondere con una Reazione o spezzando una Reliquia:
+    ne ha una fra le Cicatrici dritte, o ha carte in mano e di che pagarle."""
+    p = s.p[d]
+    dritte = [sc[0] for sc in p.scars if not sc[1]]
+    paga = p.guard + (1 if dritte and s.r.reazione_paga == "cicatrice" else 0)
+    return bool(paga and (p.hand or any(CARDS[c].type == "reaction" for c in dritte)))
 
 
 def pagamento(s, q, plan):
