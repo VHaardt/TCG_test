@@ -80,6 +80,7 @@ class Rules2:
     # Q-034: Reazioni giocate poco (spente per default)
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
+    no_giocate_a_vuoto: bool = False   # Q-034: una Tattica (o un modo) che non farebbe nulla non si gioca
     reazione_paga: str = ""            # "cicatrice": una Cicatrice dritta paga 1 gemma di una Reazione; "mano": una carta scartata dalla mano; una volta per scontro, a scelta del difensore
     marea_round: int = 0               # da questo round ogni gemma d'attacco vale +2 come la Parata (0 = mai)
 
@@ -147,10 +148,10 @@ PRESETS["V11"] = dict(PRESETS["V10"])
 # Carte: quelle della 1.1 (tcg/set/v1.2/ = copia di tcg/set/v1.1/).
 PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True, rim_ruota=False, marea_round=8)
 # CICATRICI 1.3 (Q-034, tavolo dei 7, 2026-12-22, bozza per playtest): regole della 1.1 (niente Marea, niente "il sangue
-# paga", niente Cicatrice che paga) + Cicatrice che para, Rimarginare rapido, Spezza in difesa a 1 gemma; compensazione di G2
+# paga", niente Cicatrice che paga) + Cicatrice che para, Rimarginare rapido, Spezza in difesa gratis (a 1 gemma non conveniva mai); compensazione di G2
 # come la 1.1 (tarata sull'IA forte, scelta di Vittorio); set tcg/set/v1.3 da rilascio/congela_v13.sh (Spezza, Scia, Esumare, Sigilla, Tattiche modali).
-PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False, spezza_c4_costo=1,
-                      ia_valore_reliquia=0.4)
+PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False,
+                      ia_valore_reliquia=0.4, no_giocate_a_vuoto=True)
 
 
 def rules_from(spec, base=B0):
