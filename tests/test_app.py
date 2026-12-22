@@ -1,4 +1,5 @@
 """Checks of the online app (app/): rooms, deck building, draft and full games through the API."""
+import itertools
 import json
 import os
 import re
@@ -159,6 +160,12 @@ def test_trigger_targets_are_asked_and_applied():
                         assert f"spende la Cicatrice {E.CARDS[alt].name}" in "\n".join(st.partita["s"].log[n0:])
                         pagate += 1
                     continue
+                if d["tipo"] == "recupero":                # la carta da riprendere dagli Scarti
+                    n0 = len(st.partita["s"].log)
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
+                    if not st.partita["attesa"]:
+                        assert f" {E.CARDS[alt].name} dagli Scarti" in "\n".join(st.partita["s"].log[n0:]), (st.partita["mosse"][-1], d, st.partita["s"].log[n0:])
+                    continue
                 cid = st.partita["s"].unit(d["side"], alt).cid
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
@@ -232,8 +239,10 @@ def test_hits_that_take_no_life_say_why():
             m = rx.search(ln)
             if not m or int(m[1]) < int(m[2]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
                 continue
-            nxt = log[n + 1] if n + 1 < len(log) else ""
-            assert "perde 1 Vita" in nxt or "non perde Vite" in nxt or nxt.startswith("***"), (seed, ln, nxt)
+            # fra lo scontro e la Vita persa possono esserci i pagamenti e gli effetti della Reazione
+            dopo = list(itertools.takewhile(lambda x: "attacca con" not in x and not x.startswith("---"), log[n + 1:]))
+            nxt = next((x for x in dopo if "perde 1 Vita" in x or "non perde Vite" in x or x.startswith("***")), "")
+            assert nxt, (seed, ln, dopo)
             told += "non perde Vite" in nxt
     assert told > 0
 
@@ -850,6 +859,8 @@ def test_announced_outcomes_match_the_fight():
             s, k = st.partita["s"], len(st.partita["s"].log)
             capo = x["gruppo"] == "parata" and s.combat.target() is None
             st.azione(0, v["versione"], x["i"])
+            while st.partita["attesa"] and st.partita["attesa"]["domanda"]:
+                st.bersaglio(0, st.partita["versione"], st.partita["attesa"]["domanda"]["cands"][0])
             if capo and x["esito"]:
                 visti += 1
                 perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 6])

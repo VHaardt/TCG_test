@@ -1014,6 +1014,9 @@ def passo(s, act):
         log.insert(n + 1, f"    P{d + 1} non perde Vite: {perche}")
 
 
+SCELTE = ("trigger_target", "recover_choice", "scar_to_spend")       # le scelte che il motore lascia al giocatore
+
+
 def candidati_recupero(s, q, flt):
     """Carte diverse degli Scarti di q che un recupero (R-026) può prendere: stessi filtri del motore,
     provati carta per carta."""
@@ -1027,6 +1030,18 @@ def candidati_recupero(s, q, flt):
     finally:
         pl.discard = orig
     return out
+
+
+def _legali_senza_scelte(s, attributi):
+    """Il motore, prima di eseguire, controlla le azioni legali e può provare una scelta (recover_choice):
+    quella prova non è una domanda al giocatore e non deve consumare le sue risposte."""
+    def legali():
+        messe = {k: s.__dict__.pop(k) for k in attributi if k in s.__dict__}
+        try:
+            return engine.GameState.legal_actions(s)
+        finally:
+            s.__dict__.update(messe)
+    s.legal_actions = legali
 
 
 def prova(s, act, scelte):
@@ -1077,6 +1092,7 @@ def prova(s, act, scelte):
     c.fire = fire
     c.trigger_target = tt
     c.recover_choice = rc
+    _legali_senza_scelte(c, SCELTE)
     c.step(act)
     return extra, (need[0] if need else None)
 
@@ -1099,12 +1115,14 @@ def esegui_con_scelte(s, act, scelte):
         cid = scelte.pop(0)
         return next(sc for sc in s.p[q].scars if sc[0] == cid and not sc[1])
     s.scar_to_spend = sp
+    _legali_senza_scelte(s, SCELTE)
     try:
         passo(s, act)
     finally:
         del s.trigger_target
         del s.recover_choice
         del s.scar_to_spend
+        del s.legal_actions
 
 EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
@@ -1170,7 +1188,7 @@ def numeri_partita(log, q):
             giro = int(e["round"])
         elif t == "scontro":
             c = CARDS.get(e.get("carta"))
-            out[altro[attacca]]["reazioni"] += bool(c and c.type == "reaction")
+            out[altro[attacca]]["reazioni"] += bool(e.get("carta") and not (c and c.type == "relic"))
         elif t == "sconfitta":
             out[altro[chi]]["sconfitte"] += 1
         elif t in ("gioca", "attacco", "rimargina", "paga_cicatrice", "spezza", "vita"):

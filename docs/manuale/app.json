@@ -9,7 +9,7 @@
   [
    "Le Cicatrici",
    "sconfitta",
-   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, o giocarla se è una Reazione."
+   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, giocarla se è una Reazione, o usarla per pagarne una."
   ],
   [
    "Come si vince",
@@ -199,7 +199,7 @@
   {
    "id": "rimargina",
    "titolo": "Riprendi una Cicatrice",
-   "testo": "Questo si chiama **Rimarginare**: ruoti il Leader, paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì. Per attaccare hai ancora la tua Unità.",
+   "testo": "Questo si chiama **Rimarginare**: una volta per turno paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì.",
    "azione": "Tocca la Cicatrice illuminata.",
    "capitolo": "vite-e-cicatrici"
   },
