@@ -1384,6 +1384,9 @@ def test_q034_modal_tactic_offers_one_action_per_mode():
     pl = s.p[0]
     pl.hand = [tac]
     acts = [x for x in s.legal_actions() if x[0] == "play" and x[1] == tac]
+    assert {x[2] for x in acts} == {("modo", 0, None)}      # Sigilla con gli Scarti avversari vuoti non si gioca a vuoto
+    s.p[1].discard = [s.p[1].deck[-1]]
+    acts = [x for x in s.legal_actions() if x[0] == "play" and x[1] == tac]
     assert {x[2] for x in acts} == {("modo", 0, None), ("modo", 1, None)}
     n = len(pl.hand)
     s.step(next(x for x in acts if x[2][1] == 0))
@@ -1398,3 +1401,31 @@ def test_q034_validate_new_keys():
     v.card({"id": "Y", "type": "unit", "cost": 1, "colors": ["R"], "power": 1, "text": "x", "spezza": {"do": []}})
     errs = " ".join(map(str, v.errors))
     assert "X" not in errs and "Y" in errs
+
+
+def test_q034_opposing_inside_a_reaction():
+    s = _arena()
+    ctx = {"opposer_uid": 7, "react_src": "hand"}
+    assert s.cond_ok(1, [{"opposing": True}], ctx)
+    assert not s.cond_ok(1, [{"opposing": True}], dict(ctx, opposer_uid=None))
+
+
+def test_q034_cicatrice_che_para_is_a_choice():
+    s = _arena()
+    s.r = s.r.with_(reazione_paga="cicatrice")
+    rc = _card("t_cpr", type="reaction", cost=1, power=None, react={"do": [{"op": "def_mod", "n": 2}]})
+    d = s.p[1]
+    d.hand = [rc]
+    d.scars = [[c, False, "test"] for c in d.life[:2]]
+    d.life = d.life[2:]
+    d.guard = 1
+    s.step(("attack", "L"))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    reacts = {x[2] for x in s.legal_actions() if x[2]}
+    assert (rc, "hand") in reacts and {r[2] for r in reacts if len(r) > 2} == {sc[0] for sc in d.scars}
+    zero = [x for x in s.legal_actions() if x[2] and len(x[2]) > 2 and x[1] == 0]
+    assert zero                                              # con la Cicatrice la Reazione costa 0 gemme
+    pay = zero[0][2][2]
+    s.step(zero[0])
+    assert pay in d.discard and pay not in [sc[0] for sc in d.scars]
