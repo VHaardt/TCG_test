@@ -1,5 +1,5 @@
 {
- "version": "set_v02",
+ "version": "1.0",
  "rules": "v0.2.9",
  "data": "2026-11-10",
  "note": "Primo set CICATRICI v0.2. Generato da carte/bozza_*.json con genera_finale.py. Ciclo 04 (esito_voto_finale.md): M1 (NER-002, NER-019 a costo alternativo), M2 (NEW-V05), M3 (NEW-B06); liste rif_ di B0c05 a 2 copie per nome (Q-026 V1). Q-027 (esito_voto_finale.md): braccio A di E-031 adottato per intero, NEW-I04, NEW-I05 (testo di Q-029 P8), NEW-I06 nelle liste di Maera e di Thorn.",
@@ -310,7 +310,7 @@
     }
    ],
    "text": "Assalto *(entra Pronta)*. Impeto 1: +2 *(se nell'impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
-   "rarity": "NC",
+   "rarity": "R",
    "intent": "Firma rossa: entra e con 1 sola gemma va a segno sul Leader (1+1+2 = Tempra 4) dal round 2.",
    "vanilla_delta": 1,
    "_ex": "Scudiera di Brace",
@@ -337,7 +337,7 @@
     ]
    },
    "text": "Raddrizza una tua Unità Ruotata.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "[sequenza] Secondo attacco dell'Unità appena caricata (ROS-003/021/023) o della Caccia di ROS-016.",
    "vanilla_delta": 0,
    "_ex": "Carica della Fornace",
@@ -482,7 +482,7 @@
     }
    ],
    "text": "Assalto *(entra Pronta)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno.",
-   "rarity": "C",
+   "rarity": "R",
    "intent": "Pressione pagata in Vita: F2 Pronta subito; la Cicatrice accende Furia 2 (ROS-011/019, Vey).",
    "vanilla_delta": 0,
    "_note": "Costo in Vita = campo dati, non conta come frase (legge 6). 2-1+1 = 2. Solo fase principale (regola 3a)."
@@ -561,7 +561,7 @@
     }
    ],
    "text": "Furia 2: +1 *(se hai almeno 2 Cicatrici, +1 in questo scontro)*.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "Gancio R/N (Vey): con 2 Cicatrici (o 1 con Vey) è un 2-drop a F3; regge da solo a F2.",
    "vanilla_delta": 1,
    "tags": [
@@ -592,7 +592,7 @@
     ]
    },
    "text": "Sconfiggi un'Unità avversaria Ruotata con Scudo e costo ≤3.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "Risposta NC agli Scudo: toglie il muro che si è appena opposto, prima dell'attacco successivo.",
    "vanilla_delta": 0,
    "_note": "Rimozione economica su Ruotata di costo ≤3 (regola 9)."
@@ -628,7 +628,7 @@
     ]
    },
    "text": "Sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 (≤3 se hai almeno 1 Cicatrice) e costo ≤4.",
-   "rarity": "C",
+   "rarity": "R",
    "intent": "Slot 11.1: chi è sotto pulisce l'Unità che si è opposta o ha appena attaccato; senza Cicatrici resta giocabile.",
    "vanilla_delta": 0,
    "_note": "Forza attuale = stampata + bonus sempre attivi (S-4 A, M5 B). Forma R-006 E1. Costo ≤4: nota N-2."
@@ -678,7 +678,7 @@
     }
    ],
    "text": "Impeto 2: +3 *(se nell'impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "La puntata: sotto il vanilla a 0–1 gemme, a 2 gemme F8 sfonda Tempra + 2 di Parata; con Arden F9.",
    "vanilla_delta": 0,
    "_note": "4-1 = 3. A 0/1/2 gemme: 3/4/8 contro il vanilla 4/5/6."
@@ -700,7 +700,7 @@
     "bracconiere": 1
    },
    "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*.",
-   "rarity": "NC",
+   "rarity": "R",
    "intent": "Gancio R/V (Arden): caccia l'Unità ferma o stancata dal Verde (VER-002/009) a F4 + gemme.",
    "vanilla_delta": 1,
    "tags": [
@@ -727,7 +727,7 @@
     }
    ],
    "text": "Assalto *(entra Pronta)*. Costo aggiuntivo: il tuo Leader perde 2 Vite *(rispetta il Saldo)*. Non puoi giocarla se ha 2 Vite o meno.",
-   "rarity": "NC",
+   "rarity": "R",
    "intent": "Colpo pagato in Vita: F5 Pronta nel turno in cui entra; 2 Cicatrici proprie accendono Furia 2.",
    "vanilla_delta": 0,
    "_note": "4-1+2 = 5. Pagabile solo senza Cicatrici fresche (Saldo 2) e con almeno 3 Vite."
@@ -758,7 +758,7 @@
     }
    ],
    "text": "Le tue Unità che attaccano hanno +1 in questo scontro, se nell'impegno hai almeno 2 gemme. Più copie non si sommano.",
-   "rarity": "R",
+   "rarity": "E",
    "intent": "Payoff della puntata: ogni attacco con 2 gemme vale +3; spinge a impegnare invece di tenere Guardia.",
    "vanilla_delta": 0,
    "_note": "Unica aura rossa (regola 6). 'kind: unit' (R-006 E4): non vale per il Leader; 'stack: false' (R-006 N2). Bonus di scontro: non conta nelle 2 fonti (S-7). Sotto-braccio E2 con LDR-05."
@@ -816,7 +816,7 @@
     }
    ],
    "text": "Impeto 1: +2 *(se nell'impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "Gancio R/B: attacca a F7 con 1 gemma e, opposta con 1 gemma di Parata, difende a 8; regge il turno del Blu.",
    "vanilla_delta": 0,
    "tags": [
@@ -848,7 +848,7 @@
     }
    ],
    "text": "Impeto 1: +3 *(se nell'impegno hai almeno 1 gemma, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
-   "rarity": "NC",
+   "rarity": "C",
    "intent": "Chiusura: F5 va a segno da sola; con 1 gemma F9 supera Tempra + 2 di Parata.",
    "vanilla_delta": 0,
    "_note": "6-1 = 5. A 0/1/2 gemme: 5/9/10 contro il vanilla 6/7/8."
@@ -877,7 +877,7 @@
     }
    ],
    "text": "Rinnovo *(quando attacca e sconfigge un'Unità, si raddrizza)*.",
-   "rarity": "R",
+   "rarity": "C",
    "intent": "Payoff contro chi si oppone: ogni opposizione che sconfigge le ridà un attacco; contro chi non oppone è un F5 che va a segno.",
    "vanilla_delta": 0,
    "_note": "6-1 = 5 (niente +1 R: due colpi a segno senza gemme). Si attiva solo contro chi si oppone (nota Ro 7 di Q-014). R-005 #4."
@@ -963,7 +963,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 2,
    "keywords": [
     "scudo"
@@ -992,7 +992,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "react": {
     "do": [
      {
@@ -1140,7 +1140,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 2,
    "keywords": [
     "scudo",
@@ -1193,7 +1193,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 3,
    "keywords": [
     "scudo",
@@ -1218,7 +1218,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "power": 1,
    "keywords": [],
    "abilities": [
@@ -1289,7 +1289,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "E",
    "abilities": [
     {
      "static": "combat",
@@ -1368,7 +1368,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "play": {
     "target": {
      "side": "opp",
@@ -1398,7 +1398,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "E",
    "abilities": [
     {
      "trigger": "on_own_reaction",
@@ -1428,7 +1428,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "play": {
     "target": {
      "side": "opp",
@@ -1453,7 +1453,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "R",
+   "rarity": "C",
    "power": 6,
    "keywords": [],
    "abilities": [
@@ -1479,7 +1479,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "react": {
     "do": [
      {
@@ -1518,7 +1518,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "react": {
     "do": [
      {
@@ -1572,7 +1572,7 @@
    "colors": [
     "B"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "react": {
     "do": [
      {
@@ -1653,7 +1653,7 @@
   {
    "id": "NER-002",
    "name": "NER-002",
-   "rarity": "C",
+   "rarity": "R",
    "type": "tactic",
    "cost": 1,
    "colors": [
@@ -1688,7 +1688,7 @@
   {
    "id": "NER-003",
    "name": "NER-003",
-   "rarity": "C",
+   "rarity": "R",
    "type": "reaction",
    "cost": 1,
    "colors": [
@@ -1715,7 +1715,7 @@
   {
    "id": "NER-004",
    "name": "NER-004",
-   "rarity": "C",
+   "rarity": "R",
    "type": "unit",
    "cost": 1,
    "colors": [
@@ -1840,7 +1840,7 @@
   {
    "id": "NER-009",
    "name": "NER-009",
-   "rarity": "C",
+   "rarity": "R",
    "type": "unit",
    "cost": 2,
    "colors": [
@@ -1864,7 +1864,7 @@
   {
    "id": "NER-010",
    "name": "NER-010",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "unit",
    "cost": 2,
    "colors": [
@@ -1896,7 +1896,7 @@
   {
    "id": "NER-011",
    "name": "NER-011",
-   "rarity": "C",
+   "rarity": "R",
    "type": "tactic",
    "cost": 2,
    "colors": [
@@ -1925,7 +1925,7 @@
   {
    "id": "NER-012",
    "name": "NER-012",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "tactic",
    "cost": 2,
    "colors": [
@@ -1952,7 +1952,7 @@
   {
    "id": "NER-013",
    "name": "NER-013",
-   "rarity": "NC",
+   "rarity": "C",
    "type": "unit",
    "cost": 3,
    "colors": [
@@ -1980,7 +1980,7 @@
   {
    "id": "NER-014",
    "name": "NER-014",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "unit",
    "cost": 3,
    "colors": [
@@ -2021,7 +2021,7 @@
   {
    "id": "NER-015",
    "name": "NER-015",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "unit",
    "cost": 3,
    "colors": [
@@ -2059,7 +2059,7 @@
   {
    "id": "NER-016",
    "name": "NER-016",
-   "rarity": "NC",
+   "rarity": "E",
    "type": "relic",
    "cost": 3,
    "colors": [
@@ -2088,7 +2088,7 @@
   {
    "id": "NER-017",
    "name": "NER-017",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "unit",
    "cost": 4,
    "colors": [
@@ -2117,7 +2117,7 @@
   {
    "id": "NER-018",
    "name": "NER-018",
-   "rarity": "R",
+   "rarity": "C",
    "type": "unit",
    "cost": 4,
    "colors": [
@@ -2145,7 +2145,7 @@
   {
    "id": "NER-019",
    "name": "NER-019",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "tactic",
    "cost": 4,
    "colors": [
@@ -2189,7 +2189,7 @@
   {
    "id": "NER-020",
    "name": "NER-020",
-   "rarity": "R",
+   "rarity": "C",
    "type": "unit",
    "cost": 5,
    "colors": [
@@ -2217,7 +2217,7 @@
   {
    "id": "NER-021",
    "name": "NER-021",
-   "rarity": "R",
+   "rarity": "E",
    "type": "relic",
    "cost": 5,
    "colors": [
@@ -2318,7 +2318,7 @@
   {
    "id": "NER-025",
    "name": "NER-025",
-   "rarity": "NC",
+   "rarity": "R",
    "type": "reaction",
    "cost": 2,
    "colors": [
@@ -2402,7 +2402,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "E",
    "power": 5,
    "keywords": [],
    "abilities": [
@@ -2471,7 +2471,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "power": 1,
    "keywords": [],
    "abilities": [
@@ -2525,7 +2525,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "power": 1,
    "keywords": [
     "caccia"
@@ -2590,7 +2590,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 1,
    "keywords": [
     "bracconiere"
@@ -2630,7 +2630,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 2,
    "keywords": [
     "impeto",
@@ -2670,7 +2670,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "C",
    "play": {
     "target": {
      "side": "opp",
@@ -2696,7 +2696,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "C",
+   "rarity": "R",
    "play": {
     "target": {
      "side": "opp",
@@ -2734,7 +2734,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 2,
    "keywords": [
     "scudo"
@@ -2800,7 +2800,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 3,
    "keywords": [],
    "abilities": [
@@ -2827,7 +2827,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "R",
+   "rarity": "E",
    "play": {
     "target": {
      "side": "opp",
@@ -2856,7 +2856,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "E",
    "abilities": [
     {
      "static": "power",
@@ -2923,7 +2923,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 3,
    "keywords": [
     "caccia",
@@ -2999,7 +2999,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "R",
+   "rarity": "E",
    "abilities": [
     {
      "trigger": "on_own_unit_attack_defeats_unit",
@@ -3029,7 +3029,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "R",
+   "rarity": "E",
    "power": 5,
    "keywords": [
     "caccia",
@@ -3091,7 +3091,7 @@
    "colors": [
     "G"
    ],
-   "rarity": "NC",
+   "rarity": "R",
    "react": {
     "do": [
      {
@@ -3123,7 +3123,7 @@
    "type": "unit",
    "cost": 1,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 1,
    "keywords": [
     "scudo"
@@ -3153,7 +3153,7 @@
    "type": "relic",
    "cost": 2,
    "colors": [],
-   "rarity": "R",
+   "rarity": "E",
    "abilities": [
     {
      "static": "guard_max",
@@ -3269,7 +3269,7 @@
    "type": "unit",
    "cost": 2,
    "colors": [],
-   "rarity": "C",
+   "rarity": "R",
    "power": 1,
    "keywords": [
     "assalto"
@@ -3324,7 +3324,7 @@
    "type": "unit",
    "cost": 2,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 2,
    "keywords": [
     "scudo"
@@ -3358,7 +3358,7 @@
    "type": "unit",
    "cost": 2,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "C",
    "power": 1,
    "keywords": [],
    "abilities": [
@@ -3431,7 +3431,7 @@
    "type": "unit",
    "cost": 3,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "R",
    "power": 3,
    "keywords": [
     "scudo",
@@ -3461,7 +3461,7 @@
    "type": "relic",
    "cost": 3,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "E",
    "abilities": [
     {
      "static": "combat",
@@ -3486,7 +3486,7 @@
    "type": "unit",
    "cost": 4,
    "colors": [],
-   "rarity": "C",
+   "rarity": "R",
    "power": 4,
    "keywords": [],
    "abilities": [
@@ -3519,7 +3519,7 @@
    "type": "tactic",
    "cost": 4,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "R",
    "play": {
     "do": [
      {
@@ -3547,7 +3547,7 @@
    "type": "tactic",
    "cost": 5,
    "colors": [],
-   "rarity": "NC",
+   "rarity": "C",
    "play": {
     "target": {
      "side": "opp",
@@ -3571,7 +3571,7 @@
    "type": "unit",
    "cost": 6,
    "colors": [],
-   "rarity": "R",
+   "rarity": "E",
    "power": 5,
    "keywords": [],
    "abilities": [
