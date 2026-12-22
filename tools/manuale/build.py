@@ -226,13 +226,21 @@ def scrivi_regole_app(corpo, css, meta, p):
     voci = {re.sub(r"<[^>]+>", "", a): b for a, b in re.findall(r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>", gloss["html"], re.S)}
     with open(TESTI_APP, encoding="utf-8") as fh:
         brevi = json.loads(sostituisci(fh.read(), p, "app.json"))
+    piano = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r'<span class="ic-ruota".*?</span>', "ruota", h)))).strip()
+    for a in brevi["lezioni"]:
+        def voce(m):
+            if m[1] not in voci:
+                raise SystemExit(f"app.json: la lezione {a['id']} cita {m[1]}, che non è nel glossario")
+            t = piano(voci[m[1]])
+            return t[:1].upper() + t[1:]
+        a["testo"] = re.sub(r"\[\[voce:([^\]]+)\]\]", voce, a["testo"])
     noti = {s["id"] for s in sezioni}
-    persi = [k for k, a in brevi["aiuti"].items() if a["capitolo"] not in noti]
+    persi = [k for k, a in [*brevi["aiuti"].items(), *((a["id"], a) for a in brevi["lezioni"])] if a.get("capitolo", "glossario") not in noti]
     if persi:
         raise SystemExit(f"app.json: capitoli inesistenti per {persi} (capitoli: {sorted(noti)})")
     with open(REGOLE_APP, "w", encoding="utf-8") as fh:
         json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci,
-                   "idee": brevi["idee"], "aiuti": brevi["aiuti"]},
+                   "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"]},
                   fh, ensure_ascii=False)
     print(f"scritto {os.path.relpath(REGOLE_APP, RADICE)} ({len(sezioni)} capitoli, {len(voci)} voci di glossario)")
 

@@ -13,6 +13,7 @@ Il gioco nel browser, su computer e telefono, contro il computer o con un amico.
 |---|---|
 | `js/base.js` | chiamate al server, preferenze, disegno di carte e Leader, fondali per razza |
 | `js/effetti.js` | suoni sintetizzati e animazioni; `ritmo()` tiene conto di velocità scelta, «Salta» e movimento ridotto |
+| `js/guida.js` | partita guidata: mostra una lezione alla volta quando la sua condizione è vera |
 | `js/regole.js` | pannello delle regole con ricerca, le 7 idee, definizioni dei termini |
 | `js/tavolo.js` | la partita: fotogrammi, disegno del tavolo, scelte, trascinamento, fine partita |
 | `js/schermate.js` | menu, mazzi, editor, collezione, stanze, Arena, impostazioni, crediti |
@@ -88,3 +89,7 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
 - **Parole chiave**: sulle carte resta solo la parola chiave in grassetto; la spiegazione in corsivo del set
   (`*(…)*`) si legge accanto alla carta passandoci sopra col cursore, o tenendola premuta sul telefono.
 - Il client interroga il server ogni secondo, niente websocket.
+
+## Partita guidata
+
+È una partita vera contro il computer (modalità `guidata`), con mazzi e prime carte in `dati/guida.json`; l'avversario attacca al massimo `attacchi_per_turno` volte a turno. Le lezioni stanno in `docs/manuale/app.json` (`lezioni`): numeri e definizioni vengono dal preset e dal glossario del manuale, quindi **un cambio di numeri o di definizione si aggiorna rilanciando `tools/manuale/build.py`**. Una lezione la cui azione non esiste più non compare; per una meccanica nuova si aggiunge una voce e, se serve una condizione nuova, una riga in `STATO` di `js/guida.js`.

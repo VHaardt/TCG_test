@@ -13,10 +13,11 @@ let fineVista = "";          // la schermata finale si apre da sola una volta pe
 
 const entita = (lato, ref) => $(`[data-ent="${lato}:${ref}"]`);
 const pulito = (t) => String(t).replace(/#\d+/g, "").replace(/\s+([,.)])/g, "$1");
-const attivo = () => !suonando && !inviando && !codaF.length && P === stato?.partita;
+const attivo = () => !Guida.ferma && !suonando && !inviando && !codaF.length && P === stato?.partita;
 
 // ------------------------------------------------------------------ dal server al tavolo
 function chiusuraTavolo() {
+  Guida.togli(); Guida.esito = null;
   P = null; vistoN = null; codaF = []; mira = null; trascina = null; partitaId = "";
   $("#gioco").innerHTML = ""; $("#effetti").innerHTML = ""; $("#frecce").innerHTML = "";
 }
@@ -57,7 +58,7 @@ async function riproduci() {
   const prima = P;
   P = p; p.piena = true;
   disegna(p, true, prima);
-  if (p.fine && fineVista !== mia) { fineVista = mia; mostraFine(p); }
+  if (p.fine && fineVista !== mia) { fineVista = mia; Guida.togli(); mostraFine(p); } else Guida.guarda();
 }
 
 async function passaggio(prima, f) {
@@ -66,6 +67,7 @@ async function passaggio(prima, f) {
   const nomeA = f.nomi.avversario;
   for (const e of ev) {
     const io = e.chi === "io", tipo = e.carta && CARTA[e.carta]?.tipo;
+    if (e.t === "scontro" && prima.combattimento?.attacca_tu) Guida.esito = +e.fa >= +e.db ? "segno" : "respinto";
     if (e.t === "scontro") await animScontro(prima, e, ev.find((x) => x.t === "ignorata"));
     else if (e.t === "gioca" && (!io || tipo === "Tattica")) await mostraCarta(e.carta, io ? "Giochi" : `${nomeA} gioca`, e.chi, io ? 420 : 900);
     else if (e.t === "gioca") suono("carta");
@@ -309,7 +311,7 @@ function disegnaRacconto(log) {
 const verdetto = (a) => (a.fa == null ? "" : `<small class="${a.fa >= a.db ? "colpo" : "parato"}">${a.fa} contro ${a.db}</small>`);
 function aiuto(k) {
   const a = REGOLE && REGOLE.aiuti[k];
-  return a && PREF.aiuti && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
+  return a && PREF.aiuti && !(typeof stato === "object" && Guida.attiva) && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
 }
 function disegnaFoglio(p, mio) {
   const f = $("#foglio");
@@ -437,7 +439,7 @@ function apriScheda(el, subs = attivo() ? Object.values(intenzioni(P.azioni)[chi
 }
 
 function manda(a) {
-  if (!attivo()) return;
+  if (!attivo() || Guida.blocca(a)) return;
   mira = null; chiudiMenu(); nascondiAnteprima();
   if (a.gruppo === "gemme" || a.gruppo === "parata") for (let k = 0; k < Math.min(a.n, 5); k++) setTimeout(() => suono("gemma", k), k * 60);
   else suono("clic");
@@ -446,6 +448,7 @@ function manda(a) {
 
 async function agisci(path, extra) {
   if (inviando) return;
+  Guida.togli();
   inviando = true;
   $("#tavolo")?.classList.add("in-attesa");
   $("#foglio") && ($("#foglio").className = "nascosto");
@@ -587,7 +590,8 @@ function disegnaMulligan(p) {
 // ------------------------------------------------------------------ fine partita
 function mostraFine(p) {
   if ($("dialog.fine")) return;
-  const v = p.fine.hai_vinto, n = p.fine.numeri;
+  const v = p.fine.hai_vinto, n = p.fine.numeri, guidata = stato.modalita === "guidata";
+  if (guidata) preferisci("guida_fatta", true);
   suono(v ? "vittoria" : "sconfitta");
   if (v) esplodeOro();
   const riga = (t, k) => (n ? `<tr><td>${n.io[k]}</td><th scope="row">${t}</th><td>${n.avv[k]}</td></tr>` : "");
@@ -595,14 +599,16 @@ function mostraFine(p) {
   const d = finestra(`<div class="f-esito ${v ? "vinta" : "persa"}"><div class="f-leader">${ritratto((v ? p.io : p.avversario).leader.id, crepe(v ? p.io : p.avversario))}</div>
       <h2>${v ? "Vittoria" : "Caduta con onore"}</h2><p>${v ? "Hai vinto" : `Vince ${esc(p.fine.vincitore || p.nomi.avversario)}`} al round ${p.round}: ${esc(p.fine.motivo)}.</p></div>
     ${n ? `<table class="f-numeri"><thead><tr><td>${esc(p.nomi.io)}</td><th></th><td>${esc(p.nomi.avversario)}</td></tr></thead><tbody>${riga("carte giocate", "gioca")}${riga("attacchi", "attacco")}${riga("Unità sconfitte dell'altro", "sconfitte")}${riga("Reazioni", "reazioni")}${riga("Cicatrici rimarginate", "rimargina")}${riga("Vite perse", "vita")}</tbody></table>${graficoVite(p, n)}` : ""}
-    ${p.fine.questionario && !sessionStorage.getItem(`cic_q_${partitaId}`) ? questionarioHTML() : ""}
-    <div class="bottoni"><button class="btn pieno grande" data-f="ancora">Rivincita</button><button class="btn" data-f="cambia">Cambia mazzo</button><button class="btn" data-f="casa">Menu iniziale</button><button class="btn" data-chiudi>Guarda il tavolo</button></div>`, { classe: "fine" });
+    ${guidata ? `<p class="consiglio">${v ? "Ora conosci le basi." : "Le basi le hai viste tutte: la prossima andrà meglio."} Il resto si impara giocando, e le regole sono sempre a portata di mano col libro in alto.</p>` : ""}
+    ${p.fine.questionario && !guidata && !sessionStorage.getItem(`cic_q_${partitaId}`) ? questionarioHTML() : ""}
+    <div class="bottoni">${guidata ? '<button class="btn pieno grande" data-f="vera">Gioca una partita vera</button><button class="btn" data-f="cambia">Ripeti la guida</button>' : '<button class="btn pieno grande" data-f="ancora">Rivincita</button><button class="btn" data-f="cambia">Cambia mazzo</button>'}<button class="btn" data-f="casa">Menu iniziale</button><button class="btn" data-chiudi>Guarda il tavolo</button></div>`, { classe: "fine" });
   collegaQuestionario(d);
   d.addEventListener("click", async (e) => {
     const f = e.target.closest("[data-f]")?.dataset.f;
     if (!f) return;
     d.close();
     if (f === "casa") return esci();
+    if (f === "vera") { esci(); return vai("gioca"); }
     const mazzo = f === "ancora" && stato.modalita !== "draft" ? ultimoMazzo() : null;
     await agisci("/api/rivincita");
     if (mazzo && stato && stato.fase === "preparazione") mandaMazzo(mazzo);
