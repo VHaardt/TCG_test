@@ -99,6 +99,8 @@ def _api(method, path, q, body):
             st.resa(i)
         elif path == "/api/rivincita":
             st.rivincita()
+        elif path == "/api/guida/lascia":
+            st.lascia_guida()
         elif path == "/api/esci":
             st.registra_abbandono("uscito")
         elif path == "/api/questionario":

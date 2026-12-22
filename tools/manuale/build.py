@@ -243,7 +243,7 @@ def scrivi_regole_app(corpo, css, meta, p):
         raise SystemExit(f"app.json: capitoli inesistenti per {persi} (capitoli: {sorted(noti)})")
     with open(REGOLE_APP, "w", encoding="utf-8") as fh:
         json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci,
-                   "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"]},
+                   "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"], "promemoria": brevi["promemoria"]},
                   fh, ensure_ascii=False)
     print(f"scritto {os.path.relpath(REGOLE_APP, RADICE)} ({len(sezioni)} capitoli, {len(voci)} voci di glossario)")
 

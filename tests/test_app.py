@@ -662,38 +662,47 @@ def test_end_numbers_come_from_the_log():
     assert n["avv"]["reazioni"] == 1 and n["io"]["vita"] == 1 and n["io"]["quando"] == [2] and n["avv"]["attacco"] == 1
 
 
-def test_guided_match_starts_as_written_in_the_data():
-    """Le carte nominate in guida.json esistono nei mazzi scelti e la partita comincia col giocatore, senza mulligan."""
-    s = core.Stanza("guidata", "V", True)
-    st, g = s.partita["s"], core.GUIDA
-    for pl, chi in ((st.p[0], "tu"), (st.p[1], "avversario")):
-        mazzo = [core.CARDS[c].name for c, n in core.Stanza._mazzo_guida(chi)["carte"].items() for _ in range(n)]
-        nominate = g[chi]["mano"] + g[chi]["pesca"] + g[chi]["vite"]
-        assert all(nominate.count(n) <= mazzo.count(n) for n in nominate), chi
-        mano = [core.CARDS[c].name for c in pl.hand]
-        assert all(mano.count(n) >= g[chi]["mano"].count(n) for n in g[chi]["mano"]), chi
-    v = s.vista(0)["partita"]
-    assert v["tocca_a_te"] and v["round"] == 1 and v["fase"] == "main" and "mulligan" not in v
-    assert any(a["gruppo"] == "gioca" for a in v["azioni"])
-    try:
-        core.Stanza("guidata", "V", False)
-    except ValueError:
-        return
-    assert False, "la partita guidata è solo contro il computer"
+def test_guided_match_follows_its_script_to_victory():
+    """Il copione di guida.json si gioca tutto con le regole e le carte della versione, e chi impara vince.
+    Le mosse fuori copione sono rifiutate, finché il giocatore non sceglie di giocare senza guida."""
+    ids = {l["id"] for l in json.load(open(os.path.join(core.HERE, "static", "regole.json"), encoding="utf-8"))["lezioni"]}
+    a = _api("/api/stanza", {"nome": "V", "modalita": "guidata", "contro_ia": True})
+    gruppi, passi = set(), 0
+    for _ in range(200):
+        v = _api("/api/stato", a, "GET")["partita"]
+        if "fine" in v:
+            break
+        g = v["guida"]
+        assert set(g["lezioni"]) <= ids and not v["puoi_annullare"]
+        altra = next((x["i"] for x in v["azioni"] if x["bloccata"]), None)
+        if altra is not None:
+            assert server.api("POST", "/api/azione", {}, {**a, "versione": v["versione"], "indice": altra})[0] == 400
+        gruppi.add(v["azioni"][g["mossa"]]["gruppo"])
+        _api("/api/azione", {**a, "versione": v["versione"], "indice": g["mossa"]})
+        passi += 1
+    assert v["fine"]["hai_vinto"] and v["round"] <= 8 and len(server.REG.get(a["codice"]).partita["mosse"]) == len(core.GUIDA["copione"])
+    assert gruppi == {"gioca", "attacca", "gemme", "parata", "opposizione", "rimargina", "turno"}
+    tipi = {core.CARDS[x["io"].split()[1]].type for x in core.GUIDA["copione"] if x.get("io", "").startswith("gioca")}
+    assert tipi == {"unit", "tactic", "relic"} and any(" con " in x.get("io", "") for x in core.GUIDA["copione"])
+    a = _api("/api/stanza", {"nome": "V", "modalita": "guidata", "contro_ia": True})
+    v = _api("/api/guida/lascia", a)["partita"]
+    assert "guida" not in v
+    _api("/api/azione", {**a, "versione": v["versione"], "indice": 0})
+    assert server.api("POST", "/api/stanza", {}, {"nome": "V", "modalita": "guidata"})[0] == 400
 
 
-def test_guided_lessons_use_known_conditions():
-    """Ogni lezione usa condizioni e punti dello schermo che guida.js conosce, e non restano segnaposto."""
+def test_guided_lessons_are_all_used_and_complete():
+    """Ogni lezione è nel copione una volta, ha un punto dello schermo che guida.js conosce o una mossa, e nessun segnaposto."""
     r = json.load(open(os.path.join(core.HERE, "static", "regole.json"), encoding="utf-8"))
     js = open(os.path.join(core.HERE, "static", "js", "guida.js"), encoding="utf-8").read()
-    stati = set(re.findall(r"^  (\w+): \(\) =>", js.split("const STATO")[1].split("};")[0], re.M))
     punti = set(re.findall(r"[\"]?([\w-]+)[\"]?: \"#", js.split("const INDICA")[1].split("};")[0]))
     capitoli = {c["id"] for c in r["sezioni"]}
-    assert len({l["id"] for l in r["lezioni"]}) == len(r["lezioni"]) >= 15
+    usate = [x for p in core.GUIDA["copione"] for x in p.get("lezioni", [])]
+    ultime = {p["lezioni"][-1] for p in core.GUIDA["copione"] if p.get("lezioni")}
+    assert sorted(usate) == sorted(l["id"] for l in r["lezioni"]) and len(set(usate)) == len(usate)
     for l in r["lezioni"]:
-        assert set(l["quando"]) <= {"fase", "azione", "senza", "stato"}, l["id"]
-        assert l["quando"].get("stato") in stati | {None}, l["id"]
-        assert l["indica"] in punti and l.get("capitolo", r["sezioni"][0]["id"]) in capitoli, l["id"]
+        assert ("azione" in l) if l["id"] in ultime else (l.get("indica") in punti), l["id"]
+        assert l.get("capitolo") in capitoli | {None}, l["id"]
         assert "{{" not in l["testo"] and "[[" not in l["testo"], l["id"]
 
 
@@ -722,7 +731,7 @@ def test_rooms_survive_a_server_restart():
                 elif v["puoi_annullare"] and rng.random() < .3:
                     _api("/api/annulla", a)
                 else:
-                    _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
+                    _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice([x for x in v["azioni"] if not x.get("bloccata")])["i"]})
             for _ in range(5):                     # una domanda aperta non si salva: si rifà la mossa
                 v = _api("/api/stato", a, "GET").get("partita") or {}
                 if v.get("bersaglio"):

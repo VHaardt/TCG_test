@@ -244,41 +244,46 @@ class Draft:
 
 
 # ---------------------------------------------------------------------------- stanze
-class AgentePaziente:
-    """L'avversario della partita guidata: gioca come l'IA che contiene, ma si ferma dopo pochi attacchi."""
-    def __init__(self, agente, attacchi):
-        self.agente, self.attacchi, self.round, self.fatti = agente, attacchi, 0, 0
-
-    def act(self, s):
-        if s.round != self.round:
-            self.round, self.fatti = s.round, 0
-        a = self.agente.act(s)
-        if a[0] == "attack":
-            if self.fatti >= self.attacchi:
-                return ("end",)
-            self.fatti += 1
-        return a
+def prepara_guida(pl, cfg):
+    """Mano, Vite e prime pescate della partita guidata, come scritte in guida.json."""
+    usate = cfg["mano"] + cfg["vite"] + cfg["pesca"]
+    resto = pl.hand + pl.life + pl.deck
+    for c in usate:
+        if c in resto:
+            resto.remove(c)
+    pl.hand[:] = cfg["mano"]
+    pl.life[:] = cfg["vite"][::-1]                           # la prossima Vita da perdere è in fondo alla lista
+    pl.deck[:] = resto[:max(0, dati().limiti["deck_size"] - len(usate))] + cfg["pesca"][::-1]     # anche la cima del mazzo
 
 
-def ordina_guida(pl, cfg):
-    """Mette in mano, fra le Vite e in cima al mazzo le carte scelte per la partita guidata, prendendole
-    dal mazzo del giocatore: nessuna carta in più o in meno. I nomi che non ci sono si saltano."""
-    tutte = pl.hand + pl.deck
-    n = len(pl.hand)
-
-    def prendi(nomi):
-        out = []
-        for nome in nomi:
-            c = next((c for c in tutte if CARDS[c].name == nome), None)
-            if c:
-                tutte.remove(c)
-                out.append(c)
-        return out
-    mano, vite, pesca = prendi(cfg["mano"])[:n], prendi(cfg["vite"]), prendi(cfg["pesca"])
-    while len(mano) < n:
-        mano.append(tutte.pop())
-    pl.hand[:] = mano
-    pl.deck[:] = tutte + pesca[::-1] + vite                  # la cima del mazzo è in fondo alla lista; le Vite si prendono per prime
+def mossa_guida(s, testo):
+    """L'azione legale descritta da una riga del copione (vedi la nota di guida.json); ValueError se non c'è."""
+    p = testo.split()
+    chi = s.decider()
+    pers = lambda q, x: x if x == "L" else next((u.uid for u in s.p[q].units if u.cid == x), None)
+    dopo = lambda k: p[p.index(k) + 1] if k in p else None
+    if p[0] == "fine":
+        ok = lambda a: a[0] == "end"
+    elif p[0] == "gioca":
+        su = dopo("su")
+        ok = lambda a: (a[0] == "play" and a[1] == p[1] and (len(a) > 4 and a[4] == "cicatrice") == ("cicatrice" in p)
+                        and (su is None or a[2] in (pers(1 - chi, su), pers(chi, su)) and a[2] is not None))
+    elif p[0] == "attacca":
+        ok = lambda a: a[0] == "attack" and a[1] == pers(chi, p[1])
+    elif p[0] == "gemme":
+        ok = lambda a: a == ("gems", int(p[1]))
+    elif p[0] == "opponi":
+        ok = lambda a: a == (("no_oppose",) if p[1] == "no" else ("oppose", pers(chi, p[1])))
+    elif p[0] == "para":
+        ok = lambda a: a[0] == "parry" and a[1] == int(p[1]) and (a[2][0] if a[2] else None) == dopo("con")
+    elif p[0] == "rimargina":
+        ok = lambda a: a[0] == "rim" and a[1] == p[1]
+    else:
+        raise ValueError(f"mossa sconosciuta nel copione: {testo}")
+    a = next((a for a in s.legal_actions() if ok(a)), None)
+    if a is None:
+        raise ValueError(f"il copione della partita guidata non torna al round {s.round}: «{testo}»")
+    return a
 
 
 class Posto:
@@ -307,6 +312,7 @@ class Stanza:
         self.partita = None
         self.agente = None
         self.n_partita = 0
+        self.libera = False                 # partita guidata: il giocatore è uscito dalla guida
         self.ultimo = time.time()
         if contro_ia:
             ia = Posto("IA", ia=True)
@@ -427,7 +433,6 @@ class Stanza:
         self._forse_parti()
 
     def _nuova_partita(self, seats, mazzi, seed):
-        guidata = self.modalita == "guidata"
         mani = [None, None]
 
         def guarda(s, q):
@@ -439,9 +444,7 @@ class Stanza:
                         "fot": {i: deque(maxlen=FOTOGRAMMI_MAX) for i in range(2)}, "fot_n": 0, "log_visto": 0}
         if any(p.ia for p in self.posti):
             from sim.v02.agents import RuleAgent2
-            self.agente = RuleAgent2(seed=GUIDA["seme"] if guidata else self.rng.randrange(1 << 30))
-            if guidata:
-                self.agente = AgentePaziente(self.agente, GUIDA["avversario"]["attacchi_per_turno"])
+            self.agente = RuleAgent2(seed=self.rng.randrange(1 << 30))
 
     def q_di(self, i):
         return self.partita["seats"].index(i)
@@ -473,8 +476,6 @@ class Stanza:
 
         def applica(s, q):                                  # §4.4: in fondo al mazzo, poi si pesca dalla cima
             pl = s.p[q]
-            if self.modalita == "guidata":
-                ordina_guida(pl, GUIDA["avversario" if self._seat_ia(q) else "tu"])
             for c in scelte[q]:
                 pl.hand.remove(c)
                 pl.deck.insert(0, c)
@@ -482,6 +483,9 @@ class Stanza:
         mz = m["mazzi"]
         m["s"] = engine.new_game(mz[0][0], mz[0][1], mz[1][0], mz[1][1], rules=dati().rules, seed=m["seed"],
                                  log=True, mulligan=applica)
+        if self.modalita == "guidata":
+            for q in (G1, G2):
+                prepara_guida(m["s"].p[q], GUIDA["avversario" if self._seat_ia(q) else "tu"])
         for q in (G1, G2):
             if scelte[q]:
                 m["s"].say(f"  P{q+1} fa il mulligan di {len(scelte[q])} carte")
@@ -508,6 +512,22 @@ class Stanza:
                 m["fot"][i].append(v)
         m["log_visto"] = len(s.log)
 
+    def passo_guida(self):
+        """La riga del copione da giocare adesso, o None: partita libera, copione finito o giocatore uscito dalla guida."""
+        m = self.partita
+        if self.modalita != "guidata" or self.libera or not m or m["s"] is None or m["s"].over or m["attesa"]:
+            return None
+        k = len(m["mosse"])
+        return GUIDA["copione"][k] if k < len(GUIDA["copione"]) else None
+
+    def lascia_guida(self):
+        """Da qui in poi si gioca liberamente contro l'IA."""
+        self.libera = True
+        if self.partita and self.partita["s"] is not None:
+            self.partita["versione"] += 1
+            if not self.partita["attesa"]:
+                self._turni_ia()
+
     def _seat_ia(self, q):
         return self.posti[self.partita["seats"][q]].ia
 
@@ -523,6 +543,9 @@ class Stanza:
         acts = s.legal_actions()
         if not 0 <= indice < len(acts):
             raise ValueError("azione non valida")
+        g = self.passo_guida()
+        if g and acts[indice] != mossa_guida(s, g["io"]):
+            raise ValueError("adesso segui la guida, oppure scegli «Gioca senza guida»")
         q = self.q_di(i)
         # si torna indietro solo sulle proprie scelte fatte dopo l'ultima scelta dell'avversario
         m["storia"] = [h for h in m["storia"] if h["i"] == i][-STORIA_MAX + 1:]
@@ -536,6 +559,8 @@ class Stanza:
         nulla e non si è scoperta nessuna carta nascosta (pescate, Vite girate, carte dalla mano
         dell'avversario): tornare indietro non deve far vedere niente di nuovo."""
         m = self.partita
+        if self.passo_guida():
+            return False
         if not m or m["s"] is None or m["s"].over or not m["storia"] or m["storia"][-1]["i"] != i:
             return False
         att = m["attesa"]
@@ -608,7 +633,8 @@ class Stanza:
             q = s.decider()
             if not self._seat_ia(q):
                 return
-            m["attesa"] = {"act": self.agente.act(s), "scelte": [], "domanda": None}
+            g = self.passo_guida()
+            m["attesa"] = {"act": mossa_guida(s, g["avv"]) if g else self.agente.act(s), "scelte": [], "domanda": None}
             if not self._esegui():
                 return
 
@@ -676,14 +702,14 @@ class Stanza:
         if self.partita and (self.partita["s"] is None or not self.partita["s"].over):
             raise ValueError("la partita non è finita")
         self.registra_fine()
-        self.partita = None
+        self.partita, self.libera = None, False
         self._prepara()
 
     # ripresa dopo un riavvio --------------------------------------------
     def salva(self):
         """Tutto ciò che serve a rifare la stanza, in JSON (vedi salvataggio.py)."""
         m = self.partita
-        out = {"codice": self.codice, "modalita": self.modalita, "n_partita": self.n_partita,
+        out = {"codice": self.codice, "modalita": self.modalita, "n_partita": self.n_partita, "libera": self.libera,
                "posti": [{"nome": p.nome, "token": p.token, "ia": p.ia, "leader": p.leader, "carte": p.carte,
                           "pronto": p.pronto, "mazzo": p.mazzo, "questionario": sorted(p.questionario),
                           "draft": p.draft and [p.draft.seme, p.draft.passi]} for p in self.posti]}
@@ -700,6 +726,7 @@ class Stanza:
         st = cls.__new__(cls)
         st.codice, st.modalita, st.n_partita = d["codice"], d["modalita"], d["n_partita"]
         st.lock, st.rng, st.ultimo = threading.RLock(), random.Random(secrets.randbits(64)), time.time()
+        st.libera = d.get("libera", False)
         st.partita = st.agente = None
         st.ripresa = True
         st.posti = []
@@ -821,6 +848,15 @@ def vista_partita(stanza, i, leggera=False):
             out["bersaglio"]["carte"] = list(domanda["cands"])
     elif dec == q and not leggera:
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
+        g = stanza.passo_guida()
+        if g:                                   # partita guidata: le altre mosse si vedono ma non si possono fare
+            giusta = s.legal_actions().index(mossa_guida(s, g["io"]))
+            for a in out["azioni"]:
+                a["bloccata"] = a["i"] != giusta
+            fatte = GUIDA["copione"][:len(m["mosse"])]
+            out["guida"] = {"passo": len(m["mosse"]), "lezioni": g.get("lezioni", []), "mossa": giusta,
+                            "prima": sum(len(x.get("lezioni", [])) for x in fatte),
+                            "totale": sum(len(x.get("lezioni", [])) for x in GUIDA["copione"])}
     return out
 
 

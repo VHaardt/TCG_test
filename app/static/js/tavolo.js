@@ -17,7 +17,7 @@ const attivo = () => !Guida.ferma && !suonando && !inviando && !codaF.length && 
 
 // ------------------------------------------------------------------ dal server al tavolo
 function chiusuraTavolo() {
-  Guida.togli(); Guida.esito = null;
+  Guida.togli();
   P = null; vistoN = null; codaF = []; mira = null; trascina = null; partitaId = "";
   $("#gioco").innerHTML = ""; $("#effetti").innerHTML = ""; $("#frecce").innerHTML = "";
 }
@@ -67,7 +67,6 @@ async function passaggio(prima, f) {
   const nomeA = f.nomi.avversario;
   for (const e of ev) {
     const io = e.chi === "io", tipo = e.carta && CARTA[e.carta]?.tipo;
-    if (e.t === "scontro" && prima.combattimento?.attacca_tu) Guida.esito = +e.fa >= +e.db ? "segno" : "respinto";
     if (e.t === "scontro") await animScontro(prima, e, ev.find((x) => x.t === "ignorata"));
     else if (e.t === "gioca" && (!io || tipo === "Tattica")) await mostraCarta(e.carta, io ? "Giochi" : `${nomeA} gioca`, e.chi, io ? 420 : 900);
     else if (e.t === "gioca") suono("carta");
@@ -312,14 +311,14 @@ function disegnaRacconto(log) {
 const verdetto = (a) => (a.fa == null ? "" : `<small class="${a.fa >= a.db ? "colpo" : "parato"}">${a.fa} contro ${a.db}</small>`);
 function aiuto(k) {
   const a = REGOLE && REGOLE.aiuti[k];
-  return a && PREF.aiuti && !(typeof stato === "object" && Guida.attiva) && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
+  return a && PREF.aiuti && !Guida.attiva && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
 }
 function disegnaFoglio(p, mio) {
   const f = $("#foglio");
   f.className = "nascosto";
   f.innerHTML = "";
   if (!mio) return;
-  const az = p.azioni, b = (a, dentro, cl = "") => `<button class="scelta ${cl}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
+  const az = p.azioni, b = (a, dentro, cl = "") => `<button class="scelta ${a.bloccata ? "bloccata" : cl}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
   let h = "";
   if (p.fase === "pugno_att" || p.fase === "impeto") {
     h = `<h3>Quante gemme metti nell'attacco?</h3><div class="scelte">${az.map((a) => b(a, `<b>${a.n}</b>${gemme(a.n, 0, "brace")}${verdetto(a)}`)).join("")}</div>
@@ -353,7 +352,7 @@ function intenzioni(azioni) {
   const out = {};
   for (const a of azioni) {
     const k = chiaveAzione(a);
-    if (!k) continue;
+    if (!k || a.bloccata) continue;
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice ? 1 : 0);
@@ -381,7 +380,7 @@ function clicTavolo(e) {
   const subs = attivo() ? Object.values(intenzioni(P.azioni)[chiaveEl(el)] || {}) : [];
   if (tattile()) return apriScheda(el, subs);
   if (!subs.length) return;
-  if (subs.length === 1) return eseguiSub(subs[0]);
+  if (subs.length === 1 && !(Guida.attiva && subs[0].opts[0].cicatrice)) return eseguiSub(subs[0]);
   apriMenu(el, subs);
 }
 
@@ -397,6 +396,7 @@ function iniziaMira(sub) {
   $$(".bersagliabile").forEach((x) => x.classList.remove("bersagliabile"));
   for (const o of sub.opts) if (o.bersaglio) entita(o.bersaglio.lato, o.bersaglio.uid)?.classList.add("bersagliabile");
   $("#tavolo").classList.add("in-mira");
+  Guida.disponi();
   if (sub.muto) return;
   const f = $("#foglio");
   f.className = "foglio basso";
@@ -409,6 +409,7 @@ function annullaMira() {
   mira = null;
   $$(".bersagliabile").forEach((x) => x.classList.remove("bersagliabile"));
   $("#tavolo")?.classList.remove("in-mira");
+  Guida.disponi();
   if (P) disegnaFoglio(P, attivo() && P.tocca_a_te && !P.fine);
   freccia();
 }
