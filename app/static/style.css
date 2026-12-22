@@ -315,3 +315,13 @@ header nav.aiuto { font-size: .9em; }
 header nav.aiuto a { color: var(--gold); }
 .benvenuto { border: 1px solid var(--gold); }
 .benvenuto a { color: var(--gold); }
+
+/* frase di aiuto del difensore e pagina 1 */
+.aiuto-frase { display: block; max-width: 520px; margin: 6px auto 0; font-size: .85em; color: var(--muted); font-style: italic; }
+#pagina1 { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#pagina1.nascosto { display: none; }
+#pagina1 .pannello { max-width: 620px; max-height: 90vh; overflow: auto; }
+#pagina1 li { margin: 6px 0; }
+#questionario { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#questionario .pannello { max-width: 520px; }
+#questionario label { margin-right: 10px; display: inline-block; }

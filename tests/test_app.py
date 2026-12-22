@@ -5,6 +5,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import tempfile
+os.environ.setdefault("CICATRICI_DIARIO", os.path.join(tempfile.mkdtemp(), "partite.jsonl"))   # il diario dei test non va in app/
 from app import core, server
 from sim.v02 import decks, engine as E
 
@@ -535,6 +537,51 @@ def test_single_source_app_data_match_the_frozen_version():
     if os.path.exists(congelata):
         with open(congelata, "rb") as a, open(os.path.join(dati, "SHA256SUMS"), "rb") as b:
             assert a.read() == b.read(), "app/dati non è la versione congelata: usa app/aggiorna_dati.sh"
+
+
+def test_diary_records_start_end_and_three_questions():
+    """Board 2026-12-22 step 3: the app logs started/ended games and the 3 end-of-game questions."""
+    import tempfile
+    from app import diario
+    old = os.environ.get("CICATRICI_DIARIO")
+    os.environ["CICATRICI_DIARIO"] = os.path.join(tempfile.mkdtemp(), "partite.jsonl")
+    try:
+        a = _api("/api/stanza", {"nome": "A", "modalita": "pronti", "contro_ia": True})
+        m = next(m for m in core.dati().riferimento if m["gruppo"] == "iniziale")
+        _api("/api/mazzo/pronto", {**a, "nome": m["nome"]})
+        st = server.REG.get(a["codice"])
+        ia = next(p for p in st.posti if p.ia)
+        assert ia.mazzo in [x["nome"] for x in core.dati().riferimento if x["gruppo"] == "iniziale"]
+        _api("/api/mulligan", {**a, "carte": []})
+        v = _api("/api/resa", a)
+        assert v["partita"]["fine"]["questionario"] is True
+        code, _ = server.api("POST", "/api/questionario", {}, {**a, "capito": "forse"})
+        assert code == 400
+        v = _api("/api/questionario", {**a, "capito": "in parte", "divertito": "4", "rigiocheresti": "sì", "commento": "ok"})
+        assert v["partita"]["fine"]["questionario"] is False
+        code, _ = server.api("POST", "/api/questionario", {}, {**a, "capito": "sì"})
+        assert code == 400
+        ev = diario.leggi()
+        assert [e["evento"] for e in ev] == ["iniziata", "conclusa", "questionario"], ev
+        assert ev[1]["motivo"] == "resa" and ev[1]["contro_ia"] and ev[1]["versione"] == core.VERSIONE["versione"]
+        assert ev[0]["mazzi"][ev[0]["ia"].index(False)] == m["nome"]
+        r = diario.riepilogo(ev)
+        assert r["iniziate"] == 1 and r["concluse"] == 1 and r["risposte"]["divertito"] == {"4": 1}
+        code, _ = server.api("GET", "/api/diario", {}, {})
+        assert code == 404                                  # lettura spenta senza CICATRICI_DIARIO_CHIAVE
+        os.environ["CICATRICI_DIARIO_CHIAVE"] = "k"
+        code, out = server.api("GET", "/api/diario", {"chiave": ["k"]}, {})
+        assert code == 200 and out["riepilogo"]["questionari"] == 1
+        b = _api("/api/stanza", {"nome": "B", "modalita": "pronti", "contro_ia": True})
+        _api("/api/mazzo/pronto", {**b, "nome": m["nome"]})
+        _api("/api/esci", b)
+        assert diario.leggi()[-1]["evento"] == "abbandonata"
+    finally:
+        os.environ.pop("CICATRICI_DIARIO_CHIAVE", None)
+        if old is None:
+            os.environ.pop("CICATRICI_DIARIO", None)
+        else:
+            os.environ["CICATRICI_DIARIO"] = old
 
 
 def teardown_module():

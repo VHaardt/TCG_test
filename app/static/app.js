@@ -182,6 +182,12 @@ async function avvio() {
   try { mazzo = JSON.parse(localStorage.getItem("cic_mazzo")) || mazzo; } catch {}
   $("#crea").onclick = crea;
   $("#prova").onclick = prova;
+  $("#chiudi-pagina1").onclick = () => { localStorage.setItem("cic_pagina1", "vista"); $("#pagina1").classList.add("nascosto"); };
+  $("#apri-pagina1").onclick = (e) => { e.preventDefault(); mostraPagina1(true); };
+  const aiuti = $("#aiuti");
+  const testoAiuti = () => (aiuti.textContent = localStorage.getItem("cic_aiuti") === "no" ? "Aiuti: no" : "Aiuti: sì");
+  testoAiuti();
+  aiuti.onclick = (e) => { e.preventDefault(); localStorage.setItem("cic_aiuti", localStorage.getItem("cic_aiuti") === "no" ? "sì" : "no"); testoAiuti(); };
   $("#entra").onclick = entra;
   document.addEventListener("mouseover", anteprima);
   document.addEventListener("mouseover", suggerimento);
@@ -227,6 +233,7 @@ async function entra() {
 }
 
 function esci() {
+  if (sess && stato && stato.partita && !stato.partita.fine) call("/api/esci", { ...sess }).catch(() => {});   // per il diario: partita abbandonata
   sess = null; stato = null; prec = null; chiavePrep = chiaveGioco = "";
   localStorage.removeItem("cic_sess");
   history.replaceState(null, "", location.pathname);
@@ -255,8 +262,10 @@ function render() {
     <button class="piccolo" id="esci">Esci</button>`;
   $("#esci").onclick = esci;
   if (stato.fase === "partita") {
+    mostraPagina1(false);
     $("#prep").innerHTML = ""; chiavePrep = "";
     if (stato.partita.mulligan) renderMulligan(); else renderGioco();
+    mostraQuestionario();
   } else {
     $("#gioco").innerHTML = ""; chiaveGioco = ""; prec = null;
     $("#strato svg").innerHTML = "";
@@ -663,11 +672,48 @@ function centroHTML(p) {
         ${a.carta ? `⛨ ${esc(nomeC(a.carta))}${a.da === "scar" ? " (Cicatrice)" : ""}` : `${a.n} gemme`}
         ${a.fa != null ? `<small>attacco ${a.fa} contro difesa ${a.db}</small>` : ""}</button>`).join("")}</div>`;
     if (az.some((a) => a.gruppo === "opposizione")) s += `<span class="fase">oppure clicca una tua Unità Pronta per opporla</span>`;
+    s += aiutoHTML("La Guardia che non usi torna comunque nella scorta all'inizio del tuo turno: spenderla ora non ti toglie gemme per il prossimo turno. "
+      + "Il colpo va a segno se l'attacco è pari o superiore alla difesa.");
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     s += `<div class="scelte"><span class="titolo">Vuoi opporre una tua Unità Pronta? Cliccala, oppure:</span>
       ${az.filter((a) => a.gruppo === "opposizione" && a.sorgente == null).map((a) => `<button data-i="${a.i}">${esc(a.testo)}</button>`).join("")}</div>`;
+    s += aiutoHTML("Se opponi, la tua Unità prende il colpo al posto del Leader: si ruota e, se perde lo scontro, va negli Scarti. "
+      + "Se non opponi, il bersaglio è il tuo Leader e dopo vedrai quante gemme mette l'attaccante prima di decidere la Guardia.");
   }
   return s;
+}
+
+// Una frase di aiuto nei momenti di scelta del difensore (si nasconde da «Aiuti» nell'intestazione)
+function aiutoHTML(t) {
+  return localStorage.getItem("cic_aiuti") === "no" ? "" : `<span class="aiuto-frase">💡 ${esc(t)}</span>`;
+}
+
+// Pagina 1: i sette concetti della prima partita, mostrata la prima volta che si entra in una partita
+function mostraPagina1(forza) {
+  if (!forza && localStorage.getItem("cic_pagina1") === "vista") return;
+  $("#pagina1").classList.remove("nascosto");
+}
+
+// Le 3 domande di fine partita (diario del playtest): una volta per partita, si può saltare
+function mostraQuestionario() {
+  const f = stato.partita && stato.partita.fine, box = $("#questionario");
+  const chiave = `cic_q_${stato.codice}_${stato.n_partita}`;
+  if (!f || !f.questionario || sessionStorage.getItem(chiave)) { box.classList.add("nascosto"); return; }
+  if (!box.classList.contains("nascosto")) return;
+  box.querySelectorAll("input").forEach((x) => (x.checked = false));
+  $("#q-commento").value = "";
+  $("#q-esito").textContent = f.hai_vinto ? "Hai vinto! Tre domande veloci prima della rivincita:" : "Partita finita. Tre domande veloci prima della rivincita:";
+  box.classList.remove("nascosto");
+  const chiudi = () => { sessionStorage.setItem(chiave, "1"); box.classList.add("nascosto"); };
+  $("#q-salta").onclick = chiudi;
+  $("#q-invia").onclick = async () => {
+    const val = (n) => { const x = box.querySelector(`input[name="${n}"]:checked`); return x ? x.value : null; };
+    try {
+      await call("/api/questionario", { ...sess, capito: val("capito"), divertito: val("divertito"), rigiocheresti: val("rigiocheresti"),
+        commento: $("#q-commento").value });
+      chiudi();
+    } catch (e) { errore(e.message); chiudi(); }
+  };
 }
 
 // Fa e Db dello scontro in corso, con le parti che li compongono
