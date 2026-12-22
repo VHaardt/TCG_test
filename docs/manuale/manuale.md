@@ -285,7 +285,7 @@ Ogni Leader può farlo e non si ruota: dopo può ancora attaccare. Rimarginare n
 
 > Una volta per attacco, quando giochi una Reazione puoi mettere negli Scarti una tua Cicatrice **dritta**: paga 1 gemma del costo.
 
-La Cicatrice arriva negli Scarti prima della Reazione: se la Reazione ha una **Scia**, è la Cicatrice ad accenderla. Hai quindi tre modi di usare una ferita: riprenderla in mano, giocarla se è una Reazione, spenderla per difenderti. Chi si tiene le Cicatrici, però, rende più forti le carte che le contano.
+La Cicatrice arriva negli Scarti prima della Reazione: se la Reazione ha una **Scia**, è la Cicatrice ad accenderla. Vale solo per le Reazioni, non per spezzare. Hai quindi tre modi di usare una ferita: riprenderla in mano, giocarla se è una Reazione, spenderla per difenderti. Chi si tiene le Cicatrici, però, rende più forti le carte che le contano.
 
 ### Il Risveglio
 
@@ -404,7 +404,7 @@ Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Sca
 <dt>Spezza</dt>
 <dd>Nel tuo turno, fuori da un attacco: la Reliquia dà l'effetto scritto, poi va negli Scarti. Non costa gemme.</dd>
 <dt>Spezza in difesa</dt>
-<dd>Quando rispondi a un attacco, <strong>al posto</strong> di una Reazione: la Reliquia va negli Scarti e dà l'effetto scritto. Il suo effetto permanente non conta più già in quell'attacco. Spezzare non è giocare una Reazione.</dd>
+<dd>Quando rispondi a un attacco, <strong>al posto</strong> di una Reazione: la paghi 1 gemma di Guardia, va negli Scarti e dà l'effetto scritto. Il suo effetto permanente non conta più già in quell'attacco. Spezzare non è giocare una Reazione.</dd>
 <dt>Impeto N: +X</dt>
 <dd>Se nell'impegno hai almeno N gemme, +X in questo scontro. Quando l'Unità è il bersaglio contano solo le tue gemme di Parata (non quella che paga la Reazione).</dd>
 <dt>Caccia</dt>

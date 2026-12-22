@@ -416,10 +416,12 @@ def test_q030_names_replace_ids_and_twins_share_the_copy_limit():
     nomi = {c["id"]: c["nome"] for c in cat["carte"]}
     assert all(nomi[i] == d.nomi["carte"][i] for i in nomi if i in d.nomi["carte"])
     assert all(l["nome"] != l["id"] for l in cat["leader"])
-    # gemelle Q-026 (gruppo 1: ROS-004, NER-005, VER-005): stesso nome, quindi stesso gruppo del limite di copie
-    gem = [c for c in cat["carte"] if c["id"] in ("ROS-004", "NER-005", "VER-005")]
-    if len(gem) == 3 and d.limiti["copies_by_name"]:
-        assert len({c["gruppo"] for c in gem}) == 1
+    # stesso nome (le gemelle di Q-026, se il set ne ha), stesso gruppo del limite di copie
+    if d.limiti["copies_by_name"]:
+        gruppi = {}
+        for c in cat["carte"]:
+            gruppi.setdefault(c["nome"], set()).add(c["gruppo"])
+        assert all(len(g) == 1 for g in gruppi.values())
     # un nome diverso per ogni carta che non è gemella
     per_nome = {}
     for c in cat["carte"]:
