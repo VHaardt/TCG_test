@@ -1,8 +1,8 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "rules": "v0.2.9",
  "data": "2026-11-10",
- "note": "Primo set CICATRICI v0.2. Generato da carte/bozza_*.json con genera_finale.py. Ciclo 04 (esito_voto_finale.md): M1 (NER-002, NER-019 a costo alternativo), M2 (NEW-V05), M3 (NEW-B06); liste rif_ di B0c05 a 2 copie per nome (Q-026 V1). Q-027 (esito_voto_finale.md): braccio A di E-031 adottato per intero, NEW-I04, NEW-I05 (testo di Q-029 P8), NEW-I06 nelle liste di Maera e di Thorn.",
+ "note": "CICATRICI 1.1 (Q-032): set 1.0 + R1 (Reazioni che battono la Parata) + C1 (4 carte deboli)",
  "leaders": [
   {
    "id": "LDR-01",
@@ -997,7 +997,7 @@
     "do": [
      {
       "op": "def_mod",
-      "n": 3
+      "n": 4
      },
      {
       "op": "raddrizza",
@@ -1005,7 +1005,7 @@
      }
     ]
    },
-   "text": "Reazione. Il bersaglio ha +3 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
+   "text": "Reazione. Il bersaglio ha +4 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
    "intent": "Difesa che si ripete: la stessa Unità può opporsi di nuovo nello stesso turno avversario (M7 ≤3%).",
    "vanilla_delta": "0 (NC: ±3 + un effetto). Conta nel tetto Raddrizza",
    "_ex": "Muro di Scudi"
@@ -1577,7 +1577,7 @@
     "do": [
      {
       "op": "def_mod",
-      "n": 5
+      "n": 6
      },
      {
       "op": "draw",
@@ -1590,7 +1590,7 @@
      }
     ]
    },
-   "text": "Reazione. Il bersaglio ha +5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Reazione. Il bersaglio ha +6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Muro grande che si ripaga: con 2 gemme di Guardia (tutta la Guardia Base) ferma un attacco e rende la carta.",
    "vanilla_delta": "0 (2 gemme: ±5 + un effetto)"
   },
@@ -1934,7 +1934,7 @@
    "play": {
     "costs": [
      {
-      "lose_life": 2,
+      "lose_life": 1,
       "floor": 1
      }
     ],
@@ -1945,7 +1945,7 @@
      }
     ]
    },
-   "text": "Costo aggiuntivo: il tuo Leader perde 2 Vite *(rispetta il Saldo)*. Non puoi giocarla se ha 2 Vite o meno. Pesca 2.",
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. Pesca 2.",
    "intent": "Rifornimento rischioso: 2 carte e 2 Cicatrici subito, ma usa tutto il Saldo del turno e avvicina le Corde.",
    "vanilla_delta": "Tattica 2 = pesca 2; le 2 Vite pagano le 2 Cicatrici"
   },
@@ -2061,7 +2061,7 @@
    "name": "NER-016",
    "rarity": "E",
    "type": "relic",
-   "cost": 3,
+   "cost": 2,
    "colors": [
     "K"
    ],
@@ -2079,9 +2079,23 @@
      ],
      "value": 1,
      "stack": false
+    },
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      }
+     ],
+     "value": 1,
+     "stack": false
     }
    ],
-   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando si oppongono. Più copie non si sommano.",
+   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano o si oppongono. Più copie non si sommano.",
    "intent": "Unica aura nera: le Unità con Furia diventano muri mentre il Leader prende le ferite che le accendono.",
    "vanilla_delta": "aura solo difensiva: non conta per la velocità (lettura N-4); 1 fonte di Forza"
   },
@@ -2328,7 +2342,7 @@
     "do": [
      {
       "op": "att_mod",
-      "n": -5
+      "n": -6
      },
      {
       "op": "draw",
@@ -2341,7 +2355,7 @@
      }
     ]
    },
-   "text": "Reazione. L'attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Reazione. L'attaccante ha −6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Reazione pesante per chi è Alle Corde: ferma un colpo finale e rimpiazza se stessa.",
    "vanilla_delta": "k=2 NC: ±5 + effetto (pesca 3b)"
   },
@@ -3096,7 +3110,7 @@
     "do": [
      {
       "op": "att_mod",
-      "n": -5
+      "n": -6
      },
      {
       "op": "draw",
@@ -3109,7 +3123,7 @@
      }
     ]
    },
-   "text": "Reazione. L'attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Reazione. L'attaccante ha −6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Ferma un attacco grosso e ricarica la mano (±5 + effetto).",
    "vanilla_delta": 0,
    "_r005": [
@@ -3459,7 +3473,7 @@
    "id": "NEU-014",
    "name": "NEU-014",
    "type": "relic",
-   "cost": 3,
+   "cost": 2,
    "colors": [],
    "rarity": "E",
    "abilities": [
@@ -3639,7 +3653,7 @@
    "id": "NEW-V05",
    "name": "NEW-V05",
    "type": "tactic",
-   "cost": 2,
+   "cost": 1,
    "colors": [
     "G"
    ],
@@ -3731,13 +3745,13 @@
     "do": [
      {
       "op": "att_mod",
-      "n": -2
+      "n": -3
      }
     ],
     "do_from_scars": [
      {
       "op": "att_mod",
-      "n": -2
+      "n": -3
      },
      {
       "op": "draw",
@@ -3750,7 +3764,7 @@
      }
     ]
    },
-   "text": "L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "text": "L'attaccante ha −3 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
    "_stato": "finale: DSL esistente (do_from_scars)",
    "_note": "Q-027 (esito_passata2.md, round1/proposta_unificata.md), 6/8. 'Pesca 1 se il mazzo non è vuoto' è la regola generale della pesca: nel JSON come in NER-025. Entrata nel set con la chiusura di Q-027 (esito_voto_finale.md, braccio A, 8/8). Testo di Q-029 P8, con deck_nonempty nel DSL."
   },
@@ -3767,13 +3781,13 @@
     "do": [
      {
       "op": "att_mod",
-      "n": -2
+      "n": -3
      }
     ],
     "do_from_scars": [
      {
       "op": "att_mod",
-      "n": -2
+      "n": -3
      },
      {
       "op": "defeat",
@@ -3784,7 +3798,7 @@
      }
     ]
    },
-   "text": "L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro sconfiggi l'attaccante, se è un'Unità con costo ≤2.",
+   "text": "L'attaccante ha −3 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro sconfiggi l'attaccante, se è un'Unità con costo ≤2.",
    "_stato": "finale: DSL esistente (do_from_scars; defeat sull'attaccante dopo lo scontro come BLU-025)",
    "_note": "Q-027 (esito_passata2.md, round1/proposta_unificata.md), 8/8. Entrata nel set con la chiusura di Q-027 (esito_voto_finale.md, braccio A, 8/8)."
   }

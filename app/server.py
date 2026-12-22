@@ -4,7 +4,8 @@
     PORT=9000 python -m app.server
 
 Il client (app/static) interroga /api/stato una volta al secondo; nessun account, le stanze
-vivono in memoria finché il server è acceso (scadono dopo 6 ore senza visite)."""
+vivono in memoria finché il server è acceso (scadono dopo 6 ore senza visite) e si riprendono dal
+salvataggio che ogni client conserva (app/salvataggio.py)."""
 import gzip
 import hashlib
 import json
@@ -63,6 +64,11 @@ def _api(method, path, q, body):
             p = st.entra(_nome(body))
         return 200, {"codice": st.codice, "token": p.token}
 
+    if path == "/api/riprendi" and method == "POST":
+        st = REG.riprendi(body.get("busta"))
+        st.posto(body.get("token"))
+        return 200, {"codice": st.codice}
+
     st = REG.get(body.get("codice") or q.get("codice", [""])[0])
     token = body.get("token") or q.get("token", [""])[0]
     with st.lock:
@@ -93,6 +99,8 @@ def _api(method, path, q, body):
             st.resa(i)
         elif path == "/api/rivincita":
             st.rivincita()
+        elif path == "/api/guida/lascia":
+            st.lascia_guida()
         elif path == "/api/esci":
             st.registra_abbandono("uscito")
         elif path == "/api/questionario":
@@ -100,7 +108,8 @@ def _api(method, path, q, body):
         else:
             return 404, {"errore": "chiamata sconosciuta"}
         visto = body.get("visto", q.get("visto", [None])[0])
-        return 200, st.vista(i, None if visto in (None, "") else int(visto))
+        salvato = body.get("salvato", q.get("salvato", [None])[0])
+        return 200, st.vista(i, None if visto in (None, "") else int(visto), salvato)
 
 
 class Handler(BaseHTTPRequestHandler):

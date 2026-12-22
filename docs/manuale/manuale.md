@@ -1,7 +1,7 @@
 ---
 versione: 2.0
 basato_su: v1.0
-preset: V10
+preset: V11
 ---
 
 ## La partita in un minuto

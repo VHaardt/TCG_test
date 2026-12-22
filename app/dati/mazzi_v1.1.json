@@ -3,7 +3,7 @@
  "autore": "programmatore (swarm)",
  "data": "2026-11-15",
  "formato": "lista 'cards' con ID ripetuti per le copie; 'leader' = ID del Leader (LDR-0N)",
- "nota": "Le 6 liste rif_ di B0c05 (Q-026 V1, 2 copie per nome, correzioni del critico) con le modifiche del ciclo 04: M2 in L1, L4, L6; M3 in L6. M1 cambia solo le carte: la lista di L6 non prende il cambio di lista del braccio M1. Q-027 (braccio A di E-031, 8/8): NEW-I04, NEW-I05, NEW-I06 in L2 (Maera, lista del braccio A) e NEW-I04, NEW-I05 in L4 (Thorn: scambi di A sopra M2, senza sovrapposizioni). Ciclo 05 (Q-031 A, liste V4): L2, L4, L6 come in tcg/swarm/cicli/ciclo-05/liste_V4/; le 6 liste rif_ sono il riferimento B0c06. Le 4 liste mix_ sono rifatte a 2 copie nel ciclo 05 (Q-031 D, cicli/ciclo-05/mix_2copie.md); le versioni a 3 copie sono in storico/mazzi_v02_mix_da_rifare.json.",
+ "nota": "Liste della 1.0, invariate (Q-032 cambia solo carte). Le 6 liste rif_ di B0c05 (Q-026 V1, 2 copie per nome, correzioni del critico) con le modifiche del ciclo 04: M2 in L1, L4, L6; M3 in L6. M1 cambia solo le carte: la lista di L6 non prende il cambio di lista del braccio M1. Q-027 (braccio A di E-031, 8/8): NEW-I04, NEW-I05, NEW-I06 in L2 (Maera, lista del braccio A) e NEW-I04, NEW-I05 in L4 (Thorn: scambi di A sopra M2, senza sovrapposizioni). Ciclo 05 (Q-031 A, liste V4): L2, L4, L6 come in tcg/swarm/cicli/ciclo-05/liste_V4/; le 6 liste rif_ sono il riferimento B0c06. Le 4 liste mix_ sono rifatte a 2 copie nel ciclo 05 (Q-031 D, cicli/ciclo-05/mix_2copie.md); le versioni a 3 copie sono in storico/mazzi_v02_mix_da_rifare.json.",
  "mazzi": [
   {
    "name": "rif_LDR01_puntata_e_preda",

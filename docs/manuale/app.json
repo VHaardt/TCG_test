@@ -1,5 +1,5 @@
 {
- "nota": "Testi brevi delle regole che l'app mostra durante la partita. I numeri sono parametri del preset, come nel manuale: tools/manuale/build.py li sostituisce e scrive tutto in app/static/regole.json. Le \"lezioni\" sono la partita guidata: compaiono una volta ciascuna, nell'ordine della lista, quando \"quando\" è vero (fase, azione disponibile, azione che manca, stato del tavolo: vedi app/static/js/guida.js). \"fai\" è il tipo di azione che il giocatore deve compiere per andare avanti; senza, basta premere Avanti. [[voce:Nome]] copia la definizione dal glossario del manuale. Una lezione la cui azione non esiste più non compare: per una meccanica nuova basta aggiungere una voce.",
+ "nota": "Testi brevi delle regole che l'app mostra durante la partita. I numeri sono parametri del preset, come nel manuale: tools/manuale/build.py li sostituisce e scrive tutto in app/static/regole.json. Le \"lezioni\" sono i testi della partita guidata, richiamati per id dal copione in app/dati/guida.json. \"azione\" dice la mossa da fare quando la lezione è l'ultima del suo passo; \"indica\" è la cosa da illuminare quando si preme solo Avanti (vedi INDICA in app/static/js/guida.js). \"promemoria\" è la riga breve per le mosse senza lezione. [[voce:Nome]] copia la definizione dal glossario del manuale.",
  "idee": [
   [
    "Leader e Vite",
@@ -9,7 +9,7 @@
   [
    "Le Cicatrici",
    "sconfitta",
-   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua, e puoi usarla."
+   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, o giocarla se è una Reazione."
   ],
   [
    "Come si vince",
@@ -67,232 +67,198 @@
   {
    "id": "leader",
    "titolo": "Questo è il tuo Leader",
-   "testo": "**Arden** resta sempre in gioco. Il cuore conta le sue **Vite**: le tessere coperte accanto. Se le perde tutte, un ultimo colpo ti sconfigge.",
-   "indica": "leader-io",
-   "quando": {
-    "fase": [
-     "main"
-    ]
-   }
+   "testo": "Resta sempre in gioco. Il cuore conta le sue **Vite**, le tessere coperte accanto. Per questa prima partita ne hai una in meno del solito.",
+   "indica": "leader-io"
   },
   {
    "id": "obiettivo",
    "titolo": "E questo è da abbattere",
-   "testo": "Togli tutte le Vite al Leader avversario, poi colpiscilo ancora una volta. Il numero con lo scudo è la sua difesa.",
-   "indica": "leader-avv",
-   "quando": {
-    "fase": [
-     "main"
-    ]
-   }
+   "testo": "Togligli tutte le Vite, poi colpiscilo ancora una volta. La spada è la sua forza, lo scudo la sua difesa (si chiama **Tempra**).",
+   "indica": "leader-avv"
   },
   {
    "id": "gemme",
    "titolo": "Le gemme pagano tutto",
-   "testo": "A ogni turno prendi tante gemme quanto il numero del round: si chiamano **Brace**. Servono per giocare carte e per rinforzare gli attacchi.",
+   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Servono per giocare carte e per rinforzare gli attacchi.",
    "indica": "gemme-io",
-   "quando": {
-    "fase": [
-     "main"
-    ]
-   },
    "capitolo": "le-gemme"
   },
   {
    "id": "gioca",
-   "titolo": "Gioca una carta",
-   "testo": "Il numero in alto a sinistra è il costo in gemme. Le carte col bordo d'oro puoi giocarle adesso: scegline una.",
-   "indica": "mano",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "azione": "gioca"
-   },
-   "fai": "gioca"
+   "titolo": "Gioca la tua prima Unità",
+   "testo": "Le **Unità** restano in campo, attaccano e ti difendono. In alto a sinistra c'è il costo, in basso a destra la Forza.",
+   "azione": "Gioca l'Unità illuminata."
   },
   {
    "id": "ruotata",
    "titolo": "Appena arrivata, è ruotata",
-   "testo": "Le Unità entrano **ruotate**: non possono attaccare né difenderti. Si raddrizzano all'inizio del tuo prossimo turno.",
+   "testo": "Una carta **ruotata** ha già agito: non attacca e non difende. Si raddrizza all'inizio del tuo prossimo turno.",
    "indica": "campo-io",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "unita_ruotata"
-   },
    "capitolo": "dritto-e-ruotato"
   },
   {
    "id": "fine",
    "titolo": "Passa il turno",
-   "testo": "Quando non vuoi fare altro, passa. Le gemme che avanzi diventano **Guardia** (massimo {{guard_max}}) e ti difendono nel turno avversario.",
-   "indica": "fine",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "senza": "attacca"
-   },
-   "fai": "turno"
+   "testo": "Hai speso l'unica gemma, e nel round {{no_attack_round}} non si attacca.",
+   "azione": "Passa il turno."
+  },
+  {
+   "id": "attacca",
+   "titolo": "Il primo attacco",
+   "testo": "Può attaccare ogni tuo personaggio dritto, anche il Leader. L'Unità avversaria è appena arrivata ed è ruotata, quindi non può mettersi in mezzo.",
+   "azione": "Tocca il tuo Leader, poi quello avversario.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "rinforza",
+   "titolo": "Rinforza il colpo",
+   "testo": "Ogni gemma dà **+{{forza_per_gemma}}** all'attacco. Sotto ogni scelta leggi attacco contro difesa: **in pareggio vince l'attacco**.",
+   "azione": "Metti 1 gemma: basta per andare a segno.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "segno",
+   "titolo": "A segno!",
+   "testo": "Il Leader avversario ha perso una Vita e il suo ritratto si è incrinato. La carta girata è diventata una sua **Cicatrice**.",
+   "indica": "leader-avv",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "guardia",
+   "titolo": "Tieni una gemma per difenderti",
+   "testo": "Le gemme che non usi diventano **Guardia** (massimo {{guard_max}}) e ti proteggono nel turno avversario. Te ne resta una.",
+   "azione": "Passa il turno con 1 gemma avanzata.",
+   "capitolo": "le-gemme"
   },
   {
    "id": "opposizione",
    "titolo": "Ti attaccano: chi prende il colpo?",
-   "testo": "La freccia mostra il bersaglio. Puoi **opporre** una tua Unità dritta: il colpo lo prende lei, ma se perde lo scontro va negli Scarti.",
-   "indica": "foglio",
-   "quando": {
-    "azione": "opposizione"
-   },
-   "fai": "opposizione",
+   "testo": "La freccia mostra il bersaglio. Puoi **opporre** una tua Unità dritta, che prende il colpo al suo posto. Ma questa volta hai la Guardia.",
+   "azione": "Non opporre nessuno.",
    "capitolo": "lattacco"
   },
   {
    "id": "parata",
    "titolo": "Para il colpo",
-   "testo": "Ogni gemma di Guardia dà **+{{parata_per_gemma}}** alla difesa. Sotto ogni scelta vedi attacco contro difesa: in pareggio vince l'attacco.",
-   "indica": "foglio",
-   "quando": {
-    "azione": "parata",
-    "stato": "scelta_parata"
-   },
-   "fai": "parata",
+   "testo": "Ogni gemma di Guardia dà **+{{parata_per_gemma}}** alla difesa. È la **Parata**: guarda come cambia il risultato.",
+   "azione": "Para con 1 gemma.",
    "capitolo": "le-gemme"
   },
   {
-   "id": "reazione",
-   "titolo": "Hai una Reazione",
-   "testo": "Le **Reazioni** si giocano solo qui, mentre ti attaccano, e si pagano con la Guardia. Guarda come cambia il numero della difesa prima di scegliere.",
-   "indica": "foglio",
-   "quando": {
-    "stato": "reazione"
-   },
-   "fai": "parata",
+   "id": "parato",
+   "titolo": "Fermato",
+   "testo": "La difesa era più alta e non hai perso niente. Ora l'avversario ha un'Unità dritta: potrebbe opporla al tuo attacco.",
+   "indica": "campo-avv"
+  },
+  {
+   "id": "tattica",
+   "titolo": "Una Tattica apre la strada",
+   "testo": "Le **Tattiche** hanno effetto subito e poi vanno negli Scarti. Questa ruota un'Unità avversaria, che così non può più opporsi.",
+   "azione": "Gioca la Tattica, poi tocca l'Unità avversaria."
+  },
+  {
+   "id": "strada_libera",
+   "titolo": "La strada è libera",
+   "testo": "Nessuno può opporsi, ma l'avversario ha 1 gemma di Guardia: ti servirà più forza.",
+   "azione": "Attacca di nuovo con il Leader."
+  },
+  {
+   "id": "abilita_leader",
+   "titolo": "L'abilità del tuo Leader",
+   "testo": "Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1. Per leggere un'abilità passa sopra al Leader, o tienilo premuto.",
+   "azione": "Metti 2 gemme.",
+   "capitolo": "il-leader"
+  },
+  {
+   "id": "opponi",
+   "titolo": "Ora opponi un'Unità",
+   "testo": "Non hai più Guardia. L'Unità può prendere il colpo al posto del Leader: è più debole e andrà negli Scarti, ma la Vita è salva.",
+   "azione": "Opponi l'Unità.",
    "capitolo": "lattacco"
+  },
+  {
+   "id": "sotto_colpo",
+   "titolo": "Questo non lo fermi",
+   "testo": "Non hai né Guardia né Unità dritte. Capita: perdere una Vita non è solo un danno, tra poco vedrai perché.",
+   "azione": "Prosegui."
   },
   {
    "id": "ferito",
    "titolo": "La tua prima Cicatrice",
-   "testo": "Hai perso una Vita: la carta si è girata ed è diventata una **Cicatrice**. Resta tua. Alcune carte diventano più forti con le Cicatrici.",
-   "indica": "vite-io",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "ferito"
-   },
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
-   "id": "attacca",
-   "titolo": "È il momento di attaccare",
-   "testo": "Le tue Unità dritte e il tuo Leader possono attaccare, ma chi attacca si ruota e non ti difende. Scegli un attaccante col bordo d'oro, poi il Leader avversario. Tieni qualche gemma per rinforzarlo.",
-   "indica": "campo-io",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "azione": "attacca"
-   },
-   "fai": "attacca",
-   "capitolo": "lattacco"
-  },
-  {
-   "id": "rinforza",
-   "titolo": "Rinforza l'attacco",
-   "testo": "Ogni gemma dà **+{{forza_per_gemma}}**. Per andare a segno basta pareggiare la difesa, ma l'avversario può ancora parare con la sua Guardia.",
-   "indica": "foglio",
-   "quando": {
-    "azione": "gemme",
-    "stato": "scelta_gemme"
-   },
-   "fai": "gemme",
-   "capitolo": "lattacco"
-  },
-  {
-   "id": "respinto",
-   "titolo": "Respinto",
-   "testo": "Questa volta la difesa ha tenuto. Prova a mettere più gemme, oppure attacca con più personaggi nello stesso turno: la Guardia dell'altro finisce in fretta.",
-   "indica": "leader-avv",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "respinto"
-   }
-  },
-  {
-   "id": "segno",
-   "titolo": "A segno!",
-   "testo": "Ha perso una Vita e il suo ritratto si è incrinato. Attenzione: anche le sue Cicatrici possono aiutarlo.",
-   "indica": "leader-avv",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "ferita_avversaria"
-   },
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
-   "id": "rimargina",
-   "titolo": "Rimarginare",
-   "testo": "[[voce:Rimarginare]]. Se una Cicatrice ti serve, sceglila tra quelle col bordo d'oro. Non sei obbligato.",
-   "indica": "vite-io",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "azione": "rimargina"
-   },
-   "capitolo": "vite-e-cicatrici"
+   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: alcune carte diventano più forti con le Cicatrici, e puoi usarle o riprenderle in mano.",
+   "capitolo": "vite-e-cicatrici",
+   "azione": "Intanto rinforza il campo: gioca l'Unità illuminata."
   },
   {
    "id": "risveglio",
    "titolo": "Il tuo Leader si è Risvegliato",
-   "testo": "Con poche Vite il Leader cambia lato e diventa più forte. Passaci sopra, o tienilo premuto, per leggere il nuovo effetto.",
+   "testo": "Con {{awaken_at_life}} Vite o meno il Leader cambia lato: ha più Forza, più Guardia e un'altra abilità. È successo anche all'avversario.",
    "indica": "leader-io",
-   "quando": {
-    "stato": "risvegliato"
-   },
    "capitolo": "il-leader"
   },
   {
-   "id": "corde-io",
-   "titolo": "Sei Alle Corde",
-   "testo": "Non hai più Vite: il prossimo colpo a segno può chiudere la partita. Tieni Guardia e Unità dritte per difenderti.",
-   "indica": "leader-io",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "corde_io"
-   },
+   "id": "rimargina",
+   "titolo": "Riprendi una Cicatrice",
+   "testo": "**Rimarginare**: [[voce:Rimarginare]]. La Vita non torna, la carta sì. Il Leader si ruota, ma per il colpo finale hai la tua Unità.",
+   "azione": "Tocca la Cicatrice illuminata.",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "reliquia",
+   "titolo": "Una Reliquia resta sul tavolo",
+   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Questa aumenta la tua Guardia massima.",
+   "azione": "Gioca la Reliquia."
+  },
+  {
+   "id": "unita_attacca",
+   "titolo": "Attacca anche con l'Unità",
+   "testo": "Più attaccanti, più problemi per chi difende: ogni Unità che si oppone poi resta ruotata.",
+   "azione": "Attacca il Leader avversario con la tua Unità.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "avv_oppone",
+   "titolo": "L'avversario si oppone",
+   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei. Se perde il confronto va negli Scarti.",
+   "azione": "Metti 1 gemma e sconfiggila.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "corde",
+   "titolo": "È Alle Corde",
+   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno. Le gemme rimaste diventano Guardia.",
+   "azione": "Passa il turno.",
    "capitolo": "come-si-vince_1"
   },
   {
-   "id": "corde-avv",
-   "titolo": "Puoi vincere",
-   "testo": "Il Leader avversario è **Alle Corde**. Un altro colpo a segno è il **colpo finale**, purché non abbia Cicatrici fresche, cioè prese in questo turno.",
-   "indica": "leader-avv",
-   "quando": {
-    "fase": [
-     "main"
-    ],
-    "stato": "corde_avv"
-   },
-   "capitolo": "come-si-vince_1"
+   "id": "reazione",
+   "titolo": "Una Cicatrice che difende",
+   "testo": "Le **Reazioni** si giocano solo mentre ti attaccano e si pagano con la Guardia. Le puoi giocare dalla mano, o da una **Cicatrice** dritta come questa: vale più di una Parata.",
+   "azione": "Scegli la Reazione.",
+   "capitolo": "lattacco"
   },
   {
    "id": "crepuscolo",
-   "titolo": "Arriva il Crepuscolo",
-   "testo": "[[voce:Crepuscolo]]. Serve a non far durare la partita all'infinito: è ora di osare.",
+   "titolo": "Se la partita si allunga",
+   "testo": "**Crepuscolo**: [[voce:Crepuscolo]]. Nessuna partita dura all'infinito.",
    "indica": "rotta",
-   "quando": {
-    "stato": "crepuscolo_vicino"
-   },
    "capitolo": "la-fine-della-partita"
+  },
+  {
+   "id": "finale",
+   "titolo": "Il colpo finale",
+   "testo": "Il Leader avversario è Alle Corde, senza ferite fresche e senza difese. Un colpo a segno e hai vinto.",
+   "azione": "Attacca il Leader avversario.",
+   "capitolo": "come-si-vince_1"
   }
- ]
+ ],
+ "promemoria": {
+  "gioca": "**Gioca** la carta illuminata.",
+  "attacca": "**Attacca**: tocca l'attaccante illuminato, poi il bersaglio.",
+  "turno": "**Passa il turno.**",
+  "opposizione": "**Scegli** la risposta illuminata.",
+  "parata": "**Scegli** la risposta illuminata.",
+  "gemme": "**Scegli** quante gemme mettere: segui il bordo illuminato.",
+  "rimargina": "**Tocca** la Cicatrice illuminata."
+ }
 }

@@ -72,6 +72,7 @@ def parametri(preset):
     p["copie_leggendarie"] = dict(r.max_copies_rarity).get("L", r.max_copies)
     p["tempra_risv"] = r.tempra_awakened or r.tempra
     p["tempra_tarda"] = r.tempra - 1 if r.tempra_tardo else r.tempra   # v0.2.12: dal round tempra_tardo
+    p["forza_marea"] = max(r.forza_per_gemma, r.parata_per_gemma) if r.marea_round else r.forza_per_gemma
     p["gemme_leader_base"] = max(0, -(-(r.tempra - r.leader_power) // r.forza_per_gemma))
     p["gemme_leader_risv"] = max(0, -(-(p["tempra_risv"] - r.leader_power_awakened) // r.forza_per_gemma))
     extra = set(r.scintilla_extra_rounds)
@@ -113,6 +114,8 @@ def figura_tracciato(p):
     eventi = {p["saldo_late_round"]: f"Saldo {p['saldo_late']}",
               p["corde_one_life_round"]: "Alle Corde a 1 Vita",
               p["crepuscolo_round"]: "Crepuscolo"}
+    if p["marea_round"]:
+        eventi[p["marea_round"]] = "Marea" + (" · " + eventi[p["marea_round"]] if p["marea_round"] in eventi else "")
     out = [f'<svg viewBox="0 0 {larg} 176" role="img" aria-label="Tracciato del round" class="fig-svg">']
     for i in range(1, n + 1):
         x = 10 + (i - 1) * w
@@ -198,7 +201,7 @@ def front_matter(testo):
 
 def versione_regolamento():
     with open(REGOLAMENTO, encoding="utf-8") as fh:
-        m = re.search(r"^\| Versione \| (v[0-9.]+)", fh.read(), re.M)
+        m = re.search(r"^\| Versione \| \**(v[0-9.]+)", fh.read(), re.M)
     return m.group(1) if m else "?"
 
 
@@ -240,7 +243,7 @@ def scrivi_regole_app(corpo, css, meta, p):
         raise SystemExit(f"app.json: capitoli inesistenti per {persi} (capitoli: {sorted(noti)})")
     with open(REGOLE_APP, "w", encoding="utf-8") as fh:
         json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci,
-                   "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"]},
+                   "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"], "promemoria": brevi["promemoria"]},
                   fh, ensure_ascii=False)
     print(f"scritto {os.path.relpath(REGOLE_APP, RADICE)} ({len(sezioni)} capitoli, {len(voci)} voci di glossario)")
 
