@@ -31,7 +31,7 @@ from sim.v02.config import rules_from  # noqa: E402
 
 SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
-REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.2.md")
+REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.0.md")
 NOME = "regolamento_illustrato"
 TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
 REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")
@@ -255,7 +255,7 @@ def costruisci(args):
     reg = versione_regolamento()
     if meta.get("basato_su") != reg:
         msg = (f"ATTENZIONE: manuale.md dice basato_su {meta.get('basato_su')}, "
-               f"ma docs/regolamento_v1.2.md è {reg}. Rileggi il registro modifiche del regolamento "
+               f"ma docs/regolamento_v1.0.md è {reg}. Rileggi il registro modifiche del regolamento "
                f"e aggiorna il testo (LEGGIMI.md, passo 2).")
         if args.rigido:
             raise SystemExit(msg)

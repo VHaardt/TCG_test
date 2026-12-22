@@ -134,9 +134,9 @@ function cartaHTML(id, { cl = "", attr = "" } = {}) {
   const c = CARTA[id];
   if (!c) return `<div class="carta t-N u-N ${cl}" ${attr}><div class="c-nome">${esc(id)}</div></div>`;
   const lungo = c.testo.replace(RX_SPIEGA, "$1").length;
-  return `<div class="carta ${classeCol(c.colori)} ${cl}" data-card="${id}" ${attr}>
+  return `<div class="carta tp-${TIPO[c.tipo]} ${classeCol(c.colori)} ${cl}" data-card="${id}" ${attr}>
     <div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
-    <div class="c-costo" title="Costo"><b>${c.costo}</b></div>
+    <div class="c-costo" title="Costo"><b>${c.costo}</b></div><div class="c-segno" title="${esc(c.tipo)}">${ico(TIPO[c.tipo])}</div>
     <div class="c-nome ${c.nome.length > 21 ? "stretto" : ""}">${esc(c.nome)}</div>
     <div class="c-testo ${lungo > 150 ? "fitto" : lungo > 95 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
     <div class="c-piede"><span class="c-tacche r-${c.rarita || "C"}" title="${RARITA[c.rarita] || ""}">${"<i></i>".repeat(TACCHE[c.rarita] || 1)}</span>

@@ -1,8 +1,8 @@
 {
- "version": "1.2",
+ "version": "1.1",
  "rules": "v0.2.9",
  "data": "2026-11-10",
- "note": "CICATRICI 1.2 (Q-033): carte della 1.1 invariate; cambiano le regole (preset V12)",
+ "note": "CICATRICI 1.1 (Q-032): set 1.0 + R1 (Reazioni che battono la Parata) + C1 (4 carte deboli)",
  "leaders": [
   {
    "id": "LDR-01",
@@ -92,7 +92,7 @@
     {
      "modifier": "rim_cost",
      "value": 0,
-     "text": "Rimarginare non costa gemme."
+     "text": "Rimarginare non costa gemme (resta ⟳)."
     }
    ]
   },

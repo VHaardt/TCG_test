@@ -9,7 +9,7 @@
   [
    "Le Cicatrici",
    "sconfitta",
-   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, oppure usarla per pagare una carta."
+   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, o giocarla se è una Reazione."
   ],
   [
    "Come si vince",
@@ -19,7 +19,7 @@
   [
    "Le gemme",
    "gemma",
-   "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}** (+{{forza_marea}} dal round {{marea_round}})."
+   "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}**."
   ],
   [
    "La Guardia",
@@ -43,7 +43,7 @@
    "capitolo": "il-turno"
   },
   "gemme": {
-   "testo": "Ogni gemma dà +{{forza_per_gemma}} all'attacco (+{{forza_marea}} dal round {{marea_round}}), ma quelle che spendi qui non finiscono in Guardia.",
+   "testo": "Ogni gemma dà +{{forza_per_gemma}} all'attacco, ma quelle che spendi qui non finiscono in Guardia.",
    "capitolo": "lattacco"
   },
   "opposizione": {
@@ -185,16 +185,9 @@
   {
    "id": "ferito",
    "titolo": "La tua prima Cicatrice",
-   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: alcune carte diventano più forti con le Cicatrici, e puoi anche spenderla.",
-   "indica": "vite-io",
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
-   "id": "paga",
-   "titolo": "Una Cicatrice può pagare",
-   "testo": "[[voce:Cicatrice che paga]].",
-   "azione": "Gioca l'Unità illuminata pagando con la Cicatrice.",
-   "capitolo": "vite-e-cicatrici"
+   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: alcune carte diventano più forti con le Cicatrici, e puoi usarle o riprenderle in mano.",
+   "capitolo": "vite-e-cicatrici",
+   "azione": "Intanto rinforza il campo: gioca l'Unità illuminata."
   },
   {
    "id": "risveglio",
@@ -206,7 +199,7 @@
   {
    "id": "rimargina",
    "titolo": "Riprendi una Cicatrice",
-   "testo": "**Rimarginare**: [[voce:Rimarginare]]. La Vita non torna, la carta sì. Questa è una Reazione, e servirà presto.",
+   "testo": "**Rimarginare**: [[voce:Rimarginare]]. La Vita non torna, la carta sì. Il Leader si ruota, ma per il colpo finale hai la tua Unità.",
    "azione": "Tocca la Cicatrice illuminata.",
    "capitolo": "vite-e-cicatrici"
   },
@@ -233,28 +226,21 @@
   {
    "id": "corde",
    "titolo": "È Alle Corde",
-   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno. Hai 1 gemma: tienila per la Guardia.",
+   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno. Le gemme rimaste diventano Guardia.",
    "azione": "Passa il turno.",
    "capitolo": "come-si-vince_1"
   },
   {
    "id": "reazione",
-   "titolo": "Gioca una Reazione",
-   "testo": "Le **Reazioni** si giocano solo mentre ti attaccano e si pagano con la Guardia. Quella che hai ripreso in mano vale più di una Parata.",
+   "titolo": "Una Cicatrice che difende",
+   "testo": "Le **Reazioni** si giocano solo mentre ti attaccano e si pagano con la Guardia. Le puoi giocare dalla mano, o da una **Cicatrice** dritta come questa: vale più di una Parata.",
    "azione": "Scegli la Reazione.",
    "capitolo": "lattacco"
   },
   {
-   "id": "lunga",
-   "titolo": "Se la partita si allunga",
-   "testo": "**Marea**: [[voce:Marea]]. Gli attacchi diventano più forti, per entrambi.",
-   "indica": "rotta",
-   "capitolo": "le-gemme"
-  },
-  {
    "id": "crepuscolo",
-   "titolo": "E poi arriva il Crepuscolo",
-   "testo": "[[voce:Crepuscolo]]. Nessuna partita dura all'infinito.",
+   "titolo": "Se la partita si allunga",
+   "testo": "**Crepuscolo**: [[voce:Crepuscolo]]. Nessuna partita dura all'infinito.",
    "indica": "rotta",
    "capitolo": "la-fine-della-partita"
   },

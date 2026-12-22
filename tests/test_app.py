@@ -137,7 +137,7 @@ def test_trigger_targets_are_asked_and_applied():
     import random
     rng = random.Random(7)
     asked = pagate = 0
-    for g in range(40):
+    for g in range(120):
         a = _api("/api/stanza", {"nome": "A", "modalita": "costruito", "contro_ia": True})
         mz = core.dati().catalogo()["mazzi"]
         m = mz[g % len(mz)]
@@ -165,17 +165,20 @@ def test_trigger_targets_are_asked_and_applied():
                 asked += 1
                 continue
             _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
-        if asked >= 3 and pagate >= 3:
+        paga = core.dati().rules.cicatrice_paga
+        if asked >= 3 and (pagate >= 3 or not paga):
             break
-    assert asked >= 3 and pagate >= 3
+    assert asked >= 3 and (pagate >= 3 or not paga)
 
 
-def test_marea_and_blood_are_shown_with_the_right_numbers():
-    """1.2: dal round della Marea il conto mostra le gemme d'attacco a +2, come le calcola il motore."""
+def test_marea_is_shown_with_the_right_numbers():
+    """Se le regole hanno la Marea (preset V12), dal suo round il conto mostra le gemme d'attacco a +2, come le calcola il motore."""
     st = core.Stanza("guidata", "V", True)
     s = st.partita["s"]
-    m = s.r.marea_round
-    assert m and core.gemma_attacco(s) == s.r.forza_per_gemma
+    import dataclasses
+    m = 8
+    s.r = dataclasses.replace(s.r, marea_round=m)
+    assert core.gemma_attacco(s) == s.r.forza_per_gemma
     s.round, s.p[0].brace, s.active = m, 3, 0
     s.step(("attack", "L"))
     while s.phase != "pugno_att":

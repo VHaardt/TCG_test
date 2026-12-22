@@ -30,7 +30,7 @@
   <path d="M530,96 L608,112" class="freccia" marker-end="url(#punta-cic)"/>
   <path d="M530,122 L608,180" class="freccia" marker-end="url(#punta-cic)"/>
   <rect x="612" y="18" width="250" height="56" rx="10" class="riq-neutro"/>
-  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">1 gemma di Brace, una volta per turno</text>
+  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">⟳ del Leader + 1 gemma di Brace</text>
   <rect x="612" y="86" width="250" height="56" rx="10" class="riq-dif"/>
   <text x="626" y="108" class="t-b">Reazione → poi Scarti</text><text x="626" y="128" class="t-tenue">se è una carta Reazione, quando difendi</text>
   <rect x="612" y="154" width="250" height="56" rx="10" class="riq-att"/>

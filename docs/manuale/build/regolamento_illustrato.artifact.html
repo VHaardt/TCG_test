@@ -277,7 +277,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
       <p class="occhiello">Gioco di carte 1 contro 1 · regolamento per giocatori</p>
       <h1 class="marchio">CICATRICI<span class="cucitura" aria-hidden="true"></span></h1>
       <p class="sottotitolo">Ogni ferita resta sul tavolo. Usala.</p>
-      <p class="meta">Manuale 2.1 · regole <strong>v1.2</strong> · numeri dal preset V12 · generato il 2026-12-22</p>
+      <p class="meta">Manuale 2.0 · regole <strong>v1.0</strong> · numeri dal preset V11 · generato il 2026-12-22</p>
     </div>
   </header>
   <div class="corpo">
@@ -476,10 +476,9 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <rect x="322" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="346.0" y="68" class="trk-num">7</text>
 <circle cx="336" cy="85" r="6" class="gemma"/><text x="346" y="90" class="trk-brace">7</text>
-<rect x="374" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
+<rect x="374" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="398.0" y="68" class="trk-num">8</text>
 <circle cx="388" cy="85" r="6" class="gemma"/><text x="398" y="90" class="trk-brace">8</text>
-<line x1="398.0" y1="134" x2="398.0" y2="148" class="trk-linea"/><text x="422" y="164" class="trk-ev-t" text-anchor="end">Marea</text>
 <rect x="426" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="450.0" y="68" class="trk-num">9</text>
 <circle cx="440" cy="85" r="6" class="gemma"/><text x="450" y="90" class="trk-brace">8</text>
@@ -724,8 +723,8 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Rimarginare</strong></td>
-<td>1 gemma di Brace</td>
-<td>Riprendi in mano una tua Cicatrice dritta. Una volta per turno, e il Leader non si ruota</td>
+<td><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 gemma di Brace</td>
+<td>Riprendi in mano una tua Cicatrice dritta</td>
 </tr>
 <tr>
 <td><strong>Attaccare</strong></td>
@@ -738,14 +737,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <div class="box box-attenzione">
 <p class="box-tit">Costi da pagare per intero</p>
 <p>Un'azione che non puoi pagare tutta non si può fare. Vale anche per i costi in Vita.</p>
-</div>
-<div class="box box-ricorda">
-<p class="box-tit">Pagare con il sangue</p>
-<p>Due modi per trasformare le ferite in gemme:</p>
-<ul>
-<li><strong>Il sangue paga</strong>: ogni Vita che perdi <strong>come costo</strong> ti dà subito 1 gemma di Brace. I colpi subiti non danno gemme.</li>
-<li><strong>Cicatrice che paga</strong>: una volta per turno, quando giochi una carta, puoi mettere negli Scarti una tua Cicatrice <strong>dritta</strong> al posto di 1 gemma del costo.</li>
-</ul>
 </div>
 <h3 id="4-fine">4. Fine</h3>
 <ol>
@@ -780,7 +771,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
   <text x="406" y="120" class="t-tenue" style="font-size:13px">↩ torna nella scorta</text>
   <rect x="625" y="44" width="215" height="90" rx="10" class="riq-neutro"/>
   <text x="641" y="74" class="t-b" style="font-size:15px">Impegna in attacco</text>
-  <text x="641" y="96" style="font-size:14px">+1 Forza (+2 dal round 8)</text>
+  <text x="641" y="96" style="font-size:14px">+1 Forza ciascuna</text>
   <text x="641" y="120" class="t-tenue" style="font-size:13px">↩ nella scorta dopo l'attacco</text>
 
   <!-- passaggio -->
@@ -808,7 +799,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 
 <ul>
 <li><strong>Spendere</strong>: paghi carte e abilità con la Brace. Le abilità e le carte si pagano <strong>sempre con la Brace</strong>, mai con la Guardia.</li>
-<li><strong>Impegnare in attacco</strong>: ogni gemma di Brace che metti in un tuo attacco dà <strong>+1</strong> alla Forza dell'attaccante; dal round 8 dà <strong>+2</strong> (è la <strong>Marea</strong>). Dopo l'attacco torna nella scorta.</li>
+<li><strong>Impegnare in attacco</strong>: ogni gemma di Brace che metti in un tuo attacco dà <strong>+1</strong> alla Forza dell'attaccante. Dopo l'attacco torna nella scorta.</li>
 <li><strong>Guardia</strong>: nella tua Fine sposti sul Leader la Brace avanzata, fino al massimo di Guardia. Nel turno avversario ogni gemma di Guardia che impegni dà <strong>+2</strong> alla difesa (è la <strong>Parata</strong>) oppure paga il costo di una Reazione.</li>
 </ul>
 <h3 id="massimo-di-guardia">Massimo di Guardia</h3>
@@ -866,7 +857,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </svg></div><figcaption>Lo stato di una carta si vede a colpo d&#x27;occhio.</figcaption></figure>
 
 <ul>
-<li>Una carta si ruota quando <strong>attacca</strong>, quando <strong>si oppone</strong>, quando usa un'abilità <span class="ic-ruota" aria-label="ruota">⟳</span> o quando un effetto la <strong>Stanca</strong>.</li>
+<li>Una carta si ruota quando <strong>attacca</strong>, quando <strong>si oppone</strong>, quando usa un'abilità <span class="ic-ruota" aria-label="ruota">⟳</span> (anche Rimarginare) o quando un effetto la <strong>Stanca</strong>.</li>
 <li>Un personaggio ruotato non può attaccare, opporsi né usare abilità <span class="ic-ruota" aria-label="ruota">⟳</span>.</li>
 <li>Le Unità <strong>entrano ruotate</strong>. Con <strong>Assalto</strong> entrano dritte.</li>
 <li>I tuoi personaggi si raddrizzano <strong>solo nel tuo Ripristino</strong>, salvo effetti che dicono altro.</li>
@@ -911,7 +902,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <ol>
 <li><strong>Dichiarazione.</strong> Scegli un tuo personaggio dritto e <strong>ruotalo</strong>. Si risolvono gli effetti "quando attacca".</li>
 <li><strong>Opposizione (difensore).</strong> Il difensore può ruotare <strong>una</strong> sua Unità dritta: diventa lei il bersaglio al posto del Leader. Il Leader non può opporsi.</li>
-<li><strong>Impegno dell'attaccante.</strong> Metti al centro da 0 a tutte le tue gemme di Brace, <strong>scoperte</strong>. Ognuna vale +1, e +2 dal round 8 (<strong>Marea</strong>).</li>
+<li><strong>Impegno dell'attaccante.</strong> Metti al centro da 0 a tutte le tue gemme di Brace, <strong>scoperte</strong>. Ognuna vale +1.</li>
 <li><strong>Risposta del difensore.</strong> Dopo aver visto le tue gemme, il difensore mette al centro da 0 a tutte le sue gemme di Guardia e può giocare <strong>al massimo una Reazione</strong>, dalla mano o da una sua Cicatrice dritta. Le sue gemme pagano prima il costo della Reazione (che si gioca solo se lo pagano e se vale la condizione che stampa, quando ne ha una); ognuna delle restanti vale +2 (<strong>Parata</strong>).</li>
 <li><strong>Confronto.</strong> Si confrontano la Forza dell'attaccante e il valore di difesa del bersaglio.</li>
 <li><strong>Esiti.</strong> Le Unità sconfitte vanno negli Scarti, il Leader colpito perde una Vita, tutte le gemme impegnate tornano nella scorta e si risolvono gli effetti "quando sconfigge" e "dopo lo scontro".</li>
@@ -922,7 +913,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h4 id="attacco"><span class="att">Attacco</span></h4>
 <ul>
 <li>Forza dell'attaccante</li>
-<li>+ 1 per ogni gemma impegnata (+2 dal round 8)</li>
+<li>+ 1 per ogni gemma impegnata</li>
 <li>+ bonus delle carte</li>
 </ul>
 </div>
@@ -1019,7 +1010,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
   <path d="M530,96 L608,112" class="freccia" marker-end="url(#punta-cic)"/>
   <path d="M530,122 L608,180" class="freccia" marker-end="url(#punta-cic)"/>
   <rect x="612" y="18" width="250" height="56" rx="10" class="riq-neutro"/>
-  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">1 gemma di Brace, una volta per turno</text>
+  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">⟳ del Leader + 1 gemma di Brace</text>
   <rect x="612" y="86" width="250" height="56" rx="10" class="riq-dif"/>
   <text x="626" y="108" class="t-b">Reazione → poi Scarti</text><text x="626" y="128" class="t-tenue">se è una carta Reazione, quando difendi</text>
   <rect x="612" y="154" width="250" height="56" rx="10" class="riq-att"/>
@@ -1030,7 +1021,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="cicatrici-fresche-e-dritte">Cicatrici fresche e dritte</h3>
 <ul>
 <li>Una Cicatrice <strong>fresca</strong> è nata in questo turno. Si tiene ruotata e si raddrizza nella <strong>Fine</strong> del turno.</li>
-<li>Una Cicatrice <strong>dritta</strong> si può usare: puoi giocarla come <strong>Reazione</strong> (se è una carta Reazione), riprenderla in mano con <strong>Rimarginare</strong> o scartarla per <strong>pagare 1 gemma</strong> di una carta.</li>
+<li>Una Cicatrice <strong>dritta</strong> si può usare: puoi giocarla come <strong>Reazione</strong> (se è una carta Reazione) o riprenderla in mano con <strong>Rimarginare</strong>.</li>
 <li>Le Cicatrici fresche non si usano, ma proteggono: finché il Leader ne ha almeno una, l'avversario non può dargli il colpo finale.</li>
 </ul>
 <h3 id="il-saldo-quante-ferite-per-turno">Il Saldo: quante ferite per turno</h3>
@@ -1041,14 +1032,9 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </div>
 <h3 id="rimarginare">Rimarginare</h3>
 <blockquote>
-<p>1 gemma di Brace, una volta per turno: riprendi in mano una tua Cicatrice <strong>dritta</strong>.</p>
+<p><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 gemma di Brace: riprendi in mano una tua Cicatrice <strong>dritta</strong>.</p>
 </blockquote>
-<p>Ogni Leader ha questa abilità. Non ruota il Leader: nello stesso turno può Rimarginare <strong>e</strong> attaccare. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con 8 o più carte in mano (l'eccesso si scarta nella Fine).</p>
-<h3 id="cicatrice-che-paga">Cicatrice che paga</h3>
-<blockquote>
-<p>Una volta per turno, quando giochi un'Unità, una Reliquia o una Tattica che costa almeno 1: metti negli Scarti una tua Cicatrice <strong>dritta</strong> al posto di 1 gemma.</p>
-</blockquote>
-<p>La Cicatrice spesa è persa: non puoi più Rimarginarla né giocarla come Reazione, e non conta più per la Furia.</p>
+<p>Ogni Leader ha questa abilità. Siccome ruota il Leader, in un turno il tuo Leader <strong>o attacca o Rimargina</strong>. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con 8 o più carte in mano (l'eccesso si scarta nella Fine).</p>
 <h3 id="il-risveglio">Il Risveglio</h3>
 <p>Quando il tuo Leader scende a <strong>2 Vite o meno</strong> (con 5 Vite iniziali vuol dire averne perse almeno 3), si gira sul lato <strong>Risvegliato</strong>: Forza 4, Tempra 4 (3 dal round 10), massimo di Guardia 3 e la sua abilità del lato Risvegliato. Succede una volta sola, è permanente e può accadere anche nel turno avversario. Se era ruotato resta ruotato.</p>
 <h2 id="come-si-vince_1">Come si vince</h2>
@@ -1275,7 +1261,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <ol>
 <li>Dichiara e ruota</li>
 <li><span class="dif">Il difensore</span> può opporre un'Unità dritta</li>
-<li><span class="att">Attaccante</span>: gemme a vista, +1 (+2 dal round 8)</li>
+<li><span class="att">Attaccante</span>: gemme a vista, +1</li>
 <li><span class="dif">Difensore</span>: Guardia, +2 · max 1 Reazione</li>
 <li>Confronto: attacco ≥ difesa va a segno</li>
 <li>Esiti, gemme nella scorta</li>
@@ -1322,10 +1308,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <td>Una Vita persa, a faccia in su. <strong>Fresca</strong> (ruotata) nel turno in cui nasce, poi <strong>dritta</strong></td>
 </tr>
 <tr>
-<td><strong>Cicatrice che paga</strong></td>
-<td>Una volta per turno: una Cicatrice dritta negli Scarti al posto di 1 gemma della carta che giochi</td>
-</tr>
-<tr>
 <td><strong>Colpo finale</strong></td>
 <td>Attacco a segno su un Leader Alle Corde senza Cicatrici fresche: vittoria</td>
 </tr>
@@ -1346,10 +1328,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <td>Gemme messe scoperte in un attacco, da attaccante e difensore</td>
 </tr>
 <tr>
-<td><strong>Marea</strong></td>
-<td>Dal round 8 ogni gemma d'attacco dà +2, come la Parata</td>
-</tr>
-<tr>
 <td><strong>Opposizione</strong></td>
 <td>Il difensore ruota una sua Unità dritta, che diventa il bersaglio</td>
 </tr>
@@ -1363,7 +1341,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Rimarginare</strong></td>
-<td>1 Brace, una volta per turno: riprendi in mano una Cicatrice dritta</td>
+<td><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 Brace: riprendi in mano una Cicatrice dritta</td>
 </tr>
 <tr>
 <td><strong>Risveglio</strong></td>
@@ -1382,10 +1360,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <td>Massimo di Cicatrici fresche: 2, 3 dal round 10</td>
 </tr>
 <tr>
-<td><strong>Sangue che paga</strong></td>
-<td>Ogni Vita persa come costo dà subito 1 Brace</td>
-</tr>
-<tr>
 <td><strong>Scorta</strong></td>
 <td>La riserva comune di gemme. Spendere = rimettere nella scorta</td>
 </tr>
@@ -1396,7 +1370,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tbody>
 </table></div>
       <footer class="piede">
-        <p>Questo manuale presenta le regole del <strong>regolamento v1.2</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
+        <p>Questo manuale presenta le regole del <strong>regolamento v1.0</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
       </footer>
     </main>
   </div>

@@ -1,6 +1,6 @@
 # Print-and-play di CICATRICI
 
-`build/cicatrici_print_and_play.pdf`: A4, carte 63 × 88 mm (9 per foglio), con i 6 mazzi iniziali, i Leader a due lati, la scheda del turno, il tracciato del round e la preparazione. Ogni pagina porta l'etichetta della versione (oggi «anteprima playtest 1.2»).
+`build/cicatrici_print_and_play.pdf`: A4, carte 63 × 88 mm (9 per foglio), con i 6 mazzi iniziali, i Leader a due lati, la scheda del turno, il tracciato del round e la preparazione. Ogni pagina porta l'etichetta della versione (oggi «anteprima playtest 1.1»).
 
 Si genera, non si modifica a mano:
 

@@ -74,6 +74,15 @@ button:disabled { cursor: default; }
 .c-tacche.r-E, .c-tacche.r-L { color: #b0791a; }
 .c-forza { right: 0; bottom: 0; min-width: 24cqw; height: 22cqw; padding: 0 3cqw 0 5cqw; display: flex; align-items: center; justify-content: center; background: var(--i); color: var(--p); clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%, 0 34%); }
 .c-forza b { font: 700 20cqw/1 var(--titoli); }
+/* ogni tipo ha la sua sagoma: Unità a tutto quadro, Reazione scura e tagliata in diagonale, Tattica in un tondo, Reliquia in una nicchia */
+.c-segno { left: 0; top: 26cqw; width: 17cqw; height: 17cqw; display: grid; place-items: center; background: var(--i); color: var(--p); border-radius: 0 3cqw 3cqw 0; } .c-segno .ico { width: 13cqw; height: 13cqw; }
+.c-tipo { text-transform: none; font-size: 6.4cqw; }
+.tp-reaction { background: var(--i); color: var(--p); } .tp-reaction .c-arte { left: 0; right: 0; top: 0; height: 72cqw; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 58%, 0 100%); } .tp-reaction .c-arte .fig { height: 78%; top: 3%; left: 20%; }
+.tp-reaction .c-nome { background: none; justify-items: start; text-align: left; padding: 0; left: 6.5cqw; right: 5cqw; } .tp-reaction .c-tacche.r-E, .tp-reaction .c-tacche.r-L { color: var(--oro); }
+.tp-reaction .c-costo, .tp-reaction .c-segno { background: var(--p); color: var(--i); }
+.tp-tactic .c-arte { left: 16cqw; right: 6cqw; top: 3cqw; height: auto; aspect-ratio: 1; width: 66cqw; left: 21cqw; border-radius: 50%; } .tp-tactic .scena { opacity: .35; } .tp-tactic .c-nome { background: none; color: var(--i); } .tp-tactic .c-nome::before, .tp-tactic .c-nome::after { content: ""; position: absolute; left: 3cqw; right: 3cqw; height: 1cqw; background: var(--i); } .tp-tactic .c-nome::before { top: 0; } .tp-tactic .c-nome::after { bottom: 0; }
+.tp-relic .c-arte { left: 20cqw; right: 8cqw; top: 5cqw; height: 63cqw; border-radius: 36cqw 36cqw 0 0; box-shadow: 0 0 0 2cqw var(--p), 0 0 0 3.4cqw var(--i); } .tp-relic .c-nome { left: 8cqw; right: 2cqw; left: 2cqw; border-radius: 1cqw; } .tp-relic .c-nome::after { content: ""; position: absolute; left: 4cqw; right: 4cqw; bottom: -2.4cqw; height: 1.2cqw; background: var(--i); }
+.reliquia .u-corpo { border-radius: 50% 50% 6px 6px / 42% 42% 4px 4px; } .reliquia .u-corpo .c-arte { border-radius: 50% 50% 0 0 / 50% 50% 0 0; }
 .carta:has(.r-L) { outline: 2px solid var(--oro); outline-offset: -2px; } .carta.grande { --l: 250px; }
 .carta.retro { background: linear-gradient(140deg, #2d3768, #1b2247); box-shadow: 0 0 0 1px #4a558d inset, 0 2px 6px rgba(5,8,22,.5); }
 .carta.retro svg { inset: 0; width: 100%; height: 100%; } .carta.retro path { fill: none; stroke: var(--oro); stroke-width: 2.4; stroke-linejoin: round; }

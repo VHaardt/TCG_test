@@ -13,7 +13,7 @@ Il gioco nel browser, su computer e telefono, contro il computer o con un amico.
 |---|---|
 | `js/base.js` | chiamate al server, preferenze, disegno di carte e Leader, fondali per razza |
 | `js/effetti.js` | suoni sintetizzati e animazioni; `ritmo()` tiene conto di velocità scelta, «Salta» e movimento ridotto |
-| `js/guida.js` | partita guidata: mostra una lezione alla volta quando la sua condizione è vera |
+| `js/guida.js` | partita guidata: mostra le lezioni e illumina la mossa del copione |
 | `js/regole.js` | pannello delle regole con ricerca, le 7 idee, definizioni dei termini |
 | `js/tavolo.js` | la partita: fotogrammi, disegno del tavolo, scelte, trascinamento, fine partita |
 | `js/schermate.js` | menu, mazzi, editor, collezione, stanze, Arena, impostazioni, crediti |
@@ -34,12 +34,12 @@ python tests/test_app.py                 # controlli
 
 ## Da dove prende regole e carte
 
-L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica**: `app/dati/versione.json` dice quale versione del gioco serve (oggi la 1.2, etichetta «anteprima playtest 1.2», preset `V12`) e da quale cartella congelata viene (`tcg/set/v1.0`).
+L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica**: `app/dati/versione.json` dice quale versione del gioco serve (oggi la 1.1, etichetta «anteprima playtest 1.1», preset `V11`) e da quale cartella congelata viene (`tcg/set/v1.0`).
 
 | Cosa | Da dove |
 |---|---|
-| Carte, Leader, mazzi del set, nomi | i file nominati in `versione.json` (`app/dati/*_v1.2.json`), copie byte per byte della cartella congelata. `tests/test_app.py` controlla le impronte (`app/dati/SHA256SUMS`) e, se la cartella condivisa è raggiungibile, che coincidano con quelle del freeze |
-| Regole | il preset di `versione.json` (`V12`) |
+| Carte, Leader, mazzi del set, nomi | i file nominati in `versione.json` (`app/dati/*_v1.1.json`), copie byte per byte della cartella congelata. `tests/test_app.py` controlla le impronte (`app/dati/SHA256SUMS`) e, se la cartella condivisa è raggiungibile, che coincidano con quelle del freeze |
+| Regole | il preset di `versione.json` (`V11`) |
 | Titoli e descrizioni dei mazzi | `app/dati/mazzi_presentazione.json`: solo testo per i giocatori (titolo, difficoltà, due righe, consiglio; mazzi iniziali e mazzi sfida), le liste non cambiano |
 | Costruzione | `sim/v02/decks.problems` con `decks.limits(regole)`: 40 carte, max 2 copie per nome, 1 per le Leggendarie, colori del Leader o Neutrali |
 
@@ -92,4 +92,8 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
 
 ## Partita guidata
 
-È una partita vera contro il computer (modalità `guidata`), con mazzi e prime carte in `dati/guida.json`; l'avversario attacca al massimo `attacchi_per_turno` volte a turno. Le lezioni stanno in `docs/manuale/app.json` (`lezioni`): numeri e definizioni vengono dal preset e dal glossario del manuale, quindi **un cambio di numeri o di definizione si aggiorna rilanciando `tools/manuale/build.py`**. Una lezione la cui azione non esiste più non compare; per una meccanica nuova si aggiunge una voce e, se serve una condizione nuova, una riga in `STATO` di `js/guida.js`.
+È una partita vera del motore (modalità `guidata`) con mani, Vite e mosse di entrambi scritte in `dati/guida.json` (`copione`, con la sintassi nella nota del file): ogni situazione capita per forza e il server accetta solo la mossa prevista, finché il giocatore non sceglie «Gioca senza guida». I testi stanno in `docs/manuale/app.json` (`lezioni`, `promemoria`): numeri e definizioni vengono dal preset e dal glossario, quindi basta rilanciare `tools/manuale/build.py`. Se una regola o una carta rende impossibile una mossa, `tests/test_app.py` si ferma e dice quale riga del copione riscrivere.
+
+## Ripresa dopo un riavvio
+
+Le stanze sono in memoria, ma ogni client conserva una busta cifrata con mazzi, seme e mosse (`salvataggio.py`): se il server riparte, la restituisce e la partita viene rigiocata fino a quel punto. La chiave è `CICATRICI_CHIAVE` o, se manca, `CICATRICI_DIARIO_CHIAVE`; senza nessuna delle due si riprendono solo le partite contro il computer. Se nel frattempo sono cambiate regole o carte e le mosse non tornano più, il giocatore viene avvisato.
