@@ -1,0 +1,63 @@
+{
+ "id": "Q34-ROSSO",
+ "nota": "Q-034, Rosso (la competitiva). C1: le tre Reazioni rosse da ±3 secco diventano Reazioni con un verbo (±2 + Ricacciare, Stringere i denti, Raccattare). C2: Raccattare (Reazione) e Frugare nella Cenere (Tattica) recuperano dagli Scarti; Ricacciare, il Diavoletto della Rivalsa, il Demone Disarmatore e il Tamburo di Guerra toccano le carte avversarie. K1: Mantice della Forgia (1, Spezza in C4) e Tamburo di Guerra (2, Spezza in fase principale). K2: Scia su ROS-009, ROS-022 (mai nelle liste) e su tre carte nuove; la Reazione giocata nel turno avversario accende il tuo turno (Scia Reazione), la Tattica giocata prima di attaccare accende il Disarmatore, la Reliquia spezzata accende il Fabbro. 5 carte nuove.",
+ "carte": {
+  "ROS-007": {
+   "react": {"do": [{"op": "att_mod", "n": -2}, {"op": "bounce", "target": "attacker", "sel": {"cost_le": 2}}]},
+   "text": "**Ricacciare.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, torna in mano al suo proprietario.",
+   "intent": "Q-034 C1: −2 (tetto 2N) più un rimbalzo sulle Unità piccole che attaccano; tocca le carte avversarie e punisce l'attacco a basso costo."
+  },
+  "ROS-024": {
+   "react": {"do": [{"op": "def_mod", "n": 2}, {"op": "draw", "n": 1, "if": [{"scars_ge": 2}, {"deck_nonempty": true}]}]},
+   "text": "**Stringere i denti.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1: +2 più una carta quando il Rosso è ferito (lega Furia); la Parata non pesca."
+  },
+  "ROS-025": {
+   "react": {"do": [{"op": "att_mod", "n": -2}, {"op": "recover", "sel": {"kind": "unit", "cost_le": 2}}]},
+   "text": "**Raccattare.** L'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 C1+C2: Reazione rossa che recupera dagli Scarti; ridà un corpo d'urto per il turno dopo."
+  },
+  "ROS-009": {
+   "abilities": [{"trigger": "on_attack", "target": {"side": "opp", "ready": true, "cost_le": 3, "any": [{"keyword": "scudo"}, {"if": [{"scia": "tactic"}]}]}, "do": [{"op": "stanca", "target": "chosen"}]}],
+   "text": "Quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤3. **Scia Tattica**: può Stancare invece un'Unità avversaria Pronta qualsiasi con costo ≤3.",
+   "intent": "Q-034 K2: gioca una Tattica prima di attaccare e il Disarmatore toglie qualunque bloccante piccolo, non solo gli Scudo."
+  },
+  "ROS-022": {
+   "abilities": [{"trigger": "on_attack_defeats_unit", "do": [{"op": "raddrizza", "target": "self"}]}, {"static": "power", "value": 2, "if": [{"attacking": true}, {"scia": "reaction"}]}],
+   "text": "Rinnovo *(quando attacca e sconfigge un'Unità, si raddrizza)*. **Scia Reazione**: quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 K2: la Reazione giocata nel turno avversario (o una Cicatrice che para) carica il colpo del tuo turno."
+  }
+ },
+ "nuove": [
+  {"id": "Q34-ROS-01", "name": "Q34-ROS-01", "type": "relic", "cost": 1, "colors": ["R"], "rarity": "C",
+   "abilities": [{"static": "power", "applies_to": {"side": "own", "attacker": true, "kind": "unit", "keyword": "impeto"}, "if": [{"pugno_ge": 1}], "value": 1, "stack": false}],
+   "react": {"do": [{"op": "def_mod", "n": 2}]},
+   "text": "Le tue Unità con Impeto che attaccano hanno +1 in questo scontro, se nell'impegno hai almeno 1 gemma. Più copie non si sommano. **Spezza**: in C4, al posto della Reazione dello scontro, il bersaglio ha +2 in questo scontro.",
+   "intent": "Q-034 K1: motore Impeto da 1 gemma; quando serve diventa una Parata gratuita e accende Scia Reliquia."},
+  {"id": "Q34-ROS-02", "name": "Q34-ROS-02", "type": "relic", "cost": 2, "colors": ["R"], "rarity": "C",
+   "abilities": [{"trigger": "on_own_unit_attack_defeats_unit", "do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}], "stack": false}],
+   "spezza": {"target": {"side": "opp", "ready": false, "power_le": 2, "cost_le": 3}, "do": [{"op": "defeat", "target": "chosen"}]},
+   "text": "Quando una tua Unità che attacca sconfigge un'Unità, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza**: nella tua fase principale, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤3.",
+   "intent": "Q-034 K1: premia gli attacchi contro chi si oppone; spezzata toglie un'Unità piccola e Ruotata (tocca le carte avversarie)."},
+  {"id": "Q34-ROS-03", "name": "Q34-ROS-03", "type": "tactic", "cost": 2, "colors": ["R"], "rarity": "C",
+   "play": {"do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": {"n": 3, "plus": 2, "if": [{"scia": "reaction"}]}}}]},
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. **Scia Reazione**: con costo ≤5, invece.",
+   "intent": "Q-034 C2+K2: Tattica rossa di ritorno dagli Scarti; se nel turno avversario hai giocato una Reazione, riprende una chiusura."},
+  {"id": "Q34-ROS-04", "name": "Q34-ROS-04", "type": "unit", "cost": 2, "colors": ["R"], "power": 2, "keywords": [], "rarity": "C",
+   "abilities": [{"trigger": "on_enter", "target": {"side": "opp", "ready": true, "cost_le": 3}, "do": [{"op": "stanca", "target": "chosen", "if": [{"scia": "reaction"}]}]}],
+   "text": "**Scia Reazione**: quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-034 K2: la Reazione del turno avversario apre il tuo turno, togliendo un bloccante prima degli attacchi. F2 = vanilla −1 per lo Stanca."},
+  {"id": "Q34-ROS-05", "name": "Q34-ROS-05", "type": "unit", "cost": 3, "colors": ["R"], "power": 3, "keywords": [], "rarity": "R",
+   "abilities": [{"trigger": "on_enter", "do": [{"op": "recover", "sel": {"kind": "relic", "cost_le": 2}, "if": [{"scia": "relic"}]}]}],
+   "text": "**Scia Reliquia**: quando entra, riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "intent": "Q-034 K2+K1: spezza una Reliquia, poi gioca il Fabbro e riprendila; ordine di gioco che conta, nessun ciclo (serve ogni volta una carta e le gemme)."}
+ ],
+ "nomi": {
+  "ROS-025": "Raccattare tra le Braci",
+  "Q34-ROS-01": "Il Mantice della Forgia",
+  "Q34-ROS-02": "Il Tamburo di Guerra",
+  "Q34-ROS-03": "Frugare nella Cenere",
+  "Q34-ROS-04": "Diavoletto della Rivalsa",
+  "Q34-ROS-05": "Fabbro delle Schegge"
+ }
+}

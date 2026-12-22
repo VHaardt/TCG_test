@@ -1,0 +1,82 @@
+{
+ "id": "Q34-BLU",
+ "nota": "Q-034, colore Blu (la creativa). C1: le Reazioni blu scendono a numeri <= 2N e aprono con un verbo in grassetto (BLU-002/009/021/022/023/024/025). C2: Reazioni che recuperano (BLU-023 Unita', BLU-022 Tattica), Tattica che recupera (BLU-013), effetti sulle carte avversarie (BLU-009 e La Coda del Leviatano rimandano in mano, BLU-011 Stanca, BLU-025 sconfigge). K1: due Reliquie Comuni da 2 con Spezza (Il Fanale dei Naufraghi, Il Corno di Conchiglia). K2: Scia su 7 carte (BLU-006, BLU-011, BLU-013, BLU-021, Fanale, Palombaro, Coda del Leviatano): Reazione giocata nel turno avversario -> Tattica/Unita' piu' forti; Tattica prima -> Mozzo all'arrembaggio e Canto piu' forte; Spezza una Reliquia -> il Palombaro la ripesca; un'Unita' caduta -> la Coda del Leviatano pesca. 4 carte nuove.",
+ "carte": {
+  "BLU-002": {
+   "react": {"do": [{"op": "def_mod", "n": 2}, {"op": "raddrizza", "target": "opposer"}]},
+   "text": "**Rialza.** Il bersaglio ha +2 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
+   "intent": "Q-034 C1: la stessa Unità può opporsi di nuovo nello stesso turno avversario; numero a 2N."
+  },
+  "BLU-009": {
+   "react": {"do": [{"op": "att_mod", "n": -2}, {"op": "bounce", "target": "attacker", "sel": {"cost_le": 2}}]},
+   "text": "**Devia.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "intent": "Q-034 C1/C2: la comune blu non è più un −3 secco; rimanda in mano le Unità piccole che attaccano (tocca le carte avversarie)."
+  },
+  "BLU-021": {
+   "react": {"do": [{"op": "att_mod", "n": -1}, {"op": "att_mod", "n": -1, "if": [{"scia": "tactic"}]}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+   "text": "**Smarrisci.** L'attaccante ha −1 in questo scontro. Scia Tattica: −2 invece. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1/K2: chi gioca una Tattica nel suo turno e la lascia in cima agli Scarti canta meglio nel turno avversario; resta Reazione che si ripaga (anche dalle Cicatrici, gancio con Maera)."
+  },
+  "BLU-022": {
+   "react": {"do": [{"op": "def_mod", "n": 2}, {"op": "recover", "sel": {"kind": "tactic", "cost_le": 3}, "if": [{"scars_ge": 2}]}]},
+   "text": "**Ripesca.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici, riprendi in mano dai tuoi Scarti una Tattica con costo ≤3.",
+   "intent": "Q-034 C1/C2 (slot 11.1): chi è indietro si riprende dalla marea una Tattica; ritorno dagli Scarti in chiaro."
+  },
+  "BLU-023": {
+   "react": {"do": [{"op": "def_mod", "n": 2}, {"op": "recover", "sel": {"kind": "unit", "cost_le": 2}}]},
+   "text": "**Richiama.** Il bersaglio ha +2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 C1/C2: il compagno caduto torna al fianco; Reazione comune che recupera dagli Scarti."
+  },
+  "BLU-024": {
+   "react": {"do": [{"op": "def_mod", "n": 4}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+   "text": "**Attingi.** Il bersaglio ha +4 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1: muro grande che si ripaga, numero a 2N (era +6)."
+  },
+  "BLU-025": {
+   "react": {"do": [{"op": "att_mod", "n": -4}, {"op": "defeat", "target": "attacker", "sel": {"cost_le": 4}}]},
+   "text": "**Inghiotti.** L'attaccante ha −4 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤4, sconfiggila.",
+   "intent": "Q-034 C1: la risposta che punisce, numero a 2N (era −5)."
+  },
+  "BLU-013": {
+   "cost": 2,
+   "play": {"do": [{"op": "recover", "sel": {"kind": "reaction"}}, {"op": "draw", "n": 1, "if": [{"scia": "reaction"}]}]},
+   "text": "Riprendi in mano dai tuoi Scarti una Reazione. Scia Reazione: pesca 1.",
+   "intent": "Q-034 C2/K2: Tattica che recupera dagli Scarti; giocata subito dopo una Reazione (prima di altre carte) dà anche una carta."
+  },
+  "BLU-006": {
+   "abilities": [{"trigger": "on_enter", "if": [{"scia": "tactic"}], "do": [{"op": "raddrizza", "target": "self"}]}],
+   "text": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. Quando entra, Scia Tattica: raddrizzalo.",
+   "intent": "Q-034 K2: carta poco giocata; giocato dopo una Tattica sale a bordo Pronto. L'ordine Tattica -> Unità conta."
+  },
+  "BLU-011": {
+   "abilities": [
+    {"trigger": "on_enter", "if": [{"scia": "reaction"}], "target": {"side": "opp", "ready": true, "cost_le": 3}, "do": [{"op": "stanca", "target": "chosen"}]},
+    {"activated": true, "cost": 3, "target": {"side": "opp", "ready": false, "cost_le": 2}, "do": [{"op": "defeat", "target": "chosen"}]}
+   ],
+   "text": "Quando entra, Scia Reazione: Stanca un'Unità avversaria con costo ≤3. ⟳, 3 Brace: sconfiggi un'Unità avversaria Ruotata con costo ≤2.",
+   "intent": "Q-034 K2/C2: dopo una Reazione nel turno avversario, entra e Stanca; apre Saccheggio della Stiva (BLU-017) nello stesso turno [sequenza]."
+  }
+ },
+ "nuove": [
+  {"id": "Q34-BLU-01", "name": "Il Fanale dei Naufraghi", "type": "relic", "cost": 2, "colors": ["B"], "rarity": "C",
+   "abilities": [{"static": "power", "value": 1, "applies_to": {"side": "own", "attacker": true, "kind": "unit"}, "if": [{"scia": "reaction"}], "stack": false}],
+   "spezza": {"do": [{"op": "recover", "sel": {"kind": "reaction", "cost_le": 2}}]},
+   "text": "Scia Reazione: le tue Unità che attaccano hanno +1. Più copie non si sommano. **Spezza**: riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "intent": "Q-034 K1/K2: la Reazione giocata nel turno avversario accende il contrattacco, finché non giochi un'altra carta prima di attaccare; spezzato riporta in mano la Reazione."},
+  {"id": "Q34-BLU-02", "name": "Il Corno di Conchiglia", "type": "relic", "cost": 2, "colors": ["B"], "rarity": "C",
+   "abilities": [{"static": "combat", "role": "defense", "if": [{"opposing": true}], "def_mod": 1, "stack": false}],
+   "spezza": {"do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": 2}}]},
+   "react": {"do": [{"op": "def_mod", "n": 2}]},
+   "text": "Quando una tua Unità si oppone, ha +1 in questo scontro. Più copie non si sommano. **Spezza**: riprendi in mano dai tuoi Scarti un'Unità con costo ≤2; oppure, in uno scontro in cui difendi, al posto della Reazione: il bersaglio ha +2 in questo scontro.",
+   "intent": "Q-034 K1: motore delle opposizioni blu; spezzato richiama un piccolo difensore o fa da Reazione gratuita."},
+  {"id": "Q34-BLU-03", "name": "Il Palombaro di Bronzo", "type": "unit", "cost": 3, "colors": ["B"], "rarity": "C", "power": 2, "keywords": [],
+   "abilities": [{"trigger": "on_enter", "if": [{"scia": "relic"}], "do": [{"op": "recover", "sel": {"kind": "relic", "cost_le": 2}}]}],
+   "text": "Quando entra, Scia Reliquia: riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "intent": "Q-034 K2/C2: spezza una Reliquia, poi gioca il Palombaro e la ripeschi dal fondo; una volta sola per Palombaro, nessun ciclo."},
+  {"id": "Q34-BLU-04", "name": "La Coda del Leviatano", "type": "tactic", "cost": 2, "colors": ["B"], "rarity": "C",
+   "play": {"target": {"side": "opp", "ready": false, "cost_le": 3}, "do": [{"op": "bounce", "target": "chosen"}, {"op": "draw", "n": 1, "if": [{"scia": "unit"}]}]},
+   "text": "Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Scia Unità: pesca 1.",
+   "intent": "Q-034 C2/K2: contrattacco del Blu sulle carte avversarie; se una tua Unità è appena caduta (in cima agli Scarti), il Leviatano la vendica con una carta."}
+ ],
+ "nomi": {"Q34-BLU-01": "Il Fanale dei Naufraghi", "Q34-BLU-02": "Il Corno di Conchiglia", "Q34-BLU-03": "Il Palombaro di Bronzo", "Q34-BLU-04": "La Coda del Leviatano"}
+}

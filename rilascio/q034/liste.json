@@ -1,0 +1,138 @@
+{
+ "id": "L34",
+ "nota": "Q-034: liste di riferimento con le carte nuove del tavolo: per ogni colore del Leader le 2 Reliquie con Spezza e 1 carta di Scia o recupero, più L'Ago del Cerusico e Il Richiamo del Tumulo; escono le 8 Unità con lo scarto di vittorie peggiore (censimento 1.2, IA semplice).",
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {
+   "-": [
+    "ROS-005",
+    "ROS-005",
+    "ROS-006",
+    "ROS-004",
+    "VER-009",
+    "VER-009",
+    "VER-001",
+    "VER-001"
+   ],
+   "+": [
+    "Q34-ROS-01",
+    "Q34-ROS-02",
+    "Q34-ROS-03",
+    "Q34-VER-01",
+    "Q34-VER-02",
+    "Q34-VER-04",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  },
+  "rif_LDR02_muro_di_parata": {
+   "-": [
+    "BLU-005",
+    "BLU-005",
+    "NEU-004",
+    "BLU-007",
+    "BLU-007",
+    "NEU-009",
+    "BLU-004",
+    "BLU-004"
+   ],
+   "+": [
+    "Q34-BLU-01",
+    "Q34-BLU-02",
+    "Q34-BLU-04",
+    "Q34-NER-01",
+    "Q34-NER-02",
+    "Q34-NER-03",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  },
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "NER-010",
+    "NER-010",
+    "ROS-019",
+    "ROS-019",
+    "NER-008",
+    "NER-008",
+    "ROS-004",
+    "NER-017"
+   ],
+   "+": [
+    "Q34-NER-01",
+    "Q34-NER-02",
+    "Q34-NER-03",
+    "Q34-ROS-01",
+    "Q34-ROS-02",
+    "Q34-ROS-03",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  },
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "NEU-010",
+    "VER-006",
+    "VER-006",
+    "BLU-005",
+    "BLU-011",
+    "BLU-011",
+    "NEU-009",
+    "NEU-009"
+   ],
+   "+": [
+    "Q34-VER-01",
+    "Q34-VER-02",
+    "Q34-VER-04",
+    "Q34-BLU-01",
+    "Q34-BLU-02",
+    "Q34-BLU-04",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "ROS-019",
+    "ROS-005",
+    "ROS-005",
+    "BLU-007",
+    "BLU-007",
+    "NEU-009",
+    "ROS-006",
+    "ROS-004"
+   ],
+   "+": [
+    "Q34-ROS-01",
+    "Q34-ROS-02",
+    "Q34-ROS-03",
+    "Q34-BLU-01",
+    "Q34-BLU-02",
+    "Q34-BLU-04",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  },
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "NEU-001",
+    "NEU-001",
+    "VER-004",
+    "NEU-004",
+    "VER-003",
+    "VER-010",
+    "NER-017",
+    "NER-017"
+   ],
+   "+": [
+    "Q34-NER-01",
+    "Q34-NER-02",
+    "Q34-NER-03",
+    "Q34-VER-01",
+    "Q34-VER-02",
+    "Q34-VER-04",
+    "Q34-NEU-01",
+    "Q34-NEU-05"
+   ]
+  }
+ }
+}

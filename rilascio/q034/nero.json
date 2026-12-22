@@ -1,0 +1,413 @@
+{
+ "id": "Q34-NER",
+ "nota": "Q-034, colore Nero (Treant e Non-morti), dal combinatore. C1: le Reazioni nere '±N secco' diventano Reazioni con un verbo (numero ≤ 2N + effetto che la Parata non dà). C2: il Nero è il colore del ritorno dagli Scarti (Mano dalla Fossa, Sangue alla Cripta, Urna delle Ceneri, Becchino Scheletrico); senza cicli grazie a G2 (nessun recupero prende una carta che recupera). Effetti sulle carte avversarie: Scheggia nella Mano (rimbalzo), Stretta del Tronco e Gabbia di Radici (sconfiggi). K1: 2 Reliquie Comuni con Spezza. K2: 7 carte con Scia (Tattica prima dell'attacco, Reazione nel turno avversario prima del tuo attacco, Reliquia spezzata prima di un'Unità, Unità caduta prima di una difesa o di un recupero). Le Reazioni riscritte che condividevano il nome con altri colori prendono un nome nero proprio.",
+ "carte": {
+  "NER-003": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Disarma**: l'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro l'attaccante, se è un'Unità con costo ≤3, torna in mano al suo proprietario.",
+   "intent": "Q-034 C1: verbo nero sulle carte avversarie; dalla Cicatrice rimanda indietro l'attaccante (tempo, non carta)."
+  },
+  "NER-007": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Indurisci**: il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1: la corteccia che si indurisce con le ferite; la Furia del Nero in una Reazione."
+  },
+  "NER-024": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Indurisci**: il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1: seconda stampa di Corteccia Indurita (stesso nome, max 2 copie per nome)."
+  },
+  "NER-023": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Richiama**: l'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 C1+C2: Reazione nera che recupera dagli Scarti; la difesa diventa una carta per il tuo turno."
+  },
+  "NER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Prevedi**: l'attaccante ha −4 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1; se la giochi da una tua Cicatrice, pesca 2.",
+   "intent": "Q-034 C1: da −6 a −4 (tetto 2N); in cambio pesca di più se la giochi da una Cicatrice (V2)."
+  },
+  "NEW-I06": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola**: l'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro sconfiggi l'attaccante, se è un'Unità con costo ≤2.",
+   "intent": "Q-034 C1: da −3 a −2 (tetto 2N), resta la rimozione dalla Cicatrice."
+  },
+  "NER-011": {
+   "play": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 3,
+     "power_le": {
+      "scars": "own"
+     }
+    },
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "reaction"
+       }
+      ]
+     },
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. **Scia Reazione**: pesca 1 *(se la carta in cima ai tuoi Scarti è una Reazione)*.",
+   "intent": "Q-034 K2: dopo una Reazione nel turno avversario, il primo gesto del tuo turno è Brivido di Tomba (pesca), poi attacchi contro una Guardia smontata."
+  },
+  "NER-012": {
+   "play": {
+    "costs": [
+     {
+      "lose_life": 1,
+      "floor": 1
+     }
+    ],
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "unit"
+       }
+      ]
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 4
+      }
+     }
+    ]
+   },
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤4. **Scia Unità**: prima pesca 1 *(se la carta in cima ai tuoi Scarti è un'Unità)*.",
+   "intent": "Q-034 C2+K2: Tattica nera che recupera; se la tua ultima Unità è appena caduta, è un due per uno."
+  },
+  "NER-004": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "scia": "relic"
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, **Scia Reliquia**: pesca 1 *(se la carta in cima ai tuoi Scarti è una Reliquia)*.",
+   "intent": "Q-034 K2: spezza una Reliquia, poi gioca il Germoglio: l'ordine conta."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q34-NER-01",
+   "name": "L'Urna delle Ceneri",
+   "type": "relic",
+   "cost": 1,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "abilities": [
+    {
+     "static": "power",
+     "value": 1,
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "reaction"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "spezza": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano. **Scia Reazione** *(vale se la carta in cima ai tuoi Scarti è una Reazione)*. Più copie non si sommano. **Spezza**: riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-034 K1+K2+C2: motore per chi ha parato nel turno avversario e attacca prima di giocare Tattiche; spezzata, riporta un'Unità."
+  },
+  {
+   "id": "Q34-NER-02",
+   "name": "La Gabbia di Radici",
+   "type": "relic",
+   "cost": 2,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "abilities": [
+    {
+     "static": "power",
+     "value": 1,
+     "applies_to": {
+      "side": "own"
+     },
+     "if": [
+      {
+       "opposing": true
+      },
+      {
+       "scia": "unit"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "spezza": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "defeat",
+      "target": "chosen"
+     }
+    ]
+   },
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     }
+    ]
+   },
+   "text": "Le tue Unità hanno +1 in questo scontro quando si oppongono. **Scia Unità** *(vale se la carta in cima ai tuoi Scarti è un'Unità)*. Più copie non si sommano. **Spezza**: nella tua fase principale, sconfiggi un'Unità avversaria Ruotata con costo ≤2; oppure in C4, l'attaccante ha −2 in questo scontro.",
+   "intent": "Q-034 K1+K2+C2: i caduti diventano radici che trattengono; spezzata, stritola una piccola Unità avversaria o para un colpo."
+  },
+  {
+   "id": "Q34-NER-03",
+   "name": "Becchino Scheletrico",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "scia": "tactic"
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "reaction",
+        "cost_le": 2
+       }
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, **Scia Tattica**: riprendi in mano dai tuoi Scarti una Reazione con costo ≤2 *(se la carta in cima ai tuoi Scarti è una Tattica)*.",
+   "intent": "Q-034 K2+C2: Tattica, poi Becchino: torna in mano la Reazione per il turno avversario. Non prende Mano dalla Fossa (G2)."
+  },
+  {
+   "id": "Q34-NER-04",
+   "name": "Corvo della Forca",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "power": 1,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "value": 2,
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "tactic"
+      }
+     ]
+    }
+   ],
+   "text": "Quando attacca, **Scia Tattica**: +2 in questo scontro *(se la carta in cima ai tuoi Scarti è una Tattica)*.",
+   "intent": "Q-034 K2: base 1, attiva 3 come il Reduce Sfregiato; si accende giocando una Tattica (es. Brivido di Tomba) prima di attaccare."
+  }
+ ],
+ "nomi": {
+  "Q34-NER-01": "L'Urna delle Ceneri",
+  "Q34-NER-02": "La Gabbia di Radici",
+  "Q34-NER-03": "Becchino Scheletrico",
+  "Q34-NER-04": "Corvo della Forca",
+  "NER-007": "Corteccia Indurita",
+  "NER-024": "Corteccia Indurita",
+  "NER-023": "Mano dalla Fossa",
+  "NER-025": "Teschio Veggente"
+ }
+}
