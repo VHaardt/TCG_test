@@ -1,0 +1,72 @@
+{
+  "nota": "Presentazione dei mazzi per i giocatori: titolo, difficoltà e due righe su come si gioca. Chiave = nome del mazzo nel file dei mazzi del set. Solo testo per l'app e la stampa: non cambia regole né liste.",
+  "ordine": ["rif_LDR01_puntata_e_preda", "rif_LDR05_scudi_armati", "rif_LDR03_sanguinare_per_accendere", "rif_LDR04_stanca_e_smonta", "rif_LDR02_muro_di_parata", "rif_LDR06_ferite_e_caccia", "mix_M4_arden_sanguinante", "mix_M2_vey_blitz", "mix_M3_thorn_lucchetto", "mix_M1_maera_bunker"],
+  "mazzi": {
+    "rif_LDR01_puntata_e_preda": {
+      "titolo": "Forgia e Caccia",
+      "gruppo": "iniziale",
+      "difficolta": "facile",
+      "descrizione": "Aggressivo e diretto. Metti almeno 2 gemme negli attacchi per dare +1 a chi colpisce, togli di mezzo i difensori con le carte verdi che Stancano e manda i cacciatori sulle prede già ruotate.",
+      "consiglio": "Ideale per la prima partita: attacca ogni turno, ma tieni qualche gemma in Guardia."
+    },
+    "rif_LDR05_scudi_armati": {
+      "titolo": "Scudi Corsari",
+      "gruppo": "iniziale",
+      "difficolta": "facile",
+      "descrizione": "Le Unità con Scudo, che di solito difendono, qui attaccano: con almeno 1 gemma nell'impegno prendono +1. Quando Salgemma si Risveglia passi all'assalto con le Unità rosse con Impeto.",
+      "consiglio": "Salgemma ha solo 4 Vite: non lasciarlo scoperto nei primi round."
+    },
+    "rif_LDR03_sanguinare_per_accendere": {
+      "titolo": "Sangue e Cenere",
+      "gruppo": "iniziale",
+      "difficolta": "media",
+      "descrizione": "Paghi in Vita per accendere la Furia prima dell'avversario: le tue carte con Furia contano 1 Cicatrice in più. Più sei ferito, più colpisci forte; da Risvegliata Rimargini gratis.",
+      "consiglio": "Ferirsi è il piano, ma conta le Vite: Alle Corde arriva in fretta."
+    },
+    "rif_LDR04_stanca_e_smonta": {
+      "titolo": "Rovi e Branco",
+      "gruppo": "iniziale",
+      "difficolta": "media",
+      "descrizione": "Quando Rovenna attacca Stanca un'Unità avversaria, così le togli un difensore. Poi le tue Unità vincono gli scontri fra Unità e le carte che puniscono le Unità ruotate smontano il campo avversario.",
+      "consiglio": "Attacca prima con il Leader, poi con le Unità."
+    },
+    "rif_LDR02_muro_di_parata": {
+      "titolo": "Muro dell'Abisso",
+      "gruppo": "iniziale",
+      "difficolta": "difficile",
+      "descrizione": "Difesa prima di tutto. Con almeno 1 gemma di Parata l'attaccante ha -2, e il mazzo è pieno di Reazioni e muri con Scudo. Logori l'avversario e chiudi con poche Unità forti.",
+      "consiglio": "Decidi bene quante gemme lasciare in Guardia: sono la tua arma."
+    },
+    "rif_LDR06_ferite_e_caccia": {
+      "titolo": "Ferite e Radici",
+      "gruppo": "iniziale",
+      "difficolta": "difficile",
+      "descrizione": "Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Da Risvegliata i tuoi cacciatori vincono gli scontri.",
+      "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici."
+    },
+    "mix_M4_arden_sanguinante": {
+      "titolo": "Arden Sanguinante",
+      "gruppo": "sfida",
+      "difficolta": "sfida",
+      "descrizione": "Mazzo da esperti. Arden si ferisce da solo per Risvegliarsi presto e dare +1 a tutte le Unità con Assalto."
+    },
+    "mix_M2_vey_blitz": {
+      "titolo": "Lampo di Vey",
+      "gruppo": "sfida",
+      "difficolta": "sfida",
+      "descrizione": "Mazzo da esperti. Curva bassa, tanti costi in Vita e nessuna Reazione: cerca di vincere entro il round 7."
+    },
+    "mix_M3_thorn_lucchetto": {
+      "titolo": "Lucchetto di Rovi",
+      "gruppo": "sfida",
+      "difficolta": "sfida",
+      "descrizione": "Mazzo da esperti. Tante Tattiche che Stancano e rimuovono, ancora e ancora, per bloccare il campo avversario."
+    },
+    "mix_M1_maera_bunker": {
+      "titolo": "Bunker dell'Abisso",
+      "gruppo": "sfida",
+      "difficolta": "sfida",
+      "descrizione": "Mazzo da esperti. Venti Reazioni: difendi tutto e punta a vincere al Crepuscolo."
+    }
+  }
+}

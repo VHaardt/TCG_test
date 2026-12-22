@@ -15,4 +15,7 @@ else
 fi
 cp "$B0C05" "$DST/mazzi_B0c05.json"
 cp "$NOMI" "$DST/nomi_v02.json"
+# il regolamento illustrato servito dall'app (link «Regolamento»)
+REGOLAMENTO=$(dirname "$0")/../docs/manuale/build/regolamento_illustrato.html
+[ -f "$REGOLAMENTO" ] && cp "$REGOLAMENTO" "$(dirname "$0")/static/regolamento.html"
 echo "copiati set_v02.json e mazzi_v02.json da $SRC, mazzi_B0c05.json da $B0C05, nomi_v02.json da $NOMI"
