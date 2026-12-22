@@ -1447,3 +1447,10 @@ def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
     _, db_gems, _ = s.compute(0, 1, (rc, "hand"), None)
     _, db_scar, _ = s.compute(0, 0, (rc, "hand", rel), None)
     assert db_scar == db_gems + 3 and d.scars == [[rel, False, "test"]] and rel not in d.discard
+
+
+def test_q034_v13_is_v11_plus_table_rules():
+    v11, v13 = rules_from("V11"), rules_from("V13")
+    diff = {k for k in vars(v11) if getattr(v11, k) != getattr(v13, k)}
+    assert diff == {"reazione_paga", "rim_ruota", "spezza_c4_costo", "ia_valore_reliquia"}
+    assert v13.marea_round == 0 and not v13.ferita_brace and not v13.cicatrice_paga

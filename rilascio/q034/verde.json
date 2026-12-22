@@ -1,0 +1,74 @@
+{
+ "id": "Q34-VERDE",
+ "nota": "Q-034, Verde (narratore). C1: le tre Reazioni verdi diventano Reazioni con un verbo (Radicarsi, Impigliare, Ritirarsi), numeri <= 2N. C2: Ritirata nel Folto (Reazione) e Nenia dei Rovi (Tattica) riprendono Unità dagli Scarti; Rete di Liane rimanda in mano l'attaccante avversario. K1: due Reliquie Comuni con Spezza (Tagliola tra le Felci, Totem di Corteccia). K2: cinque carte con Scia (Lupa dell'Agguato, Orso della Rivalsa, Radici alle Caviglie, Veggente dei Rami, Il Mastro delle Tagliole): la Tattica giocata prima apre la strada alla Lupa e al Veggente, la Reazione del turno avversario carica l'Orso e le Radici, la Reliquia spezzata arma il Mastro. 4 carte nuove.",
+ "carte": {
+  "VER-007": {
+   "react": {"do": [{"op": "def_mod", "n": 2}, {"op": "raddrizza", "target": "opposer"}]},
+   "text": "**Radicarsi.** Il bersaglio ha +2 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala *(potrà opporsi di nuovo in questo turno)*.",
+   "intent": "Q-034 C1: +2 come 1 gemma di Parata, in più l'Unità che si oppone resta pronta per il prossimo attacco."
+  },
+  "VER-024": {
+   "react": {"do": [{"op": "att_mod", "n": -2}, {"op": "bounce", "target": "attacker", "sel": {"cost_le": 2}}]},
+   "text": "**Impigliare.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, torna in mano al suo proprietario.",
+   "intent": "Q-034 C1/C2: −2 come 1 gemma di Parata, e l'avversario deve ripagare il suo attaccante piccolo (tocca le sue carte)."
+  },
+  "VER-025": {
+   "react": {"do": [{"op": "att_mod", "n": -4}, {"op": "recover", "sel": {"kind": "unit", "cost_le": 3}}]},
+   "text": "**Ritirarsi.** L'attaccante ha −4 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-034 C1/C2: −4 come 2 gemme di Parata, e un cacciatore caduto torna nel branco."
+  },
+  "VER-012": {
+   "play": {"target": {"side": "opp", "ready": true, "cost_le": 5}, "do": [{"op": "stanca", "target": "chosen"}, {"op": "draw", "n": 1, "if": [{"scia": "reaction"}]}]},
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. **Scia Reazione**: pesca 1.",
+   "intent": "Q-034 K2: se nel turno avversario hai giocato una Reazione (ed è ancora in cima ai tuoi Scarti), la Stanca si ripaga. Giocala prima di altre Tattiche."
+  },
+  "VER-013": {
+   "play": {"target": {"side": "opp", "ready": true, "cost_le": 3}, "do": [{"op": "stanca", "target": "chosen"}, {"op": "recover", "sel": {"kind": "unit", "cost_le": 2}}]},
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 C2: Tattica che recupera; dopo di lei la Lupa dell'Agguato ripresa entra Pronta (Scia Tattica)."
+  },
+  "VER-016": {
+   "power": 3,
+   "abilities": [{"trigger": "on_enter", "do": [{"op": "recover", "sel": {"kind": "tactic", "cost_le": 2}, "if": [{"scia": "tactic"}]}]}],
+   "text": "Quando entra, **Scia Tattica**: riprendi in mano dai tuoi Scarti una Tattica con costo ≤2.",
+   "intent": "Q-034 K2/C2: Laccio di Rovo, poi la Veggente lo riprende: la Tattica prima dell'Unità vale una carta."
+  },
+  "VER-023": {
+   "abilities": [
+    {"trigger": "on_enter", "target": {"side": "opp", "ready": true}, "do": [{"op": "stanca", "target": "chosen"}]},
+    {"trigger": "on_enter", "target": {"side": "opp", "ready": true, "cost_le": 4}, "if": [{"scia": "relic"}], "do": [{"op": "stanca", "target": "chosen"}]}
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta. **Scia Reliquia**: Stanca anche un'altra Unità avversaria Pronta con costo ≤4.",
+   "intent": "Q-034 K2: spezza prima una Tagliola o il Totem, poi il Mastro entra e toglie due opposizioni."
+  }
+ },
+ "nuove": [
+  {"id": "Q34-VER-01", "name": "Tagliola tra le Felci", "type": "relic", "cost": 1, "colors": ["G"], "rarity": "C",
+   "abilities": [{"static": "power", "value": 1, "applies_to": {"side": "own", "attacker": true, "keyword": "caccia"}, "if": [{"hunted_ready": false}], "stack": false}],
+   "react": {"do": [{"op": "att_mod", "n": -2}]},
+   "text": "Le tue Unità con Caccia hanno +1 in questo scontro quando cacciano un'Unità Ruotata. Più copie non si sommano.\n**Spezza** *(in uno scontro nel turno avversario, al posto della Reazione)*: l'attaccante ha −2 in questo scontro.",
+   "intent": "Q-034 K1: motore per i cacciatori finché resta; quando arriva l'attacco grosso scatta la trappola. Spezzata arma la Scia Reliquia del Mastro."},
+  {"id": "Q34-VER-02", "name": "Totem di Corteccia", "type": "relic", "cost": 2, "colors": ["G"], "rarity": "C",
+   "abilities": [{"trigger": "on_own_reaction", "do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}], "stack": false}],
+   "spezza": {"do": [{"op": "recover", "sel": {"kind": "reaction", "cost_le": 2}}]},
+   "text": "Dopo uno scontro in cui giochi una Reazione, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano.\n**Spezza** *(nella tua fase principale)*: riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "intent": "Q-034 K1/C2: rende le Reazioni un piccolo motore; spezzato riporta in mano la Reazione già usata."},
+  {"id": "Q34-VER-03", "name": "Lupa dell'Agguato", "type": "unit", "cost": 2, "colors": ["G"], "rarity": "C", "power": 2, "keywords": [],
+   "abilities": [{"trigger": "on_enter", "do": [{"op": "raddrizza", "target": "self", "if": [{"scia": "tactic"}]}]}],
+   "text": "Quando entra, **Scia Tattica**: raddrizzala *(entra Pronta e può attaccare subito)*.",
+   "intent": "Q-034 K2: prima il Laccio di Rovo toglie l'opposizione, poi la Lupa salta fuori e attacca nello stesso turno."},
+  {"id": "Q34-VER-04", "name": "Orso della Rivalsa", "type": "unit", "cost": 3, "colors": ["G"], "rarity": "C", "power": 3, "keywords": [],
+   "abilities": [{"static": "power", "value": 2, "if": [{"attacking": true}, {"scia": "reaction"}]}],
+   "text": "Quando attacca, **Scia Reazione**: +2 in questo scontro.",
+   "intent": "Q-034 K2: la Reazione del turno avversario carica il contrattacco; giocare una Tattica prima dell'attacco lo spegne, quindi l'ordine conta."}
+ ],
+ "nomi": {
+  "Q34-VER-01": "Tagliola tra le Felci",
+  "Q34-VER-02": "Totem di Corteccia",
+  "Q34-VER-03": "Lupa dell'Agguato",
+  "Q34-VER-04": "Orso della Rivalsa",
+  "VER-007": "Piedi come Radici",
+  "VER-024": "Rete di Liane",
+  "VER-025": "Ritirata nel Folto"
+ }
+}

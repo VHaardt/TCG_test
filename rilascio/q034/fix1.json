@@ -1,0 +1,1077 @@
+{
+ "id": "Q34-FIX1",
+ "nota": "Q-034 giro 2, patch delle carte F3–F10 (esito_voto_2.md). F3: Reazioni '**Verbo.**' col glossario chiuso (Rimanda, Richiama, Attingi, Rialza, Stritola, Para, Sigilla); Reliquie '**Spezza:**' / '**Spezza in difesa:**'; '**Scia [tipo]:**' all'inizio della frase. F4: un nome per carta, anche nel campo name. F5: BLU-025, BLU-013, Ago con 3 Cicatrici, Mantice e Cappio a costo 2, Polena con un solo Spezza, Totem con 2 Cicatrici. F6: BLU-024 Rimanda ≤4, NER-025 Stritola ≤Cicatrici, VER-025 Stritola una Reliquia; ex Stringere i Denti per colore. F7: una carta da 1 con Scia per colore (Q34-*-11). F8: Il Maglio Spaccaferro, Il Gorgo delle Secche, Palata di Terra, La Carica dell'Alce (+ Folata di Vento neutra). F9: Il Sudario Strappato (Esumare). F10: una modale per colore. Liste: +4 carte per lista, escono 4 carte deboli, quasi tutte Unità o Rampicante sul Bastione (uso con IA semplice); Esumare prende il posto del Tumulo in rif_LDR02.",
+ "carte": {
+  "ROS-007": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 1
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1, sconfiggila.",
+   "intent": "Q-034 fix1 F3/F4: non più gemella di Colpo Deviato; verbo firma del Rosso (Stritola) sulle Unità da 1.",
+   "name": "Testata Rabbiosa"
+  },
+  "ROS-024": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 4
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** L'attaccante ha −2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1; con almeno 4 Cicatrici, pesca 2 invece.",
+   "intent": "Q-034 fix1 F6: ex Stringere i Denti, versione rossa: più sei ferito, più peschi.",
+   "name": "Il Ghigno Insanguinato"
+  },
+  "ROS-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "relic",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Richiama.** L'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "intent": "Q-034 fix1 F3/F4: non più copia di Mano dalla Fossa; il Rosso riprende le Reliquie spezzate (Mantice, Tamburo).",
+   "name": "Tenaglie Arroventate"
+  },
+  "BLU-002": {
+   "text": "**Rialza.** Il bersaglio ha +2 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
+   "name": "La Boa Salvagente"
+  },
+  "BLU-009": {
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "name": "Il Remo di Traverso"
+  },
+  "BLU-021": {
+   "text": "**Attingi.** L'attaccante ha −1 in questo scontro. **Scia Tattica:** ha −2 invece. Se il tuo mazzo non è vuoto, pesca 1.",
+   "name": "Canto che Smarrisce"
+  },
+  "BLU-022": {
+   "text": "**Richiama.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici, riprendi in mano dai tuoi Scarti una Tattica con costo ≤3.",
+   "name": "Abbraccio della Marea"
+  },
+  "BLU-023": {
+   "text": "**Richiama.** Il bersaglio ha +2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "name": "Spalla a Spalla"
+  },
+  "BLU-024": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 4
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤4 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "intent": "Q-034 fix1 F6: la Reazione da 2 blu cambia il tavolo: rimanda in mano anche un attaccante grosso (era +4 e pesca, giocata 1–3%).",
+   "name": "Il Maroso"
+  },
+  "BLU-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3, sconfiggila.",
+   "intent": "Q-034 fix1 F5: da −4 e sconfiggi ≤4 a −2 e sconfiggi ≤3 (validazione_carte §2).",
+   "name": "Risucchio dell'Abisso"
+  },
+  "NER-003": {
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro l'attaccante, se è un'Unità con costo ≤3, torna in mano al suo proprietario.",
+   "name": "Spina nel Palmo"
+  },
+  "NER-007": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 fix1 F6: ex Stringere i Denti, versione nera: pesca quando la giochi da una Cicatrice.",
+   "name": "Corteccia Indurita"
+  },
+  "NER-024": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "raddrizza",
+      "target": "opposer"
+     }
+    ]
+   },
+   "text": "**Rialza.** Il bersaglio ha +2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
+   "intent": "Q-034 fix1 F4/F6: non più gemella di Corteccia Indurita; dalla Cicatrice il difensore resta pronto.",
+   "name": "Muschio sulle Ferite"
+  },
+  "NER-023": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": {
+        "scars": "own"
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Richiama.** L'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo pari o inferiore alle tue Cicatrici.",
+   "intent": "Q-034 fix1 F3: verbo firma del Nero; non più copia di Spalla a Spalla (il tetto segue le Cicatrici).",
+   "name": "Mano dall'Ossario"
+  },
+  "NER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -3
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": {
+        "scars": "own"
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −3 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo pari o inferiore alle tue Cicatrici, sconfiggila.",
+   "intent": "Q-034 fix1 F6: la Reazione da 2 nera cambia il tavolo: più sei ferito, più grosso è ciò che abbatte (era −4 e pesca, giocata 12–16%).",
+   "name": "La Mannaia del Boia"
+  },
+  "NEW-I06": {
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila.",
+   "name": "Stretta del Tronco"
+  },
+  "VER-007": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "target_is_unit": true
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è una tua Unità e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 fix1 F3/F4: non più copia di La Boa Salvagente (Rialza); il Verde pesca quando difende un'Unità.",
+   "name": "Nebbia di Palude"
+  },
+  "VER-024": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      },
+      "if": [
+       {
+        "target_is_unit": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se il bersaglio era una tua Unità e l'attaccante è un'Unità con costo ≤3, l'attaccante torna in mano al suo proprietario.",
+   "intent": "Q-034 fix1 F3: non più copia di Colpo Deviato (validazione_carte §3, con target_is_unit: 'opposing' non vale nelle Reazioni).",
+   "name": "Rete di Liane"
+  },
+  "VER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "defeat_relic",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Sconfiggi la Reliquia avversaria più cara con costo ≤3.",
+   "intent": "Q-034 fix1 F6/F8: la Reazione da 2 verde cambia il tavolo: rompe una Reliquia avversaria mentre para (era −4 e riprendi, giocata 25%, Δ −47).",
+   "name": "La Carica dell'Alce"
+  },
+  "NEU-006": {
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "name": "Stringere i Denti"
+  },
+  "NEU-019": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "seal"
+     }
+    ]
+   },
+   "text": "**Sigilla.** L'attaccante ha −2 in questo scontro. Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-034 fix1 F4/F8: non più gemella di Colpo Deviato; Sigilla neutra (spegne la Scia avversaria).",
+   "name": "Folata di Vento"
+  },
+  "NEU-020": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 2
+      },
+      "if": [
+       {
+        "target_is_unit": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Richiama.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è una tua Unità, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 fix1 F3/F4: 'opposing' nel contesto di una Reazione non è mai vero (il recupero non scattava); target_is_unit dice la stessa cosa.",
+   "name": "La Barella da Campo"
+  },
+  "NEW-I04": {
+   "text": "**Para.** Giocala solo se il bersaglio è una tua Unità e nel tuo impegno non hai gemme. Il bersaglio ha +2 in questo scontro.",
+   "name": "Coraggio a Mani Vuote"
+  },
+  "NEW-I05": {
+   "text": "**Attingi.** L'attaccante ha −3 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "name": "Polvere negli Occhi"
+  },
+  "Q34-ROS-01": {
+   "cost": 2,
+   "text": "Le tue Unità con Impeto che attaccano hanno +1 in questo scontro, se nel tuo impegno hai almeno 1 gemma. Più copie non si sommano. **Spezza in difesa:** il bersaglio ha +2 in questo scontro.",
+   "name": "Il Mantice della Forgia"
+  },
+  "Q34-ROS-02": {
+   "text": "Quando una tua Unità che attacca sconfigge un'Unità, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤3.",
+   "name": "Il Tamburo di Guerra"
+  },
+  "Q34-BLU-01": {
+   "text": "**Scia Reazione:** le tue Unità che attaccano hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "name": "Il Fanale dei Naufraghi"
+  },
+  "Q34-BLU-02": {
+   "react": null,
+   "text": "Quando una tua Unità si oppone, ha +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 fix1 F5: un solo modo di Spezza (fase principale); niente più Reazione gratis in difesa.",
+   "name": "La Polena di Prua"
+  },
+  "Q34-NER-01": {
+   "text": "**Scia Reazione:** le tue Unità con Furia che attaccano hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "name": "L'Urna delle Ceneri"
+  },
+  "Q34-NER-02": {
+   "text": "**Scia Unità:** le tue Unità che si oppongono hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** sconfiggi un'Unità avversaria Ruotata con costo ≤2. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "name": "La Gabbia di Radici"
+  },
+  "Q34-VER-01": {
+   "cost": 2,
+   "text": "Le tue Unità con Caccia che cacciano un'Unità Ruotata hanno +1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "name": "Il Cappio tra le Felci"
+  },
+  "Q34-VER-02": {
+   "abilities": [
+    {
+     "trigger": "on_own_reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "scars_ge": 2
+        },
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Dopo uno scontro in cui giochi una Reazione, se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "intent": "Q-034 fix1 F5: non copia più La Conchiglia dell'Eco (pesca solo con almeno 2 Cicatrici).",
+   "name": "Il Totem di Corna"
+  },
+  "Q34-NEU-01": {
+   "abilities": [
+    {
+     "trigger": "on_rim",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "scars_ge": 3
+        },
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Quando il tuo Leader Rimargina, se hai almeno 3 Cicatrici e il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza:** pesca 1; se hai almeno 2 Cicatrici, pesca 1 in più.",
+   "intent": "Q-034 fix1 F5: con Rimarginare rapido pescava ogni turno; ora solo con almeno 3 Cicatrici.",
+   "name": "L'Ago del Cerusico"
+  },
+  "Q34-NEU-02": {
+   "text": "Quando difendi senza gemme nel tuo impegno, il bersaglio ha +1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** il bersaglio ha +2 in questo scontro.",
+   "name": "Lo Scudo di Cuoio Bollito"
+  },
+  "BLU-014": {
+   "text": "Quando difendi, se hai almeno 2 Cicatrici, l'attaccante ha −1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "name": "Il Corallo Spezzato"
+  },
+  "VER-022": {
+   "text": "Quando una tua Unità che attacca sconfigge un'Unità (anche se è sconfitta anch'essa), Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. Più copie non si sommano. **Spezza:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "name": "La Collana di Zanne"
+  },
+  "BLU-018": {
+   "name": "La Conchiglia dell'Eco"
+  },
+  "NER-021": {
+   "name": "La Resina Rovente"
+  },
+  "VER-018": {
+   "name": "La Cote dei Predoni"
+  },
+  "Q34-ROS-03": {
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. **Scia Reazione:** con costo ≤5, invece.",
+   "name": "Il Rastrello del Fuochista"
+  },
+  "Q34-ROS-04": {
+   "text": "**Scia Reazione:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "name": "Diavoletto della Rivalsa"
+  },
+  "Q34-ROS-05": {
+   "text": "**Scia Reliquia:** quando entra, riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "name": "Fabbro delle Schegge"
+  },
+  "Q34-BLU-03": {
+   "text": "**Scia Reliquia:** quando entra, riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "name": "Il Palombaro di Bronzo"
+  },
+  "Q34-BLU-04": {
+   "text": "Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. **Scia Unità:** pesca 1.",
+   "name": "La Coda del Leviatano"
+  },
+  "Q34-NER-03": {
+   "text": "**Scia Tattica:** quando entra, riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "name": "Becchino Scheletrico"
+  },
+  "Q34-NER-04": {
+   "text": "**Scia Tattica:** quando attacca, ha +2 in questo scontro.",
+   "name": "Corvo della Forca"
+  },
+  "Q34-VER-03": {
+   "text": "**Scia Tattica:** quando entra, raddrizzala *(può attaccare subito)*.",
+   "name": "Lupa Silenziosa"
+  },
+  "Q34-VER-04": {
+   "text": "**Scia Reazione:** quando attacca, ha +2 in questo scontro.",
+   "name": "Orso delle Gole"
+  },
+  "Q34-NEU-03": {
+   "text": "**Scia Reazione:** quando entra, se il tuo mazzo non è vuoto, pesca 1.",
+   "name": "Gazza Ladra"
+  },
+  "Q34-NEU-04": {
+   "text": "**Scia Reliquia:** ha +1 Forza.",
+   "name": "Raccoglitrice di Cocci"
+  },
+  "Q34-NEU-05": {
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. **Scia Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "name": "Il Tumulo Scoperchiato"
+  },
+  "ROS-009": {
+   "text": "Quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤3. **Scia Tattica:** può invece Stancare un'Unità avversaria Pronta qualsiasi con costo ≤3.",
+   "name": "Demone Disarmatore"
+  },
+  "ROS-022": {
+   "text": "Rinnovo *(quando attacca e sconfigge un'Unità, si raddrizza)*. **Scia Reazione:** quando attacca, ha +2 in questo scontro.",
+   "name": "Battiferro Nano"
+  },
+  "BLU-006": {
+   "text": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Scia Tattica:** quando entra, raddrizzalo.",
+   "name": "Mozzo Arpionatore"
+  },
+  "BLU-011": {
+   "text": "**Scia Reazione:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. ⟳, 3 Brace: sconfiggi un'Unità avversaria Ruotata con costo ≤2.",
+   "name": "Tagliagole del Molo"
+  },
+  "BLU-013": {
+   "play": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "reaction",
+       "cost_le": 2
+      }
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "reaction"
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Riprendi in mano dai tuoi Scarti una Reazione con costo ≤2. **Scia Reazione:** pesca 1.",
+   "intent": "Q-034 fix1 F5: riprende solo Reazioni con costo ≤2 (Risucchio dell'Abisso non torna ogni giro).",
+   "name": "Pesca d'Altura"
+  },
+  "NER-004": {
+   "text": "**Scia Reliquia:** quando entra, pesca 1.",
+   "name": "Germoglio Memore"
+  },
+  "NER-012": {
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. **Scia Unità:** pesca 1. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤4.",
+   "name": "Lumino alla Cripta"
+  },
+  "VER-012": {
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. **Scia Reazione:** pesca 1.",
+   "name": "Edera alle Caviglie"
+  },
+  "VER-013": {
+   "name": "Il Flauto di Canna"
+  },
+  "VER-016": {
+   "text": "**Scia Tattica:** quando entra, riprendi in mano dai tuoi Scarti una Tattica con costo ≤2.",
+   "name": "Druida del Vischio"
+  },
+  "VER-023": {
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta. **Scia Reliquia:** Stanca anche un'altra Unità avversaria Pronta con costo ≤4.",
+   "name": "Il Mastro delle Tagliole"
+  },
+  "NER-011": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 3,
+       "power_le": {
+        "scars": "own"
+       }
+      },
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "scia": "reaction"
+         }
+        ]
+       },
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2,
+       "power_le": {
+        "scars": "own"
+       }
+      },
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "scia": "reaction"
+         }
+        ]
+       },
+       {
+        "op": "defeat",
+        "target": "chosen"
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Scia Reazione:** pesca 1. Poi scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2.",
+   "intent": "Q-034 fix1 F10: modale nera; la stessa carta apre un attacco o toglie un'Unità già ruotata (era giocata il 9%).",
+   "name": "Brivido di Tomba"
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q34-ROS-11",
+   "type": "unit",
+   "cost": 1,
+   "colors": [
+    "R"
+   ],
+   "power": 1,
+   "keywords": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "static": "power",
+     "value": 2,
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "reaction"
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Reazione:** quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 fix1 F7: 1 gemma con Scia per i primi round; la Reazione del turno avversario carica il primo attacco.",
+   "name": "Garzone della Fucina"
+  },
+  {
+   "id": "Q34-ROS-12",
+   "type": "tactic",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 3
+        }
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "own",
+       "ready": false
+      },
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤3. • Raddrizza una tua Unità Ruotata.",
+   "intent": "Q-034 fix1 F8/F10: modale rossa; risposta alle Reliquie oppure secondo attacco.",
+   "name": "Il Maglio Spaccaferro"
+  },
+  {
+   "id": "Q34-BLU-11",
+   "type": "unit",
+   "cost": 1,
+   "colors": [
+    "B"
+   ],
+   "power": 1,
+   "keywords": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "scia": "tactic"
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Tattica:** quando entra, se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 fix1 F7: 1 gemma con Scia; dopo una Tattica è un corpo che si ripaga.",
+   "name": "Granchio di Banchina"
+  },
+  {
+   "id": "Q34-BLU-12",
+   "type": "tactic",
+   "cost": 2,
+   "colors": [
+    "B"
+   ],
+   "rarity": "C",
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "seal"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "intent": "Q-034 fix1 F8/F10: modale blu; spegne la Scia avversaria pescando, oppure guadagna tempo.",
+   "name": "Il Gorgo delle Secche"
+  },
+  {
+   "id": "Q34-NER-11",
+   "type": "tactic",
+   "cost": 1,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "play": {
+    "do": [
+     {
+      "op": "seal"
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "unit"
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti. **Scia Unità:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 fix1 F7/F8: 1 gemma con Scia e Sigilla nera; chiude la tomba avversaria, e se la tua Unità è appena caduta pesca.",
+   "name": "Palata di Terra"
+  },
+  {
+   "id": "Q34-NER-12",
+   "type": "tactic",
+   "cost": 3,
+   "colors": [
+    "K"
+   ],
+   "rarity": "R",
+   "play": {
+    "do": [
+     {
+      "op": "reanimate",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "Rimetti in gioco Ruotata un'Unità con costo ≤3 dai tuoi Scarti.",
+   "intent": "Q-034 fix1 F9 (Esumare): il cimitero vivo; entra Ruotata, mai una carta che riprende carte (G2). 1 copia per lista; A/B dell'ingegnera.",
+   "name": "Il Sudario Strappato"
+  },
+  {
+   "id": "Q34-VER-11",
+   "type": "unit",
+   "cost": 1,
+   "colors": [
+    "G"
+   ],
+   "power": 1,
+   "keywords": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen",
+       "if": [
+        {
+         "scia": "reaction"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Reazione:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-034 fix1 F7: 1 gemma con Scia; dopo una Reazione apre la strada ai cacciatori.",
+   "name": "Goblin Fischiatore"
+  },
+  {
+   "id": "Q34-VER-12",
+   "type": "tactic",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "C",
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 3
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "recover",
+        "sel": {
+         "kind": "unit",
+         "cost_le": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 fix1 F10: modale verde; apre un attacco oppure ricarica il branco.",
+   "name": "Il Cuculo Beffardo"
+  }
+ ],
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {
+   "-": [
+    "NEW-V05",
+    "NEW-V05",
+    "VER-005",
+    "ROS-001"
+   ],
+   "+": [
+    "Q34-ROS-11",
+    "Q34-ROS-12",
+    "Q34-VER-11",
+    "Q34-VER-12"
+   ]
+  },
+  "rif_LDR02_muro_di_parata": {
+   "-": [
+    "BLU-003",
+    "BLU-012",
+    "NER-021",
+    "Q34-NEU-05"
+   ],
+   "+": [
+    "Q34-BLU-11",
+    "Q34-BLU-12",
+    "Q34-NER-11",
+    "Q34-NER-12"
+   ]
+  },
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "NER-012",
+    "ROS-011",
+    "ROS-008",
+    "NER-013"
+   ],
+   "+": [
+    "Q34-NER-11",
+    "Q34-NER-12",
+    "Q34-ROS-11",
+    "Q34-ROS-12"
+   ]
+  },
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "NEW-V05",
+    "NEW-V05",
+    "VER-015",
+    "VER-010"
+   ],
+   "+": [
+    "Q34-VER-11",
+    "Q34-VER-12",
+    "Q34-BLU-11",
+    "Q34-BLU-12"
+   ]
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "ROS-001",
+    "BLU-004",
+    "ROS-014",
+    "BLU-012"
+   ],
+   "+": [
+    "Q34-ROS-11",
+    "Q34-ROS-12",
+    "Q34-BLU-11",
+    "Q34-BLU-12"
+   ]
+  },
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "NEW-V05",
+    "NEW-V05",
+    "NEU-012",
+    "NER-001"
+   ],
+   "+": [
+    "Q34-NER-11",
+    "Q34-NER-12",
+    "Q34-VER-11",
+    "Q34-VER-12"
+   ]
+  }
+ },
+ "nomi": {
+  "ROS-007": "Testata Rabbiosa",
+  "ROS-024": "Il Ghigno Insanguinato",
+  "ROS-025": "Tenaglie Arroventate",
+  "BLU-002": "La Boa Salvagente",
+  "BLU-009": "Il Remo di Traverso",
+  "BLU-021": "Canto che Smarrisce",
+  "BLU-022": "Abbraccio della Marea",
+  "BLU-023": "Spalla a Spalla",
+  "BLU-024": "Il Maroso",
+  "BLU-025": "Risucchio dell'Abisso",
+  "NER-003": "Spina nel Palmo",
+  "NER-007": "Corteccia Indurita",
+  "NER-024": "Muschio sulle Ferite",
+  "NER-023": "Mano dall'Ossario",
+  "NER-025": "La Mannaia del Boia",
+  "NEW-I06": "Stretta del Tronco",
+  "VER-007": "Nebbia di Palude",
+  "VER-024": "Rete di Liane",
+  "VER-025": "La Carica dell'Alce",
+  "NEU-006": "Stringere i Denti",
+  "NEU-019": "Folata di Vento",
+  "NEU-020": "La Barella da Campo",
+  "NEW-I04": "Coraggio a Mani Vuote",
+  "NEW-I05": "Polvere negli Occhi",
+  "Q34-ROS-01": "Il Mantice della Forgia",
+  "Q34-ROS-02": "Il Tamburo di Guerra",
+  "Q34-BLU-01": "Il Fanale dei Naufraghi",
+  "Q34-BLU-02": "La Polena di Prua",
+  "Q34-NER-01": "L'Urna delle Ceneri",
+  "Q34-NER-02": "La Gabbia di Radici",
+  "Q34-VER-01": "Il Cappio tra le Felci",
+  "Q34-VER-02": "Il Totem di Corna",
+  "Q34-NEU-01": "L'Ago del Cerusico",
+  "Q34-NEU-02": "Lo Scudo di Cuoio Bollito",
+  "BLU-014": "Il Corallo Spezzato",
+  "VER-022": "La Collana di Zanne",
+  "BLU-018": "La Conchiglia dell'Eco",
+  "NER-021": "La Resina Rovente",
+  "VER-018": "La Cote dei Predoni",
+  "Q34-ROS-03": "Il Rastrello del Fuochista",
+  "Q34-ROS-04": "Diavoletto della Rivalsa",
+  "Q34-ROS-05": "Fabbro delle Schegge",
+  "Q34-BLU-03": "Il Palombaro di Bronzo",
+  "Q34-BLU-04": "La Coda del Leviatano",
+  "Q34-NER-03": "Becchino Scheletrico",
+  "Q34-NER-04": "Corvo della Forca",
+  "Q34-VER-03": "Lupa Silenziosa",
+  "Q34-VER-04": "Orso delle Gole",
+  "Q34-NEU-03": "Gazza Ladra",
+  "Q34-NEU-04": "Raccoglitrice di Cocci",
+  "Q34-NEU-05": "Il Tumulo Scoperchiato",
+  "ROS-009": "Demone Disarmatore",
+  "ROS-022": "Battiferro Nano",
+  "BLU-006": "Mozzo Arpionatore",
+  "BLU-011": "Tagliagole del Molo",
+  "BLU-013": "Pesca d'Altura",
+  "NER-004": "Germoglio Memore",
+  "NER-012": "Lumino alla Cripta",
+  "VER-012": "Edera alle Caviglie",
+  "VER-013": "Il Flauto di Canna",
+  "VER-016": "Druida del Vischio",
+  "VER-023": "Il Mastro delle Tagliole",
+  "NER-011": "Brivido di Tomba",
+  "Q34-ROS-11": "Garzone della Fucina",
+  "Q34-ROS-12": "Il Maglio Spaccaferro",
+  "Q34-BLU-11": "Granchio di Banchina",
+  "Q34-BLU-12": "Il Gorgo delle Secche",
+  "Q34-NER-11": "Palata di Terra",
+  "Q34-NER-12": "Il Sudario Strappato",
+  "Q34-VER-11": "Goblin Fischiatore",
+  "Q34-VER-12": "Il Cuculo Beffardo"
+ }
+}

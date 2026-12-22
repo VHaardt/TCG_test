@@ -146,6 +146,11 @@ PRESETS["V11"] = dict(PRESETS["V10"])
 # CICATRICI 1.2 (2026-12-22, Q-033): regole della 1.1 + il sangue paga, Cicatrice che paga, Rimarginare rapido, Marea dal round 8.
 # Carte: quelle della 1.1 (tcg/set/v1.2/ = copia di tcg/set/v1.1/).
 PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True, rim_ruota=False, marea_round=8)
+# CICATRICI 1.3 (Q-034, tavolo dei 7, 2026-12-22, bozza per playtest): regole della 1.1 (niente Marea, niente "il sangue
+# paga", niente Cicatrice che paga) + Cicatrice che para, Rimarginare rapido, Spezza in difesa a 1 gemma; compensazione di G2
+# come la 1.1 (tarata sull'IA forte, scelta di Vittorio); set tcg/set/v1.3 da rilascio/congela_v13.sh (Spezza, Scia, Esumare, Sigilla, Tattiche modali).
+PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False, spezza_c4_costo=1,
+                      ia_valore_reliquia=0.4)
 
 
 def rules_from(spec, base=B0):
