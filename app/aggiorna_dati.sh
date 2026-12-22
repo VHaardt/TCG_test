@@ -18,4 +18,6 @@ for f in $FILES SHA256SUMS; do cp "$SRC/$f" "$DATI/$f"; done
 (cd "$DATI" && sha256sum -c SHA256SUMS)
 REGOLAMENTO="$DIR/../docs/manuale/build/regolamento_illustrato.html"
 [ -f "$REGOLAMENTO" ] && cp "$REGOLAMENTO" "$DIR/static/regolamento.html"
+PNP="$DIR/../docs/stampa/build/cicatrici_print_and_play.pdf"   # tools/stampa/genera_pnp.py --pdf
+[ -f "$PNP" ] && cp "$PNP" "$DIR/static/cicatrici_print_and_play.pdf"
 echo "copiati da $SRC: $FILES SHA256SUMS (e il regolamento illustrato)"

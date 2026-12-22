@@ -34,6 +34,7 @@ Per prove locali le variabili `CICATRICI_SET`, `CICATRICI_NOMI`, `CICATRICI_MAZZ
 
 - `app/static/guida.html`: come si gioca in cinque minuti; si stampa su un A4 fronte/retro. I numeri sono quelli della 1.0: aggiornarli se cambiano le regole.
 - `app/static/regolamento.html`: il regolamento illustrato (copiato da `docs/manuale/build/`).
+- `app/static/cicatrici_print_and_play.pdf`: il print-and-play (link «Stampa»), generato da `tools/stampa/genera_pnp.py` (vedi `docs/stampa/LEGGIMI.md`).
 - In home, «Gioca subito contro l'IA» crea una stanza con mazzi pronti contro l'IA; «Mazzi pronti» è la modalità predefinita e l'IA usa solo i 6 mazzi iniziali.
 - «Pagina 1»: le 7 idee della prima partita, mostrata la prima volta che si entra in una partita e riapribile dall'intestazione.
 - «Aiuti»: una frase di aiuto quando il difensore sceglie se opporsi e quanta Guardia usare; si spegne dall'intestazione.
