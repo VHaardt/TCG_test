@@ -79,7 +79,7 @@ async function passaggio(prima, f) {
     else if (e.t === "rimbalzo") await mostraCarta(e.carta, "Torna in mano", e.chi, 650);
     else if (e.t === "sacrifica" && !io) await mostraCarta(e.carta, `${nomeA} sacrifica`, "avv", 650);
     else if (e.t === "riprende") await mostraCarta(e.carta, io ? "Riprendi dagli Scarti" : `${nomeA} riprende dagli Scarti`, e.chi, 650);
-    else if (e.t === "spezza") { suono("crepa"); await mostraCarta(e.carta, io ? "Spezzi" : `${nomeA} spezza`, e.chi, io ? 500 : 900, !io && f.su ? entita(f.su.lato, f.su.uid) : null); }
+    else if (e.t === "spezza" && !e.difesa) { suono("crepa"); await mostraCarta(e.carta, io ? "Spezzi" : `${nomeA} spezza`, e.chi, io ? 500 : 900, !io && f.su ? entita(f.su.lato, f.su.uid) : null); }
     else if (e.t === "rianima") await mostraCarta(e.carta, "Torna in gioco dagli Scarti", e.chi, 750);
     else if (e.t === "sigilla") await mostraCarta(e.carta, "Dagli Scarti in fondo al mazzo", e.chi, 750);
     else if (e.t === "reliquia_sconfitta") { suono("morte"); await mostraCarta(e.carta, "Reliquia sconfitta", e.chi, 750); }
@@ -336,7 +336,7 @@ function disegnaFoglio(p, mio) {
   f.innerHTML = "";
   spazioFoglio();
   if (!mio) return;
-  const az = p.azioni, b = (a, dentro, cl = "") => `<button class="scelta ${a.bloccata ? "bloccata" : cl}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
+  const az = p.azioni, b = (a, dentro, cl = "", con = "", via = false) => `<button class="scelta ${a.bloccata ? "bloccata" : cl} ${via ? "nascosto" : ""}" data-con="${con}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
   let h = "";
   if (p.fase === "pugno_att" || p.fase === "impeto") {
     const zero = az.find((a) => !a.n), oltre = (a) => (zero && a.fa != null ? a.fa - zero.fa - a.n * p.regole.forza_gemma : 0);
@@ -348,13 +348,14 @@ function disegnaFoglio(p, mio) {
     // un modo di difendersi per linguetta: Guardia, ogni Reazione, ogni Reliquia da spezzare
     const difese = [...gruppi], regge = (a) => a.fa != null && !(a.esito ? a.esito.colpo : a.fa >= a.db);
     const scelta = Math.max(0, difese.findIndex(([, xs]) => p.guida && xs.some((a) => !a.bloccata)));
-    const dettaglio = (a) => `${a.paga_cicatrice ? `Una gemma la paga la Cicatrice ${esc(nomeC(a.paga_cicatrice))}. ` : ""}${a.da === "relic" ? `La spezzi${a.costo ? "" : ", gratis"}: ${testoCarta(a.effetto)}` : testoCarta(CARTA[a.carta].testo.replace(/^Reazione\.\s*/, ""))}`;
+    const paganti = (xs) => [...new Set(xs.map((a) => a.paga_cicatrice || ""))].sort();
+    const dettaglio = (a) => `${a.da === "relic" ? `La spezzi${a.costo ? "" : ", gratis"}: ${testoCarta(a.effetto)}` : testoCarta(CARTA[a.carta].testo.replace(/^Reazione\.\s*/, ""))}`;
     const inerme = az.length === 1 && !az[0].n && !az[0].carta;
     const reaz = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
     h = `<h3>${!inerme ? "Come ti difendi?" : reaz ? `Hai ${plurale(reaz, "Reazione", "Reazioni")}, ma non la Guardia per pagarl${reaz === 1 ? "a" : "e"}` : "Non hai Guardia né Reazioni da usare"}</h3>
       ${inerme ? (reaz ? '<p class="nota">Le gemme che avanzi a fine turno diventano Guardia: la prossima volta tienine qualcuna.</p>' : "") : `<p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia</p>`}${gruppi.size > 1 ? `<div class="difese" role="tablist">${difese.map(([k, xs], n) => `<button role="tab" data-dif="${n}" aria-selected="${n === scelta}">${ico(k ? TIPO[CARTA[xs[0].carta].tipo] : "tempra")}<span>${k ? esc(nomeC(xs[0].carta)) : "Solo Guardia"}<small>${{ scar: "dalle Cicatrici", relic: "da spezzare", hand: "Reazione" }[xs[0].da] || ""}</small></span>${xs.some(regge) ? '<b title="Può fermare l\'attacco">✓</b>' : ""}</button>`).join("")}</div>` : ""}
-      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "")).join("")}</div></div>`).join("")}
-      ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${aiuto("parata")}`;
+      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c, m) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${!m}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paganti(xs)[0])).join("")}</div></div>`).join("")}
+      ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     const xs = az.filter((a) => a.gruppo === "opposizione");
     h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, "<b>No</b><span>il colpo va al bersaglio</span>") : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>`))).join("")}</div>${aiuto("opposizione")}`;
@@ -372,6 +373,13 @@ function disegnaFoglio(p, mio) {
     e.stopPropagation();
     $$("[data-dif]", f).forEach((y) => y.setAttribute("aria-selected", y === x));
     $$("[data-pan]", f).forEach((y) => y.classList.toggle("nascosto", y.dataset.pan !== x.dataset.dif));
+    suono("clic"); spazioFoglio();
+  }));
+  $$("[data-paga]", f).forEach((x) => (x.onclick = (e) => {
+    e.stopPropagation();
+    const pan = x.closest("[data-pan]");
+    $$("[data-paga]", pan).forEach((y) => y.setAttribute("aria-pressed", y === x));
+    $$(".scelta", pan).forEach((y) => y.classList.toggle("nascosto", y.dataset.con !== x.dataset.paga));
     suono("clic"); spazioFoglio();
   }));
   if ($("#ripensaci")) $("#ripensaci").onclick = () => agisci("/api/annulla");

@@ -1109,7 +1109,7 @@ def esegui_con_scelte(s, act, scelte):
 EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
-    ("paga_cicatrice", re.compile(r"^  P(?P<p>[12]) spende la Cicatrice (?P<carta>.+)$")),
+    ("paga_cicatrice", re.compile(r"^  P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
@@ -1121,7 +1121,7 @@ EVENTI = [
     ("ignorata", re.compile(r"^    P(?P<p>[12]) non perde Vite: (?P<perche>.+)$")),
     ("rimbalzo", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): torna in mano")),
     ("sacrifica", re.compile(r"^    P(?P<p>[12]) sacrifica (?P<carta>.+?) per pagare")),
-    ("spezza", re.compile(r"^  P(?P<p>[12]) spezza (?P<carta>.+)$")),
+    ("spezza", re.compile(r"^ +P(?P<p>[12]) spezza (?P<carta>.+?)(?P<difesa> in difesa)?$")),
     ("rianima", re.compile(r"^    P(?P<p>[12]) rimette in gioco (?P<carta>.+?) dagli Scarti")),
     ("sigilla", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): in fondo al mazzo")),
     ("reliquia_sconfitta", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): sconfitta$")),
@@ -1171,7 +1171,6 @@ def numeri_partita(log, q):
         elif t == "scontro":
             c = CARDS.get(e.get("carta"))
             out[altro[attacca]]["reazioni"] += bool(c and c.type == "reaction")
-            out[altro[attacca]]["spezza"] += bool(c and c.type == "relic")
         elif t == "sconfitta":
             out[altro[chi]]["sconfitte"] += 1
         elif t in ("gioca", "attacco", "rimargina", "paga_cicatrice", "spezza", "vita"):
@@ -1499,12 +1498,12 @@ def _etichetta(s, q, act):
         gems, react = act[1], act[2]
         txt = f"Impegna {gems} gemme di Guardia"
         if react:
-            cid, src = react
-            costo = s.react_cost(cid, src)
+            cid, src, paga = (*react, None)[:3]
+            costo = s.react_cost(*react)
             if src == "relic":
                 txt += f", spezzi {CARDS[cid].name}" + (f" (costo {costo})" if costo else "")
             else:
-                txt += f" con la Reazione {CARDS[cid].name} {'dalla mano' if src == 'hand' else 'dalle Cicatrici'} (costo {costo})"
+                txt += f" con la Reazione {CARDS[cid].name} {'dalla mano' if src == 'hand' else 'dalle Cicatrici'} (costo {costo}{f' più la Cicatrice {CARDS[paga].name}' if paga else ''})"
         cb = s.combat
         if cb.a is not None and (cb.a_visible or q == a):
             fa, db = _forza_su(s, cb.a, gems, react)
@@ -1516,8 +1515,8 @@ def _etichetta(s, q, act):
             out["costo"] = costo
             if src == "relic":
                 out["effetto"] = parte(CARDS[cid].text, "Spezza in difesa")
-            elif CARDS[cid].cost and s.react_payer(cid, src):
-                out["paga_cicatrice"] = s.react_payer(cid, src)
+            elif paga:
+                out["paga_cicatrice"] = paga
         if cb.a is not None and (cb.a_visible or q == a):
             out["fa"], out["db"] = _forza_su(s, cb.a, gems, react)
             out["esito"] = _esito(s, q, cb.a, gems, react)
