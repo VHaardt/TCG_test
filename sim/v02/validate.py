@@ -6,7 +6,8 @@ Used by engine.load_cards() and by `python3 -m sim.v02.run valida <file>`."""
 import numbers
 
 DESCRIPTIVE = {"text", "name", "rarity", "slot", "tags", "intent", "vanilla_delta", "note", "notes", "test"}
-CARD_KEYS = {"id", "type", "cost", "colors", "power", "keywords", "kw_params", "abilities", "play", "react", "costs"}
+CARD_KEYS = {"id", "type", "cost", "colors", "power", "keywords", "kw_params", "abilities", "play", "react", "costs",
+             "spezza"}                                   # Q-034: Spezza, la Reliquia va negli Scarti per un effetto
 LEADER_KEYS = {"id", "colors", "base", "awakened", "life", "tempra", "tempra_fissa"}   # life, tempra, tempra_fissa: R-032
 TYPES = {"unit", "tactic", "reaction", "relic"}
 KEYWORDS = {"assalto", "scudo", "bracconiere", "caccia", "impeto", "infuso", "furia", "rinnovo", "breccia"}
@@ -24,14 +25,18 @@ MODIFIERS = {"rim_cost"}
 CONDITIONS = {"furia": int, "scars_ge": int, "awakened": bool, "attacking": bool, "pugno_ge": int, "no_own_gems": bool,
               "deck_nonempty": bool, "target_is_unit": bool, "opposing": bool, "attacker_has": str,
               "target_has": str, "first_attack_kw": str,                   # R-031
-              "react_from_scars": bool, "hunted_ready": bool, "survived": bool}
+              "react_from_scars": bool, "hunted_ready": bool, "survived": bool,
+              "scia": str}                                                 # Q-034: tipo della carta in cima ai tuoi Scarti
 SELECTOR = {"side", "cost_le", "ready", "power_le", "keyword", "attacker", "kind", "any", "if"}
 OPS = {"draw": {"n"}, "att_mod": {"n"}, "def_mod": {"n"},
        "stanca": {"target", "sel"}, "defeat": {"target", "sel"}, "raddrizza": {"target", "sel"},
        "bounce": {"target", "sel"},                  # R-026: l'Unità torna in mano al suo proprietario
-       "recover": {"from", "sel", "n"}}              # R-026: riprendi in mano dai tuoi Scarti una carta che soddisfa "sel"
+       "recover": {"from", "sel", "n"},   # R-026: riprendi in mano dai tuoi Scarti una carta che soddisfa "sel"
+       "reanimate": {"sel", "n"},                    # Q-034 F9: rimetti in gioco Ruotata un'Unità dai tuoi Scarti
+       "defeat_relic": {"sel"},                      # Q-034 F8: sconfiggi una Reliquia avversaria (sel: cost_le)
+       "seal": set()}                                # Q-034 F8: la carta in cima agli Scarti avversari va in fondo al suo mazzo
 RECOVER_SEL = {"kind", "cost_le", "without_trigger"}
-G1_NO_REWARD = {"draw", "recover"}
+G1_NO_REWARD = {"draw", "recover", "reanimate"}
 # R-027 (Q-029), regole di set ratificate: eventi che possono scattare nel turno avversario
 OPP_TURN_EVENTS = {"on_oppose", "on_defeats_attacker", "on_own_reaction", "on_own_unit_defeats_unit"}                    # G1: un sacrificio non dà mai come premio pescare o riprendere carte
 OP_TARGETS = {"chosen", "self", "opposer", "attacker"}
@@ -137,6 +142,10 @@ class _V:
                 self.num(w + ".n", o.get("n", 0), dyn=False)
             if o["op"] in ("att_mod", "def_mod") and not mods_ok:
                 self.err(w, f"'{o['op']}' vale solo in Reazioni e trigger on_attack/on_oppose")
+            if o["op"] in ("reanimate", "defeat_relic"):
+                f = o.get("sel", {})
+                if self.keys(w + ".sel", f, {"cost_le"}) and "cost_le" in f:
+                    self.num(w + ".sel.cost_le", f["cost_le"])
             if o["op"] == "recover":
                 if o.get("from", "discard") != "discard":
                     self.err(w, f"from '{o['from']}' (solo \"discard\")")
@@ -269,11 +278,17 @@ class _V:
         self.costs(cid + ".costs", c.get("costs"), tactic)
         if c.get("play") is not None:
             p = c["play"]
-            if self.keys(cid + ".play", p, {"target", "do", "costs"}):
+            if self.keys(cid + ".play", p, {"target", "do", "costs", "modes"}):
                 if "target" in p:
                     self.selector(cid + ".play.target", p["target"])
                 self.costs(cid + ".play.costs", p.get("costs"), tactic)
                 self.ops(cid + ".play.do", p.get("do", []), "target" in p, False)
+                for i, m in enumerate(p.get("modes") or []):     # Q-034 F10: carta modale, scegli uno
+                    w = f"{cid}.play.modes[{i}]"
+                    if self.keys(w, m, {"target", "do"}):
+                        if "target" in m:
+                            self.selector(w + ".target", m["target"])
+                        self.ops(w + ".do", m.get("do", []), "target" in m, False)
         all_costs = list(c.get("costs") or []) + list((c.get("play") or {}).get("costs") or [])
         if tactic and any("sacrifice" in x or any("sacrifice" in y for y in x.get("any", [])) for x in all_costs
                           if isinstance(x, dict)):
@@ -298,6 +313,31 @@ class _V:
                 return isinstance(x, dict) and ("lose_life" in x or any(life(y) for y in x.get("any") or []))
             if any(life(x) for x in c.get("costs") or []):
                 self.err(cid, "R-027 (1): una Reazione non ha costi in Vita (si paga nel turno avversario)")
+        if c.get("spezza") is not None:                      # Q-034: Spezza nella tua fase principale
+            sp = c["spezza"]
+            if c.get("type") != "relic":
+                self.err(cid, "Q-034: Spezza solo sulle Reliquie")
+            if self.keys(cid + ".spezza", sp, {"target", "do"}):
+                if "target" in sp:
+                    self.selector(cid + ".spezza.target", sp["target"])
+                self.ops(cid + ".spezza.do", sp.get("do", []), "target" in sp, False)
+        if c.get("react") is not None and c.get("type") not in ("reaction", "relic"):
+            self.err(cid, "Q-034: 'react' solo su Reazioni e Reliquie (Spezza in C4)")
+        def scia_types(x):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k == "scia":
+                        yield v
+                    else:
+                        yield from scia_types(v)
+            elif isinstance(x, list):
+                for y in x:
+                    yield from scia_types(y)
+        for t in set(scia_types({k: c.get(k) for k in ("abilities", "play", "react", "spezza")})):
+            if t not in TYPES:
+                self.err(cid, f"Q-034: Scia di tipo sconosciuto '{t}'")
+            elif t == c.get("type"):
+                self.err(cid, "Q-034: nessuna carta ha Scia del proprio tipo")
         if c.get("type") == "reaction" and not c.get("react"):
             self.err(cid, "Reazione senza 'react'")
 

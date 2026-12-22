@@ -107,6 +107,11 @@ def mech_table(recs):
             g["ferita"] += st.get("ferita_gemme", [0, 0])[q]
             g["slancio"] += st.get("slancio_gemme", [0, 0])[q]
             g["cic_spese"] += st.get("cicatrici_spese", [0, 0])[q]
+            g["recuperi"] += st.get("recovers", [0, 0])[q]
+            g["spezza"] += sum(st.get("spezza", [{}, {}])[q].values())
+            g["r_scontate"] += st.get("reazioni_scontate", [0, 0])[q]
+            g["unit_pl"] += sum(v for cid, v in st["cards_played"][q].items()
+                                if cid in engine.CARDS and engine.CARDS[cid].type == "unit")
             g["sacr"] += st["sacrifices"][q]
             g["rimoz"] += st["removals"][q]
             g["persa"] += st.get("brace_persa", [0, 0])[q]
