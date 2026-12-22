@@ -16,7 +16,7 @@ import random
 
 import numpy as np
 
-from .engine import CARDS
+from .engine import CARDS, split_target
 
 LAMBDA = 0.03
 
@@ -37,6 +37,7 @@ def raw_eval(s, q):
             if u.ready or not late:
                 v += 0.1
         v += 0.5 if p.awakened else 0
+        v += s.r.ia_valore_reliquia * len(p.relics)       # Q-034: una Reliquia sul tavolo vale (Spezza non è gratis)
         return v
     return side(me, q) - side(op, 1 - q)
 
@@ -429,22 +430,23 @@ class RuleAgent2:
             if self.pay_life:
                 return True
             return len(s.p[a].hand) <= 3 and len(s.p[a].life) >= 3
-        if act[2] is None:
+        sp, tg = split_target(act[1], act[2])                  # Q-034 F10: modo scelto
+        if tg is None:
             return True
-        side = a if (c.play or {}).get("target", {}).get("side", "own") == "own" else 1 - a
-        u = s.unit(side, act[2])
+        side = a if sp.get("target", {}).get("side", "own") == "own" else 1 - a
+        u = s.unit(side, tg)
         if u is None or s.unit_power(side, u) < 2:
             return False
         plan = act[3] if len(act) > 3 else None                # R-026: sacrifica solo per un bersaglio che vale di più
         victims = [x[1] for x in plan or () if x[0] == "sacrifica"]
-        return side == a or not victims or self._unit_value(s, side, act[2]) > sum(self._unit_value(s, a, v) for v in victims)
+        return side == a or not victims or self._unit_value(s, side, tg) > sum(self._unit_value(s, a, v) for v in victims)
 
     def _target_score(self, s, act):
-        if act[2] is None:
+        sp, tg = split_target(act[1], act[2])
+        if tg is None:
             return 0
-        c = CARDS[act[1]]
-        side = s.active if (c.play or {}).get("target", {}).get("side", "own") == "own" else 1 - s.active
-        u = s.unit(side, act[2])
+        side = s.active if sp.get("target", {}).get("side", "own") == "own" else 1 - s.active
+        u = s.unit(side, tg)
         return s.unit_power(side, u) if u else 0
 
 

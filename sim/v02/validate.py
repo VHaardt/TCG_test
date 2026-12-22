@@ -31,9 +31,12 @@ SELECTOR = {"side", "cost_le", "ready", "power_le", "keyword", "attacker", "kind
 OPS = {"draw": {"n"}, "att_mod": {"n"}, "def_mod": {"n"},
        "stanca": {"target", "sel"}, "defeat": {"target", "sel"}, "raddrizza": {"target", "sel"},
        "bounce": {"target", "sel"},                  # R-026: l'Unità torna in mano al suo proprietario
-       "recover": {"from", "sel", "n"}}              # R-026: riprendi in mano dai tuoi Scarti una carta che soddisfa "sel"
+       "recover": {"from", "sel", "n"},   # R-026: riprendi in mano dai tuoi Scarti una carta che soddisfa "sel"
+       "reanimate": {"sel", "n"},                    # Q-034 F9: rimetti in gioco Ruotata un'Unità dai tuoi Scarti
+       "defeat_relic": {"sel"},                      # Q-034 F8: sconfiggi una Reliquia avversaria (sel: cost_le)
+       "seal": set()}                                # Q-034 F8: la carta in cima agli Scarti avversari va in fondo al suo mazzo
 RECOVER_SEL = {"kind", "cost_le", "without_trigger"}
-G1_NO_REWARD = {"draw", "recover"}
+G1_NO_REWARD = {"draw", "recover", "reanimate"}
 # R-027 (Q-029), regole di set ratificate: eventi che possono scattare nel turno avversario
 OPP_TURN_EVENTS = {"on_oppose", "on_defeats_attacker", "on_own_reaction", "on_own_unit_defeats_unit"}                    # G1: un sacrificio non dà mai come premio pescare o riprendere carte
 OP_TARGETS = {"chosen", "self", "opposer", "attacker"}
@@ -139,6 +142,10 @@ class _V:
                 self.num(w + ".n", o.get("n", 0), dyn=False)
             if o["op"] in ("att_mod", "def_mod") and not mods_ok:
                 self.err(w, f"'{o['op']}' vale solo in Reazioni e trigger on_attack/on_oppose")
+            if o["op"] in ("reanimate", "defeat_relic"):
+                f = o.get("sel", {})
+                if self.keys(w + ".sel", f, {"cost_le"}) and "cost_le" in f:
+                    self.num(w + ".sel.cost_le", f["cost_le"])
             if o["op"] == "recover":
                 if o.get("from", "discard") != "discard":
                     self.err(w, f"from '{o['from']}' (solo \"discard\")")
@@ -271,11 +278,17 @@ class _V:
         self.costs(cid + ".costs", c.get("costs"), tactic)
         if c.get("play") is not None:
             p = c["play"]
-            if self.keys(cid + ".play", p, {"target", "do", "costs"}):
+            if self.keys(cid + ".play", p, {"target", "do", "costs", "modes"}):
                 if "target" in p:
                     self.selector(cid + ".play.target", p["target"])
                 self.costs(cid + ".play.costs", p.get("costs"), tactic)
                 self.ops(cid + ".play.do", p.get("do", []), "target" in p, False)
+                for i, m in enumerate(p.get("modes") or []):     # Q-034 F10: carta modale, scegli uno
+                    w = f"{cid}.play.modes[{i}]"
+                    if self.keys(w, m, {"target", "do"}):
+                        if "target" in m:
+                            self.selector(w + ".target", m["target"])
+                        self.ops(w + ".do", m.get("do", []), "target" in m, False)
         all_costs = list(c.get("costs") or []) + list((c.get("play") or {}).get("costs") or [])
         if tactic and any("sacrifice" in x or any("sacrifice" in y for y in x.get("any", [])) for x in all_costs
                           if isinstance(x, dict)):

@@ -199,7 +199,8 @@ def new_stats():
         "slancio_gemme": [0, 0],        # Q-033: gemme prese colpendo l'avversario
         "cicatrici_spese": [0, 0],      # Q-033: Cicatrici dritte spese come gemma
         "reazioni_scontate": [0, 0],
-        "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4    # Q-034: Reazioni con 1 gemma pagata da una carta
+        "spezza": [{}, {}],
+        "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9             # Q-034: Reliquie spezzate, in fase principale o in C4    # Q-034: Reazioni con 1 gemma pagata da una carta
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -790,7 +791,7 @@ class GameState:
         """Gems the Reaction costs; from a Scar, reazione_da_cicatrice_costo more (R-027 P9b: -1), never under react_min_cost.
         Q-034: with reazione_paga, 1 gem less when a Scar (or a card in hand) can pay it."""
         if src == "relic":
-            return 0                                        # Q-034: Spezza non costa gemme
+            return self.r.spezza_c4_costo                   # Q-034: Spezza in C4 (0 = gratis; 1 = una gemma come una Reazione)
         base = max(CARDS[cid].cost + (self.r.reazione_da_cicatrice_costo if src == "scar" else 0), self.r.react_min_cost)
         return base - (base >= 1 and self.react_payer(cid, src) is not None)
 
@@ -850,9 +851,12 @@ class GameState:
             elif c.type == "relic" and len(pl.relics) < self.r.max_relics:
                 plays = [("play", cid, None) + _plan(pp) for pp in plans]
             elif c.type == "tactic":
-                for t in self._targets(a, spec.get("target")):
-                    plays += [("play", cid, t) + _plan(pp) for pp in plans
-                              if t is None or pp is None or ("sacrifica", t) not in pp]
+                modes = spec.get("modes")
+                for i, sp in enumerate(modes or [spec]):    # Q-034 F10: una giocata per modo
+                    for t in self._targets(a, sp.get("target")):
+                        tt = ("modo", i, t) if modes else t
+                        plays += [("play", cid, tt) + _plan(pp) for pp in plans
+                                  if t is None or pp is None or ("sacrifica", t) not in pp]
             if normal:
                 acts += plays
             if burn:
@@ -1166,7 +1170,8 @@ class GameState:
             spec = c.play or {}
             if plan is None:
                 self.pay_costs(a, spec.get("costs"))
-            self.run_ops(a, spec.get("do", []), self._chosen(a, spec.get("target"), target))
+            sp, t = split_target(cid, target)
+            self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), t))
             pl.discard.append(cid)
 
     # ------------------------------------------------------------------ effects (small DSL)
@@ -1285,6 +1290,40 @@ class GameState:
                     self.p[q].hand.append(cid)
                     self.stat_add("recovers", q)
                     self.say(f"    P{q+1} riprende {CARDS[cid].name} dagli Scarti")
+            elif k == "reanimate":                          # Q-034 F9: dagli Scarti in gioco, Ruotata
+                for _ in range(max(n, 1)):
+                    pl = self.p[q]
+                    if len(pl.units) >= self.r.max_units:
+                        break
+                    cid = self.recover_choice(q, dict(op.get("sel", {}), kind="unit"))
+                    if cid is None:
+                        break
+                    pl.discard.remove(cid)
+                    u = Unit(self.next_uid, cid, ready=False)
+                    self.next_uid += 1
+                    pl.units.append(u)
+                    self.stat_add("recovers", q)
+                    self.stat_add("rianimate", q)
+                    self.say(f"    P{q+1} rimette in gioco {CARDS[cid].name} dagli Scarti")
+                    self.fire(q, CARDS[cid].abilities, "on_enter", {"self": u.uid})
+            elif k == "defeat_relic":                       # Q-034 F8: la Reliquia avversaria più cara che rispetta sel
+                op_pl = self.p[1 - q]
+                cl = op.get("sel", {}).get("cost_le")
+                cands = [r for r in op_pl.relics if cl is None or CARDS[r].cost <= self.num(cl, q)]
+                if cands:
+                    rid = max(cands, key=lambda r: (CARDS[r].cost, r))
+                    op_pl.relics.remove(rid)
+                    op_pl.discard.append(rid)
+                    self.stat_add("removals", q)
+                    self.stat_add("removals_src", q, "reliquia")
+                    self.say(f"    {CARDS[rid].name} di P{2-q}: sconfitta")
+            elif k == "seal":                               # Q-034 F8: spegne la Scia avversaria
+                op_pl = self.p[1 - q]
+                if op_pl.discard:
+                    cid = op_pl.discard.pop()
+                    op_pl.deck.insert(0, cid)              # pesca da deck[-1]: il fondo è deck[0]
+                    self.stat_add("sigilli", q)
+                    self.say(f"    {CARDS[cid].name} di P{2-q}: in fondo al mazzo")
             elif k == "att_mod" and self.combat:
                 self.combat.att_mod += n
             elif k == "def_mod" and self.combat:
@@ -1407,6 +1446,17 @@ class GameState:
         return ctx
 
     def compute(self, a_gems, d_gems, react, opposer, count_mods=False, cb=None, trace=None):
+        """Q-034: a Relic broken in C4 stops giving its effects in that very combat."""
+        pd = self.p[1 - self.active]
+        if react and react[1] == "relic" and react[0] in pd.relics and self.react_paid(react, d_gems, opposer, cb):
+            pd.relics.remove(react[0])
+            try:
+                return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
+            finally:
+                pd.relics.append(react[0])
+        return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
+
+    def _compute(self, a_gems, d_gems, react, opposer, count_mods=False, cb=None, trace=None):
         """(Fa, Db, modifiers) for given pugno contents. Pure: used by the engine and by the AI.
         opposer: the opposing Unit (None = nobody opposes: target = hunted Unit or Leader).
         cb: a Combat other than the current one (AI previews). trace: dict filled for the metrics."""
@@ -1726,15 +1776,24 @@ class GameState:
             self.fire_global(d, "on_own_unit_defeats_unit", {"survived": not tgt_dead}, [tgt_unit] if tgt_dead else [])
         if late_ops and not self.over:
             self.run_ops(d, late_ops, rctx)                             # es. raddrizza l'Unità che si opponeva
-        if paid and not self.over:
+        if paid and not self.over and cb.react[1] != "relic":          # Q-034: Spezzare non è giocare una Reazione
             self.fire_global(d, "on_own_reaction", {})                  # N4: dopo lo scontro
+
+
+def split_target(cid, target):
+    """Q-034 F10: (play spec of the chosen mode, real target) of a Tactic action's target."""
+    spec = CARDS[cid].play or {}
+    if spec.get("modes") and isinstance(target, tuple) and target and target[0] == "modo":
+        return spec["modes"][target[1]], target[2]
+    return spec, target
 
 
 def takes_from_scarti(c):
     """The card has an op that takes cards from the Scarti (G2)."""
     blocks = [ab.get("do", []) for ab in c.abilities] + [(c.play or {}).get("do", [])]
     blocks += [(c.react or {}).get(k, []) for k in ("do", "do_from_scars")] + [(c.spezza or {}).get("do", [])]
-    return any(o.get("op") == "recover" for ops in blocks for o in ops)
+    blocks += [m.get("do", []) for m in (c.play or {}).get("modes") or []]
+    return any(o.get("op") in ("recover", "reanimate") for ops in blocks for o in ops)
 
 
 def default_mulligan(s, q):
