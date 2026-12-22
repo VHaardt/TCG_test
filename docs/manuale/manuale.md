@@ -44,7 +44,7 @@ Niente dadi, contatori o altri segnalini. Tutti gli stati si mostrano **ruotando
 
 ### Come si legge una carta
 
-Le carte del primo set non hanno illustrazione, e quelle senza un nome proprio si riconoscono dall'**ID** (per esempio ROS-001). Il prefisso indica il colore: ROS Rosso, BLU Blu, NER Nero, VER Verde, NEU Neutrale. Ogni carta ha anche una **rarità**: Comune, Rara, Epica o Leggendaria.
+Il colore della carta dice quali Leader possono usarla: Rosso, Blu, Nero, Verde; le carte Neutrali vanno in ogni mazzo. Ogni carta ha anche una **rarità**: Comune, Rara, Epica o Leggendaria.
 
 [[figura:anatomia_carta|Una Unità del set. Il costo si paga in gemme; la Forza serve per attaccare e per difendere.]]
 

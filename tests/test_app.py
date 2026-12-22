@@ -1,6 +1,7 @@
 """Checks of the online app (app/): rooms, deck building, draft and full games through the API."""
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -444,7 +445,7 @@ def test_q027_new_i04_free_reaction_only_with_no_gems_on_own_unit():
     senza = core.conto_scontro(s, s.combat, 0, 0)
     s.combat.react = con[0][2]
     conto = core.conto_scontro(s, s.combat, 0, 0)
-    assert any(x["t"] == "Reazione NEW-I04 (gratis)" for x in conto["dif"]) and conto["db"] == senza["db"] + 2
+    assert any(x["t"] == f"Reazione {E.CARDS['NEW-I04'].name} (gratis)" for x in conto["dif"]) and conto["db"] == senza["db"] + 2
 
 
 def test_log_events_find_cards_by_their_q029_names():
@@ -582,6 +583,59 @@ def test_diary_records_start_end_and_three_questions():
             os.environ.pop("CICATRICI_DIARIO", None)
         else:
             os.environ["CICATRICI_DIARIO"] = old
+
+
+def test_frames_show_every_ai_step_in_order_and_hide_the_hand():
+    """The client replays what happened since the last frame it showed: one frame per step, no hidden cards."""
+    a = _api("/api/stanza", {"nome": "A", "modalita": "costruito", "contro_ia": True})
+    m = next(m for m in core.dati().riferimento if m["gruppo"] == "iniziale")
+    _api("/api/mazzo/pronto", {**a, "nome": m["nome"]})
+    v = _api("/api/mulligan", {**a, "carte": [], "visto": 0})
+    assert v["fotogrammi"][-1]["n"] == v["partita"]["n"]
+    st = server.REG.get(a["codice"])
+    viste = 0
+    for _ in range(400):
+        p = v["partita"]
+        if "fine" in p:
+            break
+        if p.get("bersaglio"):
+            v = _api("/api/bersaglio", {**a, "versione": p["versione"], "uid": p["bersaglio"]["cands"][0]["uid"], "visto": p["n"]})
+        else:
+            v = _api("/api/azione", {**a, "versione": p["versione"], "indice": p["azioni"][-1]["i"], "visto": p["n"]})
+        f = v["fotogrammi"]
+        assert [x["n"] for x in f] == list(range(p["n"] + 1, v["partita"]["n"] + 1)), "fotogrammi mancanti"
+        assert all("mano" not in x["avversario"] and not x["azioni"] for x in f)
+        assert f[-1]["io"] == v["partita"]["io"] and f[-1]["avversario"] == v["partita"]["avversario"]
+        viste = max(viste, len(f))
+    assert viste > 2 and "fine" in v["partita"]
+    assert not any(re.search(r"#\d|P[12]\b|attacco_leader|pugni", r["testo"]) for r in v["partita"]["log"]), v["partita"]["log"]
+    assert st.posti[1].nome == E.LEADERS[st.posti[1].leader].name.split(",")[0]
+    assert "fotogrammi" not in _api("/api/stato", a, "GET")
+
+
+def test_client_files_match_the_served_version():
+    """Regole e illustrazioni del client sono generate: devono seguire il preset e i nomi serviti."""
+    static = os.path.join(core.HERE, "static")
+    with open(os.path.join(static, "regole.json"), encoding="utf-8") as f:
+        regole = json.load(f)
+    assert regole["preset"] == core.VERSIONE["regole"], "rilancia tools/manuale/build.py col preset di versione.json"
+    capitoli = {x["id"] for x in regole["sezioni"]}
+    assert len(regole["idee"]) == 7 and all(a["capitolo"] in capitoli for a in regole["aiuti"].values())
+    with open(os.path.join(static, "arte.json"), encoding="utf-8") as f:
+        arte = json.load(f)
+    usate = {x for k in ("leader", "carte", "riserva", "interfaccia") for x in arte[k].values()}
+    assert usate <= set(arte["figure"]) and set(E.LEADERS) <= set(arte["leader"])
+    with open(os.path.join(static, "js", "tavolo.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert set(re.findall(r'data-capitolo="([a-z-]+)"', js)) <= capitoli
+    assert set(re.findall(r'"([a-z-]+)"', re.search(r"const CAPITOLO = \{(.*?)\}", js)[1])) <= capitoli
+
+
+def test_end_numbers_come_from_the_log():
+    log = ["--- Round 1, P1 ---", "  P1 attacca con X", "    pugni: attaccante 0, difensore 1 + Y -> 3 contro 5",
+           "--- Round 2, P2 ---", "  P2 attacca con X", "    pugni: attaccante 1, difensore 0 -> 4 contro 4", "    P1 perde 1 Vita (attacco_leader): restano 4"]
+    n = core.numeri_partita(log, 0)
+    assert n["avv"]["reazioni"] == 1 and n["io"]["vita"] == 1 and n["io"]["quando"] == [2] and n["avv"]["attacco"] == 1
 
 
 def teardown_module():

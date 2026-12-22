@@ -15,6 +15,7 @@ import argparse
 import datetime
 import glob
 import html
+import json
 import os
 import re
 import shutil
@@ -32,6 +33,8 @@ SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
 REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.0.md")
 NOME = "regolamento_illustrato"
+TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
+REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")
 CHROMIUM = ["/opt/pw-browsers/chromium", "chromium", "chromium-browser", "google-chrome"]
 
 
@@ -211,6 +214,29 @@ def slug(valore, separatore):
     return re.sub(r"[\s_-]+", separatore, v)
 
 
+def scrivi_regole_app(corpo, css, meta, p):
+    """Le stesse regole, divise per capitolo, per il pannello «Regole» dell'app (app/static/regole.json)."""
+    pezzi = re.split(r'(?=<h2 id=")', corpo)
+    sezioni = []
+    for x in pezzi:
+        m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', x, re.S)
+        if m:
+            sezioni.append({"id": m.group(1), "titolo": html.unescape(re.sub(r"<[^>]+>", "", m.group(2))), "html": x[m.end():].strip()})
+    gloss = next(s for s in sezioni if s["id"] == "glossario")
+    voci = {re.sub(r"<[^>]+>", "", a): b for a, b in re.findall(r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>", gloss["html"], re.S)}
+    with open(TESTI_APP, encoding="utf-8") as fh:
+        brevi = json.loads(sostituisci(fh.read(), p, "app.json"))
+    noti = {s["id"] for s in sezioni}
+    persi = [k for k, a in brevi["aiuti"].items() if a["capitolo"] not in noti]
+    if persi:
+        raise SystemExit(f"app.json: capitoli inesistenti per {persi} (capitoli: {sorted(noti)})")
+    with open(REGOLE_APP, "w", encoding="utf-8") as fh:
+        json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci,
+                   "idee": brevi["idee"], "aiuti": brevi["aiuti"]},
+                  fh, ensure_ascii=False)
+    print(f"scritto {os.path.relpath(REGOLE_APP, RADICE)} ({len(sezioni)} capitoli, {len(voci)} voci di glossario)")
+
+
 def costruisci(args):
     with open(os.path.join(SORGENTE, "manuale.md"), encoding="utf-8") as fh:
         meta, testo = front_matter(fh.read())
@@ -236,6 +262,7 @@ def costruisci(args):
 
     with open(os.path.join(SORGENTE, "stile.css"), encoding="utf-8") as fh:
         css = fh.read()
+    scrivi_regole_app(corpo, css, meta, p)
     with open(os.path.join(SORGENTE, "modello.html"), encoding="utf-8") as fh:
         modello = fh.read()
     oggi = datetime.date.today().isoformat()
