@@ -195,6 +195,9 @@ def new_stats():
         "react_by": [{}, {}],           # "<carta>|hand" / "<carta>|scar": Reazioni pagate, per carta e origine
         "brace_persa": [0, 0],          # Brace non spesa e non diventata Guardia, nella Fine
         "brace_presa": [0, 0],          # Brace presa nel Ripristino
+        "ferita_gemme": [0, 0],         # Q-033: gemme prese perdendo Vita
+        "slancio_gemme": [0, 0],        # Q-033: gemme prese colpendo l'avversario
+        "cicatrici_spese": [0, 0],      # Q-033: Cicatrici dritte spese come gemma
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -222,7 +225,9 @@ class GameState:
         self.crep = {}
         self.track = None           # stato delle metriche M6/M7 (solo la partita vera, non i cloni)
         self.burned = False         # R-028: Bruciare già usato in questo turno
+        self.sfregiato = False      # Q-033: Cicatrice che paga già usata in questo turno
         self.rimmed = False         # 1.1 (Q-032): Rimarginare già usato in questo turno (solo con rim_ruota falso)
+        self.ferite = [0, 0]        # Q-033: gemme posate sulle Cicatrici nate nel turno avversario (ferita_brace "tutte")
         self.first_kw = {}          # R-031: parola chiave -> uid della prima Unità con essa che ha attaccato in questo turno
         self.pending = None         # R-028: carta in gioco in attesa della carta da bruciare (cid, bersaglio, piano)
         self._turn = None           # R-028: contatori del turno in corso (solo la partita vera)
@@ -237,6 +242,8 @@ class GameState:
         s.winner, s.end_reason, s.next_uid = self.winner, self.end_reason, self.next_uid
         s.burned, s.pending, s._turn = self.burned, self.pending, None
         s.rimmed = self.rimmed
+        s.sfregiato = self.sfregiato
+        s.ferite = list(self.ferite)
         s.first_kw = dict(self.first_kw)
         s.rng = random.Random(self.rng.random())
         s.stats = None
@@ -492,6 +499,16 @@ class GameState:
             return False
         pl.scars.append([pl.life.pop(), not ignore_saldo, source])
         self.stat_add("lives_lost", q, source)
+        fb = self.r.ferita_brace                                       # Q-033: il sangue alimenta la Fornace
+        if fb and source != "crepuscolo" and (source == "costo" or fb == "tutte"):
+            if q == self.active:
+                self.p[q].brace += 1
+            else:
+                self.ferite[q] += 1
+            self.stat_add("ferita_gemme", q)
+        if self.r.slancio and q != self.active and source in ("attacco", "attacco_leader"):
+            self.p[self.active].brace += 1                                 # Q-033: lo slancio dell'attacco
+            self.stat_add("slancio_gemme", self.active)
         if not pl.life and self.stats is not None and self.stats["zero_round"][q] is None:
             self.stats["zero_round"][q] = self.round                       # R-028
         self.say(f"    P{q+1} perde 1 Vita ({source}): restano {len(pl.life)}")
@@ -577,10 +594,14 @@ class GameState:
         pl.guard = 0                                        # 7c
         self.burned = False                                 # R-028: Bruciare, una volta per turno
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
+        self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
         self.first_kw = {}                                  # R-031: primi attacchi per parola chiave, per turno
         if self.r.raddrizzo == "ripristino":                # 7d
             self._straighten(a)
         pl.brace = min(self.round, self.r.brace_max)        # 7e
+        if self.ferite[a]:                                  # Q-033: le gemme sulle Cicatrici entrano nella Brace
+            pl.brace += self.ferite[a]
+            self.ferite[a] = 0
         if a == G2 and self.round == 1:
             pl.brace += self.r.scintilla_g2_gems
         if a == G2 and (self.round == self.r.scintilla_extra_round or self.round in self.r.scintilla_extra_rounds):
@@ -787,7 +808,8 @@ class GameState:
                 continue
             normal = c.cost <= pl.brace
             burn = self.can_burn(a, c)                      # R-028: la stessa giocata, con 1 gemma pagata da una carta bruciata
-            if not (normal or burn):
+            sfregio = self.can_sfregio(a, c)                # Q-033: la stessa giocata, con 1 gemma pagata da una Cicatrice dritta
+            if not (normal or burn or sfregio):
                 continue
             spec = (c.play or {}) if c.type == "tactic" else {}
             plans = self.cost_plans(a, tuple(c.costs or ()) + tuple(spec.get("costs") or ()))
@@ -806,6 +828,8 @@ class GameState:
                 acts += plays
             if burn:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
+            if sfregio:
+                acts += [(x if len(x) > 3 else x + (None,)) + ("cicatrice",) for x in plays]
         rim_cost = self.modifier(a, "rim_cost", self.r.rim_brace)
         if (pl.l_ready if self.r.rim_ruota else not self.rimmed) and pl.brace >= rim_cost:
             for cid in sorted({sc[0] for sc in pl.scars if not sc[1]}):
@@ -840,6 +864,18 @@ class GameState:
         pl = self.p[a]
         return (self.r.bruciare and not self.burned and c.cost >= 1 and c.cost - 1 <= pl.brace
                 and len(pl.hand) >= max(2, self.r.bruciare_min_mano))
+
+    def can_sfregio(self, a, c):
+        """Q-033 V1, Cicatrice che paga: una volta per turno, una Cicatrice dritta va negli Scarti
+        e paga 1 gemma della carta giocata."""
+        pl = self.p[a]
+        return (self.r.cicatrice_paga and not self.sfregiato and c.cost >= 1 and c.cost - 1 <= pl.brace
+                and any(not sc[1] for sc in pl.scars))
+
+    def scar_to_spend(self, a):
+        """La Cicatrice dritta che costa meno tenere: prima le non-Reazioni, poi la più economica."""
+        dritte = [sc for sc in self.p[a].scars if not sc[1]]
+        return min(dritte, key=lambda sc: (CARDS[sc[0]].type == "reaction", CARDS[sc[0]].cost, sc[0]))
 
     def _targets(self, a, sel):
         if sel is None:
@@ -968,7 +1004,15 @@ class GameState:
         if k == "end":
             self.end_turn()
         elif k == "play":
-            if len(act) > 4 and act[4] == "brucia":         # R-028: prima si sceglie la carta da bruciare
+            if len(act) > 4 and act[4] == "cicatrice":      # Q-033: una Cicatrice dritta paga 1 gemma
+                sc = self.scar_to_spend(a)
+                pl.scars.remove(sc)
+                pl.discard.append(sc[0])
+                self.sfregiato = True
+                self.stat_add("cicatrici_spese", a)
+                self.say(f"  P{a+1} spende la Cicatrice {CARDS[sc[0]].name}")
+                self._play(a, act[1], act[2], act[3], burn=1)
+            elif len(act) > 4 and act[4] == "brucia":       # R-028: prima si sceglie la carta da bruciare
                 self.pending = (act[1], act[2], act[3])
                 self.phase = "brucia"
             else:
@@ -984,7 +1028,10 @@ class GameState:
                 if sc[0] == act[1] and not sc[1]:
                     pl.scars.remove(sc)
                     break
-            pl.hand.append(act[1])
+            if self.r.rim_cura and len(pl.life) < (LEADERS[pl.leader].life or self.r.life):   # Q-033: la Cicatrice torna Vita
+                pl.life.append(act[1])
+            else:
+                pl.hand.append(act[1])
             self.stat_add("rim_used", a)
             self.stat_add("rim_round", a, self.round)
             self.say(f"  P{a+1} Rimargina {CARDS[act[1]].name}")
@@ -1350,7 +1397,10 @@ class GameState:
             am, _ = self.trigger_mods(a, CARDS[u.cid].abilities, "on_attack", dict(ctx_a, self=cb.att))
             fa += am
             mods += am != 0
-        fa += a_gems * self.r.forza_per_gemma
+        fpg = self.r.forza_per_gemma
+        if self.r.marea_round and self.round >= self.r.marea_round:
+            fpg = max(fpg, self.parata_per_gemma(1 - self.active))          # Q-033: la marea tardiva
+        fa += a_gems * fpg
         mods += a_gems > 0
         parry = d_gems
         r_att = r_def = 0

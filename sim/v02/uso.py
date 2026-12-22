@@ -103,6 +103,10 @@ def mech_table(recs):
             g["hunt"] += st["hunt"][q]
             g["opp"] += st["opposed"][1 - q]                    # opposizioni fatte da q (indice = attaccante)
             g["vita_costi"] += st["life_costs"][q]
+            g["vita_persa"] += sum(st["lives_lost"][q].values())
+            g["ferita"] += st.get("ferita_gemme", [0, 0])[q]
+            g["slancio"] += st.get("slancio_gemme", [0, 0])[q]
+            g["cic_spese"] += st.get("cicatrici_spese", [0, 0])[q]
             g["sacr"] += st["sacrifices"][q]
             g["rimoz"] += st["removals"][q]
             g["persa"] += st.get("brace_persa", [0, 0])[q]

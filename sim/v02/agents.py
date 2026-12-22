@@ -328,10 +328,13 @@ class RuleAgent2:
             elif self._play_life(s, act) and not self.pay_life and len(pl.life) < 4:
                 continue                                       # costo in Vita su Unità/Reliquie: stesso freno delle ⟳
             burn = len(act) > 4 and act[4] == "brucia"       # R-028: Bruciare se serve per pagare o con la mano piena
-            eff = c.cost - burn
+            sfregio = len(act) > 4 and act[4] == "cicatrice"  # Q-033: Cicatrice che paga, solo se serve per pagare
+            eff = c.cost - burn - sfregio
             if pl.brace - eff < reserve and eff > 1:
                 continue
             if burn and not (pl.brace - c.cost < reserve or len(pl.hand) >= 6):
+                continue
+            if sfregio and not pl.brace - c.cost < reserve:
                 continue
             plays.append((c.cost, self._target_score(s, act), self._plan_score(s, act[3] if len(act) > 3 else None),
                           int(burn and len(pl.hand) >= 6), act))

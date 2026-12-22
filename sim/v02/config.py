@@ -71,6 +71,13 @@ class Rules2:
     rim_brace: int = 1                 # costo in Brace di Rimarginare (Vey Risvegliato lo porta a 0 con rim_cost)
     rim_ruota: bool = True             # Rimarginare ruota il Leader; falso: non lo ruota, una volta per turno
     parata_unita: int = 0              # Parata per gemma quando il bersaglio è una tua Unità (0 = come parata_per_gemma)
+    # Q-033: perdere Vita e Rimarginare come scelte (spente per default)
+    ferita_brace: str = ""             # "costo": ogni Vita pagata come costo dà 1 Brace subito; "tutte": anche i colpi subiti
+                                       # (nel turno avversario la gemma va sulla Cicatrice ed entra nella tua prossima Brace)
+    rim_cura: bool = False             # Rimarginare rimette la Cicatrice in cima alla Vita invece che in mano
+    cicatrice_paga: bool = False       # una volta per turno, una Cicatrice dritta va negli Scarti e paga 1 gemma della carta giocata
+    slancio: bool = False              # quando un tuo attacco fa perdere Vita all'avversario, prendi 1 Brace subito
+    marea_round: int = 0               # da questo round ogni gemma d'attacco vale +2 come la Parata (0 = mai)
 
     # limits
     max_units: int = 5
