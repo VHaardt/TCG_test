@@ -1,7 +1,7 @@
 # CICATRICI — note per le sessioni Claude
 
-- Regolamento e pilastri: `docs/regolamento_v1.0.md` e `docs/pilastri_design_v0.2.md` (copie di `/mnt/project-files/tcg/`; v0.1 resta per storia). Esito del rework: `docs/discussione/Q-013_esito.md`.
-- Simulatore v0.2: `sim/v02/` (preset `V11` = 1.1 del 2026-12-22, regole della 1.0 con il set `tcg/set/v1.1/` di Q-032, costruito da `rilascio/congela_v11.sh`; `V10` = regole della 1.0, congelate il 2026-11-18; `V02` = nucleo ratificato del 2026-10-08); `sim/` principale = v0.1.
+- Regolamento e pilastri: `docs/regolamento_v1.2.md` (1.2 in playtest; `docs/regolamento_v1.0.md` resta la 1.0 congelata) e `docs/pilastri_design_v0.2.md` (copie di `/mnt/project-files/tcg/`; v0.1 resta per storia). Esito del rework: `docs/discussione/Q-013_esito.md`.
+- Simulatore v0.2: `sim/v02/` (preset `V12` = 1.2 del 2026-12-22, regole di Q-033 sulle carte della 1.1, set `tcg/set/v1.2/` da `rilascio/congela_v12.sh`; `V11` = 1.1 del 2026-12-22, regole della 1.0 con il set `tcg/set/v1.1/` di Q-032, costruito da `rilascio/congela_v11.sh`; `V10` = regole della 1.0, congelate il 2026-11-18; `V02` = nucleo ratificato del 2026-10-08); `sim/` principale = v0.1.
 - Simulatore: `sim/` (istruzioni in `sim/README.md`). Regole e carte sono dati modificabili: niente regole scritte nel codice del motore.
 - App online (computer e telefono): `app/` (istruzioni in `app/README.md`); usa `sim/v02` come libreria, senza regole proprie. Regole e illustrazioni del client sono generate (`tools/manuale/build.py`, `tools/arte/genera_arte.py`): non si correggono a mano.
 

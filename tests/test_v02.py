@@ -1257,6 +1257,11 @@ def test_q033_defaults_off():
     assert (r.ferita_brace, r.rim_cura, r.cicatrice_paga, r.slancio, r.marea_round) == ("", False, False, False, 0)
 
 
+def test_q033_v12_is_v11_plus_four_rules():
+    v11, v12 = rules_from("V11"), rules_from("V12")
+    assert v12 == v11.with_(ferita_brace="costo", cicatrice_paga=True, rim_ruota=False, marea_round=8)
+
+
 def test_q033_ferita_costo_gives_one_brace_now():
     s = _arena()
     s.r = rules_from("V02").with_(ferita_brace="costo")

@@ -139,6 +139,9 @@ PRESETS = {
 PRESETS["V10"] = dict(PRESETS["V0212"], max_rounds=18)
 # CICATRICI 1.1 (2026-12-22, Q-032): regole della 1.0 invariate, cambia solo il set (tcg/set/v1.1/: R1 + C1).
 PRESETS["V11"] = dict(PRESETS["V10"])
+# CICATRICI 1.2 (2026-12-22, Q-033): regole della 1.1 + il sangue paga, Cicatrice che paga, Rimarginare rapido, Marea dal round 8.
+# Carte: quelle della 1.1 (tcg/set/v1.2/ = copia di tcg/set/v1.1/).
+PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True, rim_ruota=False, marea_round=8)
 
 
 def rules_from(spec, base=B0):
