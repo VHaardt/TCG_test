@@ -1,0 +1,1949 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>CICATRICI · print-and-play (anteprima playtest 1.0)</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.foglio { width: 210mm; height: 297mm; padding: 14mm 14mm; page-break-after: always; position: relative; overflow: hidden; }
+.foglio.carte { padding: 16.5mm 10.5mm; display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; }
+.foglio h1 { font-size: 26pt; letter-spacing: .15em; margin: 0 0 2mm; }
+.foglio h2 { font-size: 15pt; margin: 6mm 0 2mm; border-bottom: 1.5pt solid #b08a2e; }
+.foglio h3 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+.foglio p, .foglio li { font-size: 9.5pt; line-height: 1.35; }
+.foglio ul, .foglio ol { margin: 0 0 1mm; padding-left: 5mm; }
+.etichetta { display: inline-block; border: 1pt solid #8a2c2c; color: #8a2c2c; padding: .5mm 2mm; border-radius: 2mm; font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.nota { color: #5d5444; font-size: 8.5pt !important; }
+.carta { width: 63mm; height: 88mm; border: .2mm dashed #999; padding: 2.5mm; position: relative; display: flex; flex-direction: column; background: #fbf7ec; }
+.testa { border-radius: 2mm; color: #fff; padding: 1.5mm 2mm; min-height: 11mm; display: flex; align-items: center; gap: 2mm; }
+.costo { flex: none; width: 7.5mm; height: 7.5mm; border-radius: 50%; background: #f0c24b; color: #3a2a05; font-weight: 800; font-size: 12pt; display: flex; align-items: center; justify-content: center; border: .4mm solid #fff; }
+.nome { font-weight: 800; font-size: 10pt; line-height: 1.1; text-shadow: 0 .2mm .4mm rgba(0,0,0,.5); }
+.tipo { font-size: 6.8pt; color: #5d5444; margin: 1mm .5mm 1.2mm; }
+.testo { font-size: 8.2pt; line-height: 1.28; flex: 1; padding: 0 .5mm; }
+.testo p { margin: 0 0 1.2mm; font-size: 8pt; }
+.spieg { font-style: italic; font-size: 6.8pt; color: #5d5444; }
+.forza { position: absolute; right: 3mm; bottom: 6mm; width: 11mm; height: 11mm; border-radius: 2mm; background: #2b2620; color: #fff; font-weight: 800; font-size: 14pt; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.forza small { font-size: 5pt; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.piede { font-size: 5.5pt; color: #8b8170; margin-top: auto; padding-top: .5mm; }
+.leader .testa { min-height: 13mm; }
+.leader.risv { background: #f3ead2; }
+.stat { display: flex; flex-wrap: wrap; gap: .4mm 2.5mm; font-size: 7.4pt; margin: 0 .5mm 1.2mm; }
+.stat small { font-size: 6pt; color: #5d5444; }
+.vite { font-size: 7pt; background: #fff; border: .2mm solid #d8cfb8; border-radius: 1mm; padding: .8mm 1.2mm; margin: 1mm 0 .5mm; }
+.rim { font-size: 7pt !important; color: #3d3527; }
+.mazzo-colonne { columns: 2; column-gap: 8mm; }
+.mazzo-colonne h3 { break-after: avoid; }
+.mazzo-colonne ul { list-style: none; padding: 0; break-inside: avoid; }
+.tracciato { border-collapse: collapse; width: 100%; margin: 2mm 0; table-layout: fixed; }
+.tracciato td { border: .3mm solid #b08a2e; padding: 1mm; vertical-align: top; height: 17mm; }
+.tracciato td.ev { background: #fbf1d6; }
+.tracciato .rn { font-weight: 800; font-size: 13pt; }
+.tracciato .br { font-size: 8pt; color: #b0641e; }
+.tracciato .nt { font-size: 6.2pt; line-height: 1.15; margin-top: .5mm; }
+.scheda { border: .4mm solid #b08a2e; border-radius: 2mm; padding: 2mm 4mm; margin: 2mm 0; }
+.scheda li { font-size: 8.6pt; }
+.copertina .grande { font-size: 11pt; }
+</style></head><body><section class="foglio copertina">
+<h1>CICATRICI</h1>
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<p class="grande">Print-and-play per giocare su carta con gli amici: 6 mazzi iniziali pronti, uno per Leader, i Leader a due lati, la scheda del turno e il tracciato del round.</p>
+<h2>Cosa stampare</h2>
+<ul>
+<li>Stampa al <b>100%</b> su A4 (disattiva "adatta alla pagina"): ogni carta misura 63 × 88 mm, come le carte da gioco standard.</li>
+<li>Per una partita bastano due mazzi: il foglio del mazzo più i suoi fogli di carte. Ritaglia lungo le linee tratteggiate.</li>
+<li>Consiglio: infila ogni carta in una bustina protettiva davanti a una carta da gioco qualsiasi, così si mescola bene.</li>
+<li>Leader: ritaglia i due lati (Base e Risvegliato) e mettili schiena contro schiena nella stessa bustina.</li>
+</ul>
+<h2>Cosa serve oltre alle carte</h2>
+<ul>
+<li><b>Gemme</b>: circa 24 pedine tutte uguali (perline, monete, fagioli) in una scorta comune.</li>
+<li><b>1 segnalino</b> per il tracciato del round (pagina 2).</li>
+<li>Niente dadi né contatori: gli stati si mostrano ruotando le carte.</li>
+</ul>
+<h2>Mazzi</h2>
+<ul><li><b>Forgia e Caccia</b> (Arden, Re delle Forge del Bosco, facile): Aggressivo e diretto. Metti almeno 2 gemme negli attacchi per dare +1 a chi colpisce, togli di mezzo i difensori con le carte verdi che Stancano e manda i cacciatori sulle prede già ruotate.</li><li><b>Scudi Corsari</b> (Salgemma, Re Corsaro, facile): Le Unità con Scudo, che di solito difendono, qui attaccano: con almeno 1 gemma nell&#x27;impegno prendono +1. Quando Salgemma si Risveglia passi all&#x27;assalto con le Unità rosse con Impeto.</li><li><b>Sangue e Cenere</b> (Vey, Regina delle Ceneri, media): Paghi in Vita per accendere la Furia prima dell&#x27;avversario: le tue carte con Furia contano 1 Cicatrice in più. Più sei ferito, più colpisci forte; da Risvegliata Rimargini gratis.</li><li><b>Rovi e Branco</b> (Rovenna, Regina dei Rovi, media): Quando Rovenna attacca Stanca un&#x27;Unità avversaria, così le togli un difensore. Poi le tue Unità vincono gli scontri fra Unità e le carte che puniscono le Unità ruotate smontano il campo avversario.</li><li><b>Muro dell&#x27;Abisso</b> (Maera, Regina dell&#x27;Abisso, difficile): Difesa prima di tutto. Con almeno 1 gemma di Parata l&#x27;attaccante ha -2, e il mazzo è pieno di Reazioni e muri con Scudo. Logori l&#x27;avversario e chiudi con poche Unità forti.</li><li><b>Ferite e Radici</b> (Sanguinella, Regina Esangue, difficile): Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Da Risvegliata i tuoi cacciatori vincono gli scontri.</li></ul>
+<h2>Regole</h2>
+<p>La pagina 2 riassume turno e attacco. Le regole complete, con figure ed esempi, sono nel regolamento illustrato. Questa è un'anteprima per il playtest: carte e regole possono ancora cambiare.</p>
+</section>
+<section class="foglio">
+<h2>Il tracciato del round</h2>
+<table class="tracciato"><tr><td class="ev"><div class="rn">1</div><div class="br">◆ 1</div><div class="nt">niente attacchi<br>G2 +1 gemma</div></td><td class=""><div class="rn">2</div><div class="br">◆ 2</div><div class="nt"></div></td><td class="ev"><div class="rn">3</div><div class="br">◆ 3</div><div class="nt">G2 +1 gemma</div></td><td class=""><div class="rn">4</div><div class="br">◆ 4</div><div class="nt"></div></td><td class=""><div class="rn">5</div><div class="br">◆ 5</div><div class="nt"></div></td><td class=""><div class="rn">6</div><div class="br">◆ 6</div><div class="nt"></div></td><td class=""><div class="rn">7</div><div class="br">◆ 7</div><div class="nt"></div></td><td class=""><div class="rn">8</div><div class="br">◆ 8</div><div class="nt"></div></td><td class=""><div class="rn">9</div><div class="br">◆ 8</div><div class="nt"></div></td></tr><tr><td class="ev"><div class="rn">10</div><div class="br">◆ 8</div><div class="nt">Saldo 3<br>Tempra 3</div></td><td class=""><div class="rn">11</div><div class="br">◆ 8</div><div class="nt"></div></td><td class=""><div class="rn">12</div><div class="br">◆ 8</div><div class="nt"></div></td><td class="ev"><div class="rn">13</div><div class="br">◆ 8</div><div class="nt">Alle Corde a 1 Vita</div></td><td class=""><div class="rn">14</div><div class="br">◆ 8</div><div class="nt"></div></td><td class="ev"><div class="rn">15</div><div class="br">◆ 8</div><div class="nt">Crepuscolo</div></td><td class="ev"><div class="rn">16</div><div class="br">◆ 8</div><div class="nt">Crepuscolo</div></td><td class="ev"><div class="rn">17</div><div class="br">◆ 8</div><div class="nt">Crepuscolo</div></td><td class="ev"><div class="rn">18</div><div class="br">◆ 8</div><div class="nt">Crepuscolo</div></td></tr></table><p class="nota">Il segnalino avanza all'inizio di ogni turno di G1. Numero = round, ◆ = gemme di Brace del round.</p>
+<h2>Scheda del turno</h2>
+<div class="scheda">
+<h3>Il turno</h3>
+<ol>
+<li><b>Ripristino</b>: (G1) avanza il round · Crepuscolo dal 15 · Guardia nella scorta · raddrizza · prendi la Brace (= round, max 8)</li>
+<li><b>Pesca</b> 1 (G1 non pesca nel round 1)</li>
+<li><b>Azioni</b>: Unità (max 5), Reliquie (max 2), Tattiche, abilità ⟳, attacchi, Rimarginare (⟳ Leader + 1 gemma)</li>
+<li><b>Fine</b>: Brace avanzata → Guardia (max 2/3, +1 Alle Corde) · Cicatrici fresche dritte · mano max 8</li>
+</ol>
+<h3>L'attacco</h3>
+<ol>
+<li>Dichiara e ruota l'attaccante: il bersaglio è il Leader</li>
+<li>Il difensore può opporre una sua Unità dritta</li>
+<li>Attaccante: gemme di Brace a vista, <b>+1</b> l'una</li>
+<li>Difensore: gemme di Guardia, <b>+2</b> l'una, e al massimo 1 Reazione</li>
+<li>Attacco ≥ difesa: a segno (sul Leader: perde 1 Vita). Unità contro Unità: muore la più bassa, a pari entrambe (Scudo vince i pari in difesa)</li>
+</ol>
+<h3>Ferite e vittoria</h3>
+<ul>
+<li>Vita persa → Cicatrice fresca (ruotata) fino alla Fine · Saldo: max 2 fresche per turno (3 dal round 10)</li>
+<li>Con 2 Vite o meno il Leader si Risveglia</li>
+<li><b>Alle Corde</b> a 0 Vite (a 1 dal round 13) · <b>colpo finale</b>: a segno su un Leader Alle Corde senza Cicatrici fresche</li>
+<li>Crepuscolo (dal 15, turno di G1): perde chi è Alle Corde; se nessuno, entrambi perdono 2 Vite</li>
+</ul>
+</div>
+<h2>Preparazione</h2>
+<ol>
+<li>A caso chi inizia (G1). Leader in campo sul lato Base, dritto.</li>
+<li>Mescola il mazzo e pesca 5 carte. Mulligan una volta (prima G1): metti in fondo da 0 a 3 carte e pescane altrettante.</li>
+<li>Metti coperte sotto il Leader, senza guardarle, tante carte dalla cima del mazzo quante le sue Vite.</li>
+<li>Segnalino prima della casella 1, tutte le gemme nella scorta. Comincia G1.</li>
+</ol>
+</section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Forgia e Caccia</h1>
+<p><b>Arden, Re delle Forge del Bosco</b> · Rosso / Verde · 40 carte · difficoltà facile</p>
+<p>Aggressivo e diretto. Metti almeno 2 gemme negli attacchi per dare +1 a chi colpisce, togli di mezzo i difensori con le carte verdi che Stancano e manda i cacciatori sulle prede già ruotate.</p>
+<p><b>Consiglio:</b> Ideale per la prima partita: attacca ogni turno, ma tieni qualche gemma in Guardia.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (28)</h3><ul><li>2× Attizzatore Nano <small>(1)</small></li><li>1× Avanguardia Lesta ROS-004 <small>(1)</small></li><li>1× Avanguardia Lesta VER-005 <small>(1)</small></li><li>1× Diavoletto Rapace <small>(1)</small></li><li>2× Portatizzoni Lesto <small>(1)</small></li><li>2× Cacciatrice Elfica <small>(2)</small></li><li>2× Demone Fulmineo <small>(2)</small></li><li>2× Elfa del Laccio <small>(2)</small></li><li>1× Goblin Sgozzaprede <small>(2)</small></li><li>2× Goblin a Cinghiale <small>(2)</small></li><li>2× Cacciatore Infernale <small>(3)</small></li><li>1× Demone Scuoiatore <small>(3)</small></li><li>2× Martellatore Nano <small>(3)</small></li><li>2× Campione dei Tre Tizzoni <small>(4)</small></li><li>2× Sfondatore <small>(4)</small></li><li>2× Fonditore Nano <small>(5)</small></li><li>1× Demone della Vampata <small>(6)</small></li></ul><h3>Tattica (4)</h3><ul><li>2× Laccio di Rovo <small>(1)</small></li><li>2× Rampicante sul Bastione <small>(2)</small></li></ul><h3>Reliquia (2)</h3><ul><li>2× La Fornace dei Padri <small>(3)</small></li></ul><h3>Reazione (6)</h3><ul><li>2× Colpo Deviato <small>(1)</small></li><li>2× Stringere i Denti <small>(1)</small></li><li>2× Leggere il Colpo <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #b3372b 0 50%, #2f8a3d 50% 100%)"><div class="nome">Arden, Re delle Forge del Bosco</div></div>
+  <div class="tipo">Leader · Rosso / Verde · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell&#x27;impegno hai almeno 2 gemme.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>5</b>: mettine 5 coperte sotto il Leader</div>
+  <div class="piede">LDR-01 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #b3372b 0 50%, #2f8a3d 50% 100%)"><div class="nome">Arden, Re delle Forge del Bosco</div></div>
+  <div class="tipo">Leader · Rosso / Verde · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Le tue Unità con Assalto hanno +1 Forza.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-01 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Attizzatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Attizzatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Avanguardia Lesta</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Avanguardia Lesta</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Diavoletto Rapace</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Portatizzoni Lesto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Portatizzoni Lesto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-001 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Demone Fulmineo</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Demone Fulmineo</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Elfa del Laccio</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Elfa del Laccio</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Sgozzaprede</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se il suo bersaglio è un&#x27;Unità Ruotata scelta con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin a Cinghiale</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin a Cinghiale</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-011 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Cacciatore Infernale</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-016 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Cacciatore Infernale</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-016 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Demone Scuoiatore</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Martellatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Martellatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Campione dei Tre Tizzoni</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 3: +4 <span class="spieg">(se nell&#x27;impegno hai almeno 3 gemme, +4 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">ROS-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Campione dei Tre Tizzoni</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 3: +4 <span class="spieg">(se nell&#x27;impegno hai almeno 3 gemme, +4 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">ROS-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">VER-019 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">VER-019 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Fonditore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Fonditore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Demone della Vampata</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>6</div>
+  <div class="piede">ROS-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Laccio di Rovo</div></div>
+  <div class="tipo">Tattica · Verde · Comune</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  
+  <div class="piede">VER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Laccio di Rovo</div></div>
+  <div class="tipo">Tattica · Verde · Comune</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  
+  <div class="piede">VER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">La Fornace dei Padri</div></div>
+  <div class="tipo">Reliquia · Rosso · Epica</div>
+  <div class="testo">Le tue Unità che attaccano hanno +1 in questo scontro, se nell&#x27;impegno hai almeno 2 gemme. Più copie non si sommano.</div>
+  
+  <div class="piede">ROS-018 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">La Fornace dei Padri</div></div>
+  <div class="tipo">Reliquia · Rosso · Epica</div>
+  <div class="testo">Le tue Unità che attaccano hanno +1 in questo scontro, se nell&#x27;impegno hai almeno 2 gemme. Più copie non si sommano.</div>
+  
+  <div class="piede">ROS-018 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Rosso · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">ROS-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Rosso · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">ROS-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Stringere i Denti</div></div>
+  <div class="tipo">Reazione · Neutrale · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro.</div>
+  
+  <div class="piede">NEU-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Stringere i Denti</div></div>
+  <div class="tipo">Reazione · Neutrale · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro.</div>
+  
+  <div class="piede">NEU-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Verde · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">VER-025 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Verde · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">VER-025 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Scudi Corsari</h1>
+<p><b>Salgemma, Re Corsaro</b> · Rosso / Blu · 40 carte · difficoltà facile</p>
+<p>Le Unità con Scudo, che di solito difendono, qui attaccano: con almeno 1 gemma nell&#x27;impegno prendono +1. Quando Salgemma si Risveglia passi all&#x27;assalto con le Unità rosse con Impeto.</p>
+<p><b>Consiglio:</b> Salgemma ha solo 4 Vite: non lasciarlo scoperto nei primi round.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (32)</h3><ul><li>2× Attizzatore Nano <small>(1)</small></li><li>1× Avanguardia Lesta <small>(1)</small></li><li>1× Diavoletto Rapace <small>(1)</small></li><li>2× Portatizzoni Lesto <small>(1)</small></li><li>2× Scudiero Tritone <small>(1)</small></li><li>2× Baluardo delle Perle <small>(2)</small></li><li>1× Difensore del Gregge <small>(2)</small></li><li>2× Lanciere della Barriera <small>(2)</small></li><li>2× Tritone Scudato <small>(2)</small></li><li>2× Abbordatore Corazzato <small>(3)</small></li><li>1× Demone Scuoiatore <small>(3)</small></li><li>2× Martellatore Nano <small>(3)</small></li><li>2× Portabandiera Scudato <small>(3)</small></li><li>2× Portascudo <small>(3)</small></li><li>2× Bucaniere Sfrontato <small>(4)</small></li><li>2× Sfondatore <small>(4)</small></li><li>1× Vendicatore Nano <small>(4)</small></li><li>2× Fonditore Nano <small>(5)</small></li><li>1× Demone della Vampata <small>(6)</small></li></ul><h3>Reliquia (1)</h3><ul><li>1× La Fornace dei Padri <small>(3)</small></li></ul><h3>Reazione (7)</h3><ul><li>2× Canto che Smarrisce <small>(1)</small></li><li>2× Colpo Deviato <small>(1)</small></li><li>2× Spalla a Spalla <small>(1)</small></li><li>1× Risucchio dell&#x27;Abisso <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #b3372b 0 50%, #2a62b0 50% 100%)"><div class="nome">Salgemma, Re Corsaro</div></div>
+  <div class="tipo">Leader · Rosso / Blu · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>Le tue Unità con Scudo hanno +1 in questo scontro quando attaccano, se nell&#x27;impegno hai almeno 1 gemma.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>4</b>: mettine 4 coperte sotto il Leader</div>
+  <div class="piede">LDR-05 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #b3372b 0 50%, #2a62b0 50% 100%)"><div class="nome">Salgemma, Re Corsaro</div></div>
+  <div class="tipo">Leader · Rosso / Blu · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Le tue Unità con Impeto hanno +1 in questo scontro quando attaccano.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Attizzatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Attizzatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Avanguardia Lesta</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Diavoletto Rapace</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Portatizzoni Lesto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Portatizzoni Lesto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Tritone</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-004 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Tritone</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Baluardo delle Perle</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Impeto 1: +1 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +1 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Baluardo delle Perle</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Impeto 1: +1 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +1 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Difensore del Gregge</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone a un&#x27;Unità con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Tritone Scudato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Tritone Scudato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Abbordatore Corazzato</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-010 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Abbordatore Corazzato</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Demone Scuoiatore</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Martellatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Martellatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portabandiera Scudato</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Impeto 1: +1 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +1 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NEU-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portabandiera Scudato</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Impeto 1: +1 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +1 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NEU-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bucaniere Sfrontato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando attacca, +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-015 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bucaniere Sfrontato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando attacca, +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">ROS-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">ROS-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Vendicatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-019 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Fonditore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Fonditore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Impeto 1: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Demone della Vampata</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Impeto 2: +3 <span class="spieg">(se nell&#x27;impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>6</div>
+  <div class="piede">ROS-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">La Fornace dei Padri</div></div>
+  <div class="tipo">Reliquia · Rosso · Epica</div>
+  <div class="testo">Le tue Unità che attaccano hanno +1 in questo scontro, se nell&#x27;impegno hai almeno 2 gemme. Più copie non si sommano.</div>
+  
+  <div class="piede">ROS-018 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Canto che Smarrisce</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −4 in questo scontro. Se la giochi da una tua Cicatrice, l&#x27;attaccante ha invece −3 e, se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-021 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Canto che Smarrisce</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −4 in questo scontro. Se la giochi da una tua Cicatrice, l&#x27;attaccante ha invece −3 e, se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Rosso · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">ROS-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Rosso · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">ROS-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Spalla a Spalla</div></div>
+  <div class="tipo">Reazione · Blu · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +4 in questo scontro.</div>
+  
+  <div class="piede">BLU-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Spalla a Spalla</div></div>
+  <div class="tipo">Reazione · Blu · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +4 in questo scontro.</div>
+  
+  <div class="piede">BLU-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Risucchio dell&#x27;Abisso</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Dopo lo scontro, se l&#x27;attaccante è un&#x27;Unità con costo ≤4, sconfiggila.</div>
+  
+  <div class="piede">BLU-025 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Sangue e Cenere</h1>
+<p><b>Vey, Regina delle Ceneri</b> · Nero / Rosso · 40 carte · difficoltà media</p>
+<p>Paghi in Vita per accendere la Furia prima dell&#x27;avversario: le tue carte con Furia contano 1 Cicatrice in più. Più sei ferito, più colpisci forte; da Risvegliata Rimargini gratis.</p>
+<p><b>Consiglio:</b> Ferirsi è il piano, ma conta le Vite: Alle Corde arriva in fretta.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (28)</h3><ul><li>1× Avanguardia Lesta <small>(1)</small></li><li>2× Diavoletto del Patto <small>(1)</small></li><li>2× Virgulto Scorticato <small>(1)</small></li><li>1× Demone Fulmineo <small>(2)</small></li><li>2× Minatore Rancoroso <small>(2)</small></li><li>2× Reduce Sfregiato <small>(2)</small></li><li>2× Salice Sferzante <small>(2)</small></li><li>2× Segugio d&#x27;Ossa <small>(2)</small></li><li>1× Demone Scuoiatore <small>(3)</small></li><li>2× Demone del Tributo <small>(3)</small></li><li>2× Treant Intaccato <small>(3)</small></li><li>2× Treant Nodoso <small>(3)</small></li><li>2× Faggio Cacciatore <small>(4)</small></li><li>1× Olmo Stritolatore <small>(4)</small></li><li>2× Vendicatore Nano <small>(4)</small></li><li>2× Quercia Fulminata <small>(5)</small></li></ul><h3>Tattica (5)</h3><ul><li>2× Obolo di Sangue <small>(1)</small></li><li>2× Ferro sul Caduto <small>(2)</small></li><li>1× Sangue alla Cripta <small>(2)</small></li></ul><h3>Reazione (7)</h3><ul><li>2× Colpo Deviato <small>(1)</small></li><li>2× Scheggia nella Mano <small>(1)</small></li><li>1× Stringere i Denti NER-024 <small>(1)</small></li><li>1× Stringere i Denti ROS-024 <small>(1)</small></li><li>1× Leggere il Colpo <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #4b3d5e 0 50%, #b3372b 50% 100%)"><div class="nome">Vey, Regina delle Ceneri</div></div>
+  <div class="tipo">Leader · Nero / Rosso · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>Le tue carte con Furia contano 1 Cicatrice in più.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>5</b>: mettine 5 coperte sotto il Leader</div>
+  <div class="piede">LDR-03 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #4b3d5e 0 50%, #b3372b 50% 100%)"><div class="nome">Vey, Regina delle Ceneri</div></div>
+  <div class="tipo">Leader · Nero / Rosso · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Rimarginare non costa gemme (resta ⟳).</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-03 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Avanguardia Lesta</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">ROS-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Diavoletto del Patto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Diavoletto del Patto</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Virgulto Scorticato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 1: +1 <span class="spieg">(se hai almeno 1 Cicatrice, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Virgulto Scorticato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 1: +1 <span class="spieg">(se hai almeno 1 Cicatrice, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Demone Fulmineo</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Minatore Rancoroso</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Furia 2: +1 <span class="spieg">(se hai almeno 2 Cicatrici, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-011 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Minatore Rancoroso</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Furia 2: +1 <span class="spieg">(se hai almeno 2 Cicatrici, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">ROS-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Reduce Sfregiato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 2: +2 <span class="spieg">(se hai almeno 2 Cicatrici, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Reduce Sfregiato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 2: +2 <span class="spieg">(se hai almeno 2 Cicatrici, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Salice Sferzante</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Furia 3: +2 <span class="spieg">(se hai almeno 3 Cicatrici, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Salice Sferzante</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Furia 3: +2 <span class="spieg">(se hai almeno 3 Cicatrici, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Segugio d&#x27;Ossa</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Segugio d&#x27;Ossa</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Demone Scuoiatore</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Demone del Tributo</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Costo aggiuntivo: il tuo Leader perde 2 Vite <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 2 Vite o meno.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-017 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Demone del Tributo</div></div>
+  <div class="tipo">Unità · Rosso · Rara</div>
+  <div class="testo">Assalto <span class="spieg">(entra Pronta)</span>. Costo aggiuntivo: il tuo Leader perde 2 Vite <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 2 Vite o meno.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">ROS-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Intaccato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Intaccato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Nodoso</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 3: +3 <span class="spieg">(se hai almeno 3 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Nodoso</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 3: +3 <span class="spieg">(se hai almeno 3 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Faggio Cacciatore</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Furia 3: +4 <span class="spieg">(se hai almeno 3 Cicatrici, +4 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Faggio Cacciatore</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Furia 3: +4 <span class="spieg">(se hai almeno 3 Cicatrici, +4 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Olmo Stritolatore</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Rinnovo <span class="spieg">(quando attacca e sconfigge un&#x27;Unità, si raddrizza)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">NER-018 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Vendicatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-019 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Vendicatore Nano</div></div>
+  <div class="tipo">Unità · Rosso · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">ROS-019 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Quercia Fulminata</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 4: +3 <span class="spieg">(se hai almeno 4 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">NER-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Quercia Fulminata</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 4: +3 <span class="spieg">(se hai almeno 4 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">NER-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Obolo di Sangue</div></div>
+  <div class="tipo">Tattica · Nero · Rara</div>
+  <div class="testo">Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)</span> **oppure** Stanca <span class="spieg">(ruota)</span> una tua Unità Pronta. Pesca 1.</div>
+  
+  <div class="piede">NER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Obolo di Sangue</div></div>
+  <div class="tipo">Tattica · Nero · Rara</div>
+  <div class="testo">Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)</span> **oppure** Stanca <span class="spieg">(ruota)</span> una tua Unità Pronta. Pesca 1.</div>
+  
+  <div class="piede">NER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Ferro sul Caduto</div></div>
+  <div class="tipo">Tattica · Rosso · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale ≤2 (≤3 se hai almeno 1 Cicatrice) e costo ≤4.</div>
+  
+  <div class="piede">ROS-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Ferro sul Caduto</div></div>
+  <div class="tipo">Tattica · Rosso · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale ≤2 (≤3 se hai almeno 1 Cicatrice) e costo ≤4.</div>
+  
+  <div class="piede">ROS-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Sangue alla Cripta</div></div>
+  <div class="tipo">Tattica · Nero · Rara</div>
+  <div class="testo">Costo aggiuntivo: il tuo Leader perde 2 Vite <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 2 Vite o meno. Pesca 2.</div>
+  
+  <div class="piede">NER-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Nero · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">NER-023 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Nero · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">NER-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scheggia nella Mano</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro; −5 se la giochi da una tua Cicatrice.</div>
+  
+  <div class="piede">NER-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scheggia nella Mano</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro; −5 se la giochi da una tua Cicatrice.</div>
+  
+  <div class="piede">NER-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Stringere i Denti</div></div>
+  <div class="tipo">Reazione · Nero · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro.</div>
+  
+  <div class="piede">NER-024 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Stringere i Denti</div></div>
+  <div class="tipo">Reazione · Rosso · Comune</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro.</div>
+  
+  <div class="piede">ROS-024 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NER-025 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Rovi e Branco</h1>
+<p><b>Rovenna, Regina dei Rovi</b> · Verde / Blu · 40 carte · difficoltà media</p>
+<p>Quando Rovenna attacca Stanca un&#x27;Unità avversaria, così le togli un difensore. Poi le tue Unità vincono gli scontri fra Unità e le carte che puniscono le Unità ruotate smontano il campo avversario.</p>
+<p><b>Consiglio:</b> Attacca prima con il Leader, poi con le Unità.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (27)</h3><ul><li>2× Goblin Sgozzatopi <small>(1)</small></li><li>1× Sirena Veggente <small>(1)</small></li><li>2× Cacciatrice Elfica <small>(2)</small></li><li>2× Difensore del Gregge <small>(2)</small></li><li>2× Elfa del Laccio <small>(2)</small></li><li>2× Goblin Sgozzaprede <small>(2)</small></li><li>1× Goblin Trappolaio <small>(2)</small></li><li>2× Lanciere della Barriera <small>(2)</small></li><li>1× Retiario <small>(2)</small></li><li>2× Abbordatore Corazzato <small>(3)</small></li><li>1× Portascudo BLU-012 <small>(3)</small></li><li>1× Portascudo VER-015 <small>(3)</small></li><li>2× Scudiera della Radura <small>(3)</small></li><li>2× Tagliagole del Molo <small>(3)</small></li><li>2× Bucaniere Sfrontato <small>(4)</small></li><li>1× Sfondatore <small>(4)</small></li><li>1× Il Mastro delle Tagliole <small>(6)</small></li></ul><h3>Tattica (7)</h3><ul><li>2× Laccio di Rovo <small>(1)</small></li><li>2× Rampicante sul Bastione <small>(2)</small></li><li>1× Coltellata nel Sonno <small>(4)</small></li><li>2× Saccheggio della Stiva <small>(4)</small></li></ul><h3>Reliquia (1)</h3><ul><li>1× La Collana di Zanne <small>(5)</small></li></ul><h3>Reazione (5)</h3><ul><li>2× Coraggio a Mani Vuote <small>(0)</small></li><li>2× Polvere negli Occhi <small>(1)</small></li><li>1× Leggere il Colpo <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #2f8a3d 0 50%, #2a62b0 50% 100%)"><div class="nome">Rovenna, Regina dei Rovi</div></div>
+  <div class="tipo">Leader · Verde / Blu · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>Quando il tuo Leader attacca, Stanca un&#x27;Unità avversaria Pronta con costo ≤3.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>5</b>: mettine 5 coperte sotto il Leader</div>
+  <div class="piede">LDR-04 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #2f8a3d 0 50%, #2a62b0 50% 100%)"><div class="nome">Rovenna, Regina dei Rovi</div></div>
+  <div class="tipo">Leader · Verde / Blu · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un&#x27;Unità, e quando si oppongono.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-04 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Goblin Sgozzatopi</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">⟳, 1 Brace: sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Goblin Sgozzatopi</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">⟳, 1 Brace: sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Sirena Veggente</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando si oppone, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Difensore del Gregge</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone a un&#x27;Unità con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Difensore del Gregge</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone a un&#x27;Unità con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-009 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Elfa del Laccio</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Elfa del Laccio</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Sgozzaprede</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se il suo bersaglio è un&#x27;Unità Ruotata scelta con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Sgozzaprede</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se il suo bersaglio è un&#x27;Unità Ruotata scelta con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Trappolaio</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>. Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤5.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Retiario</div></div>
+  <div class="tipo">Unità · Neutrale · Comune</div>
+  <div class="testo">Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤5.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NEU-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Abbordatore Corazzato</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-010 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Abbordatore Corazzato</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">VER-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Scudiera della Radura</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro. Quando sconfigge un attaccante, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Scudiera della Radura</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro. Quando sconfigge un attaccante, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Tagliagole del Molo</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">⟳, 3 Brace: sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤2.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Tagliagole del Molo</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">⟳, 3 Brace: sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤2.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bucaniere Sfrontato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando attacca, +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bucaniere Sfrontato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando attacca, +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-015 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">VER-019 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Il Mastro delle Tagliole</div></div>
+  <div class="tipo">Unità · Verde · Epica</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>. Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">VER-023 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Laccio di Rovo</div></div>
+  <div class="tipo">Tattica · Verde · Comune</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  
+  <div class="piede">VER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Laccio di Rovo</div></div>
+  <div class="tipo">Tattica · Verde · Comune</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤3.</div>
+  
+  <div class="piede">VER-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Coltellata nel Sonno</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤4. Pesca 1.</div>
+  
+  <div class="piede">VER-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Saccheggio della Stiva</div></div>
+  <div class="tipo">Tattica · Blu · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤3. Pesca 1.</div>
+  
+  <div class="piede">BLU-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Saccheggio della Stiva</div></div>
+  <div class="tipo">Tattica · Blu · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤3. Pesca 1.</div>
+  
+  <div class="piede">BLU-017 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">La Collana di Zanne</div></div>
+  <div class="tipo">Reliquia · Verde · Epica</div>
+  <div class="testo">Quando una tua Unità che attacca sconfigge un&#x27;Unità (anche se è sconfitta anch&#x27;essa), Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤4. Più copie non si sommano.</div>
+  
+  <div class="piede">VER-022 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">0</div>
+    <div class="nome">Coraggio a Mani Vuote</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">Giocala solo se il bersaglio è una tua Unità e nel tuo impegno non hai gemme. Il bersaglio ha +2 in questo scontro.</div>
+  
+  <div class="piede">NEW-I04 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">0</div>
+    <div class="nome">Coraggio a Mani Vuote</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">Giocala solo se il bersaglio è una tua Unità e nel tuo impegno non hai gemme. Il bersaglio ha +2 in questo scontro.</div>
+  
+  <div class="piede">NEW-I04 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Polvere negli Occhi</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">L&#x27;attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NEW-I05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Polvere negli Occhi</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">L&#x27;attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NEW-I05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Verde · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">VER-025 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Muro dell&#x27;Abisso</h1>
+<p><b>Maera, Regina dell&#x27;Abisso</b> · Blu / Nero · 40 carte · difficoltà difficile</p>
+<p>Difesa prima di tutto. Con almeno 1 gemma di Parata l&#x27;attaccante ha -2, e il mazzo è pieno di Reazioni e muri con Scudo. Logori l&#x27;avversario e chiudi con poche Unità forti.</p>
+<p><b>Consiglio:</b> Decidi bene quante gemme lasciare in Guardia: sono la tua arma.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (22)</h3><ul><li>1× Picchiere <small>(1)</small></li><li>2× Scudiero Tritone <small>(1)</small></li><li>2× Sirena Veggente <small>(1)</small></li><li>1× Difensore del Gregge <small>(2)</small></li><li>2× Lanciere della Barriera <small>(2)</small></li><li>2× Tritone Scudato <small>(2)</small></li><li>2× Portascudo <small>(3)</small></li><li>2× Vecchio Scorzadura <small>(3)</small></li><li>2× Vedetta di Coffa <small>(4)</small></li><li>2× Veterano di Frontiera <small>(4)</small></li><li>2× Tritone Frangiflutti <small>(5)</small></li><li>1× Mietitore Redivivo <small>(6)</small></li><li>1× Quartiermastro <small>(6)</small></li></ul><h3>Tattica (3)</h3><ul><li>1× Agguato <small>(3)</small></li><li>2× Saccheggio della Stiva <small>(4)</small></li></ul><h3>Reliquia (3)</h3><ul><li>2× Il Corno d&#x27;Allarme <small>(2)</small></li><li>1× La Resina Rovente <small>(5)</small></li></ul><h3>Reazione (12)</h3><ul><li>2× Coraggio a Mani Vuote <small>(0)</small></li><li>2× Canto che Smarrisce <small>(1)</small></li><li>2× Onda che Rialza <small>(1)</small></li><li>2× Dono della Corrente <small>(2)</small></li><li>2× Leggere il Colpo <small>(2)</small></li><li>2× Risucchio dell&#x27;Abisso <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #2a62b0 0 50%, #4b3d5e 50% 100%)"><div class="nome">Maera, Regina dell&#x27;Abisso</div></div>
+  <div class="tipo">Leader · Blu / Nero · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>Quando difendi, se hai almeno 1 gemma di Parata, l&#x27;attaccante ha −2 in questo scontro.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>5</b>: mettine 5 coperte sotto il Leader</div>
+  <div class="piede">LDR-02 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #2a62b0 0 50%, #4b3d5e 50% 100%)"><div class="nome">Maera, Regina dell&#x27;Abisso</div></div>
+  <div class="tipo">Leader · Blu / Nero · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Le tue gemme di Parata valgono +3 invece di +2.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-02 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Picchiere</div></div>
+  <div class="tipo">Unità · Neutrale · Comune</div>
+  <div class="testo">Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NEU-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Tritone</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Tritone</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Sirena Veggente</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando si oppone, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Sirena Veggente</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando si oppone, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">BLU-005 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Difensore del Gregge</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone a un&#x27;Unità con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Lanciere della Barriera</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Tritone Scudato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Tritone Scudato</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">BLU-007 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Portascudo</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">BLU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Vecchio Scorzadura</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, se hai almeno 3 Cicatrici e il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Vecchio Scorzadura</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando si oppone, se hai almeno 3 Cicatrici e il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-014 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Vedetta di Coffa</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">⟳, 1 Brace: pesca 1.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-016 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Vedetta di Coffa</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">⟳, 1 Brace: pesca 1.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">BLU-016 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Veterano di Frontiera</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Quando si oppone, se hai almeno 2 Cicatrici e almeno 1 gemma di Parata, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">NEU-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Veterano di Frontiera</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Quando si oppone, se hai almeno 2 Cicatrici e almeno 1 gemma di Parata, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">NEU-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Tritone Frangiflutti</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando sconfigge un attaccante, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">BLU-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Tritone Frangiflutti</div></div>
+  <div class="tipo">Unità · Blu · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Quando sconfigge un attaccante, se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">BLU-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Mietitore Redivivo</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Quando entra, sconfiggi un&#x27;Unità avversaria con Forza attuale pari o inferiore alle tue Cicatrici.</div>
+  <div class="forza"><small>Forza</small>6</div>
+  <div class="piede">NER-022 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Quartiermastro</div></div>
+  <div class="tipo">Unità · Blu · Comune</div>
+  <div class="testo">Quando entra, pesca 2.</div>
+  <div class="forza"><small>Forza</small>6</div>
+  <div class="piede">BLU-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Agguato</div></div>
+  <div class="tipo">Tattica · Neutrale · Comune</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale ≤3 e costo ≤4.</div>
+  
+  <div class="piede">NEU-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Saccheggio della Stiva</div></div>
+  <div class="tipo">Tattica · Blu · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤3. Pesca 1.</div>
+  
+  <div class="piede">BLU-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Saccheggio della Stiva</div></div>
+  <div class="tipo">Tattica · Blu · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤3. Pesca 1.</div>
+  
+  <div class="piede">BLU-017 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Il Corno d&#x27;Allarme</div></div>
+  <div class="tipo">Reliquia · Neutrale · Epica</div>
+  <div class="testo">Il tuo massimo di Guardia aumenta di 1 (in totale mai più di 4, anche Alle Corde). Più copie non si sommano.</div>
+  
+  <div class="piede">NEU-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Il Corno d&#x27;Allarme</div></div>
+  <div class="tipo">Reliquia · Neutrale · Epica</div>
+  <div class="testo">Il tuo massimo di Guardia aumenta di 1 (in totale mai più di 4, anche Alle Corde). Più copie non si sommano.</div>
+  
+  <div class="piede">NEU-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">La Resina Rovente</div></div>
+  <div class="tipo">Reliquia · Nero · Epica</div>
+  <div class="testo">Quando giochi una Reazione da una tua Cicatrice, anche l&#x27;attaccante ha −2 in questo scontro. Più copie non si sommano.</div>
+  
+  <div class="piede">NER-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">0</div>
+    <div class="nome">Coraggio a Mani Vuote</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">Giocala solo se il bersaglio è una tua Unità e nel tuo impegno non hai gemme. Il bersaglio ha +2 in questo scontro.</div>
+  
+  <div class="piede">NEW-I04 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">0</div>
+    <div class="nome">Coraggio a Mani Vuote</div></div>
+  <div class="tipo">Reazione · Neutrale · Rara</div>
+  <div class="testo">Giocala solo se il bersaglio è una tua Unità e nel tuo impegno non hai gemme. Il bersaglio ha +2 in questo scontro.</div>
+  
+  <div class="piede">NEW-I04 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Canto che Smarrisce</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −4 in questo scontro. Se la giochi da una tua Cicatrice, l&#x27;attaccante ha invece −3 e, se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Canto che Smarrisce</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −4 in questo scontro. Se la giochi da una tua Cicatrice, l&#x27;attaccante ha invece −3 e, se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Onda che Rialza</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.</div>
+  
+  <div class="piede">BLU-002 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Onda che Rialza</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. Il bersaglio ha +3 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.</div>
+  
+  <div class="piede">BLU-002 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Dono della Corrente</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. Il bersaglio ha +5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-024 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Dono della Corrente</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. Il bersaglio ha +5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">BLU-024 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NER-025 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NER-025 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Risucchio dell&#x27;Abisso</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Dopo lo scontro, se l&#x27;attaccante è un&#x27;Unità con costo ≤4, sconfiggila.</div>
+  
+  <div class="piede">BLU-025 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Risucchio dell&#x27;Abisso</div></div>
+  <div class="tipo">Reazione · Blu · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Dopo lo scontro, se l&#x27;attaccante è un&#x27;Unità con costo ≤4, sconfiggila.</div>
+  
+  <div class="piede">BLU-025 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio">
+<p><span class="etichetta">anteprima playtest 1.0</span></p>
+<h1 style="font-size:20pt;letter-spacing:.04em">Ferite e Radici</h1>
+<p><b>Sanguinella, Regina Esangue</b> · Nero / Verde · 40 carte · difficoltà difficile</p>
+<p>Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Da Risvegliata i tuoi cacciatori vincono gli scontri.</p>
+<p><b>Consiglio:</b> Partite lunghe: la tua forza cresce con le Cicatrici.</p>
+<h2>Lista</h2>
+<div class="mazzo-colonne"><h3>Unità (29)</h3><ul><li>1× Goblin di Fossa <small>(1)</small></li><li>1× Picchiere <small>(1)</small></li><li>2× Scudiero Ostinato <small>(1)</small></li><li>1× Virgulto Scorticato <small>(1)</small></li><li>2× Cacciatrice Elfica <small>(2)</small></li><li>2× Goblin Sgozzaprede <small>(2)</small></li><li>1× Goblin Trappolaio <small>(2)</small></li><li>2× Segugio d&#x27;Ossa <small>(2)</small></li><li>2× Cacciatore di Taglie <small>(3)</small></li><li>2× Spettro che Agghiaccia <small>(3)</small></li><li>1× Treant Intaccato <small>(3)</small></li><li>2× Treant Nodoso <small>(3)</small></li><li>2× Bracconiere Sfregiato <small>(4)</small></li><li>2× Faggio Cacciatore <small>(4)</small></li><li>1× Olmo Stritolatore <small>(4)</small></li><li>2× Sfondatore <small>(4)</small></li><li>1× Il Capobanda dei Trofei <small>(5)</small></li><li>1× Mietitore Redivivo <small>(6)</small></li><li>1× Morsangue, Belva del Sottobosco <small>(6)</small></li></ul><h3>Tattica (6)</h3><ul><li>2× Brivido di Tomba <small>(2)</small></li><li>2× Rampicante sul Bastione <small>(2)</small></li><li>2× Coltellata nel Sonno <small>(4)</small></li></ul><h3>Reazione (5)</h3><ul><li>1× Colpo Deviato <small>(1)</small></li><li>2× Scheggia nella Mano <small>(1)</small></li><li>2× Leggere il Colpo <small>(2)</small></li></ul></div>
+</section>
+<section class="foglio carte"><div class="carta leader ">
+  <div class="testa" style="background:linear-gradient(90deg, #4b3d5e 0 50%, #2f8a3d 50% 100%)"><div class="nome">Sanguinella, Regina Esangue</div></div>
+  <div class="tipo">Leader · Nero / Verde · lato <b>Base</b></div>
+  <div class="stat"><span>Forza <b>3</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>2</b></span></div>
+  <div class="testo"><p>⟳, il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span> oppure Stanca una tua Unità Pronta: Stanca un&#x27;Unità avversaria Pronta con Forza attuale inferiore alle tue Cicatrici. Non puoi pagare in Vita se il tuo Leader ha 2 Vite o meno.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Vite iniziali <b>6</b>: mettine 6 coperte sotto il Leader</div>
+  <div class="piede">LDR-06 · anteprima playtest 1.0</div>
+</div><div class="carta leader risv">
+  <div class="testa" style="background:linear-gradient(90deg, #4b3d5e 0 50%, #2f8a3d 50% 100%)"><div class="nome">Sanguinella, Regina Esangue</div></div>
+  <div class="tipo">Leader · Nero / Verde · lato <b>Risvegliato</b></div>
+  <div class="stat"><span>Forza <b>4</b></span><span>Tempra <b>4</b> <small>(3 dal round 10)</small></span><span>Guardia max <b>3</b></span></div>
+  <div class="testo"><p>Le tue Unità con Caccia hanno +1 in questo scontro quando attaccano e il loro bersaglio è un&#x27;Unità.</p><p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="vite">Si gira qui con <b>2 Vite o meno</b>, per sempre</div>
+  <div class="piede">LDR-06 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Goblin di Fossa</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo"></div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Picchiere</div></div>
+  <div class="tipo">Unità · Neutrale · Comune</div>
+  <div class="testo">Quando si oppone, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NEU-004 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Ostinato</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Se hai almeno 2 Cicatrici, ha +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NEU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scudiero Ostinato</div></div>
+  <div class="tipo">Unità · Neutrale · Rara</div>
+  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. Se hai almeno 2 Cicatrici, ha +1 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NEU-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Virgulto Scorticato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 1: +1 <span class="spieg">(se hai almeno 1 Cicatrice, +1 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">NER-006 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Cacciatrice Elfica</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">VER-001 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Sgozzaprede</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se il suo bersaglio è un&#x27;Unità Ruotata scelta con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Sgozzaprede</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se il suo bersaglio è un&#x27;Unità Ruotata scelta con Caccia, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-008 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Goblin Trappolaio</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>. Quando entra, Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤5.</div>
+  <div class="forza"><small>Forza</small>1</div>
+  <div class="piede">VER-010 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Segugio d&#x27;Ossa</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Segugio d&#x27;Ossa</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Costo aggiuntivo: il tuo Leader perde 1 Vita <span class="spieg">(rispetta il Saldo)</span>. Non puoi giocarla se ha 1 Vita o meno.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-009 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Cacciatore di Taglie</div></div>
+  <div class="tipo">Unità · Neutrale · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#7d7363"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Cacciatore di Taglie</div></div>
+  <div class="tipo">Unità · Neutrale · Comune</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NEU-012 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Spettro che Agghiaccia</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">⟳, 1 Brace: Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤5.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-015 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Spettro che Agghiaccia</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">⟳, 1 Brace: Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤5.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-015 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Intaccato</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 2: +3 <span class="spieg">(se hai almeno 2 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-001 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Nodoso</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 3: +3 <span class="spieg">(se hai almeno 3 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
+    <div class="nome">Treant Nodoso</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Furia 3: +3 <span class="spieg">(se hai almeno 3 Cicatrici, +3 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">NER-013 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bracconiere Sfregiato</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>. Se hai almeno 2 Cicatrici, il suo Bracconiere dà +3 invece di +2.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">VER-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Bracconiere Sfregiato</div></div>
+  <div class="tipo">Unità · Verde · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 2 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +2 in questo scontro)</span>. Se hai almeno 2 Cicatrici, il suo Bracconiere dà +3 invece di +2.</div>
+  <div class="forza"><small>Forza</small>3</div>
+  <div class="piede">VER-020 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Faggio Cacciatore</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Furia 3: +4 <span class="spieg">(se hai almeno 3 Cicatrici, +4 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Faggio Cacciatore</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Furia 3: +4 <span class="spieg">(se hai almeno 3 Cicatrici, +4 in questo scontro)</span>.</div>
+  <div class="forza"><small>Forza</small>2</div>
+  <div class="piede">NER-017 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Olmo Stritolatore</div></div>
+  <div class="tipo">Unità · Nero · Comune</div>
+  <div class="testo">Rinnovo <span class="spieg">(quando attacca e sconfigge un&#x27;Unità, si raddrizza)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">NER-018 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">VER-019 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Sfondatore</div></div>
+  <div class="tipo">Unità · Verde · Comune</div>
+  <div class="testo">Impeto 1: +2 <span class="spieg">(se nell&#x27;impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)</span>.</div>
+  <div class="forza"><small>Forza</small>4</div>
+  <div class="piede">VER-019 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">5</div>
+    <div class="nome">Il Capobanda dei Trofei</div></div>
+  <div class="tipo">Unità · Verde · Epica</div>
+  <div class="testo">Quando una tua Unità sconfigge un&#x27;Unità in uno scontro (anche se è sconfitta anch&#x27;essa), se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">VER-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Mietitore Redivivo</div></div>
+  <div class="tipo">Unità · Nero · Rara</div>
+  <div class="testo">Quando entra, sconfiggi un&#x27;Unità avversaria con Forza attuale pari o inferiore alle tue Cicatrici.</div>
+  <div class="forza"><small>Forza</small>6</div>
+  <div class="piede">NER-022 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:linear-gradient(90deg, #4b3d5e 0 50%, #2f8a3d 50% 100%)"><div class="costo" title="costo in gemme">6</div>
+    <div class="nome">Morsangue, Belva del Sottobosco</div></div>
+  <div class="tipo">Unità · Nero / Verde · Leggendaria</div>
+  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Quando attacca, se hai almeno 3 Cicatrici, +2 in questo scontro.</div>
+  <div class="forza"><small>Forza</small>5</div>
+  <div class="piede">NEW-B06 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Brivido di Tomba</div></div>
+  <div class="tipo">Tattica · Nero · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3.</div>
+  
+  <div class="piede">NER-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Brivido di Tomba</div></div>
+  <div class="tipo">Tattica · Nero · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3.</div>
+  
+  <div class="piede">NER-011 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Rampicante sul Bastione</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Scudo.</div>
+  
+  <div class="piede">NEW-V05 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Coltellata nel Sonno</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤4. Pesca 1.</div>
+  
+  <div class="piede">VER-021 · anteprima playtest 1.0</div>
+</div></section>
+<section class="foglio carte"><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
+    <div class="nome">Coltellata nel Sonno</div></div>
+  <div class="tipo">Tattica · Verde · Rara</div>
+  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤4. Pesca 1.</div>
+  
+  <div class="piede">VER-021 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Colpo Deviato</div></div>
+  <div class="tipo">Reazione · Verde · Comune</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro.</div>
+  
+  <div class="piede">VER-024 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scheggia nella Mano</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro; −5 se la giochi da una tua Cicatrice.</div>
+  
+  <div class="piede">NER-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">1</div>
+    <div class="nome">Scheggia nella Mano</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −3 in questo scontro; −5 se la giochi da una tua Cicatrice.</div>
+  
+  <div class="piede">NER-003 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NER-025 · anteprima playtest 1.0</div>
+</div><div class="carta">
+  <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
+    <div class="nome">Leggere il Colpo</div></div>
+  <div class="tipo">Reazione · Nero · Rara</div>
+  <div class="testo">Reazione. L&#x27;attaccante ha −5 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  
+  <div class="piede">NER-025 · anteprima playtest 1.0</div>
+</div></section></body></html>
