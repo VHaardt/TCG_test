@@ -404,7 +404,7 @@ Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Sca
 <dt>Spezza</dt>
 <dd>Nel tuo turno, fuori da un attacco: la Reliquia dà l'effetto scritto, poi va negli Scarti. Non costa gemme.</dd>
 <dt>Spezza in difesa</dt>
-<dd>Quando rispondi a un attacco, <strong>al posto</strong> di una Reazione: la paghi 1 gemma di Guardia, va negli Scarti e dà l'effetto scritto. Il suo effetto permanente non conta più già in quell'attacco. Spezzare non è giocare una Reazione.</dd>
+<dd>Quando rispondi a un attacco, <strong>al posto</strong> di una Reazione: non costa gemme, va negli Scarti e dà l'effetto scritto; la Guardia la puoi usare tutta per la Parata. Il suo effetto permanente non conta più già in quell'attacco. Spezzare non è giocare una Reazione.</dd>
 <dt>Impeto N: +X</dt>
 <dd>Se nell'impegno hai almeno N gemme, +X in questo scontro. Quando l'Unità è il bersaglio contano solo le tue gemme di Parata (non quella che paga la Reazione).</dd>
 <dt>Caccia</dt>

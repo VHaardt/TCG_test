@@ -242,8 +242,8 @@
   {
    "id": "spezza",
    "titolo": "Spezza la Reliquia",
-   "testo": "Con **Spezza in difesa** la Reliquia va negli Scarti e dà subito il suo effetto. Costa 1 gemma di Guardia e prende il posto della Reazione: così ne tieni una per il prossimo colpo.",
-   "azione": "Tocca la Reliquia, poi conferma.",
+   "testo": "Con la sola gemma sarebbe 7 contro 6: non basta. Con **Spezza in difesa** la Reliquia va negli Scarti e aggiunge +2, senza costare gemme. La perdi, ma salvi la Vita.",
+   "azione": "Tocca la Reliquia, poi conferma con 1 gemma.",
    "capitolo": "parole-chiave"
   },
   {

@@ -1186,7 +1186,7 @@ EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
     ("paga_cicatrice", re.compile(r"^ +P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
-    ("scarta", re.compile(r"^  P(?P<p>[12]) scarta (?P<carta>.+): ha più di")),
+    ("scarta", re.compile(r"^  P(?P<p>[12]) scarta (?P<carta>.+?): (?:ha più di|mano oltre)")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
@@ -1462,11 +1462,12 @@ def _verso(s, q, spec, t):
 
 
 def _esito_gemme(s, q, n):
-    """L'esito per chi attacca; se la sola Parata con tutta la Guardia lo cambia, lo dice."""
+    """L'esito per chi attacca; dice se una difesa che si vede già sul tavolo (Parata, Reliquia da spezzare,
+    Reazione fra le Cicatrici) può cambiarlo, o se può farlo una Reazione dalla mano."""
     e = _esito(s, q, n)
     if e and e["colpo"]:
-        g = s.p[1 - s.active].guard
-        if any((x := _esito(s, q, n, k)) and not x["colpo"] for k in range(1, g + 1)):
+        palesi = [x for x in s._parry_options(1 - s.active) if x[2] is None or x[2][1] != "hand"]
+        if any((x := _esito(s, q, n, k, react)) and not x["colpo"] for _, k, react in palesi):
             return {"t": "Può pararlo", "colpo": True}
         if _reazione_possibile(s, 1 - s.active):
             return {**e, "t": e["t"] + ", salvo Reazioni"}
@@ -1474,12 +1475,10 @@ def _esito_gemme(s, q, n):
 
 
 def _reazione_possibile(s, d):
-    """Per quello che si vede dal tavolo, d potrebbe rispondere con una Reazione o spezzando una Reliquia:
-    ne ha una fra le Cicatrici dritte, o ha carte in mano e di che pagarle."""
+    """d ha carte in mano e di che pagare una Reazione."""
     p = s.p[d]
-    dritte = [sc[0] for sc in p.scars if not sc[1]]
-    paga = p.guard + (1 if dritte and s.r.reazione_paga == "cicatrice" else 0)
-    return bool(paga and (p.hand or any(CARDS[c].type == "reaction" for c in dritte)))
+    dritta = any(not sc[1] for sc in p.scars)
+    return bool(p.hand and (p.guard or dritta and s.r.reazione_paga == "cicatrice"))
 
 
 def pagamento(s, q, plan):
