@@ -271,7 +271,7 @@ table.lista .pallino { display: inline-block; width: 10px; height: 10px; border-
 /* mazzi pronti */
 .mazzi-pronti { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .pronto-mazzo { display: flex; flex-direction: column; gap: 6px; border-top: 4px solid var(--c1, #888); }
-.pronto-mazzo h3 { margin: 0; text-transform: capitalize; }
+.pronto-mazzo h3 { margin: 0; }
 .pronto-mazzo .riga { align-items: center; }
 .pronto-mazzo button { margin-top: auto; }
 
@@ -300,3 +300,28 @@ table.lista .pallino { display: inline-block; width: 10px; height: 10px; border-
 .spiega-box { width: 240px; margin-top: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.3; }
 .spiega-box div + div { margin-top: 4px; }
 .spiega-box b { color: var(--gold); }
+
+/* difficoltà dei mazzi pronti */
+.diff { font-size: .7em; font-weight: 600; padding: .1em .5em; border-radius: 1em; vertical-align: middle; text-transform: uppercase; letter-spacing: .04em; }
+.diff-facile { background: #2e6b3a; color: #fff; }
+.diff-media { background: #8a6a1c; color: #fff; }
+.diff-difficile { background: #8a2c2c; color: #fff; }
+.diff-sfida { background: #444; color: #ddd; }
+details.sfida { margin-top: 1.5em; }
+details.sfida > summary { cursor: pointer; text-align: center; font-weight: 600; }
+
+/* aiuto: link alla guida e al regolamento, riquadro per chi arriva la prima volta */
+header nav.aiuto { font-size: .9em; }
+header nav.aiuto a { color: var(--gold); }
+.benvenuto { border: 1px solid var(--gold); }
+.benvenuto a { color: var(--gold); }
+
+/* frase di aiuto del difensore e pagina 1 */
+.aiuto-frase { display: block; max-width: 520px; margin: 6px auto 0; font-size: .85em; color: var(--muted); font-style: italic; }
+#pagina1 { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#pagina1.nascosto { display: none; }
+#pagina1 .pannello { max-width: 620px; max-height: 90vh; overflow: auto; }
+#pagina1 li { margin: 6px 0; }
+#questionario { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#questionario .pannello { max-width: 520px; }
+#questionario label { margin-right: 10px; display: inline-block; }

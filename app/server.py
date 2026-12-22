@@ -13,7 +13,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from . import core
+from . import core, diario
 
 STATIC = os.path.join(core.HERE, "static")
 REG = core.Registro()
@@ -44,6 +44,12 @@ def api(method, path, q, body):
 def _api(method, path, q, body):
     if path == "/api/catalogo":
         return 200, core.dati().catalogo()
+    if path == "/api/diario":
+        chiave = os.environ.get("CICATRICI_DIARIO_CHIAVE")
+        if not chiave or (q.get("chiave", [""])[0] != chiave):
+            return 404, {"errore": "chiamata sconosciuta"}
+        ev = diario.leggi()
+        return 200, {"riepilogo": diario.riepilogo(ev), "eventi": ev}
     if path == "/api/stanza" and method == "POST":
         st = REG.crea(body.get("modalita", "costruito"), _nome(body), bool(body.get("contro_ia")))
         return 200, {"codice": st.codice, "token": st.posti[0].token}
@@ -83,6 +89,10 @@ def _api(method, path, q, body):
             st.resa(i)
         elif path == "/api/rivincita":
             st.rivincita()
+        elif path == "/api/esci":
+            st.registra_abbandono("uscito")
+        elif path == "/api/questionario":
+            st.questionario(i, body)
         else:
             return 404, {"errore": "chiamata sconosciuta"}
         return 200, st.vista(i)

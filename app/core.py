@@ -20,13 +20,22 @@ import threading
 import time
 
 from sim.v02 import engine, decks
+from app import diario
 from sim.v02.config import PRESETS, rules_from
 from sim.v02.engine import CARDS, LEADERS, G1, G2, COMBAT_CONDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHARED = "/mnt/project-files/tcg/set/finale"
-NOMI_SHARED = "/mnt/project-files/tcg/set/nomi/nomi_v02.json"
-B0C05 = "/mnt/project-files/tcg/swarm/questioni/Q-026_feedback_playtest/liste_B0c05/mazzi.json"
+DATI = os.path.join(HERE, "dati")
+# Fonte unica: app/dati/versione.json dice quale versione del gioco serve l'app; i file che nomina sono
+# copie byte per byte della cartella congelata (SHA256SUMS, controllato dai test). Niente altre fonti.
+with open(os.path.join(DATI, "versione.json"), encoding="utf-8") as _f:
+    VERSIONE = json.load(_f)
+# Titoli e descrizioni dei mazzi per i giocatori (solo testo, non tocca le liste)
+try:
+    with open(os.path.join(DATI, "mazzi_presentazione.json"), encoding="utf-8") as _f:
+        PRESENTAZIONE = json.load(_f)
+except (OSError, ValueError):
+    PRESENTAZIONE = {}
 COLORI = {"R": "Rosso", "B": "Blu", "K": "Nero", "G": "Verde"}
 TIPI = {"unit": "Unità", "tactic": "Tattica", "reaction": "Reazione", "relic": "Reliquia"}
 FASI = {
@@ -45,27 +54,17 @@ DRAFT_OFFERTA = 3
 DRAFT_RARITA = (("C", 0.55), ("NC", 0.3), ("R", 0.3), ("E", 0.12), ("L", 0.03))
 
 
-def _first(*paths):
-    for p in paths:
-        if p and os.path.exists(p):
-            return p
-    return None
-
-
 class Dati:
     """Set, regole e mazzi di riferimento caricati all'avvio del server."""
 
     def __init__(self):
-        self.set_path = _first(os.environ.get("CICATRICI_SET"), os.path.join(SHARED, "set_v02.json"),
-                               os.path.join(HERE, "dati", "set_v02.json"))
-        spec = os.environ.get("CICATRICI_REGOLE")
-        if not spec:
-            spec = next((p for p in ("V10", "V0212", "V027", "V026") if p in PRESETS), os.path.join(HERE, "dati", "regole_V026.json"))
-        self.regole_spec = spec
+        self.versione = VERSIONE
+        self.set_path = os.environ.get("CICATRICI_SET") or os.path.join(DATI, VERSIONE["file"]["set"])
+        self.regole_spec = spec = os.environ.get("CICATRICI_REGOLE") or VERSIONE["regole"]
         self.rules = rules_from(spec)
         self.limiti = decks.limits(self.rules)
         engine.load_cards(self.set_path)
-        self.nomi_path = _first(os.environ.get("CICATRICI_NOMI"), NOMI_SHARED, os.path.join(HERE, "dati", "nomi_v02.json"))
+        self.nomi_path = os.environ.get("CICATRICI_NOMI") or os.path.join(DATI, VERSIONE["file"]["nomi"])
         self.nomi = applica_nomi(self.nomi_path)
         with open(self.set_path, encoding="utf-8") as f:
             raw = json.load(f)
@@ -78,11 +77,9 @@ class Dati:
                 self.rarity[cid] = r
                 engine.META.setdefault(cid, {})["rarity"] = r
         self.info = decks.card_info()
-        # mazzi di riferimento: il primo file che ne ha di legali con le regole in vigore
-        # (dal ciclo 04 i mazzi del set sono le liste rif_ a 2 copie; le liste B0c05 di Q-026 restano di riserva)
+        # mazzi di riferimento: quelli del set legali con le regole in vigore (CICATRICI_MAZZI li sostituisce)
         self.riferimento, self.mazzi_path = [], None
-        for path in (os.environ.get("CICATRICI_MAZZI"), os.path.join(SHARED, "mazzi_v02.json"),
-                     os.path.join(HERE, "dati", "mazzi_v02.json"), B0C05, os.path.join(HERE, "dati", "mazzi_B0c05.json")):
+        for path in (os.environ.get("CICATRICI_MAZZI"), os.path.join(DATI, VERSIONE["file"]["mazzi"])):
             if not path or not os.path.exists(path):
                 continue
             with open(path, encoding="utf-8") as f:
@@ -91,9 +88,15 @@ class Dati:
                     for cid in m["cards"]:
                         cards[cid] = cards.get(cid, 0) + 1
                     if not self.problemi(m["leader"], cards):
+                        pres = PRESENTAZIONE.get("mazzi", {}).get(m["name"], {})
                         self.riferimento.append({"nome": m["name"], "leader": m["leader"], "carte": cards,
-                                                 "note": m.get("note", "")})
+                                                 "note": m.get("note", ""), "titolo": pres.get("titolo"),
+                                                 "gruppo": pres.get("gruppo", "sfida" if m["name"].startswith("mix_") else "iniziale"),
+                                                 "difficolta": pres.get("difficolta"),
+                                                 "descrizione": pres.get("descrizione"), "consiglio": pres.get("consiglio")})
             if self.riferimento:
+                ordine = PRESENTAZIONE.get("ordine", [])
+                self.riferimento.sort(key=lambda m: ordine.index(m["nome"]) if m["nome"] in ordine else len(ordine))
                 self.mazzi_path = path
                 break
 
@@ -114,7 +117,7 @@ class Dati:
     def catalogo(self):
         r = self.rules
         return {
-            "set": self.set_info, "set_file": os.path.relpath(self.set_path, HERE) if self.set_path.startswith(HERE)
+            "set": self.set_info, "versione": VERSIONE["versione"], "etichetta": VERSIONE.get("etichetta"), "set_file": os.path.relpath(self.set_path, HERE) if self.set_path.startswith(HERE)
             else self.set_path, "regole": os.path.basename(str(self.regole_spec)),
             "costruzione": {"carte": self.limiti["deck_size"], "copie": self.limiti["max_copies"],
                             "per_nome": self.limiti["copies_by_name"], "copie_rarita": self.limiti["max_copies_rarity"],
@@ -240,6 +243,8 @@ class Posto:
         self.carte = None
         self.pronto = False
         self.draft = None
+        self.mazzo = None           # nome del mazzo pronto scelto (per il diario)
+        self.questionario = set()   # partite (n_partita) a cui ha già risposto
 
 
 class Stanza:
@@ -276,8 +281,9 @@ class Stanza:
             p.draft.auto()
             p.leader, p.carte = p.draft.leader, dict(p.draft.carte)
         else:
-            m = self.rng.choice(dati().riferimento)
-            p.leader, p.carte = m["leader"], dict(m["carte"])
+            iniziali = [m for m in dati().riferimento if m.get("gruppo") != "sfida"]
+            m = self.rng.choice(iniziali or dati().riferimento)
+            p.leader, p.carte, p.mazzo = m["leader"], dict(m["carte"]), m["nome"]
         p.pronto = True
 
     def entra(self, nome):
@@ -318,7 +324,7 @@ class Stanza:
         if m is None:
             raise ValueError("mazzo sconosciuto")
         p = self.posti[i]
-        p.leader, p.carte, p.pronto = m["leader"], dict(m["carte"]), True
+        p.leader, p.carte, p.pronto, p.mazzo = m["leader"], dict(m["carte"]), True, m["nome"]
         self._forse_inizia()
 
     def annulla_pronto(self, i):
@@ -354,8 +360,9 @@ class Stanza:
         engine.new_game(mazzi[0][0], mazzi[0][1], mazzi[1][0], mazzi[1][1], rules=dati().rules, seed=seed,
                         mulligan=guarda)
         self.partita = {"s": None, "seats": seats, "versione": 0, "mazzi": mazzi, "seed": seed, "mani": mani,
-                        "mulligan": [None, None], "attesa": None, "storia": []}
+                        "mulligan": [None, None], "attesa": None, "storia": [], "inizio": time.time(), "registrata": False}
         self.n_partita += 1
+        diario.scrivi("iniziata", **self._diario_base())
         if any(p.ia for p in self.posti):
             from sim.v02.agents import RuleAgent2
             self.agente = RuleAgent2(seed=self.rng.randrange(1 << 30))
@@ -505,6 +512,57 @@ class Stanza:
             if not self._esegui():
                 return
 
+    # diario delle partite ------------------------------------------------
+    def _diario_base(self):
+        seats = self.partita["seats"]
+        return {"stanza": self.codice, "partita": self.n_partita, "modalita": self.modalita,
+                "versione": VERSIONE["versione"], "contro_ia": any(p.ia for p in self.posti),
+                "leader": [self.posti[seats[q]].leader for q in (G1, G2)],
+                "mazzi": [self.posti[seats[q]].mazzo if self.modalita == "pronti" else self.modalita for q in (G1, G2)],
+                "ia": [self.posti[seats[q]].ia for q in (G1, G2)]}
+
+    def _durata_min(self):
+        return round((time.time() - self.partita.get("inizio", time.time())) / 60, 1)
+
+    def registra_fine(self):
+        """Una volta per partita, quando la partita risulta finita (colpo finale, Crepuscolo, resa…)."""
+        m = self.partita
+        if not m or m["s"] is None or not m["s"].over or m.get("registrata"):
+            return
+        m["registrata"] = True
+        s = m["s"]
+        diario.scrivi("conclusa", **self._diario_base(), vincitore=None if s.winner is None else ("G1" if s.winner == G1 else "G2"),
+                      vince_ia=s.winner is not None and self._seat_ia(s.winner), motivo=s.end_reason,
+                      round=s.round, durata_min=self._durata_min())
+
+    def registra_abbandono(self, perche):
+        m = self.partita
+        if not m or m.get("registrata") or (m["s"] is not None and m["s"].over):
+            return
+        m["registrata"] = True
+        diario.scrivi("abbandonata", **self._diario_base(), perche=perche,
+                      round=m["s"].round if m["s"] is not None else 0, durata_min=self._durata_min())
+
+    def questionario(self, i, risposte):
+        """Le 3 domande di fine partita (più un commento libero), una volta per giocatore e partita."""
+        m = self.partita
+        if not m or m["s"] is None or not m["s"].over:
+            raise ValueError("il questionario si compila a fine partita")
+        p = self.posti[i]
+        if self.n_partita in p.questionario:
+            raise ValueError("hai già risposto per questa partita")
+        rec = {}
+        for k, ammessi in diario.DOMANDE.items():
+            v = risposte.get(k)
+            if v is not None and str(v) not in ammessi:
+                raise ValueError(f"risposta non valida per {k}")
+            rec[k] = None if v is None else str(v)
+        rec["commento"] = str(risposte.get("commento") or "")[:500]
+        p.questionario.add(self.n_partita)
+        q = self.q_di(i)
+        diario.scrivi("questionario", stanza=self.codice, partita=self.n_partita, versione=VERSIONE["versione"],
+                      leader=p.leader, mazzo=p.mazzo, ha_vinto=m["s"].winner == q, contro_ia=any(x.ia for x in self.posti), **rec)
+
     def resa(self, i):
         m = self.partita
         if m and m["s"] is not None and not m["s"].over:
@@ -515,6 +573,7 @@ class Stanza:
     def rivincita(self):
         if self.partita and (self.partita["s"] is None or not self.partita["s"].over):
             raise ValueError("la partita non è finita")
+        self.registra_fine()
         self.partita = None
         self._prepara()
 
@@ -530,7 +589,10 @@ class Stanza:
         if not self.partita and self.modalita in ("costruito", "pronti") and me.carte:
             out["mio_mazzo"] = {"leader": me.leader, "carte": me.carte}
         if self.partita:
+            self.registra_fine()
             out["partita"] = vista_partita(self, i)
+            if "fine" in out["partita"]:
+                out["partita"]["fine"]["questionario"] = not me.ia and self.n_partita not in me.questionario
         return out
 
 
@@ -1008,6 +1070,7 @@ class Registro:
     def _pulisci(self):
         now = time.time()
         for c in [c for c, st in self.stanze.items() if now - st.ultimo > self.DURATA]:
+            self.stanze[c].registra_abbandono("stanza scaduta")
             del self.stanze[c]
 
 

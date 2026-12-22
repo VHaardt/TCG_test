@@ -9,19 +9,25 @@
 <body>
 <header>
   <h1>CICATRICI <small>POC online</small></h1>
+  <nav class="aiuto"><a href="#" id="apri-pagina1">Pagina 1</a> · <a href="guida.html" target="_blank">Come si gioca</a> · <a href="regolamento.html" target="_blank">Regolamento</a> · <a href="cicatrici_print_and_play.pdf" target="_blank">Stampa</a> · <a href="#" id="aiuti">Aiuti: sì</a></nav>
   <div id="info-stanza"></div>
 </header>
 
 <main>
   <section id="home" class="nascosto">
     <div class="titolo"><h2>CICATRICI</h2><p class="nota">Il gioco di carte che si gioca sulle ferite. Prototipo per giocare fra amici.</p></div>
+    <div class="pannello benvenuto">
+      <h2>Prima volta?</h2>
+      <p>Leggi <a href="guida.html" target="_blank">come si gioca</a> (5 minuti), poi crea una stanza con <b>Mazzi pronti</b> contro <b>l'IA</b> e scegli un mazzo «facile».</p>
+      <button id="prova" class="oro">Gioca subito contro l'IA</button>
+    </div>
     <div class="pannello">
       <h2>Nuova stanza</h2>
       <label>Il tuo nome <input id="nome" maxlength="24" placeholder="es. Vittorio"></label>
       <fieldset>
         <legend>Modalità</legend>
-        <label><input type="radio" name="modalita" value="costruito" checked> Costruito: ognuno porta il suo mazzo</label>
-        <label><input type="radio" name="modalita" value="pronti"> Mazzi pronti: ognuno sceglie uno dei mazzi del set e si gioca subito</label>
+        <label><input type="radio" name="modalita" value="costruito"> Costruito: ognuno porta il suo mazzo</label>
+        <label><input type="radio" name="modalita" value="pronti" checked> Mazzi pronti: ognuno sceglie uno dei mazzi del set e si gioca subito</label>
         <label><input type="radio" name="modalita" value="draft"> Draft (Arena): Leader 1 su 3, poi 1 carta su 3 fino a 40</label>
       </fieldset>
       <fieldset>
@@ -45,6 +51,32 @@
   </section>
   <p id="errore"></p>
 </main>
+<div id="pagina1" class="nascosto"><div class="pannello">
+  <h2>La prima partita in 7 idee</h2>
+  <ol>
+    <li><b>Il Leader</b> resta sempre in gioco. Sotto di lui, coperte, ci sono le sue <b>Vite</b> (di solito 5).</li>
+    <li>Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una <b>Cicatrice</b>. Le Cicatrici restano tue e si possono usare.</li>
+    <li>Senza Vite il Leader è <b>Alle Corde</b>. Il primo colpo a segno quando non ha ferite prese in questo turno è il <b>colpo finale</b>: vinci.</li>
+    <li>Ogni turno prendi tante <b>gemme</b> quanto il numero del round. Pagano le carte e danno <b>+1</b> all'attacco.</li>
+    <li>Le gemme che avanzi diventano <b>Guardia</b> (massimo 2): nel turno avversario danno <b>+2</b> alla difesa.</li>
+    <li>Chi attacca si <b>ruota</b> e non può difenderti fino al tuo prossimo turno. Le Unità nuove entrano ruotate.</li>
+    <li>Attacchi sempre il Leader avversario; il difensore può <b>opporre</b> una sua Unità. Attacco pari o superiore alla difesa: <b>a segno</b>.</li>
+  </ol>
+  <p class="nota">Il resto lo trovi in «Come si gioca» e nel regolamento. Passa col cursore su una carta per ingrandirla.</p>
+  <button class="oro" id="chiudi-pagina1">Ho capito, giochiamo</button>
+</div></div>
+<div id="questionario" class="nascosto"><div class="pannello">
+  <h2>Com'è andata?</h2>
+  <p id="q-esito" class="nota"></p>
+  <p><b>Hai capito le regole?</b><br>
+    <label><input type="radio" name="capito" value="sì"> sì</label> <label><input type="radio" name="capito" value="in parte"> in parte</label> <label><input type="radio" name="capito" value="no"> no</label></p>
+  <p><b>Quanto ti sei divertito?</b> (1 poco, 5 tanto)<br>
+    <label><input type="radio" name="divertito" value="1"> 1</label> <label><input type="radio" name="divertito" value="2"> 2</label> <label><input type="radio" name="divertito" value="3"> 3</label> <label><input type="radio" name="divertito" value="4"> 4</label> <label><input type="radio" name="divertito" value="5"> 5</label></p>
+  <p><b>Rigiocheresti?</b><br>
+    <label><input type="radio" name="rigiocheresti" value="sì"> sì</label> <label><input type="radio" name="rigiocheresti" value="forse"> forse</label> <label><input type="radio" name="rigiocheresti" value="no"> no</label></p>
+  <p><label>Qualcosa di confuso, inutile o bello? (facoltativo)<br><textarea id="q-commento" rows="3" maxlength="500" style="width:100%"></textarea></label></p>
+  <button class="oro" id="q-invia">Invia</button> <button class="piccolo" id="q-salta">Salta</button>
+</div></div>
 <div id="anteprima"></div>
 <div id="strato"><svg></svg></div>
 <script src="app.js"></script>

@@ -167,8 +167,9 @@ async function avvio() {
   CAT = await call("/api/catalogo");
   CAT.carte.forEach((c) => (CARTA[c.id] = c));
   CAT.leader.forEach((l) => (LEAD[l.id] = l));
-  $("#info-set").textContent = `Set ${CAT.set.version || ""} (${CAT.set.data || ""}), regole ${CAT.regole}. ` +
-    `Mazzo: ${limitiTesto()}.`;
+  $("#info-set").textContent = `CICATRICI ${CAT.etichetta || CAT.versione || ""}. Mazzo: ${limitiTesto()}.`;
+  $("#info-set").title = `set ${CAT.set.version || ""} del ${CAT.set.data || ""}, regole ${CAT.regole}`;
+  $("header h1 small").textContent = CAT.etichetta || "online";
   document.body.classList.toggle("rar-vecchie", CAT.carte.some((c) => c.rarita === "NC"));
   $("#nome").value = localStorage.getItem("cic_nome") || "";
   const qs = new URLSearchParams(location.search);
@@ -180,6 +181,13 @@ async function avvio() {
   }
   try { mazzo = JSON.parse(localStorage.getItem("cic_mazzo")) || mazzo; } catch {}
   $("#crea").onclick = crea;
+  $("#prova").onclick = prova;
+  $("#chiudi-pagina1").onclick = () => { localStorage.setItem("cic_pagina1", "vista"); $("#pagina1").classList.add("nascosto"); };
+  $("#apri-pagina1").onclick = (e) => { e.preventDefault(); mostraPagina1(true); };
+  const aiuti = $("#aiuti");
+  const testoAiuti = () => (aiuti.textContent = localStorage.getItem("cic_aiuti") === "no" ? "Aiuti: no" : "Aiuti: sì");
+  testoAiuti();
+  aiuti.onclick = (e) => { e.preventDefault(); localStorage.setItem("cic_aiuti", localStorage.getItem("cic_aiuti") === "no" ? "sì" : "no"); testoAiuti(); };
   $("#entra").onclick = entra;
   document.addEventListener("mouseover", anteprima);
   document.addEventListener("mouseover", suggerimento);
@@ -211,6 +219,13 @@ async function crea() {
   try { entraIn(await call("/api/stanza", { nome: n, modalita, contro_ia: ia })); } catch (e) { errore(e.message); }
 }
 
+// «Gioca subito contro l'IA»: mazzi pronti, avversario IA, nome di default se manca
+async function prova() {
+  const n = $("#nome").value.trim() || "Giocatore";
+  localStorage.setItem("cic_nome", n);
+  try { entraIn(await call("/api/stanza", { nome: n, modalita: "pronti", contro_ia: true })); } catch (e) { errore(e.message); }
+}
+
 async function entra() {
   const n = nome(); if (!n) return;
   try { entraIn(await call("/api/entra", { nome: n, codice: $("#codice").value.trim().toUpperCase() })); }
@@ -218,6 +233,7 @@ async function entra() {
 }
 
 function esci() {
+  if (sess && stato && stato.partita && !stato.partita.fine) call("/api/esci", { ...sess }).catch(() => {});   // per il diario: partita abbandonata
   sess = null; stato = null; prec = null; chiavePrep = chiaveGioco = "";
   localStorage.removeItem("cic_sess");
   history.replaceState(null, "", location.pathname);
@@ -246,8 +262,10 @@ function render() {
     <button class="piccolo" id="esci">Esci</button>`;
   $("#esci").onclick = esci;
   if (stato.fase === "partita") {
+    mostraPagina1(false);
     $("#prep").innerHTML = ""; chiavePrep = "";
     if (stato.partita.mulligan) renderMulligan(); else renderGioco();
+    mostraQuestionario();
   } else {
     $("#gioco").innerHTML = ""; chiaveGioco = ""; prec = null;
     $("#strato svg").innerHTML = "";
@@ -276,17 +294,23 @@ function renderPrep() {
 
 // ------------------------------------------------------------------ mazzi pronti
 function renderPronti() {
-  $("#prep").innerHTML = `<h2 style="text-align:center">Scegli un mazzo pronto</h2>
-    <p class="nota" style="text-align:center">Sono i mazzi di riferimento del set, già legali. Apri «Carte» per vedere la lista.</p>
-    <div class="mazzi-pronti">${CAT.mazzi.map((m, i) => {
-      const L = LEAD[m.leader], n = Object.values(m.carte).reduce((a, b) => a + b, 0);
-      return `<div class="pannello pronto-mazzo" style="${colVars(L.colori)}">
-        <div class="riga">${eroeHTML(m.leader)}<div><h3>${esc(m.nome.replace(/^(rif|mix)_/, "").replace(/LDR(\d\d)/g, (x, n) => nomeL("LDR-" + n).split(",")[0]).replace(/_/g, " "))}</h3>
+  const carta = (m) => {
+    const i = CAT.mazzi.indexOf(m), L = LEAD[m.leader], n = Object.values(m.carte).reduce((a, b) => a + b, 0);
+    const titolo = m.titolo || m.nome.replace(/^(rif|mix)_/, "").replace(/LDR(\d\d)/g, (x, k) => nomeL("LDR-" + k).split(",")[0]).replace(/_/g, " ");
+    return `<div class="pannello pronto-mazzo" style="${colVars(L.colori)}">
+        <div class="riga">${eroeHTML(m.leader)}<div><h3>${esc(titolo)}${m.difficolta ? ` <span class="diff diff-${esc(m.difficolta)}">${esc(m.difficolta)}</span>` : ""}</h3>
           <p class="nota">${esc(nomeL(m.leader))} · ${L.colori.map((c) => CAT.colori[c]).join("/")} · ${n} carte</p></div></div>
-        <p>${esc(m.note || "")}</p>
-        <details><summary>Carte</summary>${listaMazzo(m.carte)}</details>
+        <p>${esc(m.descrizione || m.note || "")}</p>
+        ${m.consiglio ? `<p class="nota"><b>Consiglio:</b> ${esc(m.consiglio)}</p>` : ""}
+        <details><summary>Carte</summary>${listaMazzo(m.carte)}${m.descrizione && m.note ? `<p class="nota">Note di design: ${esc(m.note)}</p>` : ""}</details>
         <button class="oro" data-pm="${i}">Gioca con questo mazzo</button></div>`;
-    }).join("")}</div>`;
+  };
+  const iniziali = CAT.mazzi.filter((m) => m.gruppo !== "sfida"), sfida = CAT.mazzi.filter((m) => m.gruppo === "sfida");
+  $("#prep").innerHTML = `<h2 style="text-align:center">Scegli un mazzo pronto</h2>
+    <p class="nota" style="text-align:center">Un mazzo iniziale per ogni Leader, già legale. Se è la prima partita, parti da uno «facile».</p>
+    <div class="mazzi-pronti">${iniziali.map(carta).join("")}</div>
+    ${sfida.length ? `<details class="sfida"><summary>Mazzi sfida, per chi conosce già il gioco (${sfida.length})</summary>
+      <div class="mazzi-pronti">${sfida.map(carta).join("")}</div></details>` : ""}`;
   $$("[data-pm]", $("#prep")).forEach((b) => (b.onclick = () => act("/api/mazzo/pronto", { nome: CAT.mazzi[+b.dataset.pm].nome })));
 }
 
@@ -380,7 +404,7 @@ function renderCostruttore() {
           <label>Leader <select id="leader"><option value="">—</option>${CAT.leader.map((l) =>
             `<option value="${l.id}" ${l.id === mazzo.leader ? "selected" : ""}>${esc(l.nome)} (${l.colori.map((c) => CAT.colori[c]).join("/")})</option>`).join("")}</select></label>
           <label>Parti da un mazzo di riferimento <select id="rif"><option value="">—</option>${CAT.mazzi.map((m, i) =>
-            `<option value="${i}">${esc(m.nome)}</option>`).join("")}</select></label>
+            `<option value="${i}">${esc(m.titolo ? m.titolo + " (" + nomeL(m.leader).split(",")[0] + ")" : m.nome)}</option>`).join("")}</select></label>
         </div>
         ${mazzo.leader ? `<div class="pannello riga">${eroeHTML(mazzo.leader)}<div style="flex:1;min-width:220px"><h3>${esc(nomeL(mazzo.leader))}</h3>${leaderTesti(mazzo.leader)}</div></div>` : ""}
         <div class="pannello riga">
@@ -648,11 +672,48 @@ function centroHTML(p) {
         ${a.carta ? `⛨ ${esc(nomeC(a.carta))}${a.da === "scar" ? " (Cicatrice)" : ""}` : `${a.n} gemme`}
         ${a.fa != null ? `<small>attacco ${a.fa} contro difesa ${a.db}</small>` : ""}</button>`).join("")}</div>`;
     if (az.some((a) => a.gruppo === "opposizione")) s += `<span class="fase">oppure clicca una tua Unità Pronta per opporla</span>`;
+    s += aiutoHTML("La Guardia che non usi torna comunque nella scorta all'inizio del tuo turno: spenderla ora non ti toglie gemme per il prossimo turno. "
+      + "Il colpo va a segno se l'attacco è pari o superiore alla difesa.");
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     s += `<div class="scelte"><span class="titolo">Vuoi opporre una tua Unità Pronta? Cliccala, oppure:</span>
       ${az.filter((a) => a.gruppo === "opposizione" && a.sorgente == null).map((a) => `<button data-i="${a.i}">${esc(a.testo)}</button>`).join("")}</div>`;
+    s += aiutoHTML("Se opponi, la tua Unità prende il colpo al posto del Leader: si ruota e, se perde lo scontro, va negli Scarti. "
+      + "Se non opponi, il bersaglio è il tuo Leader e dopo vedrai quante gemme mette l'attaccante prima di decidere la Guardia.");
   }
   return s;
+}
+
+// Una frase di aiuto nei momenti di scelta del difensore (si nasconde da «Aiuti» nell'intestazione)
+function aiutoHTML(t) {
+  return localStorage.getItem("cic_aiuti") === "no" ? "" : `<span class="aiuto-frase">💡 ${esc(t)}</span>`;
+}
+
+// Pagina 1: i sette concetti della prima partita, mostrata la prima volta che si entra in una partita
+function mostraPagina1(forza) {
+  if (!forza && localStorage.getItem("cic_pagina1") === "vista") return;
+  $("#pagina1").classList.remove("nascosto");
+}
+
+// Le 3 domande di fine partita (diario del playtest): una volta per partita, si può saltare
+function mostraQuestionario() {
+  const f = stato.partita && stato.partita.fine, box = $("#questionario");
+  const chiave = `cic_q_${stato.codice}_${stato.n_partita}`;
+  if (!f || !f.questionario || sessionStorage.getItem(chiave)) { box.classList.add("nascosto"); return; }
+  if (!box.classList.contains("nascosto")) return;
+  box.querySelectorAll("input").forEach((x) => (x.checked = false));
+  $("#q-commento").value = "";
+  $("#q-esito").textContent = f.hai_vinto ? "Hai vinto! Tre domande veloci prima della rivincita:" : "Partita finita. Tre domande veloci prima della rivincita:";
+  box.classList.remove("nascosto");
+  const chiudi = () => { sessionStorage.setItem(chiave, "1"); box.classList.add("nascosto"); };
+  $("#q-salta").onclick = chiudi;
+  $("#q-invia").onclick = async () => {
+    const val = (n) => { const x = box.querySelector(`input[name="${n}"]:checked`); return x ? x.value : null; };
+    try {
+      await call("/api/questionario", { ...sess, capito: val("capito"), divertito: val("divertito"), rigiocheresti: val("rigiocheresti"),
+        commento: $("#q-commento").value });
+      chiudi();
+    } catch (e) { errore(e.message); chiudi(); }
+  };
 }
 
 // Fa e Db dello scontro in corso, con le parti che li compongono

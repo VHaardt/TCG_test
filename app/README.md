@@ -17,17 +17,34 @@ python tests/test_app.py                 # controlli
 
 ## Da dove prende regole e carte
 
-L'app non contiene regole: usa il motore `sim/v02` come libreria.
+L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica**: `app/dati/versione.json` dice quale versione del gioco serve (oggi la 1.0, etichetta «anteprima playtest 1.0», preset `V10`) e da quale cartella congelata viene (`tcg/set/v1.0`).
 
-| Cosa | Da dove (il primo che esiste) |
+| Cosa | Da dove |
 |---|---|
-| Carte e Leader | `CICATRICI_SET`, poi `/mnt/project-files/tcg/set/finale/set_v02.json`, poi `app/dati/set_v02.json` |
-| Nomi delle carte (Q-030) | `CICATRICI_NOMI`, poi `/mnt/project-files/tcg/set/nomi/nomi_v02.json`, poi `app/dati/nomi_v02.json`: mappa ID → nome (più razza e rarità C/R/E/L della tabella Q-026). Il nome sostituisce l'ID ovunque e, con V027, è la chiave del limite di copie: le gemelle hanno lo stesso nome. Senza mappa si vedono gli ID |
-| Mazzi di riferimento | `CICATRICI_MAZZI`, poi i mazzi del set (cartella condivisa, poi `app/dati/mazzi_v02.json`; dal ciclo 04 sono le liste rif_ a 2 copie), poi le liste B0c05 di Q-026: vale il primo file con mazzi legali per le regole in vigore |
-| Regole | `CICATRICI_REGOLE` (nome di preset o file json di variante), poi il preset `V0212` (o `V027`, `V026`), poi `app/dati/regole_V026.json` |
-| Costruzione | `sim/v02/decks.problems` con `decks.limits(regole)`: con V027 40 carte, max 2 copie per nome, 1 per le Leggendarie, colori del Leader o Neutrali (le multicolore vogliono tutti i colori nel Leader) |
+| Carte, Leader, mazzi del set, nomi | i file nominati in `versione.json` (`app/dati/*_v1.0.json`), copie byte per byte della cartella congelata. `tests/test_app.py` controlla le impronte (`app/dati/SHA256SUMS`) e, se la cartella condivisa è raggiungibile, che coincidano con quelle del freeze |
+| Regole | il preset di `versione.json` (`V10`) |
+| Titoli e descrizioni dei mazzi | `app/dati/mazzi_presentazione.json`: solo testo per i giocatori (titolo, difficoltà, due righe, consiglio; mazzi iniziali e mazzi sfida), le liste non cambiano |
+| Costruzione | `sim/v02/decks.problems` con `decks.limits(regole)`: 40 carte, max 2 copie per nome, 1 per le Leggendarie, colori del Leader o Neutrali |
 
-Il set viene letto all'avvio del server: quando il bilanciamento cambia le carte basta riavviarlo. L'app pubblicata fuori dal cloud del progetto non vede la cartella condivisa: `app/aggiorna_dati.sh` copia il set in vigore e la mappa dei nomi in `app/dati`, poi si fa commit e nuovo deploy.
+Per prove locali le variabili `CICATRICI_SET`, `CICATRICI_NOMI`, `CICATRICI_MAZZI` e `CICATRICI_REGOLE` sostituiscono i file della versione.
+
+**Cambiare versione** (per esempio alla 1.1): aggiorna `versione.json`, lancia `app/aggiorna_dati.sh` (copia i file e le impronte dalla cartella congelata e il regolamento illustrato in `app/static/regolamento.html`), poi `python tests/test_app.py`, commit e nuovo deploy. I file di `app/dati` non si correggono mai a mano.
+
+## Aiuto per i giocatori
+
+- `app/static/guida.html`: come si gioca in cinque minuti; si stampa su un A4 fronte/retro. I numeri sono quelli della 1.0: aggiornarli se cambiano le regole.
+- `app/static/regolamento.html`: il regolamento illustrato (copiato da `docs/manuale/build/`).
+- `app/static/cicatrici_print_and_play.pdf`: il print-and-play (link «Stampa»), generato da `tools/stampa/genera_pnp.py` (vedi `docs/stampa/LEGGIMI.md`).
+- In home, «Gioca subito contro l'IA» crea una stanza con mazzi pronti contro l'IA; «Mazzi pronti» è la modalità predefinita e l'IA usa solo i 6 mazzi iniziali.
+- «Pagina 1»: le 7 idee della prima partita, mostrata la prima volta che si entra in una partita e riapribile dall'intestazione.
+- «Aiuti»: una frase di aiuto quando il difensore sceglie se opporsi e quanta Guardia usare; si spegne dall'intestazione.
+
+## Diario delle partite (playtest)
+
+`app/diario.py` registra un evento JSON per riga: partita **iniziata**, **conclusa** (vincitore, motivo, round, durata, se contro l'IA), **abbandonata** (uscita o stanza scaduta) e il **questionario** di fine partita (hai capito / quanto ti sei divertito / rigiocheresti, più un commento). Il questionario compare a fine partita, una volta per giocatore, e si può saltare.
+
+- File: `CICATRICI_DIARIO` (default `app/diario/partite.jsonl`, fuori da git). Ogni evento finisce anche nei log del servizio con il prefisso `DIARIO `: su Render il disco non sopravvive ai riavvii, i log sì.
+- Lettura: `GET /api/diario?chiave=…` dà eventi e riepilogo solo se il server ha `CICATRICI_DIARIO_CHIAVE` e la chiave coincide; senza la variabile è spenta.
 
 ## Pubblicare
 
