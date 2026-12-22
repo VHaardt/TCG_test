@@ -1429,3 +1429,21 @@ def test_q034_cicatrice_che_para_is_a_choice():
     pay = zero[0][2][2]
     s.step(zero[0])
     assert pay in d.discard and pay not in [sc[0] for sc in d.scars]
+
+
+def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
+    s = _arena()
+    s.r = s.r.with_(reazione_paga="cicatrice")
+    rel = _card("t_pay_rel", type="relic", cost=1, power=None)
+    rc = _card("t_pay_r", type="reaction", cost=1, power=None,
+               react={"do": [{"op": "def_mod", "n": 2}, {"op": "def_mod", "n": 3, "if": [{"scia": "relic"}]}]})
+    d = s.p[1]
+    d.hand = [rc]
+    d.scars = [[rel, False, "test"]]
+    d.guard = 1
+    s.step(("attack", "L"))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    _, db_gems, _ = s.compute(0, 1, (rc, "hand"), None)
+    _, db_scar, _ = s.compute(0, 0, (rc, "hand", rel), None)
+    assert db_scar == db_gems + 3 and d.scars == [[rel, False, "test"]] and rel not in d.discard
