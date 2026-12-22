@@ -1313,3 +1313,176 @@ if __name__ == "__main__":
         if k.startswith("test_"):
             f()
             print("ok", k)
+
+
+# ---------------------------------------------------------------------------- Q-034 tavolo: Spezza, Scia, F8–F10
+def test_q034_defaults_off():
+    r = rules_from("V12")
+    assert r.spezza_c4_costo == 0 and r.ia_valore_reliquia == 0.0 and r.reazione_paga == ""
+
+
+def test_q034_spezza_main_discards_relic_and_runs_effect():
+    s = _arena()
+    rid = _card("t_spz", type="relic", cost=1, power=None, spezza={"do": [{"op": "draw", "n": 2}]})
+    pl = s.p[0]
+    pl.relics = [rid]
+    n = len(pl.hand)
+    act = [x for x in s.legal_actions() if x[0] == "spezza"]
+    assert act
+    s.step(act[0])
+    assert pl.relics == [] and pl.discard[-1] == rid and len(pl.hand) == n + 2
+
+
+def test_q034_scia_reads_top_of_own_scarti():
+    s = _arena()
+    tac = _card("t_sciat", type="tactic", cost=0, power=None,
+                play={"do": [{"op": "draw", "n": 1, "if": [{"scia": "relic"}]}]})
+    rel = _card("t_sciar", type="relic", cost=1, power=None)
+    pl = s.p[0]
+    pl.discard = [rel]
+    pl.hand = [tac]
+    n = len(pl.deck)
+    s.step(("play", tac, None))
+    assert len(pl.deck) == n - 1
+    pl.hand = [tac]
+    s.step(("play", tac, None))                          # ora in cima c'è la Tattica stessa: niente Scia
+    assert len(pl.deck) == n - 1
+
+
+def test_q034_reanimate_puts_unit_rotated_and_skips_recursion():
+    s = _arena()
+    u = _card("t_rean_u", cost=3, power=3)
+    rec = _card("t_rean_r", cost=4, power=1, abilities=({"trigger": "on_enter", "do": [{"op": "reanimate"}]},))
+    tac = _card("t_rean_t", type="tactic", cost=0, power=None, play={"do": [{"op": "reanimate", "sel": {"cost_le": 3}}]})
+    s.r = s.r.with_(g2_recupero=True)
+    pl = s.p[0]
+    pl.discard = [u, rec]
+    pl.hand = [tac]
+    s.step(("play", tac, None))
+    assert [x.cid for x in pl.units] == [u] and not pl.units[0].ready and pl.discard == [rec, tac]
+
+
+def test_q034_defeat_relic_and_seal_touch_the_opponent():
+    s = _arena()
+    r1 = _card("t_dr1", type="relic", cost=1, power=None)
+    r3 = _card("t_dr3", type="relic", cost=3, power=None)
+    tac = _card("t_dr_t", type="tactic", cost=0, power=None, play={"do": [{"op": "defeat_relic", "sel": {"cost_le": 2}}]})
+    sea = _card("t_seal", type="tactic", cost=0, power=None, play={"do": [{"op": "seal"}]})
+    op = s.p[1]
+    op.relics = [r1, r3]
+    s.p[0].hand = [tac, sea]
+    s.step(("play", tac, None))
+    assert op.relics == [r3] and op.discard[-1] == r1
+    s.step(("play", sea, None))
+    assert r1 not in op.discard and op.deck[0] == r1
+
+
+def test_q034_modal_tactic_offers_one_action_per_mode():
+    s = _arena()
+    tac = _card("t_modal", type="tactic", cost=0, power=None,
+                play={"modes": [{"do": [{"op": "draw", "n": 1}]}, {"do": [{"op": "seal"}]}]})
+    pl = s.p[0]
+    pl.hand = [tac]
+    acts = [x for x in s.legal_actions() if x[0] == "play" and x[1] == tac]
+    assert {x[2] for x in acts} == {("modo", 0, None)}      # Sigilla con gli Scarti avversari vuoti non si gioca a vuoto
+    s.p[1].discard = [s.p[1].deck[-1]]
+    acts = [x for x in s.legal_actions() if x[0] == "play" and x[1] == tac]
+    assert {x[2] for x in acts} == {("modo", 0, None), ("modo", 1, None)}
+    n = len(pl.hand)
+    s.step(next(x for x in acts if x[2][1] == 0))
+    assert len(pl.hand) == n                              # giocata 1, pescata 1
+
+
+def test_q034_validate_new_keys():
+    from sim.v02.validate import _V
+    v = _V()
+    v.card({"id": "X", "type": "tactic", "cost": 1, "colors": ["R"], "text": "x",
+            "play": {"modes": [{"do": [{"op": "seal"}]}, {"do": [{"op": "defeat_relic", "sel": {"cost_le": 2}}]}]}})
+    v.card({"id": "Y", "type": "unit", "cost": 1, "colors": ["R"], "power": 1, "text": "x", "spezza": {"do": []}})
+    errs = " ".join(map(str, v.errors))
+    assert "X" not in errs and "Y" in errs
+
+
+def test_q034_opposing_inside_a_reaction():
+    s = _arena()
+    ctx = {"opposer_uid": 7, "react_src": "hand"}
+    assert s.cond_ok(1, [{"opposing": True}], ctx)
+    assert not s.cond_ok(1, [{"opposing": True}], dict(ctx, opposer_uid=None))
+
+
+def test_q034_cicatrice_che_para_is_a_choice():
+    s = _arena()
+    s.r = s.r.with_(reazione_paga="cicatrice")
+    rc = _card("t_cpr", type="reaction", cost=1, power=None, react={"do": [{"op": "def_mod", "n": 2}]})
+    d = s.p[1]
+    d.hand = [rc]
+    d.scars = [[c, False, "test"] for c in d.life[:2]]
+    d.life = d.life[2:]
+    d.guard = 1
+    s.step(("attack", "L"))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    reacts = {x[2] for x in s.legal_actions() if x[2]}
+    assert (rc, "hand") in reacts and {r[2] for r in reacts if len(r) > 2} == {sc[0] for sc in d.scars}
+    zero = [x for x in s.legal_actions() if x[2] and len(x[2]) > 2 and x[1] == 0]
+    assert zero                                              # con la Cicatrice la Reazione costa 0 gemme
+    pay = zero[0][2][2]
+    s.step(zero[0])
+    assert pay in d.discard and pay not in [sc[0] for sc in d.scars]
+
+
+def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
+    s = _arena()
+    s.r = s.r.with_(reazione_paga="cicatrice")
+    rel = _card("t_pay_rel", type="relic", cost=1, power=None)
+    rc = _card("t_pay_r", type="reaction", cost=1, power=None,
+               react={"do": [{"op": "def_mod", "n": 2}, {"op": "def_mod", "n": 3, "if": [{"scia": "relic"}]}]})
+    d = s.p[1]
+    d.hand = [rc]
+    d.scars = [[rel, False, "test"]]
+    d.guard = 1
+    s.step(("attack", "L"))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    _, db_gems, _ = s.compute(0, 1, (rc, "hand"), None)
+    _, db_scar, _ = s.compute(0, 0, (rc, "hand", rel), None)
+    assert db_scar == db_gems + 3 and d.scars == [[rel, False, "test"]] and rel not in d.discard
+
+
+def test_q034_v13_is_v11_plus_table_rules():
+    v11, v13 = rules_from("V11"), rules_from("V13")
+    diff = {k for k in vars(v11) if getattr(v11, k) != getattr(v13, k)}
+    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto"}
+    assert v13.marea_round == 0 and not v13.ferita_brace and not v13.cicatrice_paga
+
+
+def test_q034_no_empty_plays_with_scia_off_and_nothing_to_recover():
+    s = _arena()
+    s.r = s.r.with_(no_giocate_a_vuoto=True)
+    t1 = _card("t_ev_s", type="tactic", cost=0, power=None, play={"do": [{"op": "draw", "n": 1, "if": [{"scia": "relic"}]}]})
+    t2 = _card("t_ev_r", type="tactic", cost=0, power=None, play={"do": [{"op": "recover", "sel": {"kind": "unit"}}]})
+    pl = s.p[0]
+    pl.hand, pl.discard = [t1, t2], []
+    assert not [x for x in s.legal_actions() if x[0] == "play"]
+    pl.discard = [_card("t_ev_rel", type="relic", cost=1, power=None), _card("t_ev_u", cost=1, power=1)]
+    assert {x[1] for x in s.legal_actions() if x[0] == "play"} == {t2}
+    pl.discard.reverse()
+    assert {x[1] for x in s.legal_actions() if x[0] == "play"} == {t1, t2}
+
+
+def test_q034_seal_in_a_reaction_is_read_before_the_numbers():
+    s = _arena()
+    rel = _card("t_sb_rel", type="relic", cost=1, power=None)
+    att = _card("t_sb_att", cost=1, power=1, abilities=({"static": "power", "value": 2, "if": [{"attacking": True}, {"scia": "relic"}]},))
+    rc = _card("t_sb_r", type="reaction", cost=1, power=None, react={"do": [{"op": "seal"}]})
+    a, d = s.p[0], s.p[1]
+    s.round = 3
+    a.units.append(E.Unit(900, att, ready=True))
+    a.discard = [rel]
+    d.hand, d.guard = [rc], 1
+    s.step(("attack", 900))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    fa0, _, _ = s.compute(0, 0, None, None)
+    fa1, _, _ = s.compute(0, 1, (rc, "hand"), None)
+    assert fa0 == fa1 + 2 and a.discard == [rel]

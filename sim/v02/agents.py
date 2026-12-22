@@ -16,7 +16,7 @@ import random
 
 import numpy as np
 
-from .engine import CARDS
+from .engine import CARDS, split_target
 
 LAMBDA = 0.03
 
@@ -37,6 +37,7 @@ def raw_eval(s, q):
             if u.ready or not late:
                 v += 0.1
         v += 0.5 if p.awakened else 0
+        v += s.r.ia_valore_reliquia * len(p.relics)       # Q-034: una Reliquia sul tavolo vale (Spezza non è gratis)
         return v
     return side(me, q) - side(op, 1 - q)
 
@@ -131,8 +132,9 @@ class PugnoGame:
             for o in self.opp_choices:
                 v = self._value_outcome(a_gems, d_gems, react, o) + (0.01 if o is not None else 0)
                 best = v if best is None else min(best, v)
-            return best + gems
-        return self._value_outcome(a_gems, d_gems, react, self.opposer) + gems
+            return best if best in (0.0, 1.0) else best + gems
+        v = self._value_outcome(a_gems, d_gems, react, self.opposer)
+        return v if v in (0.0, 1.0) else v + gems        # Q-034: una partita finita vale più di qualsiasi gemma
 
     def matrix(self, opposer_mode="fixed"):
         M = np.empty((len(self.rows), len(self.cols)))
@@ -367,6 +369,10 @@ class RuleAgent2:
             threat = s.leader_power(a) + pl.brace >= s.tempra(1 - a) + 2 * op.guard - 1 and pl.brace >= s.r.leader_min_gems
             if threat or s.alle_corde(1 - a) or not rim or len(pl.life) >= 4:
                 return lead[0]
+        for act in by_kind.get("spezza", []):               # Q-034: Spezza in fase principale, con un bersaglio o a mano corta
+            sp = CARDS[act[1]].spezza
+            if act[2] is not None or (any(o["op"] in ("draw", "recover") for o in sp.get("do", [])) and len(pl.hand) <= 2):
+                return act
         if rim and len(pl.life) >= 1:
             rim.sort(key=lambda act: (CARDS[act[1]].type == "reaction", CARDS[act[1]].cost), reverse=True)
             return rim[0]
@@ -425,22 +431,23 @@ class RuleAgent2:
             if self.pay_life:
                 return True
             return len(s.p[a].hand) <= 3 and len(s.p[a].life) >= 3
-        if act[2] is None:
+        sp, tg = split_target(act[1], act[2])                  # Q-034 F10: modo scelto
+        if tg is None:
             return True
-        side = a if (c.play or {}).get("target", {}).get("side", "own") == "own" else 1 - a
-        u = s.unit(side, act[2])
+        side = a if sp.get("target", {}).get("side", "own") == "own" else 1 - a
+        u = s.unit(side, tg)
         if u is None or s.unit_power(side, u) < 2:
             return False
         plan = act[3] if len(act) > 3 else None                # R-026: sacrifica solo per un bersaglio che vale di più
         victims = [x[1] for x in plan or () if x[0] == "sacrifica"]
-        return side == a or not victims or self._unit_value(s, side, act[2]) > sum(self._unit_value(s, a, v) for v in victims)
+        return side == a or not victims or self._unit_value(s, side, tg) > sum(self._unit_value(s, a, v) for v in victims)
 
     def _target_score(self, s, act):
-        if act[2] is None:
+        sp, tg = split_target(act[1], act[2])
+        if tg is None:
             return 0
-        c = CARDS[act[1]]
-        side = s.active if (c.play or {}).get("target", {}).get("side", "own") == "own" else 1 - s.active
-        u = s.unit(side, act[2])
+        side = s.active if sp.get("target", {}).get("side", "own") == "own" else 1 - s.active
+        u = s.unit(side, tg)
         return s.unit_power(side, u) if u else 0
 
 

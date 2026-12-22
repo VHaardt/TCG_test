@@ -1,0 +1,449 @@
+{
+ "id": "fix2",
+ "nota": "Q-034 giro 3: rilievi di validazione2_carte.md (A2, A3, B4–B7, C8–C10) e dell'app (mix con gemelle, VER-11); la modifica alla lista L02 è stata tolta (LDR-02 52 → 61 con l'IA semplice)",
+ "carte": {
+  "NEW-I05": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1."
+  },
+  "Q34-NER-12": {
+   "text": "Rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤3 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano."
+  },
+  "NER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": -1
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo inferiore alle tue Cicatrici, sconfiggila."
+  },
+  "VER-007": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "raddrizza",
+      "target": "opposer"
+     }
+    ]
+   },
+   "text": "**Rialza.** Il bersaglio ha +2 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala.",
+   "name": "Il Ramo Teso"
+  },
+  "BLU-002": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "target_is_unit": true
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è una tua Unità e il tuo mazzo non è vuoto, pesca 1."
+  },
+  "Q34-NER-04": {
+   "power": 2
+  },
+  "Q34-VER-11": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "if": [
+      {
+       "scia": "reaction"
+      }
+     ]
+    }
+   ]
+  },
+  "ROS-024": {
+   "name": "Il Ghigno sotto l'Incudine"
+  },
+  "Q34-BLU-11": {
+   "name": "Sguattero di Banchina"
+  },
+  "Q34-NEU-03": {
+   "name": "Borsaiola di Mercato"
+  },
+  "BLU-014": {
+   "name": "Il Corallo Spinoso"
+  },
+  "NER-018": {
+   "name": "Olmo Avvinghiatore"
+  },
+  "NER-005": {
+   "name": "Scheletro Lesto"
+  },
+  "VER-005": {
+   "name": "Goblin Scattante"
+  },
+  "VER-019": {
+   "name": "Goblin Sfondaporte"
+  },
+  "VER-015": {
+   "name": "Scudiero dei Pini"
+  },
+  "NER-008": {
+   "name": "Zombi Sfregiato"
+  },
+  "ROS-001": {
+   "name": "Portatizzoni Lesto"
+  },
+  "ROS-002": {
+   "name": "Riprendere Fiato"
+  },
+  "ROS-003": {
+   "name": "Campione dei Tre Tizzoni"
+  },
+  "ROS-004": {
+   "name": "Avanguardia Lesta"
+  },
+  "ROS-005": {
+   "name": "Attizzatore Nano"
+  },
+  "ROS-006": {
+   "name": "Diavoletto Rapace"
+  },
+  "ROS-008": {
+   "name": "Diavoletto del Patto"
+  },
+  "ROS-010": {
+   "name": "Demone Fulmineo"
+  },
+  "ROS-011": {
+   "name": "Minatore Rancoroso"
+  },
+  "ROS-012": {
+   "name": "Fendere la Testuggine"
+  },
+  "ROS-013": {
+   "name": "Ferro sul Caduto"
+  },
+  "ROS-014": {
+   "name": "Demone Scuoiatore"
+  },
+  "ROS-015": {
+   "name": "Martellatore Nano"
+  },
+  "ROS-016": {
+   "name": "Cacciatore Infernale"
+  },
+  "ROS-017": {
+   "name": "Demone del Tributo"
+  },
+  "ROS-018": {
+   "name": "La Fornace dei Padri"
+  },
+  "ROS-019": {
+   "name": "Vendicatore Nano"
+  },
+  "ROS-020": {
+   "name": "Sfondatore"
+  },
+  "ROS-021": {
+   "name": "Fonditore Nano"
+  },
+  "ROS-023": {
+   "name": "Demone della Vampata"
+  },
+  "BLU-001": {
+   "name": "Lanciere della Barriera"
+  },
+  "BLU-003": {
+   "name": "Tritone Frangiflutti"
+  },
+  "BLU-004": {
+   "name": "Scudiero Tritone"
+  },
+  "BLU-005": {
+   "name": "Sirena Veggente"
+  },
+  "BLU-007": {
+   "name": "Tritone Scudato"
+  },
+  "BLU-008": {
+   "name": "Baluardo delle Perle"
+  },
+  "BLU-010": {
+   "name": "Abbordatore Corazzato"
+  },
+  "BLU-012": {
+   "name": "Portascudo"
+  },
+  "BLU-015": {
+   "name": "Bucaniere Sfrontato"
+  },
+  "BLU-016": {
+   "name": "Vedetta di Coffa"
+  },
+  "BLU-017": {
+   "name": "Saccheggio della Stiva"
+  },
+  "BLU-019": {
+   "name": "Arrembaggio all'Ancora"
+  },
+  "BLU-020": {
+   "name": "Quartiermastro"
+  },
+  "NER-001": {
+   "name": "Treant Intaccato"
+  },
+  "NER-002": {
+   "name": "Obolo di Sangue"
+  },
+  "NER-006": {
+   "name": "Virgulto Scorticato"
+  },
+  "NER-009": {
+   "name": "Segugio d'Ossa"
+  },
+  "NER-010": {
+   "name": "Salice Sferzante"
+  },
+  "NER-013": {
+   "name": "Treant Nodoso"
+  },
+  "NER-014": {
+   "name": "Vecchio Scorzadura"
+  },
+  "NER-015": {
+   "name": "Spettro che Agghiaccia"
+  },
+  "NER-016": {
+   "name": "Il Ceppo delle Cento Asce"
+  },
+  "NER-017": {
+   "name": "Faggio Cacciatore"
+  },
+  "NER-019": {
+   "name": "Sepoltura Anticipata"
+  },
+  "NER-020": {
+   "name": "Quercia Fulminata"
+  },
+  "NER-022": {
+   "name": "Mietitore Redivivo"
+  },
+  "VER-001": {
+   "name": "Cacciatrice Elfica"
+  },
+  "VER-002": {
+   "name": "Laccio di Rovo"
+  },
+  "VER-003": {
+   "name": "Il Capobanda dei Trofei"
+  },
+  "VER-004": {
+   "name": "Goblin di Fossa"
+  },
+  "VER-006": {
+   "name": "Goblin Sgozzatopi"
+  },
+  "VER-008": {
+   "name": "Goblin Sgozzaprede"
+  },
+  "VER-009": {
+   "name": "Elfa del Laccio"
+  },
+  "VER-010": {
+   "name": "Goblin Trappolaio"
+  },
+  "VER-011": {
+   "name": "Goblin a Cinghiale"
+  },
+  "VER-014": {
+   "name": "Scudiera della Radura"
+  },
+  "VER-017": {
+   "name": "Il Sonno della Selva"
+  },
+  "VER-020": {
+   "name": "Bracconiere Sfregiato"
+  },
+  "VER-021": {
+   "name": "Coltellata nel Sonno"
+  },
+  "NEU-001": {
+   "name": "Scudiero Ostinato"
+  },
+  "NEU-002": {
+   "name": "Il Corno d'Allarme"
+  },
+  "NEU-003": {
+   "name": "Agguato"
+  },
+  "NEU-004": {
+   "name": "Picchiere"
+  },
+  "NEU-005": {
+   "name": "Staffetta"
+  },
+  "NEU-007": {
+   "name": "Spadaccino Lesto"
+  },
+  "NEU-008": {
+   "name": "Reduce Sfregiato"
+  },
+  "NEU-009": {
+   "name": "Difensore del Gregge"
+  },
+  "NEU-010": {
+   "name": "Retiario"
+  },
+  "NEU-011": {
+   "name": "Sgambetto"
+  },
+  "NEU-012": {
+   "name": "Cacciatore di Taglie"
+  },
+  "NEU-013": {
+   "name": "Portabandiera Scudato"
+  },
+  "NEU-014": {
+   "name": "La Barricata di Strada"
+  },
+  "NEU-015": {
+   "name": "Veterano di Frontiera"
+  },
+  "NEU-016": {
+   "name": "Dispacci dal Fronte"
+  },
+  "NEU-017": {
+   "name": "Colpo di Grazia"
+  },
+  "NEU-018": {
+   "name": "Il Gran Carceriere"
+  },
+  "NEW-V05": {
+   "name": "Rampicante sul Bastione"
+  },
+  "NEW-B06": {
+   "name": "Morsangue, Belva del Sottobosco"
+  }
+ },
+ "nomi": {
+  "VER-007": "Il Ramo Teso",
+  "ROS-024": "Il Ghigno sotto l'Incudine",
+  "Q34-BLU-11": "Sguattero di Banchina",
+  "Q34-NEU-03": "Borsaiola di Mercato",
+  "BLU-014": "Il Corallo Spinoso",
+  "NER-018": "Olmo Avvinghiatore",
+  "NER-005": "Scheletro Lesto",
+  "VER-005": "Goblin Scattante",
+  "VER-019": "Goblin Sfondaporte",
+  "VER-015": "Scudiero dei Pini",
+  "NER-008": "Zombi Sfregiato"
+ },
+ "mazzi": {
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "VER-021",
+    "VER-020"
+   ],
+   "+": [
+    "NER-006",
+    "Q34-VER-11"
+   ]
+  }
+ },
+ "razza": {
+  "Q34-ROS-04": "Demoni",
+  "Q34-ROS-05": "Nani",
+  "Q34-ROS-11": "Nani",
+  "Q34-BLU-03": "Pirati",
+  "Q34-BLU-11": "Pirati",
+  "Q34-NER-03": "Non-morti",
+  "Q34-NER-04": "Non-morti",
+  "Q34-VER-11": "Goblin",
+  "NER-005": "Non-morti",
+  "NER-008": "Non-morti",
+  "VER-005": "Goblin",
+  "VER-019": "Goblin",
+  "VER-015": "Elfi",
+  "Q34-ROS-01": "—",
+  "Q34-ROS-02": "—",
+  "Q34-ROS-03": "—",
+  "Q34-BLU-01": "—",
+  "Q34-BLU-02": "—",
+  "Q34-BLU-04": "—",
+  "Q34-NER-01": "—",
+  "Q34-NER-02": "—",
+  "Q34-VER-01": "—",
+  "Q34-VER-02": "—",
+  "Q34-VER-03": "—",
+  "Q34-VER-04": "—",
+  "Q34-NEU-01": "—",
+  "Q34-NEU-02": "—",
+  "Q34-NEU-03": "—",
+  "Q34-NEU-04": "—",
+  "Q34-NEU-05": "—",
+  "Q34-ROS-12": "—",
+  "Q34-BLU-12": "—",
+  "Q34-NER-11": "—",
+  "Q34-NER-12": "—",
+  "Q34-VER-12": "—"
+ }
+}

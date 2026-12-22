@@ -1,0 +1,294 @@
+{
+ "id": "Q34-NEU",
+ "nota": "Q-034, ingegnera dei sistemi: carte neutre e Reliquie Epiche. C1: le tre Reazioni neutre '±3 secco' diventano ±2 con un verbo (Resisti pesca se sei ferito, Devia rimanda in mano un attaccante piccolo, Raccogli riprende un'Unità piccola se ti opponi); NEU-020 cambia nome perché non è più la gemella di NEU-006. C3, prezzi delle 9 Epiche: il dato di RL1 dice che il +5.2 di LDR-03 non viene dai prezzi delle Reliquie ma da La Lapide Incisa (furia_bonus, 2 copie nella sua lista): LDR-03 non ha Epiche in lista (0.00 Reliquie a partita). Quindi si scende senza paura dove la carta è cara e perde (V gioc. sotto V ferma) e si lascia il prezzo dove la carta è già giocata quasi sempre. Scendono: NER-021 5→4 (V −18, giocata 60%; non a 3 come RL1 perché con la Cicatrice che para le Reazioni da Cicatrice crescono), VER-022 5→4 con Spezza (V −13; la Spezza in fase principale la rende utile anche senza prede), BLU-018 4→3 (pesca per Reazione: con C1 le Reazioni salgono, a 3 entra al R3), VER-018 3→2 (aura condizionata a una gemma, Verde sotto fascia), BLU-014 3→2 con Spezza in C4 (Il Corallo Spezzato: il nome chiedeva la parola chiave; dà al Blu una Reliquia che è anche una Reazione gratis). Restano: ROS-018 3 (giocata 98%, 3 copie), NER-016 2, NEU-002 2 (94%), NEU-014 2. Le due Epiche con Spezza danno al più quanto una Reazione da 1 gemma (±2, Stanca ≤3). Carte nuove (5): due Reliquie Comuni con Spezza (L'Ago del Cerusico lega Rimarginare e le Cicatrici; Lo Scudo di Corteccia è la difensiva da C4), due Unità con Scia per ogni mazzo (Scia Reazione si accende dopo ogni Reazione giocata; Scia Reliquia dopo ogni Spezza, così le due parole chiave si parlano), una Tattica che recupera dagli Scarti con Scia Reazione. Note di motore: Scia su un'op 'draw' o 'recover' di una Reazione o di una Spezza leggerebbe la carta stessa in cima agli Scarti, quindi qui la Scia sta solo su Unità e Tattiche; nessuna Spezza recupera dagli Scarti (G2 non guarda il blocco spezza). Da misurare: Reliquie a partita (soglia scettica: LDR fuori 42–58), uso di Spezza e Scia ≥20%.",
+ "carte": {
+  "NEU-006": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Resisti**: il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-034 C1: Reazione neutra da 1 gemma, ±2 come la Parata più una carta quando sei ferito (lega le Cicatrici)."
+  },
+  "NEU-019": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Devia**: l'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "intent": "Q-034 C1: Reazione neutra da 1 gemma che tocca le carte dell'avversario: rimanda in mano un attaccante piccolo (tempo, non vantaggio di carte)."
+  },
+  "NEU-020": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 2
+      },
+      "if": [
+       {
+        "opposing": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Raccogli**: il bersaglio ha +2 in questo scontro. Se una tua Unità si oppone, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-034 C1/C2: Reazione neutra da 1 gemma che premia l'opposizione e fa tornare dagli Scarti un'Unità piccola."
+  },
+  "BLU-014": {
+   "cost": 2,
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     }
+    ]
+   },
+   "text": "Quando difendi, se hai almeno 2 Cicatrici, l'attaccante ha −1 in questo scontro. Più copie non si sommano. **Spezza**: in C4, al posto della Reazione, l'attaccante ha −2 in questo scontro.",
+   "intent": "Q-034 C3/K1: rimonta del Blu più economica; la Spezza in C4 è una Reazione gratis da ±2 che si paga perdendo l'aura."
+  },
+  "BLU-018": {
+   "cost": 3
+  },
+  "NER-021": {
+   "cost": 4
+  },
+  "VER-018": {
+   "cost": 2
+  },
+  "VER-022": {
+   "cost": 4,
+   "spezza": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 3
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Quando una tua Unità che attacca sconfigge un'Unità (anche se è sconfitta anch'essa), Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. Più copie non si sommano. **Spezza**: Stanca un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-034 C3/K1: payoff della caccia a 4 gemme; la Spezza apre un attacco quando non c'è una preda (come NEU-011, una volta)."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q34-NEU-01",
+   "name": "Q34-NEU-01",
+   "type": "relic",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_rim",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "spezza": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Quando il tuo Leader Rimargina, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza**: pesca 1; se hai almeno 2 Cicatrici, pesca 1 in più.",
+   "intent": "Q-034 K1: Reliquia comune neutra che lega Rimarginare e le Cicatrici; quando la mano è corta si spezza per ricaricarla."
+  },
+  {
+   "id": "Q34-NEU-02",
+   "name": "Q34-NEU-02",
+   "type": "relic",
+   "cost": 1,
+   "colors": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "static": "combat",
+     "role": "defense",
+     "if": [
+      {
+       "no_own_gems": true
+      }
+     ],
+     "att_mod": 0,
+     "def_mod": 1,
+     "stack": false
+    }
+   ],
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     }
+    ]
+   },
+   "text": "Quando difendi senza gemme nel tuo impegno, il bersaglio ha +1 in questo scontro. Più copie non si sommano. **Spezza**: in C4, al posto della Reazione, il bersaglio ha +2 in questo scontro.",
+   "intent": "Q-034 K1: Reliquia difensiva da 1 per ogni mazzo; tiene le gemme in mano per le Reazioni e diventa una Reazione gratis nello scontro che conta."
+  },
+  {
+   "id": "Q34-NEU-03",
+   "name": "Q34-NEU-03",
+   "type": "unit",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "scia": "reaction"
+        },
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Reazione**: quando entra, se la carta in cima ai tuoi Scarti è una Reazione, pesca 1.",
+   "intent": "Q-034 K2: Unità neutra che premia chi ha giocato una Reazione nel turno avversario; l'ordine di gioco conta (prima lei, poi le Tattiche)."
+  },
+  {
+   "id": "Q34-NEU-04",
+   "name": "Q34-NEU-04",
+   "type": "unit",
+   "cost": 3,
+   "colors": [],
+   "rarity": "C",
+   "power": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "value": 1,
+     "if": [
+      {
+       "scia": "relic"
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Reliquia**: se la carta in cima ai tuoi Scarti è una Reliquia, ha +1 in questo scontro.",
+   "intent": "Q-034 K2: Unità neutra accesa da Spezza: una Reliquia spezzata resta in cima agli Scarti finché non giochi altro."
+  },
+  {
+   "id": "Q34-NEU-05",
+   "name": "Q34-NEU-05",
+   "type": "tactic",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "play": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 3
+      }
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "reaction"
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. **Scia Reazione**: se la carta in cima ai tuoi Scarti è una Reazione, pesca 1.",
+   "intent": "Q-034 C2/K2: Tattica neutra che recupera dagli Scarti; vale di più giocata subito dopo una Reazione."
+  }
+ ],
+ "nomi": {
+  "NEU-020": "Raccogliere i Caduti",
+  "Q34-NEU-01": "L'Ago del Cerusico",
+  "Q34-NEU-02": "Lo Scudo di Corteccia",
+  "Q34-NEU-03": "Gazza Raccattaspoglie",
+  "Q34-NEU-04": "Fabbro dei Cimeli Rotti",
+  "Q34-NEU-05": "Il Richiamo del Tumulo"
+ }
+}
