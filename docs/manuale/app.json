@@ -106,7 +106,7 @@
    "id": "attacca",
    "titolo": "Il primo attacco",
    "testo": "Può attaccare ogni tuo personaggio dritto, anche il Leader. L'Unità avversaria è appena arrivata ed è ruotata, quindi non può mettersi in mezzo.",
-   "azione": "Tocca il tuo Leader, poi quello avversario.",
+   "azione": "Tocca il tuo Leader e attacca.",
    "capitolo": "lattacco"
   },
   {
@@ -219,7 +219,7 @@
   {
    "id": "avv_oppone",
    "titolo": "L'avversario si oppone",
-   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei. Se perde il confronto va negli Scarti.",
+   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei. Ha lo **Scudo**: in pareggio resiste lei e cade la tua, quindi serve una gemma in più.",
    "azione": "Metti 1 gemma e sconfiggila.",
    "capitolo": "lattacco"
   },
@@ -254,7 +254,7 @@
  ],
  "promemoria": {
   "gioca": "**Gioca** la carta illuminata.",
-  "attacca": "**Attacca**: tocca l'attaccante illuminato, poi il bersaglio.",
+  "attacca": "**Attacca**: tocca l'attaccante illuminato.",
   "turno": "**Passa il turno.**",
   "opposizione": "**Scegli** la risposta illuminata.",
   "parata": "**Scegli** la risposta illuminata.",

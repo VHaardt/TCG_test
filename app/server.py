@@ -56,7 +56,7 @@ def _api(method, path, q, body):
         ev = diario.leggi()
         return 200, {"riepilogo": diario.riepilogo(ev), "eventi": ev}
     if path == "/api/stanza" and method == "POST":
-        st = REG.crea(body.get("modalita", "costruito"), _nome(body), bool(body.get("contro_ia")))
+        st = REG.crea(body.get("modalita", "costruito"), _nome(body), bool(body.get("contro_ia")), body.get("livello"), body.get("mazzo_ia"))
         return 200, {"codice": st.codice, "token": st.posti[0].token}
     if path == "/api/entra" and method == "POST":
         st = REG.get(body.get("codice"))
@@ -99,12 +99,12 @@ def _api(method, path, q, body):
         elif path == "/api/resa":
             st.resa(i)
         elif path == "/api/rivincita":
-            st.rivincita()
+            st.rivincita(i)
         elif path == "/api/guida/lascia":
             st.lascia_guida()
         elif path == "/api/esci":
-            st.registra_abbandono("uscito")
-            st.posti[i].visto = 0
+            st.esce(i)
+            st.rev += 1
             return 200, {}
         elif path == "/api/questionario":
             st.questionario(i, body)

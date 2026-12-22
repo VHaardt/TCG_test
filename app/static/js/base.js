@@ -16,6 +16,7 @@ let sess = null, stato = null;
 async function call(path, body) {
   const opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
   let r;
+  if (AbortSignal.timeout) opt.signal = AbortSignal.timeout(20000);
   try { r = await fetch(path, opt); } catch { throw new Error("Il server non risponde. Riprovo da solo fra poco."); }
   const j = await r.json().catch(() => null);
   // mentre si riavvia, l'hosting può rispondere con una sua pagina d'errore: vale come «non risponde»
@@ -195,7 +196,9 @@ function curva(carte) {
 function anteprima(e) {
   if (tattile()) return;
   const el = e.target.closest && e.target.closest("[data-card],[data-leader]");
-  if (!el || el.closest("#anteprima") || el.closest("[data-senza-zoom]")) return nascondiAnteprima();
+  // mentre si sceglie un bersaglio o si combatte coprirebbe il duello: lì si guarda col tasto destro
+  const scontro = el && el.closest("#tavolo") && (mira || P?.combattimento || suonando) && !el.dataset.mano;
+  if (!el || scontro || el.closest("#anteprima") || el.closest("[data-senza-zoom]")) return nascondiAnteprima();
   const box = $("#anteprima");
   if (box._per === el && box.classList.contains("su")) return;
   box._per = el;
