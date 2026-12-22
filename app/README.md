@@ -34,7 +34,16 @@ Per prove locali le variabili `CICATRICI_SET`, `CICATRICI_NOMI`, `CICATRICI_MAZZ
 
 - `app/static/guida.html`: come si gioca in cinque minuti; si stampa su un A4 fronte/retro. I numeri sono quelli della 1.0: aggiornarli se cambiano le regole.
 - `app/static/regolamento.html`: il regolamento illustrato (copiato da `docs/manuale/build/`).
-- In home, «Gioca subito contro l'IA» crea una stanza con mazzi pronti contro l'IA.
+- In home, «Gioca subito contro l'IA» crea una stanza con mazzi pronti contro l'IA; «Mazzi pronti» è la modalità predefinita e l'IA usa solo i 6 mazzi iniziali.
+- «Pagina 1»: le 7 idee della prima partita, mostrata la prima volta che si entra in una partita e riapribile dall'intestazione.
+- «Aiuti»: una frase di aiuto quando il difensore sceglie se opporsi e quanta Guardia usare; si spegne dall'intestazione.
+
+## Diario delle partite (playtest)
+
+`app/diario.py` registra un evento JSON per riga: partita **iniziata**, **conclusa** (vincitore, motivo, round, durata, se contro l'IA), **abbandonata** (uscita o stanza scaduta) e il **questionario** di fine partita (hai capito / quanto ti sei divertito / rigiocheresti, più un commento). Il questionario compare a fine partita, una volta per giocatore, e si può saltare.
+
+- File: `CICATRICI_DIARIO` (default `app/diario/partite.jsonl`, fuori da git). Ogni evento finisce anche nei log del servizio con il prefisso `DIARIO `: su Render il disco non sopravvive ai riavvii, i log sì.
+- Lettura: `GET /api/diario?chiave=…` dà eventi e riepilogo solo se il server ha `CICATRICI_DIARIO_CHIAVE` e la chiave coincide; senza la variabile è spenta.
 
 ## Pubblicare
 
