@@ -1,0 +1,17 @@
+{
+ "id": "R1", "nota": "Q-032 R1: ogni Reazione batte di almeno 1 la Parata che consuma (1 gemma = +2). Le −2 a costo 1 valevano quanto la Parata; le ±5 a costo 2 solo +1 più una carta.",
+ "carte": {
+  "NEW-I05": {"react": {"do": [{"op": "att_mod", "n": -3}], "do_from_scars": [{"op": "att_mod", "n": -3}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+              "text": "L'attaccante ha −3 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1."},
+  "NEW-I06": {"react": {"do": [{"op": "att_mod", "n": -3}], "do_from_scars": [{"op": "att_mod", "n": -3}, {"op": "defeat", "target": "attacker", "sel": {"cost_le": 2}}]},
+              "text": "L'attaccante ha −3 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro sconfiggi l'attaccante, se è un'Unità con costo ≤2."},
+  "BLU-024": {"react": {"do": [{"op": "def_mod", "n": 6}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+              "text": "Reazione. Il bersaglio ha +6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1."},
+  "NER-025": {"react": {"do": [{"op": "att_mod", "n": -6}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+              "text": "Reazione. L'attaccante ha −6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1."},
+  "VER-025": {"react": {"do": [{"op": "att_mod", "n": -6}, {"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]},
+              "text": "Reazione. L'attaccante ha −6 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1."},
+  "BLU-002": {"react": {"do": [{"op": "def_mod", "n": 4}, {"op": "raddrizza", "target": "opposer"}]},
+              "text": "Reazione. Il bersaglio ha +4 in questo scontro. Dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala."}
+ }
+}

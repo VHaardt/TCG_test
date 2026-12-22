@@ -67,6 +67,10 @@ class Rules2:
     bruciare_min_mano: int = 0         # V1b: Bruciare solo con almeno N carte in mano (contando la carta giocata)
     tempra_tardo: int = 0              # V2 A: da questo round la Tempra di entrambi i Leader scende di 1 (0 = mai)
     allo_scoperto: bool = False        # V2 B: un Leader a 0 Vite ha Tempra −1
+    # 1.1 (Q-032): leve sulle meccaniche poco usate, tutte spente per default (replay identici a V10)
+    rim_brace: int = 1                 # costo in Brace di Rimarginare (Vey Risvegliato lo porta a 0 con rim_cost)
+    rim_ruota: bool = True             # Rimarginare ruota il Leader; falso: non lo ruota, una volta per turno
+    parata_unita: int = 0              # Parata per gemma quando il bersaglio è una tua Unità (0 = come parata_per_gemma)
 
     # limits
     max_units: int = 5
