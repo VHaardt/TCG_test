@@ -99,6 +99,11 @@ def mech_totals(recs):
         "Turni senza carte giocate %": 100 * tot["vuoti"] / max(1, tot["turni"]),
         "Turni R1–3 senza azioni %": 100 * tot["r13_vuoti"] / max(1, tot["r13"]),
         "Unità ferme (M6) %": 100 * tot["unit_idle"] / max(1, tot["unit_turns"]),
+        "Vita pagata come costo per partita": f("vita_costi"),
+        "Vita persa per partita (tutte le cause)": f("vita_persa"),
+        "Gemme da ferita per partita (Q-033)": f("ferita"),
+        "Gemme da slancio per partita (Q-033)": f("slancio"),
+        "Cicatrici spese come gemma per partita (Q-033)": f("cic_spese"),
         "Reliquie giocate per partita": f("relic"),
         "Tattiche giocate per partita": f("tactic"),
     }

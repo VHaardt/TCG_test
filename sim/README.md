@@ -157,3 +157,7 @@ python3 -m sim.v02.vaglio11 --prove sim/v02/v11/prove_fuori_lista.json --ia vita
 - `vaglio11.py`: una carta X al posto di Y in una lista ospite, stessa lista contro le altre rif_ con gli stessi semi.
 - Leve di nucleo come parametri, spente per default (replay di V10 identici): `rim_brace` (costo di Rimarginare), `rim_ruota` (falso: Rimarginare non ruota il Leader, una volta per turno), `parata_unita` (Parata per gemma quando il bersaglio è un'Unità). File di regole in `sim/v02/v11/regole/`.
 - Contatori nuovi (solo lettura): `react_by` (Reazioni pagate per carta e origine), `brace_presa`, `brace_persa`.
+
+## CICATRICI 1.2 (Q-033)
+
+Preset `V12` = `V11` più quattro regole, tutte parametri di `Rules2` spenti negli altri preset: `ferita_brace="costo"` (Vita persa come costo dà 1 Brace), `cicatrice_paga` (una volta per turno una Cicatrice dritta paga 1 gemma: azione `play` con marcatore finale `"cicatrice"`), `rim_ruota=False` (Rimarginare non ruota il Leader, una volta per turno), `marea_round=8` (dal round 8 la gemma d'attacco vale quanto la Parata). Altre leve misurate e scartate: `ferita_brace="tutte"`, `rim_cura`, `slancio`. Bracci in `sim/v02/v11/bracci/q33_*.json`; set da `rilascio/congela_v12.sh`.

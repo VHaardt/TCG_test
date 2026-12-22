@@ -1252,6 +1252,52 @@ def test_q032_parata_unita_only_when_a_unit_is_the_target():
     assert db_leader == s.tempra(1) + 2 * 2
 
 
+def test_q033_defaults_off():
+    r = rules_from("V11")
+    assert (r.ferita_brace, r.rim_cura, r.cicatrice_paga, r.slancio, r.marea_round) == ("", False, False, False, 0)
+
+
+def test_q033_v12_is_v11_plus_four_rules():
+    v11, v12 = rules_from("V11"), rules_from("V12")
+    assert v12 == v11.with_(ferita_brace="costo", cicatrice_paga=True, rim_ruota=False, marea_round=8)
+
+
+def test_q033_ferita_costo_gives_one_brace_now():
+    s = _arena()
+    s.r = rules_from("V02").with_(ferita_brace="costo")
+    pl = s.p[0]
+    assert s.lose_life(0, "costo") and pl.brace == 1
+    assert s.lose_life(1, "attacco") is not None and s.p[1].brace == 0 and s.ferite[1] == 0   # solo i costi
+
+
+def test_q033_cicatrice_paga_once_per_turn():
+    s = _arena()
+    s.r = rules_from("V02").with_(cicatrice_paga=True)
+    pl = s.p[0]
+    pl.scars = [[c, False, "test"] for c in pl.life[:2]]
+    pl.life = pl.life[2:]
+    cid = "t_r6"
+    pl.hand = [cid, cid]
+    cost = E.CARDS[cid].cost
+    pl.brace = cost - 1
+    acts = [x for x in s.legal_actions() if x[0] == "play" and x[-1] == "cicatrice"]
+    assert acts and not [x for x in s.legal_actions() if x[0] == "play" and x[-1] != "cicatrice"]
+    s.step(acts[0])
+    assert pl.brace == 0 and len(pl.scars) == 1 and len(pl.units) == 1
+    pl.brace = cost - 1
+    assert not [x for x in s.legal_actions() if x[0] == "play"]          # una volta per turno
+
+
+def test_q033_marea_attack_gems_count_like_parata():
+    s = _arena()
+    s.r = rules_from("V02").with_(marea_round=10)
+    s.step(("attack", "L"))
+    fa_early, _, _ = s.compute(2, 0, None, None)
+    s.round = 10
+    fa_late, _, _ = s.compute(2, 0, None, None)
+    assert fa_late - fa_early == 2 * (s.parata_per_gemma(1) - 1)
+
+
 def test_q032_patch11_changes_only_what_the_patch_says():
     from sim.v02.patch11 import apply
     setd = {"cards": [{"id": "A", "cost": 2, "text": "x"}, {"id": "B", "cost": 1}], "leaders": [{"id": "L1"}]}
