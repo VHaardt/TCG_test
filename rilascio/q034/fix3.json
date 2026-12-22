@@ -1,0 +1,90 @@
+{
+ "id": "fix3",
+ "nota": "Q-034 giro 4: Vita come costo 'oppure Stanca' (Diavoletto del Patto, Segugio d'Ossa), Scia sul trigger, Pesca d'Altura pesca prima, testi di Raccoglitrice e Carica dell'Alce. Provate e tolte: Reazioni da 2 gemme a 1 gemma (LDR-02 +11) e Demone del Tributo F4 (LDR-03 -11).",
+ "carte": {
+  "ROS-008": {
+   "costs": [
+    {
+     "any": [
+      {
+       "lose_life": 1,
+       "floor": 1
+      },
+      {
+       "stanca_own": 1
+      }
+     ]
+    }
+   ],
+   "text": "Assalto *(entra Pronta)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* una tua Unità Pronta."
+  },
+  "NER-009": {
+   "costs": [
+    {
+     "any": [
+      {
+       "lose_life": 1,
+       "floor": 1
+      },
+      {
+       "stanca_own": 1
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* una tua Unità Pronta."
+  },
+  "Q34-ROS-04": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "if": [
+      {
+       "scia": "reaction"
+      }
+     ]
+    }
+   ]
+  },
+  "BLU-013": {
+   "play": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scia": "reaction"
+       }
+      ]
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "reaction",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Scia Reazione:** pesca 1. Poi riprendi in mano dai tuoi Scarti una Reazione con costo ≤2."
+  },
+  "Q34-NEU-04": {
+   "text": "**Scia Reliquia:** ha +1 negli scontri."
+  },
+  "VER-025": {
+   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Subito, sconfiggi la Reliquia avversaria più cara con costo ≤3."
+  }
+ }
+}

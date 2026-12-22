@@ -132,8 +132,9 @@ class PugnoGame:
             for o in self.opp_choices:
                 v = self._value_outcome(a_gems, d_gems, react, o) + (0.01 if o is not None else 0)
                 best = v if best is None else min(best, v)
-            return best + gems
-        return self._value_outcome(a_gems, d_gems, react, self.opposer) + gems
+            return best if best in (0.0, 1.0) else best + gems
+        v = self._value_outcome(a_gems, d_gems, react, self.opposer)
+        return v if v in (0.0, 1.0) else v + gems        # Q-034: una partita finita vale più di qualsiasi gemma
 
     def matrix(self, opposer_mode="fixed"):
         M = np.empty((len(self.rows), len(self.cols)))

@@ -1452,5 +1452,37 @@ def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
 def test_q034_v13_is_v11_plus_table_rules():
     v11, v13 = rules_from("V11"), rules_from("V13")
     diff = {k for k in vars(v11) if getattr(v11, k) != getattr(v13, k)}
-    assert diff == {"reazione_paga", "rim_ruota", "spezza_c4_costo", "ia_valore_reliquia"}
+    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto"}
     assert v13.marea_round == 0 and not v13.ferita_brace and not v13.cicatrice_paga
+
+
+def test_q034_no_empty_plays_with_scia_off_and_nothing_to_recover():
+    s = _arena()
+    s.r = s.r.with_(no_giocate_a_vuoto=True)
+    t1 = _card("t_ev_s", type="tactic", cost=0, power=None, play={"do": [{"op": "draw", "n": 1, "if": [{"scia": "relic"}]}]})
+    t2 = _card("t_ev_r", type="tactic", cost=0, power=None, play={"do": [{"op": "recover", "sel": {"kind": "unit"}}]})
+    pl = s.p[0]
+    pl.hand, pl.discard = [t1, t2], []
+    assert not [x for x in s.legal_actions() if x[0] == "play"]
+    pl.discard = [_card("t_ev_rel", type="relic", cost=1, power=None), _card("t_ev_u", cost=1, power=1)]
+    assert {x[1] for x in s.legal_actions() if x[0] == "play"} == {t2}
+    pl.discard.reverse()
+    assert {x[1] for x in s.legal_actions() if x[0] == "play"} == {t1, t2}
+
+
+def test_q034_seal_in_a_reaction_is_read_before_the_numbers():
+    s = _arena()
+    rel = _card("t_sb_rel", type="relic", cost=1, power=None)
+    att = _card("t_sb_att", cost=1, power=1, abilities=({"static": "power", "value": 2, "if": [{"attacking": True}, {"scia": "relic"}]},))
+    rc = _card("t_sb_r", type="reaction", cost=1, power=None, react={"do": [{"op": "seal"}]})
+    a, d = s.p[0], s.p[1]
+    s.round = 3
+    a.units.append(E.Unit(900, att, ready=True))
+    a.discard = [rel]
+    d.hand, d.guard = [rc], 1
+    s.step(("attack", 900))
+    while s.phase not in ("risposta", "pugno_def"):
+        s.step(s.legal_actions()[0])
+    fa0, _, _ = s.compute(0, 0, None, None)
+    fa1, _, _ = s.compute(0, 1, (rc, "hand"), None)
+    assert fa0 == fa1 + 2 and a.discard == [rel]

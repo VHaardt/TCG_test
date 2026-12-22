@@ -737,6 +737,7 @@ class GameState:
             pl.hand.sort(key=lambda c: CARDS[c].cost)
             while len(pl.hand) > self.r.hand_limit:
                 pl.discard.append(pl.hand.pop())
+                self.say(f"    P{a+1} scarta {CARDS[pl.discard[-1]].name}: mano oltre {self.r.hand_limit}")
         self.state_checks()
         self.active = 1 - a
         self.combat = None
@@ -792,20 +793,37 @@ class GameState:
         return acts
 
     def _mode_does_something(self, a, sp):
-        """Q-034: a Tactic (or a mode) made only of Esumare / Stritola una Reliquia / Sigilla can't be played to no effect."""
+        """Q-034: a Tactic (or a mode) can't be played to no effect. Always for Esumare / Stritola una Reliquia / Sigilla;
+        with no_giocate_a_vuoto (1.3) also for Riprendi, pescate and ops whose condition (e.g. Scia) is off."""
         ops = sp.get("do", [])
-        new = [o for o in ops if o["op"] in ("reanimate", "defeat_relic", "seal")]
-        if "target" in sp or len(new) < len(ops):
+        if "target" in sp:
             return True
-        for o in new:
-            if o["op"] == "reanimate" and len(self.p[a].units) < self.r.max_units \
-                    and self.recover_choice(a, dict(o.get("sel", {}), kind="unit")) is not None:
-                return True
-            if o["op"] == "defeat_relic":
+        full = self.r.no_giocate_a_vuoto
+        if not full and any(o["op"] not in ("reanimate", "defeat_relic", "seal") for o in ops):
+            return True
+        ctx = {"chosen": None, "chosen_owner": a}
+        for o in ops:
+            if full and not self.cond_ok(a, o.get("if"), ctx):
+                continue
+            k = o["op"]
+            if k == "reanimate":
+                if len(self.p[a].units) < self.r.max_units \
+                        and self.recover_choice(a, dict(o.get("sel", {}), kind="unit")) is not None:
+                    return True
+            elif k == "defeat_relic":
                 cl = o.get("sel", {}).get("cost_le")
                 if any(cl is None or CARDS[r].cost <= self.num(cl, a) for r in self.p[1 - a].relics):
                     return True
-            if o["op"] == "seal" and self.p[1 - a].discard:
+            elif k == "seal":
+                if self.p[1 - a].discard:
+                    return True
+            elif k == "recover":
+                if self.recover_choice(a, o.get("sel", {})) is not None:
+                    return True
+            elif k == "draw":
+                if self.p[a].deck:
+                    return True
+            else:
                 return True
         return False
 
@@ -1483,6 +1501,23 @@ class GameState:
                     pd.scars.remove(sc)
                     pd.discard.append(sc[0])
                     undo.append(lambda: (pd.discard.pop(), pd.scars.insert(i, sc)))
+            # Sigilla e Stritola una Reliquia della Reazione cambiano il tavolo prima dei numeri dello scontro
+            c = CARDS[react[0]]
+            ops = (c.react or {}).get("do_from_scars", (c.react or {}).get("do", [])) if react[1] == "scar" \
+                else (c.react or {}).get("do", [])
+            pa_ = self.p[self.active]
+            for o in ops:
+                if o["op"] == "seal" and pa_.discard:
+                    top = pa_.discard.pop()
+                    undo.append(lambda top=top: pa_.discard.append(top))
+                elif o["op"] == "defeat_relic":
+                    cl = o.get("sel", {}).get("cost_le")
+                    cands = [r for r in pa_.relics if cl is None or CARDS[r].cost <= self.num(cl, 1 - self.active)]
+                    if cands:
+                        rid = max(cands, key=lambda r: (CARDS[r].cost, r))
+                        j = pa_.relics.index(rid)
+                        pa_.relics.remove(rid)
+                        undo.append(lambda rid=rid, j=j: pa_.relics.insert(j, rid))
         try:
             return self._compute(a_gems, d_gems, react, opposer, count_mods, cb, trace)
         finally:
@@ -1545,7 +1580,8 @@ class GameState:
             mods += 1
             if src is not None:
                 src.append((d, cid))
-        ctx_d = dict(self.combat_ctx(cb, opposer, pugno=parry, react_src=rs), role="defense")   # Q-015 S-2: solo Parata
+        ctx_d = dict(self.combat_ctx(cb, opposer, pugno=parry, react_src=rs), role="defense",
+                     impegno=d_gems)                    # Q-034: no_own_gems anche nelle statiche di difesa   # Q-015 S-2: solo Parata
         if tgt is None:
             db = self.tempra(d)
         else:

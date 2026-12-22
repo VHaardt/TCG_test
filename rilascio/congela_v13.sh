@@ -8,7 +8,7 @@ DST=${1:-/mnt/project-files/tcg/set/v1.3}
 TMP=$(mktemp -d)
 P=rilascio/q034
 python3 -m sim.v02.patch11 --base "$SRC" --patch $P/rosso.json $P/blu.json $P/nero.json $P/verde.json $P/neutre.json \
-    $P/liste.json $P/fix1.json $P/fix2.json --out "$TMP" > /dev/null
+    $P/liste.json $P/fix1.json $P/fix2.json $P/fix3.json --out "$TMP" > /dev/null
 mkdir -p "$DST"
 python3 - "$TMP" "$DST" <<'PY'
 import csv, json, sys

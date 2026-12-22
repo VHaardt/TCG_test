@@ -13,7 +13,7 @@
 > **Cosa cambia dalla 1.1 (CICATRICI 1.3, Q-034)**. Obiettivo: Reazioni, Reliquie e Scarti devono dare scelte vere, e l'ordine in cui giochi le carte deve contare.
 > 1. **Rimarginare rapido** (§10.2, già nella 1.2): costa 1 Brace e **non ruota il Leader**; una volta per turno. Il Leader può Rimarginare e attaccare nello stesso turno. [`rim_ruota` no]
 > 2. **Cicatrice che para** (§9.9): una volta per scontro, quando giochi una Reazione, puoi mettere negli Scarti una tua Cicatrice **dritta** per pagare 1 gemma del suo costo. [`reazione_paga` cicatrice]
-> 3. **Spezza** e **Spezza in difesa** (§12.2): alcune Reliquie si mettono negli Scarti per un effetto, nella tua fase principale oppure in C4 al posto della Reazione, pagando 1 gemma di Guardia. [`spezza_c4_costo` 1]
+> 3. **Spezza** e **Spezza in difesa** (§12.2): alcune Reliquie si mettono negli Scarti per un effetto, nella tua fase principale oppure in C4 al posto della Reazione, senza pagare gemme. [`spezza_c4_costo` 0]
 > 4. **Scia [tipo]** (§12.2): l'effetto vale se la carta in cima ai tuoi Scarti è del tipo indicato.
 > 5. **Regole degli Scarti** (§3.3): quando una carta arriva negli Scarti, chi sceglie l'ordine, e che cosa un recupero non può prendere. [`g2_recupero` sì]
 > 6. **Verbi delle Reazioni** (§12.4): ogni Reazione apre con un verbo in grassetto preso da un glossario chiuso.
@@ -274,7 +274,7 @@ L'attaccante sposta nell'impegno da 0 a tutte le sue gemme di Brace, **scoperte*
 
 ### C4. Risposta del difensore
 Dopo aver visto l'impegno dell'attaccante, il difensore sposta nell'impegno da 0 a tutte le sue gemme di Guardia, e può giocare **al massimo una** carta Reazione presa dalla mano o da una sua Cicatrice **dritta**. Al posto della Reazione può **spezzare in difesa** una sua Reliquia con **Spezza in difesa** (§12.2): conta come la Reazione dello scontro, quindi in quello scontro non gioca altre Reazioni.
-- **(a)** Le gemme del difensore pagano prima il costo della Reazione. Una Reazione si gioca solo se le gemme impegnate ne pagano il costo, e solo se vale la sua condizione di gioco, quando ne stampa una. Una Reazione a costo 0 si gioca anche senza gemme impegnate (§14, legge 15). Con la **Cicatrice che para** (§9.9) una tua Cicatrice dritta può pagare 1 gemma del costo. **Spezza in difesa** costa 1 gemma di Guardia [`spezza_c4_costo` 1], che non si può pagare con una Cicatrice.
+- **(a)** Le gemme del difensore pagano prima il costo della Reazione. Una Reazione si gioca solo se le gemme impegnate ne pagano il costo, e solo se vale la sua condizione di gioco, quando ne stampa una. Una Reazione a costo 0 si gioca anche senza gemme impegnate (§14, legge 15). Con la **Cicatrice che para** (§9.9) una tua Cicatrice dritta può pagare 1 gemma del costo. **Spezza in difesa** non costa gemme [`spezza_c4_costo` 0].
 - **(b)** Ogni gemma restante del difensore dà **+2** al valore di difesa del bersaglio (**Parata**). L'**impegno** del difensore sono tutte le gemme che sposta in C4, compresa quella che paga la Reazione; la **Parata** sono quelle che restano dopo il costo. Le condizioni sulle gemme del difensore (Impeto da bersaglio, statiche dei Leader e delle carte) contano **solo la Parata** (Q-015 S-2). Per l'attaccante contano tutte le gemme impegnate.
 - **(c)** Ogni gemma dell'attaccante dà **+1** alla sua Forza [`forza_per_gemma` 1].
 - **(d)** Si risolve la Reazione, o l'effetto di Spezza in difesa. Una Reliquia spezzata in difesa **smette subito di dare i suoi effetti**, già in questo scontro. Si leggono le condizioni sulle gemme (**Impeto**, §12.2; per il difensore solo la Parata) e le abilità di Reazione dei Leader, che sono **statiche** (testi sempre attivi, che non ruotano il Leader e non si pagano).
@@ -442,7 +442,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - **Rinnovo** *(quando attacca e sconfigge un'Unità, si raddrizza)*: mai in opposizione (Q-014).
 - **Stanca**: ruota un'Unità avversaria Pronta. Si usa solo nel tuo turno e mai sul Leader. Un effetto Stanca che si risolverebbe nel turno avversario non ha effetto (Q-016).
 - **Spezza: effetto** *(1.3, Q-034 K1)*: solo sulle Reliquie. Nella tua fase principale, fuori da uno scontro, metti la Reliquia negli Scarti e risolvi l'effetto; la Reliquia va negli Scarti dopo l'effetto (§3.3) e da quel momento non dà più i suoi effetti. Non costa gemme.
-- **Spezza in difesa: effetto** *(1.3, Q-034 K1 e F1)*: solo sulle Reliquie. In C4, quando difendi, **al posto di una Reazione** paghi **1 gemma di Guardia** impegnata [`spezza_c4_costo` 1], la Reliquia lascia il gioco e **da subito smette di dare i suoi effetti**, anche in questo scontro; poi si risolve l'effetto e la Reliquia va negli Scarti. Conta come la Reazione dello scontro (al massimo una per scontro, §8 C4), ma **spezzare non è "giocare una Reazione"**: non si paga con la Cicatrice che para e non attiva gli effetti "quando giochi una Reazione". La gemma che paga Spezza in difesa fa parte dell'impegno ma non della Parata (§8 C4 b).
+- **Spezza in difesa: effetto** *(1.3, Q-034 K1 e F1)*: solo sulle Reliquie. In C4, quando difendi, **al posto di una Reazione**, senza pagare gemme [`spezza_c4_costo` 0], la Reliquia lascia il gioco e **da subito smette di dare i suoi effetti**, anche in questo scontro; poi si risolve l'effetto e la Reliquia va negli Scarti. Conta come la Reazione dello scontro (al massimo una per scontro, §8 C4), ma **spezzare non è "giocare una Reazione"**: non si paga con la Cicatrice che para e non attiva gli effetti "quando giochi una Reazione".
 - **Scia [tipo]: effetto** *(1.3, Q-034 K2)*: l'effetto vale solo se la carta **in cima ai tuoi Scarti** è del tipo indicato (Unità, Tattica, Reazione o Reliquia). Si legge nel momento in cui l'effetto si applica; con gli Scarti vuoti non vale. **Nessuna carta ha Scia del suo stesso tipo.** "Scia" sta sempre all'inizio della frase che governa. L'ordine degli Scarti è nel §3.3; **Sigilla** (§12.4) toglie la cima degli Scarti avversari e può spegnere la sua Scia.
 - **⟳** (simbolo di costo): ruota la carta; legale solo se è Pronta. I costi in gemme si pagano con la Brace (§5.2).
 
@@ -486,7 +486,7 @@ Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.*
 - **Stritola una Reliquia** (sconfiggi una Reliquia): la Reliquia avversaria indicata (nel set: "la più cara con costo ≤N") va negli Scarti del suo proprietario e smette di dare i suoi effetti. Non è "spezzare": i suoi effetti Spezza non si risolvono.
 - **Sigilla**: la carta in cima agli Scarti avversari va in fondo al mazzo del suo proprietario. Il mazzo non si rimescola.
 - **Tattiche "Scegli uno"**: la Tattica stampa due o più modi, separati da •. **Scegli un modo quando la giochi** (bersagli compresi) e risolvi solo quello. Le parti fuori dall'elenco (per esempio una Scia prima di "Poi scegli uno") si risolvono come scritto.
-- **Niente giocate a vuoto**: non puoi giocare una Tattica, o sceglierne un modo, fatta **solo** di Esumare, Stritola una Reliquia o Sigilla, se non ha nulla su cui agire: nessuna Unità Esumabile nei tuoi Scarti (o hai già 5 Unità), nessuna Reliquia avversaria che rispetta il filtro, Scarti avversari vuoti. Una Tattica che fa anche altro, o che ha un bersaglio, si gioca come sempre.
+- **Niente giocate a vuoto** [`no_giocate_a_vuoto`]: non puoi giocare una Tattica senza bersaglio, o sceglierne un modo, se nessuno dei suoi effetti ha qualcosa su cui agire: nessuna carta da riprendere o da Esumare nei tuoi Scarti (o hai già 5 Unità), nessuna Reliquia avversaria che rispetta il filtro, Scarti avversari vuoti, mazzo vuoto per una pesca. Un effetto con una condizione spenta (per esempio una Scia) non conta. Una Tattica con un bersaglio si gioca come sempre.
 
 ---
 
@@ -589,7 +589,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Gemelle** | Carte con lo stesso nome stampato (stesso tipo, costo, Forza e testo): per il limite di copie sono una carta sola (§2.3). |
 | **Giocatore attivo** | Il giocatore di cui è il turno. |
 | **Guardia** | Gemme sul Leader, formate nella tua Fine; si impegnano solo nel turno avversario. |
-| **Impegno** ("pugno") | Gemme messe scoperte in uno scontro: dall'attaccante in C3, dal difensore in C4 (anche quella che paga la Reazione o Spezza in difesa). |
+| **Impegno** ("pugno") | Gemme messe scoperte in uno scontro: dall'attaccante in C3, dal difensore in C4 (anche quelle che pagano la Reazione). |
 | **Impeto N: +X** | Se nell'impegno hai almeno N gemme, +X in questo scontro; quando è il bersaglio contano solo le gemme di Parata. |
 | **Leggendaria** | La rarità delle Unità boss: al massimo 1 copia per mazzo (§2.3). |
 | **Massimo di Guardia** | 2, 3 da Risvegliato, +1 se il tuo Leader è Alle Corde, più gli aumenti stampati sulle carte (NEU-002). |
@@ -618,7 +618,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Scudo** | L'Unità che è il bersaglio (si oppone o è cacciata) vince i pareggi [P7 confermata da Q-029]. |
 | **Sigilla** | La carta in cima agli Scarti avversari va in fondo al mazzo del suo proprietario (§12.4, §12.5). |
 | **Spezza** | Nella tua fase principale metti una tua Reliquia con Spezza negli Scarti e ne risolvi l'effetto (§12.2). |
-| **Spezza in difesa** | In C4, al posto di una Reazione, paghi 1 gemma di Guardia: la Reliquia smette subito di dare i suoi effetti, si risolve l'effetto e va negli Scarti. Non è giocare una Reazione (§12.2). |
+| **Spezza in difesa** | In C4, al posto di una Reazione e senza pagare gemme, la Reliquia smette subito di dare i suoi effetti, si risolve l'effetto e va negli Scarti. Non è giocare una Reazione (§12.2). |
 | **Stanca** | Ruota un'Unità avversaria Pronta; solo nel tuo turno, mai il Leader. Come costo aggiuntivo, "Stanca una tua Unità Pronta" ruota invece una tua Unità. |
 | **Stritola** | Verbo di Reazione: sconfiggi un'Unità o una Reliquia avversaria (§12.4). |
 | **Tempra** | Valore di difesa del Leader: 4, 3 dal round 10. |
@@ -633,7 +633,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 
 ## 16. Parametri numerici v0.2
 
-Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo ratificato), `V024` (con Q-019), `V026` (con Q-022), `V027` (V026 più la costruzione di Q-026; partite identiche a V026), **`V0212` (V027 più Tempra 3 dal round 10: è il default dalla v0.2.12)**, `V10` (1.0), `V11` (1.1), `V12` (1.2). `V13` (1.3) = `V11` più `reazione_paga` cicatrice, `rim_ruota` no, `spezza_c4_costo` 1 e `ia_valore_reliquia` 0.4 (solo IA), con il set `tcg/set/v1.3/`. Le regole della 1.2 tolte restano spente: `marea_round` 0, `ferita_brace` vuoto, `cicatrice_paga` no.
+Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo ratificato), `V024` (con Q-019), `V026` (con Q-022), `V027` (V026 più la costruzione di Q-026; partite identiche a V026), **`V0212` (V027 più Tempra 3 dal round 10: è il default dalla v0.2.12)**, `V10` (1.0), `V11` (1.1), `V12` (1.2). `V13` (1.3) = `V11` più `reazione_paga` cicatrice, `rim_ruota` no, `no_giocate_a_vuoto` sì e `ia_valore_reliquia` 0.4 (solo IA); `spezza_c4_costo` resta 0, con il set `tcg/set/v1.3/`. Le regole della 1.2 tolte restano spente: `marea_round` 0, `ferita_brace` vuoto, `cicatrice_paga` no.
 
 | Regola | Valore | Parametro del simulatore | Note |
 |---|---|---|---|
@@ -650,7 +650,7 @@ Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo 
 | Gemma d'attacco | +1 Forza | `forza_per_gemma` 1, `marea_round` 0 | Q-034 V4: nessun aumento tardo |
 | Vita persa come costo | nessuna gemma in cambio | `ferita_brace` vuoto | Q-034 V1 |
 | Cicatrice che para | una volta per scontro, una Cicatrice dritta paga 1 gemma di una Reazione; facoltativa | `reazione_paga` cicatrice | Q-034 V2 (7/7); `cicatrice_paga` no |
-| Spezza in difesa | 1 gemma di Guardia, al posto della Reazione | `spezza_c4_costo` 1 | Q-034 F1 (7/7), decisa con un A/B (gratis contro 1 gemma); condizione dell'ingegnere: distanza ≤ 4.0 e Reliquie ≥ 1.8 a partita |
+| Spezza in difesa | gratis, al posto della Reazione | `spezza_c4_costo` 0 | Q-034 F1 (7/7) chiedeva 1 gemma con un A/B; l'A/B era favorevole solo perché a 1 gemma nessuno la usava (dà ±2 come la Parata e in più si perde la Reliquia: mai migliore su 445 casi controllati dai validatori dell'app), quindi resta gratis |
 | Recupero dagli Scarti | non prende carte che riprendono carte dagli Scarti | `g2_recupero` sì | Q-034 F2; già nel motore dalla 1.0 |
 | Valore delle Reliquie per l'IA | non è una regola | `ia_valore_reliquia` 0.4 | Solo simulatore (Q-034) |
 | Gemma di Parata | +2 difesa | `parata_per_gemma` 2 | Maera Risvegliata +3 |
@@ -710,7 +710,7 @@ La 1.3 parte dalle regole della 1.1 (uguali a quelle della 1.0) e aggiunge le de
 **Novità**
 1. **Rimarginare rapido** (§10.2): resta dalla 1.2. 1 Brace, una volta per turno, senza ruotare il Leader (V3, 7/7). [`rim_ruota` no]
 2. **Cicatrice che para** (§9.9): una volta per scontro una Cicatrice dritta paga 1 gemma di una Reazione; facoltativa, scegli tu quale Cicatrice; una Reazione giocata da una Cicatrice non si paga con sé stessa (V2, 7/7). [`reazione_paga` cicatrice]
-3. **Spezza** e **Spezza in difesa** (§12.2): Reliquie che vanno negli Scarti per un effetto; in difesa costano 1 gemma di Guardia, prendono il posto della Reazione e non contano come "giocare una Reazione" (K1, 6/7; F1, 7/7). [`spezza_c4_costo` 1]
+3. **Spezza** e **Spezza in difesa** (§12.2): Reliquie che vanno negli Scarti per un effetto; in difesa sono gratis, prendono il posto della Reazione e non contano come "giocare una Reazione" (K1, 6/7; F1 rivista dopo la validazione: gratis). [`spezza_c4_costo` 0]
 4. **Scia [tipo]** (§12.2): l'effetto vale se la cima dei tuoi Scarti è di quel tipo; nessuna carta ha Scia del suo tipo (K2, 6/7).
 5. **Regole degli Scarti** (§3.3): Reazioni e Reliquie spezzate negli Scarti dopo il loro effetto; ordine a tua scelta per le carte che arrivano insieme; un recupero non prende carte che recuperano (F2, 7/7). [`g2_recupero` sì]
 6. **Verbi delle Reazioni** (§12.4): Rimanda, Richiama, Attingi, Rialza, Stritola, Para, Sigilla; numero al più 2N (C1, 7/7; F3, 7/7).
@@ -724,7 +724,7 @@ La 1.3 parte dalle regole della 1.1 (uguali a quelle della 1.0) e aggiunge le de
 
 **Ancora aperto prima del freeze**
 - Compensazione del primo giocatore (§11): A/B del giro 3 fra G2 +1 carta e G2 +1 Guardia alla fine del round 1 (F11).
-- A/B su Spezza in difesa a 1 gemma (condizione: distanza ≤ 4.0 e Reliquie ≥ 1.8 a partita) e su Esumare (ingegnere: "valore gratis"; competitiva: 1 copia per mazzo).
+- Spezza in difesa: A/B fatto, resta gratis (a 1 gemma non conveniva mai). Da fare: A/B su Esumare (ingegnere: "valore gratis"; competitiva: 1 copia per mazzo).
 - Condizioni del tavolo: Scia e Spezza davvero usate (soglia del 20%), con almeno 4 carte per colore che le accendono; Crepuscolo con l'IA forte non oltre il 15%; soglie d'allarme della scettica (un Leader fuori 42–58, G1 oltre 55%, Reazioni oltre 2.2 a partita, mediana oltre 12 round).
 - Rinviate: Eco (K3, non passa), "la ferita sceglie" (Sfregio), Seppellire, Lascito; Velo solo al playtest umano.
 - Preset `V13` e set `tcg/set/v1.3/` creati il 2026-12-22 (bozza: si rigenerano con `rilascio/congela_v13.sh`).
