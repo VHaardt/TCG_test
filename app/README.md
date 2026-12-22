@@ -1,11 +1,28 @@
-# CICATRICI online (POC)
+# CICATRICI online
 
-App web minimale per giocare a CICATRICI fra amici e testare il gioco. Carte solo testo (nome, attributi, testo), nessun account, nessuna immagine.
+Il gioco nel browser, su computer e telefono, contro il computer o con un amico. Nessun account.
 
-- **Costruito**: ognuno sceglie un Leader e costruisce il suo mazzo (o parte da un mazzo di riferimento), poi si gioca.
-- **Mazzi pronti**: ognuno sceglie uno dei mazzi di riferimento del set (già legali) e si gioca subito.
-- **Draft (Arena)**: si sceglie il Leader fra 3 a caso, poi 40 volte una carta fra 3. Le carte offerte sono solo dei colori del Leader o Neutrali e mai oltre il limite di copie delle regole; le 3 carte di ogni scelta hanno la stessa rarità (pesi in `DRAFT_RARITA`, solo per le rarità che il set usa).
-- **Avversario**: un amico, che entra col codice della stanza o col link d'invito, oppure l'IA semplice del simulatore.
+- **Contro il computer** e **Sfida un amico**: ognuno usa un mazzo iniziale o uno dei mazzi salvati. L'IA è quella semplice del simulatore e usa i 6 mazzi iniziali.
+- **Arena**: si sceglie il Leader fra 3 a caso, poi 40 volte una carta fra 3, dei colori del Leader o Neutrali e mai oltre il limite di copie (pesi delle rarità in `DRAFT_RARITA`).
+- **I miei mazzi**: quanti se ne vogliono, salvati nel browser (`localStorage`), con codice da copiare e incollare. **Collezione**: tutte le carte, con filtri.
+- Un amico entra col collegamento d'invito o col codice della stanza. L'app si può installare sul telefono (`cicatrici.webmanifest`).
+
+## Com'è fatto il client (`app/static`, JavaScript senza build)
+
+| File | Cosa contiene |
+|---|---|
+| `js/base.js` | chiamate al server, preferenze, disegno di carte e Leader, fondali per razza |
+| `js/effetti.js` | suoni sintetizzati e animazioni; `ritmo()` tiene conto di velocità scelta, «Salta» e movimento ridotto |
+| `js/guida.js` | partita guidata: mostra una lezione alla volta quando la sua condizione è vera |
+| `js/regole.js` | pannello delle regole con ricerca, le 7 idee, definizioni dei termini |
+| `js/tavolo.js` | la partita: fotogrammi, disegno del tavolo, scelte, trascinamento, fine partita |
+| `js/schermate.js` | menu, mazzi, editor, collezione, stanze, Arena, impostazioni, crediti |
+| `js/avvio.js` | avvio e interrogazione periodica del server |
+| `stile.css` | colori, carte, tavolo; il telefono sta in fondo |
+
+**Fotogrammi**: il server conserva la vista di ogni passo della partita (anche tutti quelli dell'IA). Il client manda in `visto` l'ultimo numero ricevuto, riceve in `fotogrammi` i successivi con i loro `eventi`, li mostra uno alla volta e solo alla fine riapre le scelte.
+
+**Illustrazioni**: `app/dati/illustrazioni.json` dice quale figura di [game-icons.net](https://game-icons.net) (CC BY 3.0, citata nei Crediti) va a ogni carta, per nome, e a ogni Leader. Dopo una modifica: `tools/arte/genera_arte.py`, che riscrive `static/arte.json`. Una carta nuova senza figura usa quella della sua razza o del suo tipo.
 
 ## Avvio in locale
 
@@ -28,16 +45,12 @@ L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica*
 
 Per prove locali le variabili `CICATRICI_SET`, `CICATRICI_NOMI`, `CICATRICI_MAZZI` e `CICATRICI_REGOLE` sostituiscono i file della versione.
 
-**Cambiare versione** (per esempio alla 1.1): aggiorna `versione.json`, lancia `app/aggiorna_dati.sh` (copia i file e le impronte dalla cartella congelata e il regolamento illustrato in `app/static/regolamento.html`), poi `python tests/test_app.py`, commit e nuovo deploy. I file di `app/dati` non si correggono mai a mano.
+**Cambiare versione** (per esempio alla 1.1): aggiorna `versione.json`, aggiorna il preset in testa a `docs/manuale/manuale.md` e rilancia `tools/manuale/build.py`, poi lancia `app/aggiorna_dati.sh` (copia i file e le impronte dalla cartella congelata e il regolamento illustrato in `app/static/regolamento.html`), poi `python tests/test_app.py`, commit e nuovo deploy. I file di `app/dati` non si correggono mai a mano.
 
-## Aiuto per i giocatori
+## Regole dentro l'app
 
-- `app/static/guida.html`: come si gioca in cinque minuti; si stampa su un A4 fronte/retro. I numeri sono quelli della 1.0: aggiornarli se cambiano le regole.
-- `app/static/regolamento.html`: il regolamento illustrato (copiato da `docs/manuale/build/`).
-- `app/static/cicatrici_print_and_play.pdf`: il print-and-play (link «Stampa»), generato da `tools/stampa/genera_pnp.py` (vedi `docs/stampa/LEGGIMI.md`).
-- In home, «Gioca subito contro l'IA» crea una stanza con mazzi pronti contro l'IA; «Mazzi pronti» è la modalità predefinita e l'IA usa solo i 6 mazzi iniziali.
-- «Pagina 1»: le 7 idee della prima partita, mostrata la prima volta che si entra in una partita e riapribile dall'intestazione.
-- «Aiuti»: una frase di aiuto quando il difensore sceglie se opporsi e quanta Guardia usare; si spegne dall'intestazione.
+- `static/regole.json` è generato da `tools/manuale/build.py`: capitoli e glossario dal manuale (`docs/manuale/manuale.md`), le 7 idee e i suggerimenti di partita da `docs/manuale/app.json`, tutti con i numeri del preset. **Se cambiano regole o preset basta rilanciarlo**; non si corregge a mano e un test controlla che il preset sia quello di `versione.json`.
+- `static/regolamento.html` (manuale su una pagina) e `static/cicatrici_print_and_play.pdf` (`tools/stampa/genera_pnp.py`) si aprono dai Crediti.
 
 ## Diario delle partite (playtest)
 
@@ -52,7 +65,7 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
 - **Render**: New → Blueprint → il repo `TCG_test`. Il piano gratuito si addormenta senza visite e le stanze aperte si perdono.
 - **Qualsiasi host Docker**: `docker build -t cicatrici . && docker run -p 8000:8000 cicatrici`.
 
-## Limiti voluti della POC
+## Note e limiti
 
 - Le stanze vivono in memoria: si perdono al riavvio, scadono dopo 6 ore senza visite.
 - Mulligan (§4.4) e bersagli dei trigger li scelgono i giocatori; per l'IA restano le scelte del simulatore.
@@ -61,7 +74,7 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
   bersagli si prova su un clone finché ogni scelta è nota, poi si esegue sulla partita vera.
 - Un colpo a segno sul Leader non toglie Vite quando il Saldo è pieno (§9.3) o quando il Leader è a 0 Vite con
   una Cicatrice fresca (§9.2, §9.5). Il motore lo tace; l'app aggiunge al registro una riga che dice perché
-  e sotto i cuori di ogni Leader scrive lo stato (Saldo, Alle Corde, protezione della Cicatrice fresca).
+  e accanto a ogni Leader scrive lo stato (Saldo, Alle Corde, protezione della Cicatrice fresca).
 - **Torna indietro**: si annulla la propria ultima scelta (anche più volte di fila) finché l'avversario umano non
   ha scelto nulla e non si è scoperta nessuna carta nascosta (pescate, Vite girate, carte dalla mano avversaria).
   È un aiuto da playtest, non una regola del gioco.
@@ -73,6 +86,10 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
   carte vanno bene, il giocatore la sceglie (stesso meccanismo dei bersagli dei trigger, con i filtri del
   motore); le Reazioni a costo 0 e il loro `play_if` sono mostrati come li conta il motore; Unità che tornano
   in mano, sacrifici e carte riprese hanno un'animazione. Le pile degli Scarti si aprono con un clic.
-- **Parole chiave**: sulle carte resta solo la parola chiave sottolineata; la spiegazione in corsivo del set
-  (`*(…)*`) si legge passandoci sopra col cursore, o sotto l'anteprima ingrandita.
+- **Parole chiave**: sulle carte resta solo la parola chiave in grassetto; la spiegazione in corsivo del set
+  (`*(…)*`) si legge accanto alla carta passandoci sopra col cursore, o tenendola premuta sul telefono.
 - Il client interroga il server ogni secondo, niente websocket.
+
+## Partita guidata
+
+È una partita vera contro il computer (modalità `guidata`), con mazzi e prime carte in `dati/guida.json`; l'avversario attacca al massimo `attacchi_per_turno` volte a turno. Le lezioni stanno in `docs/manuale/app.json` (`lezioni`): numeri e definizioni vengono dal preset e dal glossario del manuale, quindi **un cambio di numeri o di definizione si aggiorna rilanciando `tools/manuale/build.py`**. Una lezione la cui azione non esiste più non compare; per una meccanica nuova si aggiunge una voce e, se serve una condizione nuova, una riga in `STATO` di `js/guida.js`.

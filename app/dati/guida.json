@@ -1,0 +1,51 @@
+{
+  "nota": "La prima partita guidata: mazzi fissi e ordine delle prime carte, per nome. Serve a far succedere presto le cose da spiegare; l'avversario è l'IA di sempre, ma attacca al massimo «attacchi_per_turno» volte a turno. Le regole sono quelle di sempre. Un nome che non è più nel mazzo si salta. Le lezioni stanno in docs/manuale/app.json.",
+  "seme": 7,
+  "tu": {
+    "mazzo": "rif_LDR01_puntata_e_preda",
+    "mano": [
+      "Attizzatore Nano",
+      "Goblin a Cinghiale",
+      "Stringere i Denti",
+      "Martellatore Nano",
+      "Campione dei Tre Tizzoni"
+    ],
+    "pesca": [
+      "Demone Fulmineo",
+      "Portatizzoni Lesto",
+      "Sfondatore",
+      "Cacciatrice Elfica",
+      "Fonditore Nano"
+    ],
+    "vite": [
+      "Colpo Deviato",
+      "Goblin a Cinghiale",
+      "Martellatore Nano",
+      "Portatizzoni Lesto",
+      "Sfondatore"
+    ]
+  },
+  "avversario": {
+    "mazzo": "rif_LDR05_scudi_armati",
+    "mano": [
+      "Tritone Scudato",
+      "Fonditore Nano",
+      "Demone della Vampata",
+      "Sfondatore",
+      "Fonditore Nano"
+    ],
+    "pesca": [
+      "Portatizzoni Lesto",
+      "Sfondatore",
+      "Colpo Deviato",
+      "Portascudo"
+    ],
+    "vite": [
+      "Attizzatore Nano",
+      "Scudiero Tritone",
+      "Lanciere della Barriera",
+      "Bucaniere Sfrontato"
+    ],
+    "attacchi_per_turno": 1
+  }
+}

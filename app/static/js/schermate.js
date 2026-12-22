@@ -1,0 +1,328 @@
+"use strict";
+// Tutto ciò che sta intorno alla partita: menu iniziale, scelta e costruzione dei mazzi, collezione, stanze,
+// Arena, impostazioni e crediti. La schermata è nell'indirizzo (#mazzi, #collezione…), quindi «indietro» funziona.
+
+const vai = (dove) => { if (location.hash.slice(1) === dove) disegnaSchermata(); else location.hash = dove; };
+const testata = (titolo, sotto = "", dove = "") => `<header class="s-testa"><a class="tondo" href="#${dove}" aria-label="Indietro">←</a><div><h1>${esc(titolo)}</h1>${sotto ? `<p>${sotto}</p>` : ""}</div></header>`;
+
+function disegnaSchermata() {
+  if (sess && stato) return;
+  const [dove, ...x] = location.hash.slice(1).split("/"), f = SCHERMATE[dove] || SCHERMATE[""];
+  document.body.dataset.scena = dove || "casa";
+  $("#schermo").innerHTML = "";
+  f($("#schermo"), ...x);
+  scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------------ mazzi del giocatore
+function mazziMiei() { try { return JSON.parse(localStorage.getItem("cic_mazzi")) || []; } catch { return []; } }
+function salvaMazzi(l) { localStorage.setItem("cic_mazzi", JSON.stringify(l)); }
+(function portaVecchioMazzo() {           // il mazzo unico della versione precedente diventa il primo dei mazzi salvati
+  try {
+    const m = JSON.parse(localStorage.getItem("cic_mazzo"));
+    if (m && m.leader && m.carte && Object.keys(m.carte).length && !localStorage.getItem("cic_mazzi")) salvaMazzi([{ id: "m0", nome: "Il mio mazzo", leader: m.leader, carte: m.carte }]);
+    localStorage.removeItem("cic_mazzo");
+  } catch { /* niente da portare */ }
+})();
+const titoloMazzo = (m) => m.titolo || m.nome.replace(/^(rif|mix)_/, "").replace(/_/g, " ");
+function mandaMazzo(m) {
+  ricordaMazzo(m);
+  return m.id ? agisci("/api/mazzo", { leader: m.leader, carte: m.carte }) : agisci("/api/mazzo/pronto", { nome: m.nome });
+}
+function ricordaMazzo(m) { localStorage.setItem("cic_ultimo", JSON.stringify(m.id ? { id: m.id } : { nome: m.nome })); }
+function ultimoMazzo() {
+  const u = leggiLocale("cic_ultimo");
+  return (u.id && mazziMiei().find((m) => m.id === u.id && !problemi(m).length)) || CAT.mazzi.find((m) => m.nome === u.nome) || null;
+}
+
+function legale(leader, id) {
+  const c = CARTA[id];
+  if (!leader || !c || !c.colori.length) return true;
+  const lc = LEAD[leader].colori;
+  return CAT.costruzione.multicolore_tutti ? c.colori.every((x) => lc.includes(x)) : c.colori.some((x) => lc.includes(x));
+}
+const copieGruppo = (carte, id) => Object.entries(carte).reduce((a, [k, n]) => a + (CARTA[k] && CARTA[k].gruppo === CARTA[id].gruppo ? n : 0), 0);
+function problemi(m) {
+  const out = [], n = contaCarte(m.carte), tot = CAT.costruzione.carte;
+  if (!m.leader || !LEAD[m.leader]) out.push("Scegli un Leader");
+  if (n !== tot) out.push(n < tot ? `Mancano ${tot - n} carte` : `${n - tot} carte di troppo`);
+  const visti = new Set();
+  for (const id of Object.keys(m.carte)) {
+    if (!CARTA[id]) { out.push(`${id} non esiste più nel set`); continue; }
+    if (!legale(m.leader, id)) out.push(`${nomeC(id)}: colore fuori dal Leader`);
+    if (visti.has(CARTA[id].gruppo)) continue;
+    visti.add(CARTA[id].gruppo);
+    if (copieGruppo(m.carte, id) > CARTA[id].max) out.push(`${nomeC(id)}: al massimo ${CARTA[id].max} ${CARTA[id].max === 1 ? "copia" : "copie"}`);
+  }
+  return out;
+}
+
+function mazzoHTML(m, attr) {
+  const L = LEAD[m.leader], pr = m.id ? problemi(m) : [];
+  return `<article class="mazzo ${L ? classeCol(L.colori) : "t-N u-N"} ${pr.length ? "incompleto" : ""}" ${attr} role="button" tabindex="0">${L ? ritratto(m.leader) : '<div class="ritratto vuoto"></div>'}
+    <div class="mz-testo"><h3>${esc(titoloMazzo(m))}</h3><p>${L ? `${esc(breveL(m.leader))}, ${colNomi(L.colori).toLowerCase()}` : "Senza Leader"}${m.difficolta && m.difficolta !== "sfida" ? `<span class="targa">${esc(m.difficolta)}</span>` : ""}</p>${pr.length ? `<p class="rosso">${esc(pr[0])}</p>` : ""}</div></article>`;
+}
+
+// scelta del mazzo, uguale contro il computer e in una stanza: elenco a sinistra, mazzo scelto a destra
+function sceltaMazzo(cont, tasto, quando) {
+  const miei = mazziMiei(), iniziali = CAT.mazzi.filter((m) => m.gruppo !== "sfida"), sfida = CAT.mazzi.filter((m) => m.gruppo === "sfida");
+  const tutti = [...iniziali, ...miei, ...sfida];
+  const u = ultimoMazzo();
+  let k = Math.max(0, tutti.findIndex((m) => u && (u.id ? m.id === u.id : m.nome === u.nome)));
+  const gruppo = (t, l) => (l.length ? `<h2>${t}</h2><div class="mazzi">${l.map((m) => mazzoHTML(m, `data-m="${tutti.indexOf(m)}"`)).join("")}</div>` : "");
+  cont.innerHTML = `<div class="scelta-mazzo"><div class="sm-elenco">${gruppo("Mazzi iniziali", iniziali)}${gruppo("I miei mazzi", miei)}${gruppo("Mazzi sfida", sfida)}</div><aside class="sm-dettaglio" id="sm-d"></aside></div>`;
+  const mostra = () => {
+    const m = tutti[k], pr = m.id ? problemi(m) : [];
+    $$("[data-m]", cont).forEach((x) => { x.classList.toggle("scelto", +x.dataset.m === k); x.setAttribute("aria-pressed", +x.dataset.m === k); });
+    $("#sm-d", cont).innerHTML = `${m.leader ? leaderHTML(m.leader) : ""}<div class="sm-testo"><h2>${esc(titoloMazzo(m))}</h2>${m.descrizione ? `<p>${esc(m.descrizione)}</p>` : ""}${m.consiglio ? `<p class="consiglio">${esc(m.consiglio)}</p>` : ""}
+      ${pr.length ? `<ul class="problemi">${pr.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+      <button class="btn pieno grande" id="sm-ok" ${pr.length ? "disabled" : ""}>${tasto}</button>${curva(m.carte)}<details><summary>Le ${contaCarte(m.carte)} carte</summary>${listaMazzo(m.carte)}</details>`;
+    $("#sm-ok", cont).onclick = (e) => { e.target.disabled = true; quando(m); };
+  };
+  const scegli = (e) => {
+    const x = e.target.closest("[data-m]");
+    if (!x || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault(); k = +x.dataset.m; suono("clic"); mostra();
+    if (innerWidth < 860) $("#sm-d", cont).scrollIntoView({ behavior: calmo() ? "auto" : "smooth" });
+  };
+  $(".sm-elenco", cont).onclick = scegli; $(".sm-elenco", cont).onkeydown = scegli;
+  mostra();
+}
+
+// ------------------------------------------------------------------ schermate
+const SCHERMATE = {
+  "": (el) => {
+    const m = ultimoMazzo() || CAT.mazzi[0], id = m.leader;
+    el.innerHTML = `<div class="casa"><div class="casa-testo"><h1 class="logo">Cicatrici</h1><p class="motto">Un duello di carte in cui ogni ferita diventa un'arma.</p>
+        <nav class="casa-menu">${PREF.guida_fatta ? '<a href="#gioca" class="primo">Gioca contro il computer</a>' : '<button data-v="guida" class="primo">Impara giocando</button><a href="#gioca">Gioca contro il computer</a>'}<a href="#amico">Sfida un amico</a><a href="#arena">Arena</a><a href="#mazzi">I miei mazzi</a><a href="#collezione">Collezione</a></nav>
+        <nav class="casa-sotto">${PREF.guida_fatta ? '<button data-v="guida">Partita guidata</button>' : ""}<button data-v="idee">Le 7 idee di base</button><button data-v="regole">Regole</button><a href="#impostazioni">Impostazioni</a><a href="#crediti">Crediti</a></nav></div>
+      <div class="casa-leader" data-senza-zoom>${ritratto(id, 5, 5)}<p><b>${esc(breveL(id))}</b>${esc(nomeL(id).split(",").slice(1).join(","))}</p></div></div>`;
+    el.onclick = (e) => { const v = e.target.closest("[data-v]")?.dataset.v; if (v === "guida") nuovaStanza("guidata", true); if (v === "idee") apriIdee(); if (v === "regole") apriRegole(); };
+  },
+  gioca: (el) => {
+    el.innerHTML = testata("Contro il computer", "Scegli con che mazzo giocare. L'avversario ne prende uno dei sei iniziali.") + '<div id="sm"></div>';
+    sceltaMazzo($("#sm"), "Inizia la partita", (m) => nuovaStanza("costruito", true, m));
+  },
+  amico: (el, modo) => {
+    el.innerHTML = testata("Sfida un amico", "Crea una stanza e manda il collegamento, oppure entra con un codice.") + `<div class="due-riquadri">
+      <section class="riquadro"><h2>Crea una stanza</h2>${campoNome()}<fieldset class="opzioni"><legend>Come giocate</legend>
+        <label><input type="radio" name="modo" value="costruito" ${modo !== "arena" ? "checked" : ""}><span><b>Con i mazzi</b>Ognuno sceglie un mazzo iniziale o uno dei suoi</span></label>
+        <label><input type="radio" name="modo" value="draft" ${modo === "arena" ? "checked" : ""}><span><b>Arena</b>Ognuno costruisce il mazzo al momento, una carta su tre</span></label></fieldset>
+        <button class="btn pieno grande" id="crea">Crea la stanza</button></section>
+      <section class="riquadro"><h2>Entra in una stanza</h2>${campoNome()}<label class="campo-t">Codice di 5 lettere<input id="codice" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE" value="${esc(new URLSearchParams(location.search).get("stanza") || "")}"></label>
+        <button class="btn pieno grande" id="entra">Entra</button></section></div>`;
+    $("#crea").onclick = () => { if (nomeScelto($("#crea"))) nuovaStanza($('input[name="modo"]:checked').value, false); };
+    const entra = async () => {
+      const n = nomeScelto($("#entra")), c = $("#codice").value.trim().toUpperCase();
+      if (!n) return;
+      if (c.length < 5) return avviso("Il codice ha 5 lettere.");
+      try { entraIn(await call("/api/entra", { nome: n, codice: c })); } catch (e) { avviso(e.message, "errore"); }
+    };
+    $("#entra").onclick = entra;
+    $("#codice").onkeydown = (e) => { if (e.key === "Enter") entra(); };
+  },
+  arena: (el) => {
+    el.innerHTML = testata("Arena", "Scegli un Leader su tre, poi una carta su tre finché il mazzo è completo.") + `<div class="due-riquadri"><section class="riquadro scuro">${ico("arena")}<h2>Contro il computer</h2><p>Anche lui costruisce il suo mazzo al momento.</p><button class="btn pieno grande" id="a-ia">Comincia</button></section>
+      <section class="riquadro scuro">${ico("amico")}<h2>Contro un amico</h2><p>Ognuno sceglie le sue carte per conto proprio.</p><a class="btn grande" href="#amico/arena">Crea la stanza</a></section></div>`;
+    $("#a-ia").onclick = () => nuovaStanza("draft", true);
+  },
+  mazzi: (el) => {
+    const miei = mazziMiei();
+    el.innerHTML = testata("I miei mazzi", "I mazzi restano salvati in questo browser.") + `<div class="mazzi larghi">${miei.map((m, i) => mazzoHTML(m, `data-i="${i}"`)).join("")}
+        <button class="mazzo nuovo" id="m-nuovo"><b>+</b><span>Nuovo mazzo</span></button></div>
+      <h2 class="sezione">Parti da un mazzo iniziale</h2><div class="mazzi larghi">${CAT.mazzi.map((m, i) => mazzoHTML(m, `data-copia="${i}"`)).join("")}</div>`;
+    const nuovo = (m) => { const l = mazziMiei(), x = { id: "m" + Date.now().toString(36), ...m }; l.push(x); salvaMazzi(l); vai(`editor/${x.id}`); };
+    $("#m-nuovo").onclick = () => nuovo({ nome: `Mazzo ${miei.length + 1}`, leader: null, carte: {} });
+    const apri = (e) => {
+      if (e.type === "keydown" && e.key !== "Enter") return;
+      const a = e.target.closest("[data-i]"), b = e.target.closest("[data-copia]");
+      if (a) vai(`editor/${miei[+a.dataset.i].id}`);
+      if (b) { const m = CAT.mazzi[+b.dataset.copia]; nuovo({ nome: `${titoloMazzo(m)} (mio)`, leader: m.leader, carte: { ...m.carte } }); }
+    };
+    $$(".mazzi", el).forEach((x) => { x.onclick = apri; x.onkeydown = apri; });
+  },
+  editor: (el, id) => editor(el, id),
+  collezione: (el) => {
+    el.innerHTML = testata("Collezione", `${CAT.carte.length} carte e ${CAT.leader.length} Leader.`) + `<div class="leader-fila">${CAT.leader.map((l) => leaderHTML(l.id, { attr: 'role="button" tabindex="0"' })).join("")}</div><div id="filtri"></div><div class="griglia-carte" id="pool"></div>`;
+    const f = filtri($("#filtri"), () => mostra());
+    const mostra = () => { const l = f.applica(CAT.carte); $("#pool").innerHTML = l.map((c) => cartaHTML(c.id, { attr: 'data-spiega="1" role="button" tabindex="0"' })).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>'; };
+    mostra();
+    el.onclick = (e) => { const c = e.target.closest("[data-card],[data-leader]"); if (c) apriScheda(c, []); };
+    el.onkeydown = (e) => { const c = e.key === "Enter" && e.target.closest("[data-card],[data-leader]"); if (c) apriScheda(c, []); };
+  },
+  impostazioni: (el) => { el.innerHTML = testata("Impostazioni") + `<div class="riquadro stretto">${impostazioniHTML()}</div>`; collegaImpostazioni(el); },
+  crediti: (el) => {
+    el.innerHTML = testata("Crediti") + `<div class="riquadro stretto testo-lungo"><h2>Il gioco</h2><p>Cicatrici, ${esc(CAT.etichetta || CAT.versione)}. Regole ${esc(CAT.regole)}, set ${esc(CAT.set.version || CAT.versione)}.</p>
+      <h2>Illustrazioni</h2><p>Le figure di carte, Leader e simboli vengono da <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, disegnate da Lorc, Delapouite e altri autori, con licenza <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Qui sono ricolorate e composte con fondali originali.</p>
+      <h2>Caratteri</h2><p>Grenze Gotisch (Omnibus-Type) e Alegreya Sans (Huerta Tipográfica), con licenza SIL Open Font.</p>
+      <h2>Da stampare</h2><p><a href="cicatrici_print_and_play.pdf" target="_blank">Carte e mazzi da ritagliare (PDF)</a><br><a href="regolamento.html" target="_blank">Regolamento completo su una pagina</a></p></div>`;
+  },
+};
+
+const campoNome = () => `<label class="campo-t">Il tuo nome<input class="c-nome-g" maxlength="24" autocomplete="nickname" value="${esc(PREF.nome)}"></label>`;
+function nomeScelto(vicino) {
+  const c = $(".c-nome-g", vicino.closest(".riquadro")), n = c.value.trim();
+  if (!n) { avviso("Scrivi il tuo nome: lo vedrà il tuo avversario."); c.focus(); return null; }
+  preferisci("nome", n);
+  return n;
+}
+
+// ------------------------------------------------------------------ filtri delle carte
+const PAROLE = ["scudo", "assalto", "impeto", "furia", "caccia", "bracconiere", "rinnovo"];
+function filtri(cont, cambiato, leader = null) {
+  const s = { testo: "", colore: "", tipo: "", costo: "" };
+  const cols = leader ? [...LEAD[leader].colori, "N"] : [...Object.keys(CAT.colori), "N"], tipi = [...new Set(CAT.carte.map((c) => c.tipo))];
+  const fila = (k, voci) => `<div class="fila" role="group">${voci.map(([v, t, cl]) => `<button data-f="${k}" data-v="${v}" class="${cl || ""}" aria-pressed="false">${t}</button>`).join("")}</div>`;
+  cont.className = "filtri";
+  cont.innerHTML = `<input type="search" placeholder="Cerca un nome, un effetto, una razza" aria-label="Cerca carte" list="parole-l"><datalist id="parole-l">${PAROLE.map((p) => `<option value="${p}">`).join("")}</datalist>
+    ${fila("colore", cols.map((c) => [c, c === "N" ? "Neutrale" : CAT.colori[c], `t-${c} pastiglia`]))}${fila("tipo", tipi.map((t) => [t, t]))}${fila("costo", [0, 1, 2, 3, 4, 5].map((n) => [n, n]).concat([[6, "6+"]]))}`;
+  $("input", cont).oninput = (e) => { s.testo = e.target.value.trim().toLowerCase(); cambiato(); };
+  cont.onclick = (e) => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    const { f, v } = b.dataset;
+    s[f] = s[f] === v ? "" : v;
+    $$(`[data-f="${f}"]`, cont).forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === s[f]));
+    cambiato();
+  };
+  return { applica: (l) => l.filter((c) => (!s.tipo || c.tipo === s.tipo) && (!s.colore || (s.colore === "N" ? !c.colori.length : c.colori.includes(s.colore)))
+    && (s.costo === "" || (s.costo === "6" ? c.costo >= 6 : c.costo === +s.costo))
+    && (!s.testo || [c.nome, c.testo, c.razza || "", c.parole.join(" "), c.id].join(" ").toLowerCase().includes(s.testo))).sort((a, b) => a.costo - b.costo || a.nome.localeCompare(b.nome)) };
+}
+
+// ------------------------------------------------------------------ costruzione del mazzo
+function editor(el, id) {
+  const tutti = mazziMiei(), m = tutti.find((x) => x.id === id);
+  if (!m) return vai("mazzi");
+  const salva = () => salvaMazzi(tutti);
+  if (!m.leader) {
+    el.innerHTML = testata("Scegli il Leader", "Decide i colori delle carte che potrai usare.", "mazzi") + `<div class="leader-scelta">${CAT.leader.map((l) => `<section>${leaderHTML(l.id)}${leaderTesti(l.id)}<button class="btn pieno" data-l="${l.id}">Scegli ${esc(breveL(l.id))}</button></section>`).join("")}</div>`;
+    el.onclick = (e) => { const b = e.target.closest("[data-l]"); if (b) { m.leader = b.dataset.l; salva(); disegnaSchermata(); } };
+    return;
+  }
+  el.onclick = null;
+  el.innerHTML = `<header class="s-testa"><a class="tondo" href="#mazzi" aria-label="Indietro">←</a><div><input id="e-nome" value="${esc(m.nome)}" maxlength="40" aria-label="Nome del mazzo"></div></header>
+    <div class="editor"><div><div id="filtri"></div><div class="griglia-carte" id="pool"></div></div>
+    <aside class="e-lato"><div id="e-stato"></div><div class="e-leader">${leaderHTML(m.leader)}<button class="btn" id="e-cambia">Cambia Leader</button></div><div id="e-lista"></div>
+      <div class="bottoni"><button class="btn" id="e-copia">Copia il codice</button><button class="btn" id="e-incolla">Incolla un codice</button><button class="btn" id="e-elimina">Elimina il mazzo</button></div></aside></div>`;
+  const stato_ = () => {
+    const n = contaCarte(m.carte), tot = CAT.costruzione.carte, pr = problemi(m);
+    $("#e-stato").innerHTML = `<div class="e-conta"><b>${n}</b> di ${tot} carte</div><div class="avanzamento"><i style="width:${Math.min(100, (100 * n) / tot)}%"></i></div>${curva(m.carte)}
+      ${pr.length ? `<ul class="problemi">${pr.slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<p class="ok">Mazzo pronto per giocare.</p><button class="btn pieno grande" id="e-gioca">Gioca con questo mazzo</button>'}`;
+    if ($("#e-gioca")) $("#e-gioca").onclick = () => { ricordaMazzo(m); nuovaStanza("costruito", true, m); };
+    $("#e-lista").innerHTML = listaMazzo(m.carte, true);
+  };
+  const cambia = (cid, d) => {
+    if (d > 0 && copieGruppo(m.carte, cid) >= CARTA[cid].max) return avviso(`${nomeC(cid)}: al massimo ${CARTA[cid].max} ${CARTA[cid].max === 1 ? "copia" : "copie"}.`);
+    const k = Math.max(0, (m.carte[cid] || 0) + d);
+    if (k) m.carte[cid] = k; else delete m.carte[cid];
+    suono(d > 0 ? "carta" : "clic"); salva(); stato_();
+    const s = $(`#pool [data-slot="${cid}"]`); if (s) { s.classList.toggle("preso", k > 0); $("b.n", s).textContent = k; }
+  };
+  const pool = () => {
+    $("#pool").innerHTML = f.applica(CAT.carte.filter((c) => legale(m.leader, c.id))).map((c) => `<div class="slot ${m.carte[c.id] ? "preso" : ""}" data-slot="${c.id}">${cartaHTML(c.id, { attr: 'data-spiega="1"' })}
+      <div class="contatore"><button class="tondo" data-d="-1" aria-label="Togli ${esc(c.nome)}">−</button><b class="n">${m.carte[c.id] || 0}</b><button class="tondo" data-d="1" aria-label="Aggiungi ${esc(c.nome)}">+</button></div></div>`).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>';
+  };
+  const f = filtri($("#filtri"), () => pool(), m.leader);
+  pool(); stato_();
+  $("#pool").onclick = (e) => {
+    const s = e.target.closest("[data-slot]"), b = e.target.closest("[data-d]");
+    if (!s) return;
+    if (b) return cambia(s.dataset.slot, +b.dataset.d);
+    if (tattile()) return apriScheda($(".carta", s), []);
+    cambia(s.dataset.slot, 1);
+  };
+  $("#e-lista").onclick = (e) => { const b = e.target.closest("[data-meno]"); if (b) cambia(b.dataset.meno, -1); };
+  $("#e-nome").onchange = (e) => { m.nome = e.target.value.trim() || m.nome; salva(); };
+  $("#e-cambia").onclick = () => { m.leader = null; salva(); disegnaSchermata(); };
+  $("#e-copia").onclick = async () => { const t = JSON.stringify({ leader: m.leader, carte: m.carte }); if (await copia(t)) avviso("Codice del mazzo copiato: incollalo a un amico."); };
+  $("#e-incolla").onclick = () => {
+    const d = finestra(`<h2>Incolla un codice</h2><p class="nota">Sostituisce Leader e carte di questo mazzo.</p><textarea rows="6" aria-label="Codice del mazzo"></textarea><div class="bottoni"><button class="btn" data-chiudi>Annulla</button><button class="btn pieno" id="i-ok">Usa questo codice</button></div>`, { classe: "piccola" });
+    $("#i-ok", d).onclick = () => {
+      try { const x = JSON.parse($("textarea", d).value); if (!LEAD[x.leader] || !x.carte) throw 0; m.leader = x.leader; m.carte = Object.fromEntries(Object.entries(x.carte).filter(([c, n]) => CARTA[c] && +n > 0).map(([c, n]) => [c, +n])); salva(); d.close(); disegnaSchermata(); }
+      catch { avviso("Questo codice non è un mazzo di Cicatrici.", "errore"); }
+    };
+  };
+  $("#e-elimina").onclick = async () => { if (await conferma(`Eliminare «${m.nome}»?`, "Elimina")) { salvaMazzi(tutti.filter((x) => x !== m)); vai("mazzi"); } };
+}
+async function copia(t) { try { await navigator.clipboard.writeText(t); return true; } catch { finestra(`<p class="nota">Copia questo testo:</p><textarea rows="5" readonly>${esc(t)}</textarea><div class="bottoni"><button class="btn" data-chiudi>Chiudi</button></div>`, { classe: "piccola" }); return false; } }
+
+// ------------------------------------------------------------------ impostazioni
+function impostazioniHTML() {
+  const v = ["lenta", "normale", "veloce", "istantanea"];
+  return `${campoNome()}<fieldset class="opzioni in-fila"><legend>Velocità delle animazioni</legend>${v.map((x) => `<label><input type="radio" name="velocita" value="${x}" ${PREF.velocita === x ? "checked" : ""}><span>${x}</span></label>`).join("")}</fieldset>
+    <label class="interruttore"><input type="checkbox" id="i-suoni" ${PREF.suoni ? "checked" : ""}><span>Suoni</span></label><label class="campo-t">Volume<input type="range" id="i-volume" min="0.1" max="1" step="0.05" value="${PREF.volume}"></label>
+    <label class="interruttore"><input type="checkbox" id="i-aiuti" ${PREF.aiuti ? "checked" : ""}><span>Suggerimenti durante la partita</span></label>`;
+}
+function collegaImpostazioni(el) {
+  $(".c-nome-g", el).onchange = (e) => preferisci("nome", e.target.value.trim());
+  $$('[name="velocita"]', el).forEach((x) => (x.onchange = () => preferisci("velocita", x.value)));
+  $("#i-suoni", el).onchange = (e) => { preferisci("suoni", e.target.checked); suono("gemma"); };
+  $("#i-volume", el).onchange = (e) => { preferisci("volume", +e.target.value); suono("gemma", 2); };
+  $("#i-aiuti", el).onchange = (e) => preferisci("aiuti", e.target.checked);
+}
+function apriImpostazioni() {
+  const d = finestra(`<header class="f-testa"><h2>Impostazioni</h2><button class="tondo" data-chiudi aria-label="Chiudi">✕</button></header>${impostazioniHTML()}`, { classe: "piccola" });
+  collegaImpostazioni(d);
+}
+
+// ------------------------------------------------------------------ stanze
+function entraIn(r) {
+  sess = { codice: r.codice, token: r.token };
+  localStorage.setItem("cic_sess", JSON.stringify(sess));
+  history.replaceState(null, "", `?stanza=${r.codice}`);
+  return poll();
+}
+async function nuovaStanza(modalita, ia, mazzo = null) {
+  try {
+    await entraIn(await call("/api/stanza", { nome: PREF.nome || "Giocatore", modalita, contro_ia: ia }));
+    if (mazzo) await mandaMazzo(mazzo);
+  } catch (e) { avviso(e.message, "errore"); disegnaSchermata(); }
+}
+function esci() {
+  if (sess && stato && stato.partita && !stato.partita.fine) call("/api/esci", { ...sess }).catch(() => {});   // per il diario: partita abbandonata
+  sess = null; stato = null; chiavePrep = "";
+  localStorage.removeItem("cic_sess");
+  chiusuraTavolo();
+  document.body.classList.remove("in-partita");
+  history.replaceState(null, "", location.pathname);
+  disegnaSchermata();
+}
+
+let chiavePrep = "";
+function disegnaPreparazione() {
+  const io = stato.giocatori[stato.io], altro = stato.giocatori[1 - stato.io], d = stato.draft, ia = altro && altro.ia;
+  const chiave = JSON.stringify([stato.codice, stato.n_partita, io.pronto, d && [d.leader, d.scelte], altro && [altro.nome, altro.pronto]]);
+  if (chiave === chiavePrep) return;
+  chiavePrep = chiave;
+  document.body.dataset.scena = "stanza";
+  const el = $("#schermo");
+  el.onclick = null; el.onkeydown = null;
+  const link = `${location.origin}${location.pathname}?stanza=${stato.codice}`;
+  const invito = `<section class="invito"><p>Manda questo collegamento al tuo amico, o digli il codice</p><b class="codice">${stato.codice}</b><div class="bottoni"><button class="btn pieno" id="copia-link">Copia il collegamento</button>${navigator.share ? '<button class="btn" id="condividi">Condividi</button>' : ""}</div></section>`;
+  const sfida = `<header class="s-testa"><button class="tondo" id="lascia-stanza" aria-label="Esci dalla stanza">←</button><div><h1>${io.pronto ? "Tutto pronto" : stato.modalita === "draft" ? (d && d.leader ? `Scelta ${d.scelte + 1} di ${d.totale}` : "Scegli il Leader") : "Scegli il mazzo"}</h1>
+    <p>${ia ? "Contro il computer" : altro ? `Contro ${esc(altro.nome)}${altro.pronto ? ", che è già pronto" : ", che sta scegliendo"}` : `Stanza ${stato.codice}: il tuo amico non è ancora entrato`}</p></div></header>`;
+  if (io.pronto) {
+    el.innerHTML = `${sfida}<div class="attesa-amico">${altro ? '<div class="pulsa"></div><p>La partita comincia appena siete pronti in due.</p>' : invito}${stato.modalita !== "draft" ? '<button class="btn" id="ripensa">Cambia mazzo</button>' : ""}</div>`;
+    if ($("#ripensa")) $("#ripensa").onclick = () => agisci("/api/mazzo/annulla");
+  } else if (stato.modalita === "draft") disegnaDraft(el, d, sfida, altro ? "" : invito);
+  else { el.innerHTML = `${sfida}${altro ? "" : invito}<div id="sm"></div>`; sceltaMazzo($("#sm"), "Gioca con questo", mandaMazzo); }
+  $("#lascia-stanza").onclick = esci;
+  if ($("#copia-link")) $("#copia-link").onclick = async () => { if (await copia(link)) avviso("Collegamento copiato."); };
+  if ($("#condividi")) $("#condividi").onclick = () => navigator.share({ title: "Cicatrici", text: "Ti sfido a Cicatrici", url: link }).catch(() => {});
+}
+
+function disegnaDraft(el, d, sfida, invito) {
+  if (!d.leader) {
+    el.innerHTML = `${sfida}${invito}<div class="leader-scelta">${d.leader_offerta.map((id) => `<section>${leaderHTML(id)}${leaderTesti(id)}<button class="btn pieno" data-l="${id}">Scegli ${esc(breveL(id))}</button></section>`).join("")}</div>`;
+    $$("[data-l]", el).forEach((b) => (b.onclick = () => agisci("/api/draft/leader", { leader: b.dataset.l })));
+    return;
+  }
+  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span></div>`).join("")}</div>
+    <aside class="e-lato"><div class="e-leader">${leaderHTML(d.leader)}</div>${curva(d.carte)}${listaMazzo(d.carte)}</aside></div>`;
+  $$("[data-c]", el).forEach((b, k) => {
+    muovi(b, [{ translate: "0 -40px", opacity: 0 }, { translate: "0 0", opacity: 1 }], 300, { delay: 70 * k, fill: "backwards" });
+    const prendi = async () => { if (inviando) return; suono("carta"); await muovi(b, [{ translate: "0 0", opacity: 1 }, { translate: "0 80px", scale: 0.7, opacity: 0 }], 200); agisci("/api/draft/scelta", { carta: b.dataset.c }); };
+    b.onclick = () => (tattile() ? apriScheda(b, [{ titolo: "Prendi questa carta", gruppo: "gioca", fai: prendi }]) : prendi()); b.onkeydown = (e) => { if (e.key === "Enter") prendi(); };
+  });
+}
