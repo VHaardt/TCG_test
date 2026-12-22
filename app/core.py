@@ -957,7 +957,7 @@ def vista_partita(stanza, i, leggera=False):
         out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "testo": domanda["testo"],
                             "tipo": domanda.get("tipo", "bersaglio"),
                             "cands": [{"lato": "io" if side == q else "avv", "uid": u} for u in domanda["cands"]]}
-        if domanda.get("tipo") in ("recupero", "cicatrice"):
+        if domanda.get("tipo") in ("recupero", "cicatrice", "scarto"):
             out["bersaglio"]["carte"] = list(domanda["cands"])
     elif dec == q and not leggera:
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
@@ -989,6 +989,25 @@ def segreti(s, q):
     return (tuple(len(p.deck) for p in s.p), tuple(len(p.life) for p in s.p), tuple(s.p[1 - q].hand))
 
 
+def carte_di_troppo(s, act):
+    """Quante carte scarta chi finisce il turno con la mano oltre il limite (§6.4 d)."""
+    return max(0, len(s.p[s.active].hand) - s.r.hand_limit) if act[0] == "end" else 0
+
+
+def scarto_predefinito(s):
+    """La carta che scarterebbe il motore: la più cara, a parità l'ultima."""
+    return max(enumerate(s.p[s.active].hand), key=lambda x: (CARDS[x[1]].cost, x[0]))[1]
+
+
+def scarta(s, cid):
+    """Il motore scarta da solo e in silenzio: qui la carta è scelta (dal giocatore, se può) e resta nel registro."""
+    pl = s.p[s.active]
+    pl.hand.remove(cid)
+    pl.discard.append(cid)
+    if s.log is not None:
+        s.log.append(f"  P{s.active + 1} scarta {CARDS[cid].name}: ha più di {s.r.hand_limit} carte in mano")
+
+
 def _conto_a_parole(s, act):
     """Da dove vengono i due numeri dello scontro che sta per risolversi, per il registro."""
     cb = s.combat
@@ -1018,6 +1037,8 @@ def passo(s, act):
     pre = [(len(p.life), p.fresh()) for p in s.p]
     cap, k = s.saldo_cap(), len(s.log)
     conto = _conto_a_parole(s, act) if act[0] == "parry" else None
+    for _ in range(carte_di_troppo(s, act)):
+        scarta(s, scarto_predefinito(s))
     s.step(act)
     log = s.log
     if conto:
@@ -1126,6 +1147,8 @@ def prova(s, act, scelte):
     c.trigger_target = tt
     c.recover_choice = rc
     _legali_senza_scelte(c, SCELTE)
+    for _ in range(carte_di_troppo(c, act)):
+        scarta(c, chiedi(c.active, list(dict.fromkeys(c.p[c.active].hand)), scarto_predefinito(c), "scarto", c.active))
     c.step(act)
     return extra, (need[0] if need else None)
 
@@ -1133,6 +1156,8 @@ def prova(s, act, scelte):
 def esegui_con_scelte(s, act, scelte):
     """Esegue act sulla partita vera con le scelte trovate da prova, nello stesso ordine."""
     scelte = list(scelte)
+    for _ in range(carte_di_troppo(s, act)):
+        scarta(s, scelte.pop(0) if scelte else scarto_predefinito(s))
     s.trigger_target = lambda q, sel, cands: (scelte.pop(0) if scelte else
                                               engine.GameState.trigger_target(s, q, sel, cands))
 
@@ -1161,6 +1186,7 @@ EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
     ("paga_cicatrice", re.compile(r"^ +P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
+    ("scarta", re.compile(r"^  P(?P<p>[12]) scarta (?P<carta>.+): ha più di")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),

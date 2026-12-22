@@ -31,7 +31,7 @@ from sim.v02.config import rules_from  # noqa: E402
 
 SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
-REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.0.md")
+REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.3.md")
 NOME = "regolamento_illustrato"
 TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
 REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")

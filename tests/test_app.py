@@ -160,6 +160,9 @@ def test_trigger_targets_are_asked_and_applied():
                         assert f"spende la Cicatrice {E.CARDS[alt].name}" in "\n".join(st.partita["s"].log[n0:])
                         pagate += 1
                     continue
+                if d["tipo"] == "scarto":                  # mano oltre il limite a fine turno
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
+                    continue
                 if d["tipo"] == "recupero":                # la carta da riprendere dagli Scarti
                     n0 = len(st.partita["s"].log)
                     _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
@@ -921,6 +924,23 @@ def test_computer_stops_the_final_blow_when_it_can():
                     assert not esito(act), (n, act)
             s.step(act)
     assert casi
+
+
+def test_hand_limit_discard_is_the_players_choice():
+    mz = _due_mazzi()
+    s = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=4)
+    s.log, pl = [], s.p[s.active]
+    while len(pl.hand) < s.r.hand_limit + 2:
+        pl.hand.append(pl.deck.pop())
+    act, q = ("end",), s.active
+    _, need = core.prova(s, act, [])
+    assert need["tipo"] == "scarto" and set(need["cands"]) == set(pl.hand)
+    tieni = max(pl.hand, key=lambda c: E.CARDS[c].cost)
+    via = [c for c in dict.fromkeys(pl.hand) if c != tieni][:2]
+    assert core.prova(s, act, via) == ([], None)
+    core.esegui_con_scelte(s, act, via)
+    assert tieni in s.p[q].hand and len(s.p[q].hand) == s.r.hand_limit and s.p[q].discard[-2:] == via
+    assert sum(" scarta " in x for x in s.log) == 2
 
 
 def _due_mazzi():

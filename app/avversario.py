@@ -77,6 +77,9 @@ class Avversario(MCTSAgent2):
         if len(acts) == 1:
             return acts[0]
         mossa = self._semplice(s, acts)
+        if mossa not in acts:                   # l'agente semplice pesa le difese da sé: fra quelle rimaste, la meno cara
+            spesa = lambda x: x[1] + (0 if x[0] != "parry" or x[2] is None else 1.5 if x[2][1] == "relic" else 1 + 0.5 * (len(x[2]) > 2))
+            return min((x for x in acts if x[0] == "parry"), key=spesa, default=acts[0])
         if self.livello != "difficile" or s.phase not in ("main", "oppose", "oppose_after"):
             return mossa
         turno = (s.round, s.active)

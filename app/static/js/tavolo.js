@@ -282,7 +282,7 @@ function disegna(p, scelte, prima = P) {
   }
   disegnaFoglio(p, mio);
   if (p.bersaglio && mio) {
-    if (["recupero", "cicatrice"].includes(p.bersaglio.tipo)) sceltaRecupero(p.bersaglio);
+    if (["recupero", "cicatrice", "scarto"].includes(p.bersaglio.tipo)) sceltaRecupero(p.bersaglio);
     else iniziaMira({ titolo: `Effetto di ${nomeC(p.bersaglio.fonte) || "una carta"}`, obbligo: true, opts: p.bersaglio.cands.map((c) => ({ bersaglio: c, trigger: true })) });
   }
   freccia();
@@ -619,7 +619,7 @@ function mostraScarti(lato) {
     <div class="griglia-carte">${[...g.scarti].reverse().map((id) => cartaHTML(id)).join("") || '<p class="nota">Ancora vuoti.</p>'}</div>`, { classe: "larga" });
 }
 function sceltaRecupero(b) {
-  const d = finestra(`<header class="f-testa"><h2>${b.tipo === "cicatrice" ? "Quale Cicatrice paga?" : "Riprendi una carta dagli Scarti"}</h2></header><p class="nota">${b.tipo === "cicatrice" ? "Va negli Scarti e vale 1 gemma." : ""}</p><p class="nota ${b.tipo === "cicatrice" ? "nascosto" : ""}">Effetto di ${esc(nomeC(b.fonte) || "una carta")}. ${testoCarta(b.testo || "")}</p>
+  const d = finestra(`<header class="f-testa"><h2>${{ cicatrice: "Quale Cicatrice paga?", scarto: "Hai troppe carte: scartane una" }[b.tipo] || "Riprendi una carta dagli Scarti"}</h2></header><p class="nota">${{ cicatrice: "Va negli Scarti e vale 1 gemma.", scarto: "Finisce in cima ai tuoi Scarti: può accendere una Scia." }[b.tipo] || ""}</p><p class="nota ${b.tipo === "recupero" ? "" : "nascosto"}">Effetto di ${esc(nomeC(b.fonte) || "una carta")}. ${testoCarta(b.testo || "")}</p>
     <div class="griglia-carte">${b.carte.map((id) => cartaHTML(id, { attr: `data-riprendi="${esc(id)}" tabindex="0"`, cl: "sceglibile" })).join("")}</div>`, { classe: "larga" });
   let scelta = false;
   d.addEventListener("cancel", (e) => e.preventDefault());
