@@ -30,7 +30,7 @@ class Avversario(MCTSAgent2):
     def _sensate(self, s):
         acts = s.legal_actions()
         if s.phase != "main":
-            return acts
+            return self._salvezza(s, acts)
         inutile = protetto(s, 1 - s.active)
 
         def vana(act):
@@ -40,6 +40,25 @@ class Avversario(MCTSAgent2):
                 return True
             return inutile and self._senza_effetti(s, act)
         return [a for a in acts if not vana(a)] or acts
+
+    def _salvezza(self, s, acts):
+        """Se il colpo chiuderebbe la partita, restano solo le difese che lo fermano (quando ce ne sono)."""
+        cb, d = s.combat, 1 - s.active
+        if s.decider() != d or cb.hunted is not None or cb.opposer is not None or not s.alle_corde(d) or protetto(s, d):
+            return acts
+
+        def ferma(a, k, react):
+            fa, db, _ = s.compute(a, k, react, None)
+            return not s.outcome(fa, db, None, a_gems=a)[0]
+        parate = [x for x in acts if x[0] == "parry"]
+        if parate and cb.a is not None:
+            return [x for x in parate if ferma(cb.a, x[1], x[2])] or [x for x in acts if x[0] != "parry"] or acts
+        opposte = [x for x in acts if x[0] == "oppose"]
+        if s.phase == "oppose" and opposte:                 # si oppone, se senza non fermerebbe ogni impegno possibile
+            difese = s._parry_options(d)
+            if not all(any(ferma(a, x[1], x[2]) for x in difese) for a in range(s.p[s.active].brace + 1)):
+                return opposte
+        return acts
 
     def _senza_effetti(self, s, act):
         """L'attaccante non ha un'abilità che scatta attaccando: senza Vite da togliere non ottiene niente."""
@@ -58,6 +77,9 @@ class Avversario(MCTSAgent2):
         if len(acts) == 1:
             return acts[0]
         mossa = self._semplice(s, acts)
+        if mossa not in acts:                   # l'agente semplice pesa le difese da sé: fra quelle rimaste, la meno cara
+            spesa = lambda x: x[1] + (0 if x[0] != "parry" or x[2] is None else 1.5 if x[2][1] == "relic" else 1 + 0.5 * (len(x[2]) > 2))
+            return min((x for x in acts if x[0] == "parry"), key=spesa, default=acts[0])
         if self.livello != "difficile" or s.phase not in ("main", "oppose", "oppose_after"):
             return mossa
         turno = (s.round, s.active)

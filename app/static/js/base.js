@@ -112,7 +112,7 @@ function testoCarta(t) {
   return mdish(String(t ?? "").replace(RX_SPIEGA, (_, frase) => {
     const k = taglioFrase(frase), f = frase.slice(k), lead = f.match(/^\s*/)[0];
     return `${frase.slice(0, k)}${lead}\u0001${f.trim()}\u0002`;
-  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>');
+  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>').replace(/\s*•\s*/g, "<br>• ");
 }
 function spiegazioni(t) {
   const out = [];
@@ -141,7 +141,7 @@ function cartaHTML(id, { cl = "", attr = "" } = {}) {
     <div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
     <div class="c-costo" title="Costo"><b>${c.costo}</b></div><div class="c-segno" title="${esc(c.tipo)}">${ico(TIPO[c.tipo])}</div>
     <div class="c-nome ${c.nome.length > 21 ? "stretto" : ""}">${esc(c.nome)}</div>
-    <div class="c-testo ${lungo > (c.tipo === "Reliquia" ? 130 : 150) ? "fitto" : lungo > 95 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
+    <div class="c-testo ${lungo > (c.tipo === "Reliquia" ? 165 : 185) ? "fitto fittissimo" : lungo > (c.tipo === "Reliquia" ? 100 : 118) ? "fitto" : lungo > 90 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
     <div class="c-piede"><span class="c-tacche r-${c.rarita || "C"}" title="${RARITA[c.rarita] || ""}">${"<i></i>".repeat(TACCHE[c.rarita] || 1)}</span>
       <span class="c-tipo">${esc(c.tipo)}${c.razza ? `, ${esc(c.razza)}` : ""}</span></div>
     ${c.forza != null ? `<div class="c-forza" title="Forza"><b>${c.forza}</b></div>` : ""}</div>`;

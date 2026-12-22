@@ -1,4 +1,5 @@
 """Checks of the online app (app/): rooms, deck building, draft and full games through the API."""
+import itertools
 import json
 import os
 import re
@@ -159,6 +160,15 @@ def test_trigger_targets_are_asked_and_applied():
                         assert f"spende la Cicatrice {E.CARDS[alt].name}" in "\n".join(st.partita["s"].log[n0:])
                         pagate += 1
                     continue
+                if d["tipo"] == "scarto":                  # mano oltre il limite a fine turno
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
+                    continue
+                if d["tipo"] == "recupero":                # la carta da riprendere dagli Scarti
+                    n0 = len(st.partita["s"].log)
+                    _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
+                    if not st.partita["attesa"]:
+                        assert f" {E.CARDS[alt].name} dagli Scarti" in "\n".join(st.partita["s"].log[n0:]), (st.partita["mosse"][-1], d, st.partita["s"].log[n0:])
+                    continue
                 cid = st.partita["s"].unit(d["side"], alt).cid
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
@@ -232,8 +242,10 @@ def test_hits_that_take_no_life_say_why():
             m = rx.search(ln)
             if not m or int(m[1]) < int(m[2]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
                 continue
-            nxt = log[n + 1] if n + 1 < len(log) else ""
-            assert "perde 1 Vita" in nxt or "non perde Vite" in nxt or nxt.startswith("***"), (seed, ln, nxt)
+            # fra lo scontro e la Vita persa possono esserci i pagamenti e gli effetti della Reazione
+            dopo = list(itertools.takewhile(lambda x: "attacca con" not in x and not x.startswith("---"), log[n + 1:]))
+            nxt = next((x for x in dopo if "perde 1 Vita" in x or "non perde Vite" in x or x.startswith("***")), "")
+            assert nxt, (seed, ln, dopo)
             told += "non perde Vite" in nxt
     assert told > 0
 
@@ -407,10 +419,12 @@ def test_q030_names_replace_ids_and_twins_share_the_copy_limit():
     nomi = {c["id"]: c["nome"] for c in cat["carte"]}
     assert all(nomi[i] == d.nomi["carte"][i] for i in nomi if i in d.nomi["carte"])
     assert all(l["nome"] != l["id"] for l in cat["leader"])
-    # gemelle Q-026 (gruppo 1: ROS-004, NER-005, VER-005): stesso nome, quindi stesso gruppo del limite di copie
-    gem = [c for c in cat["carte"] if c["id"] in ("ROS-004", "NER-005", "VER-005")]
-    if len(gem) == 3 and d.limiti["copies_by_name"]:
-        assert len({c["gruppo"] for c in gem}) == 1
+    # stesso nome (le gemelle di Q-026, se il set ne ha), stesso gruppo del limite di copie
+    if d.limiti["copies_by_name"]:
+        gruppi = {}
+        for c in cat["carte"]:
+            gruppi.setdefault(c["nome"], set()).add(c["gruppo"])
+        assert all(len(g) == 1 for g in gruppi.values())
     # un nome diverso per ogni carta che non è gemella
     per_nome = {}
     for c in cat["carte"]:
@@ -850,10 +864,12 @@ def test_announced_outcomes_match_the_fight():
             s, k = st.partita["s"], len(st.partita["s"].log)
             capo = x["gruppo"] == "parata" and s.combat.target() is None
             st.azione(0, v["versione"], x["i"])
+            while st.partita["attesa"] and st.partita["attesa"]["domanda"]:
+                st.bersaglio(0, st.partita["versione"], st.partita["attesa"]["domanda"]["cands"][0])
             if capo and x["esito"]:
                 visti += 1
-                perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 6])
-                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 6])
+                perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 7])
+                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 7])
     assert visti > 40
 
 
@@ -877,6 +893,58 @@ def test_malformed_requests_get_a_400():
                         ("/api/draft/leader", {"leader": "LDR-01"}), ("/api/draft/scelta", {"carta": "x"})):
         assert server.api("POST", path, {}, {**a, **extra})[0] == 400, path
     assert server.api("POST", "/api/entra", {}, {"codice": 5, "nome": "B"})[0] == 404
+
+
+def test_recovery_offers_see_the_real_top_of_the_discard():
+    """Il limite di costo di un recupero può dipendere dalla Scia: i candidati si cercano uno per uno, ma il
+    limite si legge dagli Scarti veri."""
+    mz = _due_mazzi()
+    s = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=1)
+    unita = sorted((c for c in E.CARDS.values() if c.type == "unit" and not E.takes_from_scarti(c)), key=lambda c: c.cost)
+    cara, cima = unita[-1], next(c for c in E.CARDS.values() if c.type == "reaction")
+    s.p[0].discard = [cara.id, cima.id]
+    flt = {"kind": "unit", "cost_le": {"n": cara.cost - 1, "plus": 1, "if": [{"scia": "reaction"}]}}
+    if E.GameState.recover_choice(s, 0, flt) == cara.id:       # il motore conosce la Scia
+        assert core.candidati_recupero(s, 0, flt) == [cara.id]
+    assert s.p[0].discard == [cara.id, cima.id]
+
+
+def test_computer_stops_the_final_blow_when_it_can():
+    """Se una difesa ferma il colpo che chiude la partita, il computer non ne sceglie una che lo lascia passare."""
+    from app.avversario import Avversario, protetto
+    casi, mz = 0, _due_mazzi()
+    for n in range(12):
+        s, ia = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=n), Avversario(seed=n)
+        while not s.over:
+            act, d = ia.act(s), 1 - s.active
+            if act[0] == "parry" and s.combat.target() is None and s.alle_corde(d) and not protetto(s, d):
+                esito = lambda x: s.outcome(*s.compute(s.combat.a, x[1], x[2], None)[:2], None, a_gems=s.combat.a)[0]
+                if any(x[0] == "parry" and not esito(x) for x in s.legal_actions()):
+                    casi += 1
+                    assert not esito(act), (n, act)
+            s.step(act)
+    assert casi
+
+
+def test_hand_limit_discard_is_the_players_choice():
+    mz = _due_mazzi()
+    s = E.new_game(*mz[0], *mz[1], rules=core.dati().rules, seed=4)
+    s.log, pl = [], s.p[s.active]
+    while len(pl.hand) < s.r.hand_limit + 2:
+        pl.hand.append(pl.deck.pop())
+    act, q = ("end",), s.active
+    _, need = core.prova(s, act, [])
+    assert need["tipo"] == "scarto" and set(need["cands"]) == set(pl.hand)
+    tieni = max(pl.hand, key=lambda c: E.CARDS[c].cost)
+    via = [c for c in dict.fromkeys(pl.hand) if c != tieni][:2]
+    assert core.prova(s, act, via) == ([], None)
+    core.esegui_con_scelte(s, act, via)
+    assert tieni in s.p[q].hand and len(s.p[q].hand) == s.r.hand_limit and s.p[q].discard[-2:] == via
+    assert sum(" scarta " in x for x in s.log) == 2
+
+
+def _due_mazzi():
+    return [(m["leader"], [c for c, k in m["carte"].items() for _ in range(k)]) for m in core.dati().riferimento[:2]]
 
 
 def teardown_module():

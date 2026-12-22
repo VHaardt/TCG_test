@@ -158,8 +158,38 @@ def sort_key(c):
     return (c.colors[0] if c.colors else "Z", c.id)
 
 
+def tipi_scia(c):
+    """I tipi di carta che, in cima ai tuoi Scarti, accendono una Scia di questa carta."""
+    out = set()
+
+    def cerca(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("scia"), str):
+                out.add(TIPI[x["scia"]])
+            for v in x.values():
+                cerca(v)
+        elif isinstance(x, (list, tuple)):
+            for v in x:
+                cerca(v)
+    for x in (c.abilities, c.play, c.react, c.spezza):
+        cerca(x)
+    return sorted(out)
+
+
+def parte(testo, titolo):
+    """Il pezzo del testo di una carta che comincia con **titolo:** (es. "Spezza in difesa")."""
+    m = re.search(r"\*\*" + titolo + r":\*\*\s*(.*?)(?=\s*\*\*Spezza|$)", testo or "", re.S)
+    return m[1].strip() if m else ""
+
+
+def modi(testo):
+    """Le voci "• ..." di una carta con scelta."""
+    return [x.strip() for x in (testo or "").split("•")[1:]]
+
+
 def card_dict(c, rarity=None):
-    return {"id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
+    return {"scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
+            "id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
             "colori": list(c.colors), "forza": c.power if c.type == "unit" else None,
             "parole": sorted(c.keywords), "testo": c.text, "rarita": rarity}
 
@@ -275,7 +305,11 @@ def mossa_guida(s, testo):
     elif p[0] == "opponi":
         ok = lambda a: a == (("no_oppose",) if p[1] == "no" else ("oppose", pers(chi, p[1])))
     elif p[0] == "para":
-        ok = lambda a: a[0] == "parry" and a[1] == int(p[1]) and (a[2][0] if a[2] else None) == dopo("con")
+        ok = lambda a: a[0] == "parry" and a[1] == int(p[1]) and (a[2][0] if a[2] else None) == dopo("con") \
+            and (a[2][2] if a[2] and len(a[2]) > 2 else None) == dopo("paga")
+    elif p[0] == "spezza":
+        su = dopo("su")
+        ok = lambda a: a[0] == "spezza" and a[1] == p[1] and (su is None or a[2] in (pers(1 - chi, su), pers(chi, su)))
     elif p[0] == "rimargina":
         ok = lambda a: a[0] == "rim" and a[1] == p[1]
     else:
@@ -664,9 +698,10 @@ class Stanza:
             self._scatta()
             return False
         act, su = att["act"], None
-        if act[0] == "play" and act[2] is not None:
-            sel, q = (CARDS[act[1]].play or {}).get("target") or {}, s.decider()
-            su = (q if sel.get("side", "own") == "own" else 1 - q, act[2])
+        if act[0] in ("play", "spezza") and act[2] is not None:
+            spec, t = engine.split_target(act[1], act[2]) if act[0] == "play" else (CARDS[act[1]].spezza, act[2])
+            sel, q = spec.get("target") or {}, s.decider()
+            su = (q if sel.get("side", "own") == "own" else 1 - q, t) if t is not None else None
         m["mosse"].append([att["act"], list(att["scelte"])])
         esegui_con_scelte(s, att["act"], att["scelte"])
         m["attesa"] = None
@@ -922,7 +957,7 @@ def vista_partita(stanza, i, leggera=False):
         out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "testo": domanda["testo"],
                             "tipo": domanda.get("tipo", "bersaglio"),
                             "cands": [{"lato": "io" if side == q else "avv", "uid": u} for u in domanda["cands"]]}
-        if domanda.get("tipo") in ("recupero", "cicatrice"):
+        if domanda.get("tipo") in ("recupero", "cicatrice", "scarto"):
             out["bersaglio"]["carte"] = list(domanda["cands"])
     elif dec == q and not leggera:
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
@@ -954,16 +989,64 @@ def segreti(s, q):
     return (tuple(len(p.deck) for p in s.p), tuple(len(p.life) for p in s.p), tuple(s.p[1 - q].hand))
 
 
+def carte_di_troppo(s, act):
+    """Quante carte scarta chi finisce il turno con la mano oltre il limite (§6.4 d)."""
+    return max(0, len(s.p[s.active].hand) - s.r.hand_limit) if act[0] == "end" else 0
+
+
+def scarto_predefinito(s):
+    """La carta che scarterebbe il motore: la più cara, a parità l'ultima."""
+    return max(enumerate(s.p[s.active].hand), key=lambda x: (CARDS[x[1]].cost, x[0]))[1]
+
+
+def scarta(s, cid):
+    """Il motore scarta da solo e in silenzio: qui la carta è scelta (dal giocatore, se può) e resta nel registro."""
+    pl = s.p[s.active]
+    pl.hand.remove(cid)
+    pl.discard.append(cid)
+    if s.log is not None:
+        s.log.append(f"  P{s.active + 1} scarta {CARDS[cid].name}: ha più di {s.r.hand_limit} carte in mano")
+
+
+def _conto_a_parole(s, act):
+    """Da dove vengono i due numeri dello scontro che sta per risolversi, per il registro."""
+    cb = s.combat
+    if cb.a is None:
+        return None
+    prima = cb.d, cb.react
+    cb.d, cb.react = act[1], act[2]
+    try:
+        c = conto_scontro(s, cb, cb.a, act[1])
+    finally:
+        cb.d, cb.react = prima
+    if not c:
+        return None
+
+    def parti(xs):
+        t = ", ".join(x["t"] if x["v"] is None else f"{x['v']:+} {x['t']}" for x in xs)
+        for prima, dopo in ((r"\b1 gemme", "1 gemma"), (r"(\d+ gemm[ae]) di Brace", r"da \1"), (" stampata", ""), (r"(Tempra) del Leader", r"\1")):
+            t = re.sub(prima, dopo, t)
+        return t.lstrip("+").replace("-", "−")
+    return f"{c['fa']} = {parti(c['att'])}; {c['db']} = {parti(c['dif'])}"
+
+
 def passo(s, act):
     """s.step(act). Se un attacco va a segno sul Leader e non toglie Vite, il motore lo tace: l'app
     aggiunge al registro una riga che dice perché (Saldo raggiunto, §9.3, o 0 Vite con una Cicatrice
     fresca, §9.2 e §9.5), così al tavolo si capisce che è la regola e non un errore."""
     pre = [(len(p.life), p.fresh()) for p in s.p]
     cap, k = s.saldo_cap(), len(s.log)
+    conto = _conto_a_parole(s, act) if act[0] == "parry" else None
+    for _ in range(carte_di_troppo(s, act)):
+        scarta(s, scarto_predefinito(s))
     s.step(act)
+    log = s.log
+    if conto:
+        n = next((n for n in range(k, len(log)) if EVENTI_RX["scontro"].search(log[n])), None)
+        if n is not None:
+            log.insert(n + 1, f"    conto: {conto}")
     if s.over:
         return
-    log = s.log
     for n in range(len(log) - 1, k - 1, -1):
         m = EVENTI_RX["scontro"].search(log[n])
         if not m or int(m["fa"]) < int(m["db"]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
@@ -983,11 +1066,16 @@ def passo(s, act):
         log.insert(n + 1, f"    P{d + 1} non perde Vite: {perche}")
 
 
+SCELTE = ("trigger_target", "recover_choice", "scar_to_spend")       # le scelte che il motore lascia al giocatore
+
+
 def candidati_recupero(s, q, flt):
     """Carte diverse degli Scarti di q che un recupero (R-026) può prendere: stessi filtri del motore,
     provati carta per carta."""
     pl = s.p[q]
     orig, out = pl.discard, []
+    if "cost_le" in flt:                                    # il limite può dipendere dalla cima degli Scarti (Scia)
+        flt = {**flt, "cost_le": s.num(flt["cost_le"], q)}
     try:
         for cid in dict.fromkeys(orig):
             pl.discard = [cid]
@@ -996,6 +1084,18 @@ def candidati_recupero(s, q, flt):
     finally:
         pl.discard = orig
     return out
+
+
+def _legali_senza_scelte(s, attributi):
+    """Il motore, prima di eseguire, controlla le azioni legali e può provare una scelta (recover_choice):
+    quella prova non è una domanda al giocatore e non deve consumare le sue risposte."""
+    def legali():
+        messe = {k: s.__dict__.pop(k) for k in attributi if k in s.__dict__}
+        try:
+            return engine.GameState.legal_actions(s)
+        finally:
+            s.__dict__.update(messe)
+    s.legal_actions = legali
 
 
 def prova(s, act, scelte):
@@ -1024,7 +1124,7 @@ def prova(s, act, scelte):
         if len(cands) == 1:
             extra.append(cands[0])
             return cands[0]
-        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim") else None)
+        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza") else act[2][0] if act[0] == "parry" and act[2] else None)
         testo = CARDS[fonte].text if fonte in CARDS else ""
         if fonte in LEADERS:
             testo = " ".join(ab.get("text", "") for ab in c.leader_abilities(q))
@@ -1046,6 +1146,9 @@ def prova(s, act, scelte):
     c.fire = fire
     c.trigger_target = tt
     c.recover_choice = rc
+    _legali_senza_scelte(c, SCELTE)
+    for _ in range(carte_di_troppo(c, act)):
+        scarta(c, chiedi(c.active, list(dict.fromkeys(c.p[c.active].hand)), scarto_predefinito(c), "scarto", c.active))
     c.step(act)
     return extra, (need[0] if need else None)
 
@@ -1053,6 +1156,8 @@ def prova(s, act, scelte):
 def esegui_con_scelte(s, act, scelte):
     """Esegue act sulla partita vera con le scelte trovate da prova, nello stesso ordine."""
     scelte = list(scelte)
+    for _ in range(carte_di_troppo(s, act)):
+        scarta(s, scelte.pop(0) if scelte else scarto_predefinito(s))
     s.trigger_target = lambda q, sel, cands: (scelte.pop(0) if scelte else
                                               engine.GameState.trigger_target(s, q, sel, cands))
 
@@ -1068,28 +1173,36 @@ def esegui_con_scelte(s, act, scelte):
         cid = scelte.pop(0)
         return next(sc for sc in s.p[q].scars if sc[0] == cid and not sc[1])
     s.scar_to_spend = sp
+    _legali_senza_scelte(s, SCELTE)
     try:
         passo(s, act)
     finally:
         del s.trigger_target
         del s.recover_choice
         del s.scar_to_spend
+        del s.legal_actions
 
 EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
-    ("paga_cicatrice", re.compile(r"^  P(?P<p>[12]) spende la Cicatrice (?P<carta>.+)$")),
+    ("paga_cicatrice", re.compile(r"^ +P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
+    ("scarta", re.compile(r"^  P(?P<p>[12]) scarta (?P<carta>.+?): (?:ha più di|mano oltre)")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
     ("oppone", re.compile(r"^    P(?P<p>[12]) oppone (?P<carta>.+)$")),
     ("scontro", re.compile(r"pugni: attaccante (?P<a>\d+), difensore (?P<d>\d+)(?: \+ (?P<carta>.+?))? -> (?P<fa>-?\d+) contro (?P<db>-?\d+)")),
+    ("conto", re.compile(r"^    conto: (?P<conto>.+)$")),
     ("vita", re.compile(r"^    P(?P<p>[12]) perde 1 Vita")),
     ("sconfitta", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]) è sconfitta")),
     ("risveglio", re.compile(r"^    P(?P<p>[12]): il Leader si Risveglia")),
     ("ignorata", re.compile(r"^    P(?P<p>[12]) non perde Vite: (?P<perche>.+)$")),
     ("rimbalzo", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): torna in mano")),
     ("sacrifica", re.compile(r"^    P(?P<p>[12]) sacrifica (?P<carta>.+?) per pagare")),
+    ("spezza", re.compile(r"^ +P(?P<p>[12]) spezza (?P<carta>.+?)(?P<difesa> in difesa)?$")),
+    ("rianima", re.compile(r"^    P(?P<p>[12]) rimette in gioco (?P<carta>.+?) dagli Scarti")),
+    ("sigilla", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): in fondo al mazzo")),
+    ("reliquia_sconfitta", re.compile(r"^    (?P<carta>.+?) di P(?P<p>[12]): sconfitta$")),
     ("riprende", re.compile(r"^    P(?P<p>[12]) riprende (?P<carta>.+?) dagli Scarti")),
 ]
 EVENTI_RX = dict(EVENTI)
@@ -1126,7 +1239,7 @@ def eventi(log, q, start):
 def numeri_partita(log, q):
     """I numeri della partita per la schermata finale, contati dal registro: per "io" e "avv", quante volte
     ha fatto ogni cosa, più i round in cui ha perso Vite ("quando")."""
-    out = {k: {"gioca": 0, "attacco": 0, "reazioni": 0, "rimargina": 0, "paga_cicatrice": 0, "vita": 0, "sconfitte": 0, "quando": []} for k in ("io", "avv")}
+    out = {k: {"gioca": 0, "attacco": 0, "reazioni": 0, "rimargina": 0, "paga_cicatrice": 0, "spezza": 0, "vita": 0, "sconfitte": 0, "quando": []} for k in ("io", "avv")}
     altro = {"io": "avv", "avv": "io"}
     giro, attacca = 1, "io"
     for e in eventi(log, q, 0):
@@ -1134,10 +1247,11 @@ def numeri_partita(log, q):
         if t == "turno":
             giro = int(e["round"])
         elif t == "scontro":
-            out[altro[attacca]]["reazioni"] += bool(e.get("carta"))
+            c = CARDS.get(e.get("carta"))
+            out[altro[attacca]]["reazioni"] += bool(e.get("carta") and not (c and c.type == "relic"))
         elif t == "sconfitta":
             out[altro[chi]]["sconfitte"] += 1
-        elif t in ("gioca", "attacco", "rimargina", "paga_cicatrice", "vita"):
+        elif t in ("gioca", "attacco", "rimargina", "paga_cicatrice", "spezza", "vita"):
             out[chi][t] += 1
             if t == "attacco":
                 attacca = chi
@@ -1164,17 +1278,22 @@ def cronaca(log, nomi, q, ultime=160):
         elif e["t"] == "scontro":
             t = f"Attacco {e['fa']} contro difesa {e['db']}"
             if e.get("carta"):
-                t += f", con la Reazione {CARDS[e['carta']].name if e['carta'] in CARDS else e['carta']}"
+                c = CARDS.get(e["carta"])
+                t += f", {'spezzando' if c and c.type == 'relic' else 'con la Reazione'} {c.name if c else e['carta']}"
         elif e["t"] == "vita":
             causa = re.search(r"perde 1 Vita \((\w+)\): restano (\d+)", riga)
             if causa:
                 t = f"P{riga.strip()[1]} perde 1 Vita{CAUSE_VITA.get(causa[1], ' per un effetto')}: ne ha {causa[2]}"
                 if causa[1] == "costo" and dati().rules.ferita_brace:
                     t += ", e prende 1 Brace"
+        elif e["t"] == "conto":
+            t = e["conto"]
         elif re.search(r"P[12] perde \(", riga):
             motivo = re.search(r"\((\w+)\)", riga)
             t = f"P{re.search(r'P([12])', riga)[1]} perde: {FINE.get(motivo[1], motivo[1]) if motivo else ''}"
         t = re.sub(r" è sconfitta\b", " va negli Scarti", t)
+        t = re.sub(r"( di P[12]): sconfitta\b", r"\1 va negli Scarti", t)
+        t = re.sub(r"^(.+?)( di P[12]): in fondo al mazzo", r"\1 lascia gli Scarti\2 e va in fondo al mazzo", t)
         t = re.sub(r"^(.+): Stancata", r"\1: ruotata (Stanca)", t)
         t = re.sub(r"fa il mulligan di (\d+) carte", lambda mm: "cambia 1 carta" if mm[1] == "1" else f"cambia {mm[1]} carte", t)
         for l in LEADERS.values():
@@ -1259,7 +1378,7 @@ def conto_scontro(s, cb, a_gems, d_gems):
     else:
         tu = s.unit(d, tgt)
         base_d, nome_d = (CARDS[tu.cid].power if tu else 0), "Forza stampata"
-    costo = s.react_cost(react[0]) if react and s.react_paid(react, d_gems, cb.opposer, cb) else 0
+    costo = s.react_cost(*react) if react and s.react_paid(react, d_gems, cb.opposer, cb) else 0
     giocata = bool(react) and s.react_paid(react, d_gems, cb.opposer, cb)
     parata = (d_gems - costo) * s.parata_per_gemma(d)
     gem_a = a_gems * gemma_attacco(s)
@@ -1268,7 +1387,8 @@ def conto_scontro(s, cb, a_gems, d_gems):
     dif = [{"t": nome_d, "v": base_d}, {"t": f"Parata ({d_gems - costo} gemme)", "v": parata}]
     ra, rd = fa - base_a - gem_a, db - base_d - parata
     if giocata:
-        dif.append({"t": f"Reazione {CARDS[react[0]].name}" + (" (gratis)" if not costo else ""), "v": None})
+        dif.append({"t": f"spezza {CARDS[react[0]].name}" if react[1] == "relic" else
+                    f"Reazione {CARDS[react[0]].name}" + (" (gratis)" if not costo else ""), "v": None})
     if ra:
         att.append({"t": "abilità ed effetti" + (": " + ", ".join(_nome(x) for x in fonti(a)) if fonti(a) else ""), "v": ra})
     if rd:
@@ -1336,14 +1456,29 @@ def _ref(q, spec, t):
     return {"lato": "io" if sel.get("side", "own") == "own" else "avv", "uid": t}
 
 
+def _verso(s, q, spec, t):
+    owner = q if ((spec or {}).get("target") or {}).get("side", "own") == "own" else 1 - q
+    return f" → {'tua' if owner == q else 'avversaria'} {s.describe(owner, t)}"
+
+
 def _esito_gemme(s, q, n):
-    """L'esito per chi attacca; se la sola Parata con tutta la Guardia lo cambia, lo dice."""
+    """L'esito per chi attacca; dice se una difesa che si vede già sul tavolo (Parata, Reliquia da spezzare,
+    Reazione fra le Cicatrici) può cambiarlo, o se può farlo una Reazione dalla mano."""
     e = _esito(s, q, n)
     if e and e["colpo"]:
-        g = s.p[1 - s.active].guard
-        if any((x := _esito(s, q, n, k)) and not x["colpo"] for k in range(1, g + 1)):
+        palesi = [x for x in s._parry_options(1 - s.active) if x[2] is None or x[2][1] != "hand"]
+        if any((x := _esito(s, q, n, k, react)) and not x["colpo"] for _, k, react in palesi):
             return {"t": "Può pararlo", "colpo": True}
+        if _reazione_possibile(s, 1 - s.active):
+            return {**e, "t": e["t"] + ", salvo Reazioni"}
     return e
+
+
+def _reazione_possibile(s, d):
+    """d ha carte in mano e di che pagare una Reazione."""
+    p = s.p[d]
+    dritta = any(not sc[1] for sc in p.scars)
+    return bool(p.hand and (p.guard or dritta and s.r.reazione_paga == "cicatrice"))
 
 
 def pagamento(s, q, plan):
@@ -1401,12 +1536,21 @@ def _etichetta(s, q, act):
     if k == "play":
         c = CARDS[act[1]]
         t = ""
-        if act[2] is not None:
-            sel = (c.play or {}).get("target") or {}
-            owner = q if sel.get("side", "own") == "own" else 1 - q
-            t = f" → {'tua' if owner == q else 'avversaria'} {s.describe(owner, act[2])}"
-        return {"gruppo": "gioca", "testo": f"Gioca {c.name} ({c.cost} Brace){t}", "carta": c.id,
-                "bersaglio": _ref(q, c.play, act[2])}
+        spec, bers = engine.split_target(c.id, act[2])
+        if bers is not None:
+            t = _verso(s, q, spec, bers)
+        out = {"gruppo": "gioca", "testo": f"Gioca {c.name} ({c.cost} Brace){t}", "carta": c.id,
+               "bersaglio": _ref(q, spec, bers)}
+        if (c.play or {}).get("modes"):                     # carta con scelta: ogni voce è un'azione a parte
+            voci, i = modi(c.text), act[2][1]
+            out["modo"] = voci[i] if i < len(voci) else f"Effetto {i + 1}"
+            out["testo"] += ": " + out["modo"]
+        return out
+    if k == "spezza":
+        c = CARDS[act[1]]
+        effetto = parte(c.text, "Spezza")
+        return {"gruppo": "spezza", "testo": f"Spezza {c.name}" + (_verso(s, q, c.spezza, act[2]) if act[2] is not None else "") + f": {effetto}",
+                "carta": c.id, "effetto": effetto, "bersaglio": _ref(q, c.spezza, act[2])}
     if k == "rim":
         return {"gruppo": "rimargina", "testo": f"Rimargina {CARDS[act[1]].name}: {'ruota il Leader, ' if s.r.rim_ruota else ''}{s.modifier(q, 'rim_cost', 1)} Brace, la carta torna in mano",
                 "carta": act[1]}
@@ -1444,8 +1588,12 @@ def _etichetta(s, q, act):
         gems, react = act[1], act[2]
         txt = f"Impegna {gems} gemme di Guardia"
         if react:
-            cid, src = react
-            txt += f" con la Reazione {CARDS[cid].name} {'dalla mano' if src == 'hand' else 'dalle Cicatrici'} (costo {s.react_cost(cid)})"
+            cid, src, paga = (*react, None)[:3]
+            costo = s.react_cost(*react)
+            if src == "relic":
+                txt += f", spezzi {CARDS[cid].name}" + (f" (costo {costo})" if costo else "")
+            else:
+                txt += f" con la Reazione {CARDS[cid].name} {'dalla mano' if src == 'hand' else 'dalle Cicatrici'} (costo {costo}{f' più la Cicatrice {CARDS[paga].name}' if paga else ''})"
         cb = s.combat
         if cb.a is not None and (cb.a_visible or q == a):
             fa, db = _forza_su(s, cb.a, gems, react)
@@ -1453,6 +1601,12 @@ def _etichetta(s, q, act):
                 txt += f" → attacco {fa} contro difesa {db}"
         out = {"gruppo": "parata", "testo": txt, "carta": react[0] if react else None, "n": gems,
                "da": react[1] if react else None}
+        if react:
+            out["costo"] = costo
+            if src == "relic":
+                out["effetto"] = parte(CARDS[cid].text, "Spezza in difesa")
+            elif paga:
+                out["paga_cicatrice"] = paga
         if cb.a is not None and (cb.a_visible or q == a):
             out["fa"], out["db"] = _forza_su(s, cb.a, gems, react)
             out["esito"] = _esito(s, q, cb.a, gems, react)

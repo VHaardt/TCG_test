@@ -19,6 +19,14 @@ def leggi(p):
         return json.load(f)
 
 
+def disegno(icone, figura):
+    """Una figura, o «chi+cosa»: il personaggio in basso a sinistra e il suo oggetto in alto a destra."""
+    if "+" not in figura:
+        return icone[figura]["body"]
+    chi, cosa = (icone[x]["body"] for x in figura.split("+"))
+    return f'<g transform="translate(0 150) scale(.7)">{chi}</g><g transform="translate(262 0) scale(.49)">{cosa}</g>'
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -29,11 +37,11 @@ def main():
     if senza:
         print("carte senza figura propria (usano la riserva):", ", ".join(senza))
     usate = {x for g in ("leader", "carte", "riserva", "interfaccia") for x in ill[g].values()}
-    ignote = sorted(usate - set(icone["icons"]))
+    ignote = sorted({y for x in usate for y in x.split("+")} - set(icone["icons"]))
     if ignote:
         raise SystemExit("figure inesistenti: " + ", ".join(ignote))
     out = {"fonte": "game-icons.net, CC BY 3.0", **{g: ill[g] for g in ("leader", "carte", "riserva", "interfaccia")},
-           "figure": {x: icone["icons"][x]["body"] for x in sorted(usate)}}
+           "figure": {x: disegno(icone["icons"], x) for x in sorted(usate)}}
     dest = os.path.join(RADICE, "app", "static", "arte.json")
     with open(dest, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

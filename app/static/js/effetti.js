@@ -132,7 +132,7 @@ async function animScontro(prima, e, ignorata, cadute = []) {
   document.body.classList.add("colpisce");                     // la freccia ha finito il suo lavoro
   setTimeout(() => document.body.classList.remove("colpisce"), 1300 * ritmo());
   const io = cb && cb.attacca_tu, a = cb && entita(io ? "io" : "avv", cb.att_ref), d = cb && entita(io ? "avv" : "io", cb.bersaglio_ref ?? "L");
-  if (e.carta) await mostraCarta(e.carta, "Reazione", io ? "avv" : "io", 750);
+  if (e.carta) await mostraCarta(e.carta, CARTA[e.carta]?.tipo === "Reliquia" ? "Spezza" : "Reazione", io ? "avv" : "io", 750);
   let punto = [innerWidth / 2, innerHeight / 2];
   if (a && d) {
     const [ax, ay] = centro(R(a)), [dx, dy] = punto = centro(R(d));

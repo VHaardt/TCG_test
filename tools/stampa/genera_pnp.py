@@ -2,7 +2,7 @@
 e il tracciato del round.
 
 Niente è scritto a mano: carte, nomi, mazzi e titoli vengono dagli stessi dati dell'app (app/dati/versione.json,
-quindi oggi il set 1.1), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
+quindi oggi il set 1.3), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
 Quando cambia la versione (per esempio alla 1.1) basta rilanciare lo script.
 
 Uso (dalla radice del repo):

@@ -34,18 +34,24 @@ function apriRegole(capitolo = null, cerca = "") {
   const trova = (q) => {
     q = q.trim().toLowerCase();
     if (q.length < 2) return vai(capitolo);
-    const out = [];
-    for (const [t, h] of Object.entries(REGOLE.glossario)) if (t.toLowerCase().includes(q)) out.push(["glossario", t, h.replace(/<[^>]+>/g, "")]);
-    const tmp = document.createElement("div");
+    const out = [], dove = (t) => { const m = rx.exec(t.toLowerCase()); return m ? m.index : -1; };
+    const rx = new RegExp(`(?<![\\p{L}\\d])${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u");      // a inizio parola: «scia» non è «lascia»
+    for (const [t, h] of Object.entries(REGOLE.glossario)) if (dove(t) >= 0) out.push(["glossario", t, h.replace(/<[^>]+>/g, "")]);
+    const tmp = document.createElement("div"), voci = [], altri = [];
     for (const s of REGOLE.sezioni) {
       if (s.id === "glossario") continue;
       tmp.innerHTML = s.html;
+      for (const dt of tmp.querySelectorAll("dt")) {               // le parole chiave: la definizione viene prima di tutto il resto
+        const t = dt.textContent.replace(/\s+/g, " ").trim(), x = (dt.nextElementSibling?.textContent || "").replace(/\s+/g, " ").trim();
+        if (dove(t) >= 0) voci.unshift([s.id, t, x]); else if (dove(x) >= 0) voci.push([s.id, t, x]);
+      }
       for (const el of tmp.querySelectorAll("p,li,tr")) {
         const t = el.textContent.replace(/\s+/g, " ").trim();
-        if (t.toLowerCase().includes(q)) out.push([s.id, s.titolo, t]);
+        if (dove(t) >= 0) altri.push([s.id, s.titolo, t]);
       }
     }
-    const segna = (t) => { const i = t.toLowerCase().indexOf(q), da = Math.max(0, i - 90); return i < 0 ? esc(t.slice(0, 200)) : `${da ? "…" : ""}${esc(t.slice(da, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length, i + 150))}`; };
+    out.push(...voci, ...altri);
+    const segna = (t) => { const i = dove(t), da = Math.max(0, i - 90); return i < 0 ? esc(t.slice(0, 200)) : `${da ? "…" : ""}${esc(t.slice(da, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length, i + 150))}`; };
     mostra(out.slice(0, 40).map(([id, t, x]) => `<button class="r-voce" data-c="${id}"><b>${esc(t)}</b>${segna(x)}</button>`).join("") || "<p>Niente con questa parola. Prova con un termine del gioco, come Parata o Cicatrice.</p>", `Risultati per «${q}»`);
     ombra.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => vai(b.dataset.c)));
   };

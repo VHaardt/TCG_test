@@ -277,7 +277,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
       <p class="occhiello">Gioco di carte 1 contro 1 · regolamento per giocatori</p>
       <h1 class="marchio">CICATRICI<span class="cucitura" aria-hidden="true"></span></h1>
       <p class="sottotitolo">Ogni ferita resta sul tavolo. Usala.</p>
-      <p class="meta">Manuale 2.0 · regole <strong>v1.0</strong> · numeri dal preset V11 · generato il 2026-12-22</p>
+      <p class="meta">Manuale 3.0 · regole <strong>v1.3</strong> · numeri dal preset V13 · generato il 2026-12-22</p>
     </div>
   </header>
   <div class="corpo">
@@ -297,6 +297,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li><a href="#come-si-vince_1">Come si vince</a></li>
 <li><a href="#la-fine-della-partita">La fine della partita</a></li>
 <li><a href="#il-leader">Il Leader</a></li>
+<li><a href="#gli-scarti-sono-una-risorsa">Gli Scarti sono una risorsa</a></li>
 <li><a href="#costruire-il-mazzo">Costruire il mazzo</a></li>
 <li><a href="#parole-chiave">Parole chiave</a></li>
 <li><a href="#casi-particolari">Casi particolari</a></li>
@@ -307,7 +308,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
     </nav>
     <main class="testo">
 <h2 id="la-partita-in-un-minuto">La partita in un minuto</h2>
-<p>Due giocatori, un <strong>Leader</strong> a testa e un mazzo di 40 carte. Il Leader resta sempre in gioco: è lui che devi abbattere. Ogni volta che lo colpisci, una delle sue Vite si gira a faccia in su e diventa una <strong>Cicatrice</strong>. Le Cicatrici non spariscono: restano sul tavolo e il giocatore ferito può usarle.</p>
+<p>Due giocatori, un <strong>Leader</strong> a testa e un mazzo di 40 carte. Il Leader resta sempre in gioco: è lui che devi abbattere. Ogni volta che lo colpisci, una delle sue Vite si gira a faccia in su e diventa una <strong>Cicatrice</strong>. Le Cicatrici non spariscono: restano sul tavolo e il giocatore ferito può usarle per difendersi o riprenderle in mano.</p>
 <div class="griglia">
 <div>
 <h4 id="come-si-vince">Come si vince</h4>
@@ -328,7 +329,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </div>
 <div class="box box-ricorda">
 <p class="box-tit">Il ritmo</p>
-<p>I turni sono <strong>chiusi</strong>: gioca solo il giocatore attivo. L'avversario interviene in due momenti fissi di ogni attacco: può <strong>opporsi</strong> con una sua Unità e può <strong>rispondere</strong> con la Guardia e una carta Reazione. Non esiste una pila di effetti da risolvere al contrario.</p>
+<p>I turni sono <strong>chiusi</strong>: gioca solo il giocatore attivo. L'avversario interviene in due momenti fissi di ogni attacco: può <strong>opporsi</strong> con una sua Unità e può <strong>rispondere</strong> con la Guardia e una carta (una Reazione, oppure una Reliquia da spezzare). Non esiste una pila di effetti da risolvere al contrario.</p>
 </div>
 <h2 id="cosa-serve">Cosa serve</h2>
 <ul>
@@ -439,7 +440,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <tr>
 <td><strong>Reliquia</strong></td>
 <td>Nel tuo turno, pagando il costo</td>
-<td>Resta in campo con un effetto permanente. Non ha Forza e non si può attaccare. Massimo 2</td>
+<td>Resta in campo con un effetto permanente. Alcune si possono <strong>spezzare</strong> per un effetto unico. Non ha Forza e non si può attaccare. Massimo 2</td>
 </tr>
 <tr>
 <td><strong>Reazione</strong></td>
@@ -618,7 +619,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <tr>
 <td><strong>Scarti</strong></td>
 <td>Tutti</td>
-<td>Unità sconfitte, Tattiche e Reazioni usate, carte scartate</td>
+<td>Unità sconfitte, Tattiche e Reazioni usate, Reliquie spezzate. <strong>In ordine</strong>: l'ultima arrivata sta in cima, e il suo tipo accende le <strong>Scie</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -723,8 +724,13 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Rimarginare</strong></td>
-<td><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 gemma di Brace</td>
-<td>Riprendi in mano una tua Cicatrice dritta</td>
+<td>1 gemma di Brace</td>
+<td>Riprendi in mano una tua Cicatrice dritta. Una volta per turno</td>
+</tr>
+<tr>
+<td><strong>Spezzare</strong> una Reliquia</td>
+<td>nessuno</td>
+<td>Solo se la carta dice <strong>Spezza</strong>: va negli Scarti e dà il suo effetto</td>
 </tr>
 <tr>
 <td><strong>Attaccare</strong></td>
@@ -857,7 +863,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </svg></div><figcaption>Lo stato di una carta si vede a colpo d&#x27;occhio.</figcaption></figure>
 
 <ul>
-<li>Una carta si ruota quando <strong>attacca</strong>, quando <strong>si oppone</strong>, quando usa un'abilità <span class="ic-ruota" aria-label="ruota">⟳</span> (anche Rimarginare) o quando un effetto la <strong>Stanca</strong>.</li>
+<li>Una carta si ruota quando <strong>attacca</strong>, quando <strong>si oppone</strong>, quando usa un'abilità <span class="ic-ruota" aria-label="ruota">⟳</span> o quando un effetto la <strong>Stanca</strong>.</li>
 <li>Un personaggio ruotato non può attaccare, opporsi né usare abilità <span class="ic-ruota" aria-label="ruota">⟳</span>.</li>
 <li>Le Unità <strong>entrano ruotate</strong>. Con <strong>Assalto</strong> entrano dritte.</li>
 <li>I tuoi personaggi si raddrizzano <strong>solo nel tuo Ripristino</strong>, salvo effetti che dicono altro.</li>
@@ -903,7 +909,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li><strong>Dichiarazione.</strong> Scegli un tuo personaggio dritto e <strong>ruotalo</strong>. Si risolvono gli effetti "quando attacca".</li>
 <li><strong>Opposizione (difensore).</strong> Il difensore può ruotare <strong>una</strong> sua Unità dritta: diventa lei il bersaglio al posto del Leader. Il Leader non può opporsi.</li>
 <li><strong>Impegno dell'attaccante.</strong> Metti al centro da 0 a tutte le tue gemme di Brace, <strong>scoperte</strong>. Ognuna vale +1.</li>
-<li><strong>Risposta del difensore.</strong> Dopo aver visto le tue gemme, il difensore mette al centro da 0 a tutte le sue gemme di Guardia e può giocare <strong>al massimo una Reazione</strong>, dalla mano o da una sua Cicatrice dritta. Le sue gemme pagano prima il costo della Reazione (che si gioca solo se lo pagano e se vale la condizione che stampa, quando ne ha una); ognuna delle restanti vale +2 (<strong>Parata</strong>).</li>
+<li><strong>Risposta del difensore.</strong> Dopo aver visto le tue gemme, il difensore mette al centro da 0 a tutte le sue gemme di Guardia e può usare <strong>al massimo una carta</strong>: una Reazione, dalla mano o da una sua Cicatrice dritta, oppure una sua Reliquia con <strong>Spezza in difesa</strong>. Le sue gemme pagano prima il costo della Reazione (che si gioca solo se lo pagano e se vale la condizione che stampa, quando ne ha una); ognuna delle restanti vale +2 (<strong>Parata</strong>).</li>
 <li><strong>Confronto.</strong> Si confrontano la Forza dell'attaccante e il valore di difesa del bersaglio.</li>
 <li><strong>Esiti.</strong> Le Unità sconfitte vanno negli Scarti, il Leader colpito perde una Vita, tutte le gemme impegnate tornano nella scorta e si risolvono gli effetti "quando sconfigge" e "dopo lo scontro".</li>
 </ol>
@@ -963,6 +969,10 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <p>G1 attacca il Leader con attacco <strong>6</strong>. G2 impegna 2 gemme di Guardia e gioca una Reazione da 1 ("L'attaccante ha −3 in questo scontro"): la prima gemma paga la Reazione, la seconda è Parata. Attacco 6 − 3 = <strong>3</strong>, difesa 4 + 2 = <strong>6</strong>. Fermato.</p>
 </div>
 <div class="box box-esempio">
+<p class="box-tit">Una Cicatrice paga</p>
+<p>Stesso attacco da 6, ma G2 ha una sola gemma di Guardia e una Cicatrice dritta. Mette la Cicatrice negli Scarti: paga lei la Reazione, e la gemma diventa Parata. La difesa è la stessa di prima.</p>
+</div>
+<div class="box box-esempio">
 <p class="box-tit">Opporsi con un&#x27;Unità</p>
 <p>G1 attacca con un'Unità di Forza 4. G2 oppone un'Unità di Forza 2 e la ruota. G1 impegna 1 gemma: 5. G2 impegna 1 gemma di Parata: 2 + 2 = 4. Perde il valore più basso: l'Unità di G2 è sconfitta, e il Leader di G2 non ha perso Vite.</p>
 </div>
@@ -1010,7 +1020,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
   <path d="M530,96 L608,112" class="freccia" marker-end="url(#punta-cic)"/>
   <path d="M530,122 L608,180" class="freccia" marker-end="url(#punta-cic)"/>
   <rect x="612" y="18" width="250" height="56" rx="10" class="riq-neutro"/>
-  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">⟳ del Leader + 1 gemma di Brace</text>
+  <text x="626" y="40" class="t-b">Rimarginare → in mano</text><text x="626" y="60" class="t-tenue">1 gemma di Brace, una volta per turno</text>
   <rect x="612" y="86" width="250" height="56" rx="10" class="riq-dif"/>
   <text x="626" y="108" class="t-b">Reazione → poi Scarti</text><text x="626" y="128" class="t-tenue">se è una carta Reazione, quando difendi</text>
   <rect x="612" y="154" width="250" height="56" rx="10" class="riq-att"/>
@@ -1021,7 +1031,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="cicatrici-fresche-e-dritte">Cicatrici fresche e dritte</h3>
 <ul>
 <li>Una Cicatrice <strong>fresca</strong> è nata in questo turno. Si tiene ruotata e si raddrizza nella <strong>Fine</strong> del turno.</li>
-<li>Una Cicatrice <strong>dritta</strong> si può usare: puoi giocarla come <strong>Reazione</strong> (se è una carta Reazione) o riprenderla in mano con <strong>Rimarginare</strong>.</li>
+<li>Una Cicatrice <strong>dritta</strong> si può usare: puoi giocarla come <strong>Reazione</strong> (se è una carta Reazione), usarla per <strong>pagare</strong> 1 gemma di una Reazione o riprenderla in mano con <strong>Rimarginare</strong>.</li>
 <li>Le Cicatrici fresche non si usano, ma proteggono: finché il Leader ne ha almeno una, l'avversario non può dargli il colpo finale.</li>
 </ul>
 <h3 id="il-saldo-quante-ferite-per-turno">Il Saldo: quante ferite per turno</h3>
@@ -1032,9 +1042,14 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </div>
 <h3 id="rimarginare">Rimarginare</h3>
 <blockquote>
-<p><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 gemma di Brace: riprendi in mano una tua Cicatrice <strong>dritta</strong>.</p>
+<p>Una volta per turno, 1 gemma di Brace: riprendi in mano una tua Cicatrice <strong>dritta</strong>.</p>
 </blockquote>
-<p>Ogni Leader ha questa abilità. Siccome ruota il Leader, in un turno il tuo Leader <strong>o attacca o Rimargina</strong>. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con 8 o più carte in mano (l'eccesso si scarta nella Fine).</p>
+<p>Ogni Leader può farlo e non si ruota: dopo può ancora attaccare. Rimarginare non ti restituisce la Vita: recuperi la carta. Puoi farlo anche con 8 o più carte in mano (l'eccesso si scarta nella Fine).</p>
+<h3 id="la-cicatrice-che-para">La Cicatrice che para</h3>
+<blockquote>
+<p>Una volta per attacco, quando giochi una Reazione puoi mettere negli Scarti una tua Cicatrice <strong>dritta</strong>: paga 1 gemma del costo.</p>
+</blockquote>
+<p>La Cicatrice arriva negli Scarti prima della Reazione: se la Reazione ha una <strong>Scia</strong>, è la Cicatrice ad accenderla. Vale solo per le Reazioni, non per spezzare. Hai quindi tre modi di usare una ferita: riprenderla in mano, giocarla se è una Reazione, spenderla per difenderti. Chi si tiene le Cicatrici, però, rende più forti le carte che le contano.</p>
 <h3 id="il-risveglio">Il Risveglio</h3>
 <p>Quando il tuo Leader scende a <strong>2 Vite o meno</strong> (con 5 Vite iniziali vuol dire averne perse almeno 3), si gira sul lato <strong>Risvegliato</strong>: Forza 4, Tempra 4 (3 dal round 10), massimo di Guardia 3 e la sua abilità del lato Risvegliato. Succede una volta sola, è permanente e può accadere anche nel turno avversario. Se era ruotato resta ruotato.</p>
 <h2 id="come-si-vince_1">Come si vince</h2>
@@ -1157,6 +1172,18 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Ogni Leader ha <strong>Rimarginare</strong> e un'abilità propria per lato. Le abilità di difesa del Leader sono <strong>sempre attive</strong>: non lo ruotano e non costano gemme.</li>
 <li>Le abilità "<strong>Quando il tuo Leader attacca</strong>" si risolvono subito dopo la dichiarazione, <strong>prima</strong> che il difensore scelga se opporsi.</li>
 </ul>
+<h2 id="gli-scarti-sono-una-risorsa">Gli Scarti sono una risorsa</h2>
+<p>Gli Scarti sono scoperti e <strong>in ordine</strong>: ogni carta nuova va <strong>in cima</strong>. Conta per tre cose.</p>
+<ul>
+<li><strong>Scia</strong>: molte carte hanno un effetto in più se in cima ai tuoi Scarti c'è una carta di un certo tipo. L'ordine in cui giochi le carte decide quali Scie si accendono.</li>
+<li><strong>Riprendere</strong>: diverse carte riportano in mano, o rimettono in gioco, carte dai tuoi Scarti. Se più carte vanno bene, scegli tu.</li>
+<li><strong>Sigillare</strong>: alcune carte tolgono la carta in cima agli Scarti dell'avversario e la mettono in fondo al suo mazzo. Così gli spegni la Scia.</li>
+</ul>
+<p>Una carta va negli Scarti <strong>dopo</strong> il suo effetto: non può accendere la propria Scia.</p>
+<div class="box box-esempio">
+<p class="box-tit">Una Scia</p>
+<p>Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Scarti. Nel tuo turno giochi un'Unità con "<strong>Scia Reazione:</strong> quando entra, pesca 1": la Scia è accesa e peschi. Se prima avessi giocato una Tattica, in cima ci sarebbe lei e la Scia sarebbe spenta.</p>
+</div>
 <h2 id="costruire-il-mazzo">Costruire il mazzo</h2>
 <ul>
 <li>Esattamente <strong>40 carte</strong>.</li>
@@ -1208,6 +1235,12 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <dd>L'Unità entra <strong>dritta</strong> e può attaccare nel turno in cui la giochi (mai nel round 1).</dd>
 <dt>Scudo</dt>
 <dd>Quando è il bersaglio, vince i pareggi: contro un'Unità a pari è sconfitto solo l'attaccante; contro un Leader è sconfitta solo se l'attacco è superiore. Si ruota quando si oppone, come le altre.</dd>
+<dt>Scia Tipo</dt>
+<dd>L'effetto vale solo se la carta <strong>in cima ai tuoi Scarti</strong> è di quel tipo (Unità, Tattica, Reazione o Reliquia) nel momento in cui si risolve.</dd>
+<dt>Spezza</dt>
+<dd>Nel tuo turno, fuori da un attacco: la Reliquia dà l'effetto scritto, poi va negli Scarti. Non costa gemme.</dd>
+<dt>Spezza in difesa</dt>
+<dd>Quando rispondi a un attacco, <strong>al posto</strong> di una Reazione: non costa gemme, va negli Scarti e dà l'effetto scritto; la Guardia la puoi usare tutta per la Parata. Il suo effetto permanente non conta più già in quell'attacco. Spezzare non è giocare una Reazione.</dd>
 <dt>Impeto N: +X</dt>
 <dd>Se nell'impegno hai almeno N gemme, +X in questo scontro. Quando l'Unità è il bersaglio contano solo le tue gemme di Parata (non quella che paga la Reazione).</dd>
 <dt>Caccia</dt>
@@ -1220,6 +1253,8 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <dd>Quando attacca e sconfigge un'Unità, si raddrizza: può attaccare ancora.</dd>
 <dt>Stanca</dt>
 <dd>Ruota un'Unità avversaria dritta: finché non si raddrizza non può attaccare né opporsi. Solo nel tuo turno e mai sul Leader. Come costo aggiuntivo, "Stanca una tua Unità Pronta" ruota invece una tua Unità.</dd>
+<dt>I verbi delle Reazioni</dt>
+<dd>La prima parola di una Reazione dice che cosa fa oltre a cambiare i numeri. <strong>Attingi</strong>: peschi. <strong>Richiama</strong>: riprendi una carta dagli Scarti. <strong>Rialza</strong>: raddrizzi l'Unità che si è opposta. <strong>Rimanda</strong>: l'attaccante torna in mano. <strong>Stritola</strong>: dopo lo scontro sconfiggi l'attaccante, o una Reliquia. <strong>Sigilla</strong>: la cima degli Scarti avversari va in fondo al suo mazzo. <strong>Para</strong>: solo difesa.</dd>
 <dt>⟳</dt>
 <dd>Simbolo di costo: ruota la carta. Si può pagare solo se la carta è dritta.</dd>
 </dl>
@@ -1232,7 +1267,9 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <p><strong>Costi in Vita.</strong> Se una carta ti chiede di perdere Vita come costo e non puoi perderla tutta (Saldo pieno, 0 Vite o una soglia scritta sulla carta), non puoi giocarla.</p>
 <p><strong>Una Reazione a partita?</strong> No: al massimo <strong>una per attacco</strong>. Puoi usarne una in ogni attacco avversario, se hai le gemme di Guardia per pagarle.</p>
 <p><strong>Reazioni a costo 0.</strong> Alcune Reazioni non costano gemme: puoi giocarle anche senza impegnare Guardia. Hanno sempre una condizione stampata ("Giocala solo se…") e non hanno effetti dopo lo scontro.</p>
-<p><strong>Reazione dalle Cicatrici.</strong> Una Reazione tra le tue Cicatrici dritte si gioca come se fosse in mano. Dopo l'uso va negli Scarti.</p>
+<p><strong>Reazione dalle Cicatrici.</strong> Una Reazione tra le tue Cicatrici dritte si gioca come se fosse in mano. Dopo l'uso va negli Scarti. Puoi pagarla anche con un'altra Cicatrice.</p>
+<p><strong>Carte con scelta.</strong> Se una carta dice "Scegli uno", scegli una sola voce quando la giochi.</p>
+<p><strong>Rimettere in gioco.</strong> Un'Unità che torna in gioco dagli Scarti entra ruotata, e il suo "quando entra" scatta. Non si può se hai già 5 Unità.</p>
 <p><strong>Stanca nel turno avversario.</strong> Un effetto Stanca che si risolverebbe nel turno avversario non ha effetto.</p>
 <h3 id="cosa-non-troverai-mai-su-una-carta">Cosa non troverai mai su una carta</h3>
 <ul>
@@ -1252,7 +1289,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <ol>
 <li><strong>Ripristino</strong>: (G1) round +1 · Crepuscolo dal 15 · Guardia nella scorta · raddrizza · prendi la Brace</li>
 <li><strong>Pesca</strong> 1 (G1 non pesca nel round 1)</li>
-<li><strong>Fase principale</strong>: carte, abilità, Rimarginare, attacchi</li>
+<li><strong>Fase principale</strong>: carte, abilità, Rimarginare (1 per turno), Spezza, attacchi</li>
 <li><strong>Fine</strong>: Guardia (max 2/3, +1 Alle Corde) · Cicatrici fresche dritte · mano max 8</li>
 </ol>
 </div>
@@ -1262,7 +1299,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Dichiara e ruota</li>
 <li><span class="dif">Il difensore</span> può opporre un'Unità dritta</li>
 <li><span class="att">Attaccante</span>: gemme a vista, +1</li>
-<li><span class="dif">Difensore</span>: Guardia, +2 · max 1 Reazione</li>
+<li><span class="dif">Difensore</span>: Guardia, +2 · max 1 Reazione o Reliquia spezzata · 1 Cicatrice può pagare 1 gemma</li>
 <li>Confronto: attacco ≥ difesa va a segno</li>
 <li>Esiti, gemme nella scorta</li>
 </ol>
@@ -1341,7 +1378,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Rimarginare</strong></td>
-<td><span class="ic-ruota" aria-label="ruota">⟳</span> del Leader + 1 Brace: riprendi in mano una Cicatrice dritta</td>
+<td>Una volta per turno, 1 Brace: riprendi in mano una Cicatrice dritta</td>
 </tr>
 <tr>
 <td><strong>Risveglio</strong></td>
@@ -1370,7 +1407,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tbody>
 </table></div>
       <footer class="piede">
-        <p>Questo manuale presenta le regole del <strong>regolamento v1.0</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
+        <p>Questo manuale presenta le regole del <strong>regolamento v1.3</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
       </footer>
     </main>
   </div>

@@ -32,7 +32,10 @@ const Guida = {
       <div class="bottoni">${l.fai ? "" : '<button class="btn pieno" id="l-avanti">Avanti</button>'}${l.capitolo ? `<button class="link" data-capitolo="${l.capitolo}">Regola</button>` : ""}${l.breve ? "" : '<button class="link" id="l-esci">Gioca senza guida</button>'}</div></section>`);
     document.body.append(nodo('<div id="faro"></div>'), el);
     if (!l.fai) { $("#l-avanti").onclick = () => { suono("clic"); this.letti = `${this.chiave()}#${l.k + 1}`; this.guarda(); }; if (!tattile()) $("#l-avanti").focus({ preventScroll: true }); }
-    if ($("#l-esci")) $("#l-esci").onclick = () => { this.togli(); agisci("/api/guida/lascia"); };
+    if ($("#l-esci")) $("#l-esci").onclick = (e) => {               // un tocco per sbaglio non chiude la guida: ne servono due
+      if (!e.target.dataset.certo) { e.target.dataset.certo = "1"; e.target.textContent = "Sicuro? Tocca ancora per lasciarla"; return this.disponi(); }
+      this.togli(); agisci("/api/guida/lascia");
+    };
     this.disponi();
     setTimeout(() => this.disponi(), 380);                      // il foglio delle scelte sale dal basso: si rimisura da fermo
     muovi(el, [{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }], 220);
@@ -46,7 +49,12 @@ const Guida = {
     if (a.gruppo === "turno") return $("#fine-turno");
     if (a.gruppo === "gioca") return $(`[data-mano="${a.carta}"]`);
     if (a.gruppo === "rimargina") return $(`#leader-io [data-scar="${a.carta}"]`);
-    if (["gemme", "parata", "opposizione"].includes(a.gruppo)) return $(`#foglio [data-i="${a.i}"]`);
+    if (a.gruppo === "parata") {                                // prima la linguetta, poi chi paga, poi la conferma
+      const b = $(`#foglio [data-i="${a.i}"]`), pan = b?.closest("[data-pan]");
+      if (pan?.classList.contains("nascosto")) return $(`#foglio [data-dif="${pan.dataset.pan}"]`);
+      return b?.classList.contains("nascosto") ? $(`[data-paga="${b.dataset.con}"]`, pan) : b;
+    }
+    if (["gemme", "opposizione"].includes(a.gruppo)) return $(`#foglio [data-i="${a.i}"]`);
     return a.sorgente === "L" ? quadro(entita("io", "L")) : entita("io", a.sorgente);
   },
   // il riquadro va dove copre meno la cosa di cui parla (e il foglio delle scelte)

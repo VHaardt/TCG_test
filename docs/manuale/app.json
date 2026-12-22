@@ -9,7 +9,7 @@
   [
    "Le Cicatrici",
    "sconfitta",
-   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, o giocarla se è una Reazione."
+   "Ogni colpo a segno sul Leader gira una Vita a faccia in su: diventa una **Cicatrice**. Resta tua: puoi riprenderla in mano, giocarla se è una Reazione, o usarla per pagarne una."
   ],
   [
    "Come si vince",
@@ -79,7 +79,7 @@
   {
    "id": "gemme",
    "titolo": "Le gemme pagano tutto",
-   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Servono per giocare carte e per rinforzare gli attacchi.",
+   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Servono per giocare carte e per rinforzare gli attacchi. Nel tuo turno si chiamano **Brace**.",
    "indica": "gemme-io",
    "capitolo": "le-gemme"
   },
@@ -90,17 +90,11 @@
    "azione": "Gioca l'Unità illuminata."
   },
   {
-   "id": "ruotata",
-   "titolo": "Appena arrivata, è ruotata",
-   "testo": "Una carta **ruotata** ha già agito: non attacca e non difende. Si raddrizza all'inizio del tuo prossimo turno.",
-   "indica": "campo-io",
-   "capitolo": "dritto-e-ruotato"
-  },
-  {
    "id": "fine",
-   "titolo": "Passa il turno",
-   "testo": "Hai speso l'unica gemma, e nel round {{no_attack_round}} non si attacca.",
-   "azione": "Passa il turno."
+   "titolo": "Appena arrivata, è ruotata",
+   "testo": "Una carta **ruotata** non attacca e non difende: si raddrizza all'inizio del tuo prossimo turno. Hai speso l'unica gemma, quindi hai finito.",
+   "azione": "Passa il turno.",
+   "capitolo": "dritto-e-ruotato"
   },
   {
    "id": "attacca",
@@ -113,7 +107,7 @@
    "id": "rinforza",
    "titolo": "Rinforza il colpo",
    "testo": "Ogni gemma dà **+{{forza_per_gemma}}** all'attacco. Sotto ogni scelta leggi attacco contro difesa: **in pareggio vince l'attacco**.",
-   "azione": "Metti 1 gemma: basta per andare a segno.",
+   "azione": "Metti 1 gemma e vediamo se para.",
    "capitolo": "lattacco"
   },
   {
@@ -145,15 +139,9 @@
    "capitolo": "le-gemme"
   },
   {
-   "id": "parato",
-   "titolo": "Fermato",
-   "testo": "La difesa era più alta e non hai perso niente. Ora l'avversario ha un'Unità dritta: potrebbe opporla al tuo attacco.",
-   "indica": "campo-avv"
-  },
-  {
    "id": "tattica",
    "titolo": "Una Tattica apre la strada",
-   "testo": "Le **Tattiche** hanno effetto subito e poi vanno negli Scarti. Questa ruota un'Unità avversaria, che così non può più opporsi.",
+   "testo": "Fermato! Ma ora l'avversario ha un'Unità dritta, che può opporsi. Le **Tattiche** hanno effetto subito e poi vanno negli Scarti: questa ruota la sua Unità.",
    "azione": "Gioca la Tattica, poi tocca l'Unità avversaria."
   },
   {
@@ -165,7 +153,7 @@
   {
    "id": "abilita_leader",
    "titolo": "L'abilità del tuo Leader",
-   "testo": "Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1. Per leggere un'abilità passa sopra al Leader, o tienilo premuto.",
+   "testo": "Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1. Tocca un Leader o una carta quando vuoi leggere che cosa fa.",
    "azione": "Metti 2 gemme.",
    "capitolo": "il-leader"
   },
@@ -185,9 +173,36 @@
   {
    "id": "ferito",
    "titolo": "La tua prima Cicatrice",
-   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: alcune carte diventano più forti con le Cicatrici, e puoi usarle o riprenderle in mano.",
+   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: puoi usarla per difenderti o riprenderla in mano. Le vedrai fare entrambe.",
    "capitolo": "vite-e-cicatrici",
-   "azione": "Intanto rinforza il campo: gioca l'Unità illuminata."
+   "indica": "leader-io"
+  },
+  {
+   "id": "reliquia",
+   "titolo": "Una Reliquia resta sul tavolo",
+   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Alcune si possono anche **spezzare**: tra poco lo farai.",
+   "azione": "Gioca la Reliquia."
+  },
+  {
+   "id": "tieni",
+   "titolo": "Tieni una gemma per la Reazione",
+   "testo": "Hai in mano delle **Reazioni**: si giocano solo mentre ti attaccano e si pagano con la Guardia. La gemma che avanzi serve a quello.",
+   "azione": "Passa il turno con 1 gemma avanzata.",
+   "capitolo": "le-gemme"
+  },
+  {
+   "id": "non_basta",
+   "titolo": "Questo colpo è troppo forte",
+   "testo": "Con la tua gemma sarebbe 6 contro 6, e in pareggio vince l'attacco. Non sprecarla: perdi una Vita, ma l'avversario può attaccare ancora.",
+   "azione": "Non parare e tieni la gemma.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "reazione",
+   "titolo": "Gioca una Reazione",
+   "testo": "Ogni linguetta è un modo di difenderti. La Reazione ferma il colpo quanto una Parata, ma fa anche altro: **Attingi** vuol dire che peschi, e con 2 Cicatrici funziona.",
+   "azione": "Tocca la Reazione, poi conferma con 1 gemma.",
+   "capitolo": "lattacco"
   },
   {
    "id": "risveglio",
@@ -197,59 +212,66 @@
    "capitolo": "il-leader"
   },
   {
-   "id": "rimargina",
-   "titolo": "Riprendi una Cicatrice",
-   "testo": "Questo si chiama **Rimarginare**: ruoti il Leader, paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì. Per attaccare hai ancora la tua Unità.",
-   "azione": "Tocca la Cicatrice illuminata.",
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
-   "id": "reliquia",
-   "titolo": "Una Reliquia resta sul tavolo",
-   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Questa aumenta la tua Guardia massima.",
-   "azione": "Gioca la Reliquia."
+   "id": "scia",
+   "titolo": "Accendi una Scia",
+   "testo": "In cima ai tuoi Scarti c'è la Reazione appena usata. Questa Unità ha **Scia Reazione**: per questo la vedi segnata, e quando entra ti fa pescare. L'ordine in cui giochi le carte conta.",
+   "azione": "Gioca l'Unità illuminata.",
+   "capitolo": "gli-scarti-sono-una-risorsa"
   },
   {
    "id": "unita_attacca",
    "titolo": "Attacca anche con l'Unità",
-   "testo": "Più attaccanti, più problemi per chi difende: ogni Unità che si oppone poi resta ruotata.",
+   "testo": "L'Unità giocata nel turno scorso ora è dritta. Più attaccanti, più problemi per chi difende: ogni Unità che si oppone poi resta ruotata.",
    "azione": "Attacca il Leader avversario con la tua Unità.",
    "capitolo": "lattacco"
   },
   {
    "id": "avv_oppone",
    "titolo": "L'avversario si oppone",
-   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei. Ha lo **Scudo**: in pareggio resiste lei e cade la tua, quindi serve una gemma in più.",
+   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei, e con lo **Scudo** vince i pareggi. La tua però ha **Impeto 1**: con almeno 1 gemma prende +2.",
    "azione": "Metti 1 gemma e sconfiggila.",
    "capitolo": "lattacco"
   },
   {
    "id": "corde",
    "titolo": "È Alle Corde",
-   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno. Le gemme rimaste diventano Guardia.",
+   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno.",
    "azione": "Passa il turno.",
    "capitolo": "come-si-vince_1"
   },
   {
-   "id": "reazione",
-   "titolo": "Una Cicatrice che difende",
-   "testo": "Le **Reazioni** si giocano solo mentre ti attaccano e si pagano con la Guardia. Le puoi giocare dalla mano, o da una **Cicatrice** dritta come questa: vale più di una Parata.",
-   "azione": "Scegli la Reazione.",
-   "capitolo": "lattacco"
+   "id": "spezza",
+   "titolo": "Spezza la Reliquia",
+   "testo": "Con la sola gemma sarebbe 7 contro 6: non basta. Con **Spezza in difesa** la Reliquia va negli Scarti e aggiunge +2, senza costare gemme. La perdi, ma salvi la Vita.",
+   "azione": "Tocca la Reliquia, poi conferma con 1 gemma.",
+   "capitolo": "parole-chiave"
   },
   {
-   "id": "crepuscolo",
-   "titolo": "Se la partita si allunga",
-   "testo": "Dal round {{crepuscolo_round}} arriva il **Crepuscolo**: a ogni round entrambi i Leader perdono {{crepuscolo_loss}} Vite, e chi è già Alle Corde perde. Nessuna partita dura all'infinito.",
-   "indica": "rotta",
-   "capitolo": "la-fine-della-partita"
+   "id": "cicatrice_paga",
+   "titolo": "Una Cicatrice che para",
+   "testo": "Non hai Guardia, ma hai una Cicatrice dritta: va negli Scarti e paga 1 gemma della Reazione. Una ferita vecchia ne evita una nuova.",
+   "azione": "Tocca la Reazione, scegli la Cicatrice illuminata e conferma.",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "rimargina",
+   "titolo": "Riprendi una Cicatrice",
+   "testo": "Questo si chiama **Rimarginare**: una volta per turno paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì. Il Leader può ancora attaccare.",
+   "azione": "Tocca la Cicatrice illuminata.",
+   "capitolo": "vite-e-cicatrici"
   },
   {
    "id": "finale",
    "titolo": "Il colpo finale",
-   "testo": "Il Leader avversario è Alle Corde, senza ferite fresche e senza difese. Un colpo a segno e hai vinto.",
+   "testo": "Il Leader avversario è Alle Corde e senza ferite fresche. Un colpo a segno e hai vinto.",
    "azione": "Attacca il Leader avversario.",
    "capitolo": "come-si-vince_1"
+  },
+  {
+   "id": "tutte",
+   "titolo": "Metti tutto",
+   "testo": "Ha 1 gemma di Guardia: anche se para, con tutte le tue gemme non basta. Guarda i numeri sotto ogni scelta.",
+   "azione": "Metti 4 gemme."
   }
  ],
  "promemoria": {
