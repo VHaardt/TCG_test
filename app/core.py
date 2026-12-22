@@ -26,6 +26,12 @@ from sim.v02.engine import CARDS, LEADERS, G1, G2, COMBAT_CONDS
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED = "/mnt/project-files/tcg/set/finale"
 NOMI_SHARED = "/mnt/project-files/tcg/set/nomi/nomi_v02.json"
+# Titoli e descrizioni dei mazzi per i giocatori (solo testo, non tocca le liste)
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dati", "mazzi_presentazione.json"), encoding="utf-8") as _f:
+        PRESENTAZIONE = json.load(_f)
+except (OSError, ValueError):
+    PRESENTAZIONE = {}
 B0C05 = "/mnt/project-files/tcg/swarm/questioni/Q-026_feedback_playtest/liste_B0c05/mazzi.json"
 COLORI = {"R": "Rosso", "B": "Blu", "K": "Nero", "G": "Verde"}
 TIPI = {"unit": "Unità", "tactic": "Tattica", "reaction": "Reazione", "relic": "Reliquia"}
@@ -91,9 +97,15 @@ class Dati:
                     for cid in m["cards"]:
                         cards[cid] = cards.get(cid, 0) + 1
                     if not self.problemi(m["leader"], cards):
+                        pres = PRESENTAZIONE.get("mazzi", {}).get(m["name"], {})
                         self.riferimento.append({"nome": m["name"], "leader": m["leader"], "carte": cards,
-                                                 "note": m.get("note", "")})
+                                                 "note": m.get("note", ""), "titolo": pres.get("titolo"),
+                                                 "gruppo": pres.get("gruppo", "sfida" if m["name"].startswith("mix_") else "iniziale"),
+                                                 "difficolta": pres.get("difficolta"),
+                                                 "descrizione": pres.get("descrizione"), "consiglio": pres.get("consiglio")})
             if self.riferimento:
+                ordine = PRESENTAZIONE.get("ordine", [])
+                self.riferimento.sort(key=lambda m: ordine.index(m["nome"]) if m["nome"] in ordine else len(ordine))
                 self.mazzi_path = path
                 break
 

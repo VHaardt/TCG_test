@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CICATRICI · Come si gioca</title>
+<!-- Guida rapida per chi non ha letto il regolamento. Numeri della 1.0 (preset V10, regolamento v1.0):
+     se le regole cambiano, aggiornarli qui e in docs/manuale. Si stampa su un foglio A4 fronte/retro. -->
+<style>
+  :root { --oro: #c9a227; --rosso: #a8322d; --blu: #2f5d8a; --fondo: #17140f; --carta: #f6f1e4; --inchiostro: #241f17; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--inchiostro); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.2rem; }
+  .foglio { background: var(--carta); border-radius: 10px; padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; }
+  h1 { color: var(--oro); text-align: center; letter-spacing: .12em; margin: .4rem 0 0; }
+  .sotto { color: #cbbf9f; text-align: center; margin: 0 0 1rem; }
+  h2 { margin: 0 0 .6rem; border-bottom: 2px solid var(--oro); padding-bottom: .2rem; font-size: 1.25rem; }
+  h3 { margin: .9rem 0 .3rem; font-size: 1.05rem; }
+  .griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .4rem 1.4rem; }
+  ol, ul { margin: .2rem 0 .6rem; padding-left: 1.3rem; }
+  li { margin: .15rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .3rem 0 .6rem; }
+  th, td { border: 1px solid #d6cbb0; padding: .25rem .45rem; text-align: left; vertical-align: top; }
+  th { background: #ebe2cb; }
+  .box { background: #fff8e3; border-left: 4px solid var(--oro); padding: .5rem .8rem; margin: .6rem 0; }
+  .att { color: var(--rosso); font-weight: 700; } .dif { color: var(--blu); font-weight: 700; }
+  .link { text-align: center; color: #cbbf9f; }
+  .link a { color: var(--oro); }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; line-height: 1.35; }
+    main { max-width: none; padding: 0; }
+    h1 { color: #000; } .sotto, .link { display: none; }
+    .foglio { padding: 0; margin: 0 0 6mm; border-radius: 0; }
+    .pagina2 { break-before: page; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>CICATRICI</h1>
+<p class="sotto">Come si gioca in cinque minuti · versione 1.0</p>
+
+<section class="foglio">
+<h2>L'idea</h2>
+<p>Ognuno ha un <b>Leader</b>, sempre in gioco, e un mazzo di 40 carte. Ogni colpo a segno sul Leader gira una delle sue <b>Vite</b> (carte coperte sotto di lui) a faccia in su: diventa una <b>Cicatrice</b>. Le Cicatrici restano sul tavolo e si possono usare. Quando un Leader non ha più Vite è <b>Alle Corde</b>: il prossimo colpo a segno, in un turno successivo, è il <b>colpo finale</b> e vince la partita.</p>
+
+<div class="griglia">
+<div>
+<h3>Le gemme: una risorsa, due usi</h3>
+<ul>
+<li>A inizio turno prendi tante gemme quanto il numero del round (massimo 8): è la tua <b>Brace</b>.</li>
+<li>Con la Brace paghi le carte e la metti negli attacchi: <span class="att">+1</span> per gemma.</li>
+<li>Quella che avanzi va sul Leader come <b>Guardia</b> (massimo 2): nel turno avversario para i colpi, <span class="dif">+2</span> per gemma, o paga una Reazione.</li>
+</ul>
+</div>
+<div>
+<h3>Dritto e ruotato</h3>
+<ul>
+<li>Chi attacca o usa un'abilità ⟳ si <b>ruota</b> e resta ruotato fino al tuo turno successivo.</li>
+<li>Un'Unità ruotata non può difenderti. Le Unità entrano ruotate (salvo <i>Assalto</i>).</li>
+<li>Ogni turno scegli chi attacca e chi resta di guardia.</li>
+</ul>
+</div>
+</div>
+
+<h3>Preparazione</h3>
+<ol>
+<li>A caso chi inizia (G1). Leader in campo sul lato Base.</li>
+<li>Mescola e pesca 5 carte. Puoi rimettere in fondo al mazzo fino a 3 carte e pescarne altrettante (una volta).</li>
+<li>Metti coperte sotto il Leader, senza guardarle, tante carte dalla cima del mazzo quante le Vite scritte su di lui (di solito 5).</li>
+<li>Nel round 1 nessuno attacca e G1 non pesca. G2 prende 1 gemma in più nei round 1 e 3.</li>
+</ol>
+
+<h3>Il turno</h3>
+<table>
+<tr><th>1. Ripristino</th><td>Rimetti la Guardia nella scorta, raddrizza le tue carte, prendi la Brace.</td></tr>
+<tr><th>2. Pesca</th><td>Pesca 1 carta.</td></tr>
+<tr><th>3. Azioni</th><td>Nell'ordine che vuoi: gioca Unità (max 5), Reliquie (max 2) e Tattiche; usa abilità ⟳; <b>attacca</b> con i personaggi dritti; <b>Rimargina</b> (⟳ del Leader + 1 gemma: riprendi in mano una Cicatrice dritta).</td></tr>
+<tr><th>4. Fine</th><td>La Brace avanzata diventa Guardia (max 2). Le Cicatrici fresche si raddrizzano. Mano massima 8.</td></tr>
+</table>
+</section>
+
+<section class="foglio pagina2">
+<h2>L'attacco</h2>
+<ol>
+<li><b>Dichiara</b>: ruota un tuo personaggio dritto. Il bersaglio è il Leader avversario.</li>
+<li>Il difensore può <b>opporsi</b>: ruota una sua Unità dritta, che diventa il bersaglio.</li>
+<li>L'attaccante mette al centro gemme di Brace, a vista: <span class="att">+1</span> ciascuna.</li>
+<li>Il difensore risponde con gemme di Guardia (<span class="dif">+2</span> ciascuna) e al massimo <b>una Reazione</b>, dalla mano o da una Cicatrice dritta.</li>
+<li><b>Confronto</b>: <span class="att">Forza + gemme + bonus</span> contro <span class="dif">Tempra del Leader (4) o Forza dell'Unità + Parata + bonus</span>.</li>
+</ol>
+<table>
+<tr><th>Bersaglio</th><th>Risultato</th></tr>
+<tr><td>Leader</td><td>Attacco <b>pari o superiore</b>: a segno, perde 1 Vita. Chi attacca non muore mai.</td></tr>
+<tr><td>Unità contro Unità</td><td>Muore la più bassa; a pari muoiono entrambe (lo <i>Scudo</i> vince i pari in difesa).</td></tr>
+</table>
+
+<div class="griglia">
+<div>
+<h3>Ferite</h3>
+<ul>
+<li>Una Cicatrice appena presa è <b>fresca</b> (ruotata) fino alla fine del turno.</li>
+<li><b>Saldo</b>: massimo 2 Cicatrici fresche per turno (3 dal round 10). Le ferite oltre si ignorano.</li>
+<li>Con 2 Vite o meno il Leader si <b>Risveglia</b>: si gira sul lato più forte, per sempre.</li>
+</ul>
+</div>
+<div>
+<h3>Come si vince</h3>
+<ul>
+<li><b>Colpo finale</b>: colpisci a segno un Leader Alle Corde (0 Vite) che non ha Cicatrici fresche.</li>
+<li>Chi va Alle Corde ha sempre un turno intero per reagire.</li>
+<li>La partita accelera: dal round 10 Tempra 3, dal 13 Alle Corde già con 1 Vita, dal 15 il <b>Crepuscolo</b> chiude la partita.</li>
+</ul>
+</div>
+</div>
+
+<div class="box"><b>Consigli per la prima partita.</b> Prendi un mazzo pronto «facile». Non spendere tutte le gemme: 1 o 2 di Guardia ti salvano dal primo attacco. Attacca il Leader quando l'avversario ha le Unità ruotate. Le Cicatrici con una Reazione sono carte in più: usale.</div>
+</section>
+
+<p class="link">Tutte le regole, con figure ed esempi: <a href="regolamento.html">regolamento illustrato</a> · <a href="/">torna al gioco</a> · per stamparla usa «Stampa» del browser.</p>
+</main>
+</body>
+</html>

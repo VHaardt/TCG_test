@@ -180,6 +180,7 @@ async function avvio() {
   }
   try { mazzo = JSON.parse(localStorage.getItem("cic_mazzo")) || mazzo; } catch {}
   $("#crea").onclick = crea;
+  $("#prova").onclick = prova;
   $("#entra").onclick = entra;
   document.addEventListener("mouseover", anteprima);
   document.addEventListener("mouseover", suggerimento);
@@ -209,6 +210,13 @@ async function crea() {
   const modalita = $('input[name="modalita"]:checked').value;
   const ia = $('input[name="avv"]:checked').value === "ia";
   try { entraIn(await call("/api/stanza", { nome: n, modalita, contro_ia: ia })); } catch (e) { errore(e.message); }
+}
+
+// «Gioca subito contro l'IA»: mazzi pronti, avversario IA, nome di default se manca
+async function prova() {
+  const n = $("#nome").value.trim() || "Giocatore";
+  localStorage.setItem("cic_nome", n);
+  try { entraIn(await call("/api/stanza", { nome: n, modalita: "pronti", contro_ia: true })); } catch (e) { errore(e.message); }
 }
 
 async function entra() {
@@ -276,17 +284,23 @@ function renderPrep() {
 
 // ------------------------------------------------------------------ mazzi pronti
 function renderPronti() {
-  $("#prep").innerHTML = `<h2 style="text-align:center">Scegli un mazzo pronto</h2>
-    <p class="nota" style="text-align:center">Sono i mazzi di riferimento del set, già legali. Apri «Carte» per vedere la lista.</p>
-    <div class="mazzi-pronti">${CAT.mazzi.map((m, i) => {
-      const L = LEAD[m.leader], n = Object.values(m.carte).reduce((a, b) => a + b, 0);
-      return `<div class="pannello pronto-mazzo" style="${colVars(L.colori)}">
-        <div class="riga">${eroeHTML(m.leader)}<div><h3>${esc(m.nome.replace(/^(rif|mix)_/, "").replace(/LDR(\d\d)/g, (x, n) => nomeL("LDR-" + n).split(",")[0]).replace(/_/g, " "))}</h3>
+  const carta = (m) => {
+    const i = CAT.mazzi.indexOf(m), L = LEAD[m.leader], n = Object.values(m.carte).reduce((a, b) => a + b, 0);
+    const titolo = m.titolo || m.nome.replace(/^(rif|mix)_/, "").replace(/LDR(\d\d)/g, (x, k) => nomeL("LDR-" + k).split(",")[0]).replace(/_/g, " ");
+    return `<div class="pannello pronto-mazzo" style="${colVars(L.colori)}">
+        <div class="riga">${eroeHTML(m.leader)}<div><h3>${esc(titolo)}${m.difficolta ? ` <span class="diff diff-${esc(m.difficolta)}">${esc(m.difficolta)}</span>` : ""}</h3>
           <p class="nota">${esc(nomeL(m.leader))} · ${L.colori.map((c) => CAT.colori[c]).join("/")} · ${n} carte</p></div></div>
-        <p>${esc(m.note || "")}</p>
-        <details><summary>Carte</summary>${listaMazzo(m.carte)}</details>
+        <p>${esc(m.descrizione || m.note || "")}</p>
+        ${m.consiglio ? `<p class="nota"><b>Consiglio:</b> ${esc(m.consiglio)}</p>` : ""}
+        <details><summary>Carte</summary>${listaMazzo(m.carte)}${m.descrizione && m.note ? `<p class="nota">Note di design: ${esc(m.note)}</p>` : ""}</details>
         <button class="oro" data-pm="${i}">Gioca con questo mazzo</button></div>`;
-    }).join("")}</div>`;
+  };
+  const iniziali = CAT.mazzi.filter((m) => m.gruppo !== "sfida"), sfida = CAT.mazzi.filter((m) => m.gruppo === "sfida");
+  $("#prep").innerHTML = `<h2 style="text-align:center">Scegli un mazzo pronto</h2>
+    <p class="nota" style="text-align:center">Un mazzo iniziale per ogni Leader, già legale. Se è la prima partita, parti da uno «facile».</p>
+    <div class="mazzi-pronti">${iniziali.map(carta).join("")}</div>
+    ${sfida.length ? `<details class="sfida"><summary>Mazzi sfida, per chi conosce già il gioco (${sfida.length})</summary>
+      <div class="mazzi-pronti">${sfida.map(carta).join("")}</div></details>` : ""}`;
   $$("[data-pm]", $("#prep")).forEach((b) => (b.onclick = () => act("/api/mazzo/pronto", { nome: CAT.mazzi[+b.dataset.pm].nome })));
 }
 
@@ -380,7 +394,7 @@ function renderCostruttore() {
           <label>Leader <select id="leader"><option value="">—</option>${CAT.leader.map((l) =>
             `<option value="${l.id}" ${l.id === mazzo.leader ? "selected" : ""}>${esc(l.nome)} (${l.colori.map((c) => CAT.colori[c]).join("/")})</option>`).join("")}</select></label>
           <label>Parti da un mazzo di riferimento <select id="rif"><option value="">—</option>${CAT.mazzi.map((m, i) =>
-            `<option value="${i}">${esc(m.nome)}</option>`).join("")}</select></label>
+            `<option value="${i}">${esc(m.titolo ? m.titolo + " (" + nomeL(m.leader).split(",")[0] + ")" : m.nome)}</option>`).join("")}</select></label>
         </div>
         ${mazzo.leader ? `<div class="pannello riga">${eroeHTML(mazzo.leader)}<div style="flex:1;min-width:220px"><h3>${esc(nomeL(mazzo.leader))}</h3>${leaderTesti(mazzo.leader)}</div></div>` : ""}
         <div class="pannello riga">
