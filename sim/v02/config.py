@@ -80,6 +80,7 @@ class Rules2:
     # Q-034: Reazioni giocate poco (spente per default)
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
+    setaccio_round: int = 0            # Q-034 giro 5: fino a questo round, 1 Brace per scartare 1 carta e pescarne 1 (una volta per turno)
     no_giocate_a_vuoto: bool = False   # Q-034: una Tattica (o un modo) che non farebbe nulla non si gioca
     reazione_paga: str = ""            # "cicatrice": una Cicatrice dritta paga 1 gemma di una Reazione; "mano": una carta scartata dalla mano; una volta per scontro, a scelta del difensore
     marea_round: int = 0               # da questo round ogni gemma d'attacco vale +2 come la Parata (0 = mai)

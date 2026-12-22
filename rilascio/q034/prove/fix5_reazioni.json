@@ -1,0 +1,65 @@
+{
+ "id": "fix5r",
+ "nota": "prova giro 5: Reazioni da 2 gemme a −4",
+ "carte": {
+  "BLU-024": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −4 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario."
+  },
+  "BLU-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila."
+  },
+  "NER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -4
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": -1
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −4 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo inferiore alle tue Cicatrici, sconfiggila."
+  }
+ }
+}

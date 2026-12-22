@@ -373,6 +373,9 @@ class RuleAgent2:
             sp = CARDS[act[1]].spezza
             if act[2] is not None or (any(o["op"] in ("draw", "recover") for o in sp.get("do", [])) and len(pl.hand) <= 2):
                 return act
+        for act in by_kind.get("setaccio", []):             # Q-034 giro 5: scarta la carta che non riesci a giocare presto
+            if CARDS[act[1]].cost >= s.round + 3:
+                return act
         if rim and len(pl.life) >= 1:
             rim.sort(key=lambda act: (CARDS[act[1]].type == "reaction", CARDS[act[1]].cost), reverse=True)
             return rim[0]

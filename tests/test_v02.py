@@ -1486,3 +1486,19 @@ def test_q034_seal_in_a_reaction_is_read_before_the_numbers():
     fa0, _, _ = s.compute(0, 0, None, None)
     fa1, _, _ = s.compute(0, 1, (rc, "hand"), None)
     assert fa0 == fa1 + 2 and a.discard == [rel]
+
+
+def test_q034_setaccio_once_per_turn_in_early_rounds():
+    s = _arena()
+    s.r = s.r.with_(setaccio_round=3)
+    pl = s.p[0]
+    pl.brace = 2
+    acts = [x for x in s.legal_actions() if x[0] == "setaccio"]
+    assert {x[1] for x in acts} == set(pl.hand)
+    n, top = len(pl.hand), acts[0][1]
+    s.step(acts[0])
+    assert pl.brace == 1 and len(pl.hand) == n and pl.discard[-1] == top
+    assert not [x for x in s.legal_actions() if x[0] == "setaccio"]
+    s.round = 4
+    s.setacciato = False
+    assert not [x for x in s.legal_actions() if x[0] == "setaccio"]
