@@ -299,10 +299,36 @@ def prepara_guida(pl, cfg):
     pl.deck[:] = resto[:max(0, dati().limiti["deck_size"] - len(usate))] + cfg["pesca"][::-1]     # anche la cima del mazzo
 
 
+def mosse_libere(s):
+    """L'ultimo turno della partita guidata: chi impara fa quello che vuole, purché dopo possa ancora vincere in
+    questo turno; chi difende non fa nulla."""
+    acts = s.legal_actions()
+    if s.decider() != s.active:
+        return [a for a in acts if a[0] == "no_oppose" or a == ("parry", 0, None)][:1] or acts[:1]
+    if s.phase != "main":
+        return [a for a in acts if a[0] != "gems" or s.outcome(*s.compute(a[1], 0, None, None)[:2], None, a_gems=a[1])[0]] or acts[-1:]
+
+    def vince(t, a):
+        return t.preview(a[1], None, t.p[t.active].brace, 0)[2][0]
+
+    def ammessa(a):
+        if a[0] == "end":
+            return False
+        if a[0] == "attack":
+            return len(a) == 2 and vince(s, a)
+        t = s.clone()
+        t.step(a)
+        return t.over or t.phase != "main" or any(b[0] == "attack" and len(b) == 2 and vince(t, b) for b in t.legal_actions())
+    return [a for a in acts if ammessa(a)]
+
+
 def mossa_guida(s, testo):
     """L'azione legale descritta da una riga del copione (vedi la nota di guida.json); ValueError se non c'è."""
     p = testo.split()
     chi = s.decider()
+    if p[0] == "libero":                                    # la mossa consigliata: il Leader attacca con tutte le gemme
+        mosse = mosse_libere(s)
+        return next((a for a in mosse if a[:2] == ("attack", "L")), next((a for a in mosse if a[0] == "attack"), mosse[-1]))
     pers = lambda q, x: x if x == "L" else next((u.uid for u in s.p[q].units if u.cid == x), None)
     dopo = lambda k: p[p.index(k) + 1] if k in p else None
     if p[0] == "fine":
@@ -619,6 +645,8 @@ class Stanza:
         if self.modalita != "guidata" or self.libera or not m or m["s"] is None or m["s"].over or m["attesa"]:
             return None
         k = len(m["mosse"])
+        if k >= len(GUIDA["copione"]) and "libero" in GUIDA["copione"][-1].values():
+            return {"io": "libero", "avv": "libero"}        # l'ultima riga vale fino alla fine della partita
         return GUIDA["copione"][k] if k < len(GUIDA["copione"]) else None
 
     def lascia_guida(self):
@@ -645,7 +673,7 @@ class Stanza:
         if not 0 <= indice < len(acts):
             raise ValueError("azione non valida")
         g = self.passo_guida()
-        if g and acts[indice] != mossa_guida(s, g["io"]):
+        if g and acts[indice] not in (mosse_libere(s) if g["io"] == "libero" else [mossa_guida(s, g["io"])]):
             raise ValueError("adesso segui la guida, oppure scegli «Gioca senza guida»")
         q = self.q_di(i)
         m["potevi"] = difesa_mancata(s, q, acts, acts[indice])
@@ -1013,10 +1041,11 @@ def vista_partita(stanza, i, leggera=False):
         g = stanza.passo_guida()
         if g:                                   # partita guidata: le altre mosse si vedono ma non si possono fare
             giusta = s.legal_actions().index(mossa_guida(s, g["io"]))
-            for a in out["azioni"]:
-                a["bloccata"] = a["i"] != giusta
+            libere = mosse_libere(s) if g["io"] == "libero" else None
+            for a, act in zip(out["azioni"], s.legal_actions()):
+                a["bloccata"] = act not in libere if libere else a["i"] != giusta
             fatte = GUIDA["copione"][:len(m["mosse"])]
-            out["guida"] = {"passo": len(m["mosse"]), "lezioni": g.get("lezioni", []), "mossa": giusta,
+            out["guida"] = {"passo": len(m["mosse"]), "lezioni": g.get("lezioni", []), "mossa": giusta, "libero": libere is not None,
                             "prima": sum(len(x.get("lezioni", [])) for x in fatte),
                             "totale": sum(len(x.get("lezioni", [])) for x in GUIDA["copione"])}
     return out
