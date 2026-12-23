@@ -347,6 +347,12 @@ class Posto:
         self.uscito = False         # se n'è andato: il posto si libera alla prossima preparazione
         self.rivincita = False      # a partita finita ha chiesto la rivincita
         self.visto = time.time()    # ultima volta che il suo client si è fatto vivo
+        self.altrove = None         # da quando il suo client dice di essere in secondo piano
+
+    @property
+    def pazienza(self):
+        """Secondi di silenzio dopo i quali l'altro può chiudere: chi ha solo cambiato app ne ha di più."""
+        return SPARITO_ALTROVE if self.altrove else SPARITO
 
 
 class Stanza:
@@ -642,6 +648,7 @@ class Stanza:
         if g and acts[indice] != mossa_guida(s, g["io"]):
             raise ValueError("adesso segui la guida, oppure scegli «Gioca senza guida»")
         q = self.q_di(i)
+        m["potevi"] = difesa_mancata(s, q, acts, acts[indice])
         # si torna indietro solo sulle proprie scelte fatte dopo l'ultima scelta dell'avversario
         m["storia"] = [h for h in m["storia"] if h["i"] == i][-STORIA_MAX + 1:]
         m["storia"].append({"i": i, "s": istantanea(s), "segreti": segreti(s, q), "mosse": len(m["mosse"])})
@@ -791,9 +798,9 @@ class Stanza:
                       leader=p.leader, mazzo=p.mazzo, ha_vinto=m["s"].winner == q, contro_ia=any(x.ia for x in self.posti), **rec)
 
     def abbandono(self, i):
-        """L'altro giocatore non dà notizie da SPARITO secondi: chi è rimasto può chiudere e vincere."""
+        """L'altro giocatore non dà notizie da troppo: chi è rimasto può chiudere e vincere."""
         altro = next((k for k, p in enumerate(self.posti) if k != i and not p.ia), None)
-        if altro is None or time.time() - self.posti[altro].visto < SPARITO:
+        if altro is None or time.time() - self.posti[altro].visto < self.posti[altro].pazienza:
             raise ValueError("l'altro giocatore è ancora collegato")
         if self.partita and self.partita["s"] is None:      # sparito prima di cominciare: il posto si libera
             self.partita = None
@@ -911,15 +918,19 @@ class Stanza:
         return st
 
     # views -------------------------------------------------------------
-    def vista(self, i, visto=None, salvato=None):
-        """visto = numero dell'ultimo fotogramma già mostrato dal client: la risposta porta i successivi."""
+    def vista(self, i, visto=None, salvato=None, nascosto=False):
+        """visto = numero dell'ultimo fotogramma già mostrato dal client: la risposta porta i successivi.
+        nascosto = il client è in secondo piano (altra scheda, altra app, telefono bloccato)."""
         self.ultimo = time.time()
         me = self.posti[i]
         me.visto = self.ultimo
+        me.altrove = (me.altrove or self.ultimo) if nascosto else None
         out = {"codice": self.codice, "modalita": self.modalita, "io": i,
                "giocatori": [{"nome": p.nome, "ia": p.ia, "pronto": p.pronto, "uscito": p.uscito, "rivincita": p.rivincita,
+                              "scelte": p.draft.scelte if p.draft else None,
+                              "altrove": not p.ia and p is not me and p.altrove is not None and self.ultimo - p.altrove > ALTROVE,
                               "assente": not p.ia and p is not me and self.ultimo - p.visto > ASSENTE,
-                              "sparito": not p.ia and p is not me and self.ultimo - p.visto > SPARITO}
+                              "sparito": not p.ia and p is not me and self.ultimo - p.visto > p.pazienza}
                              for p in self.posti],
                "fase": "partita" if self.partita else "preparazione", "n_partita": self.n_partita, "livello": self.livello}
         if self.partita:
@@ -982,18 +993,21 @@ def vista_partita(stanza, i, leggera=False):
         out["log"] = cronaca(s.log, nomi, q)
     if s.over:
         out["fine"] = {"vincitore": None if s.winner is None else nomi[s.winner],
-                       "hai_vinto": s.winner == q, "motivo": FINE.get(s.end_reason, s.end_reason)}
+                       "hai_vinto": s.winner == q, "motivo": FINE.get(s.end_reason, s.end_reason), "causa": s.end_reason}
         if not leggera:
             out["fine"]["numeri"] = numeri_partita(s.log, q)
             if s.end_reason == "colpo_finale":
                 out["fine"]["colpo"] = colpo_finale(s.log)
+                if m.get("potevi") and s.winner != q:
+                    out["fine"]["potevi"] = m["potevi"]
     elif domanda:
         side = domanda["side"]
-        out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "testo": domanda["testo"],
-                            "tipo": domanda.get("tipo", "bersaglio"),
-                            "cands": [{"lato": "io" if side == q else "avv", "uid": u} for u in domanda["cands"]]}
-        if domanda.get("tipo") in ("recupero", "cicatrice", "scarto"):
-            out["bersaglio"]["carte"] = list(domanda["cands"])
+        out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "tipo": domanda.get("tipo", "bersaglio")}
+        if dec == q:                            # le scelte possibili possono essere carte in mano: all'altro non si mandano
+            out["bersaglio"] |= {"testo": domanda["testo"],
+                                 "cands": [{"lato": "io" if side == q else "avv", "uid": u} for u in domanda["cands"]]}
+            if domanda.get("tipo") in ("recupero", "cicatrice", "scarto"):
+                out["bersaglio"]["carte"] = list(domanda["cands"])
     elif dec == q and not leggera:
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
         g = stanza.passo_guida()
@@ -1010,7 +1024,9 @@ def vista_partita(stanza, i, leggera=False):
 
 STORIA_MAX = 30
 ASSENTE = 25                 # secondi senza notizie da un giocatore prima di dirlo all'altro
+ALTROVE = 8                  # secondi in secondo piano prima di dirlo all'altro
 SPARITO = 120                # secondi senza notizie dopo i quali l'altro può chiudere la partita vincendo
+SPARITO_ALTROVE = 420        # lo stesso, se prima di tacere ha detto di essere passato a un'altra app
 FOTOGRAMMI_MAX = 120
 
 
@@ -1524,6 +1540,31 @@ def _esito(s, q, a_gems, d_gems=0, react=None):
     else:
         t = "Resiste"
     return {"t": t, "colpo": hit or dif_ko}
+
+
+def difesa_mancata(s, q, acts, scelta):
+    """Una difesa che avrebbe fermato il colpo finale, la meno cara, quando quella scelta non lo ferma: a parole,
+    per il consiglio dopo la sconfitta. None se il colpo non era decisivo o niente lo fermava."""
+    if scelta[0] != "parry" or s.combat.target() is not None or not s.alle_corde(q):
+        return None
+    if ((etichetta(s, q, scelta).get("esito") or {}).get("t")) != "Perdi la partita":
+        return None
+    ferma = []
+    for a in acts:
+        e = etichetta(s, q, a) if a[0] == "parry" else {}
+        if e and not (e.get("esito") or {"colpo": True})["colpo"]:
+            ferma.append((bool(a[2]) + bool(e.get("paga_cicatrice")), a[1] + e.get("costo", 0), len(ferma), e))
+    if not ferma:
+        return None
+    e = min(ferma, key=lambda x: x[:3])[3]
+    n = e["n"]
+    gemme = f"{n} {'gemma' if n == 1 else 'gemme'} di Guardia" if n else ""
+    if not e["carta"]:
+        return gemme
+    carta = CARDS[e["carta"]].name + (" spezzata" if e["da"] == "relic" else " dalla mano" if e["da"] == "hand" else " dalle Cicatrici")
+    if e.get("paga_cicatrice"):
+        carta += ", pagata anche con una Cicatrice"
+    return f"{carta}, con {gemme}" if gemme else carta
 
 
 def _ref(q, spec, t):

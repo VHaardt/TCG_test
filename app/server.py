@@ -58,6 +58,11 @@ def _api(method, path, q, body):
     if path == "/api/stanza" and method == "POST":
         st = REG.crea(body.get("modalita", "costruito"), _nome(body), bool(body.get("contro_ia")), body.get("livello"), body.get("mazzo_ia"))
         return 200, {"codice": st.codice, "token": st.posti[0].token}
+    if path == "/api/invito":                                # che cosa sa chi apre un collegamento prima di entrare
+        st = REG.get(q.get("codice", [""])[0])
+        with st.lock:
+            return 200, {"nome": st.posti[0].nome if st.posti else "", "modalita": st.modalita,
+                         "piena": len(st.posti) >= 2 and not any(p.uscito for p in st.posti)}
     if path == "/api/entra" and method == "POST":
         st = REG.get(body.get("codice"))
         with st.lock:
@@ -117,7 +122,7 @@ def _api(method, path, q, body):
             st.rev += 1                                     # quale salvataggio è più recente lo dice questo numero
         visto = body.get("visto", q.get("visto", [None])[0])
         salvato = body.get("salvato", q.get("salvato", [None])[0])
-        return 200, st.vista(i, None if visto in (None, "") else int(visto), salvato)
+        return 200, st.vista(i, None if visto in (None, "") else int(visto), salvato, bool(q.get("nascosto")))
 
 
 class Handler(BaseHTTPRequestHandler):
