@@ -11,7 +11,7 @@
 > Convenzioni. "Deve", "non può", "è illegale" sono vincolanti anche per il simulatore. I punti marcati **[Px confermata da Q-029]** erano default scelti da un voto senza maggioranza, poi confermati con l'IA forte; storia, bracci misurati ed esiti nel §17. I nomi fra parentesi quadre, come [`tempra`], sono i parametri del simulatore (`sim/v02/config.py`; la 1.0 è il preset `V10`, uguale a `V0212`; la 1.1 è `V11`; la 1.3 è `V13`; la 1.4 è `V14`).
 
 > **Cosa cambia dalla 1.3 (CICATRICI 1.4, Q-035)**. Obiettivo: le carte si combinano fra loro, ogni turno offre più giocate sensate e la stessa mano può fare cose diverse.
-> 1. **Pesca 2** (§6.2): a inizio turno peschi **2 carte**; G1 non pesca nel round 1, come prima. [`pesca_turno` 2]
+> 1. **La pesca sta nelle carte** (§6.2): a inizio turno peschi ancora **1 carta**, ma molte carte fanno pescare quando le combini (Risonanza, Cenere, Stirpe, Cicatrici, il modo "pesca 1" delle Tattiche). **Congedo** (§7.1): a campo pieno, giocando un'Unità ne metti una tua negli Scarti. [`pesca_turno` 1, `congedo`]
 > 2. **Ingresso pronto** (§6.3, §7.1, §8): le Unità entrano **Pronte**, ma non attaccano nel turno in cui entrano; **Assalto** vuol dire "può attaccare nel turno in cui entra". [`entra_pronta` sì]
 > 3. **Fianco** (§8 C1b, §12.2): dopo la dichiarazione d'attacco, prima l'attaccante e poi il difensore possono ruotare un'Unità Pronta con una riga "**Fianco:**"; chi combatte per quel lato prende quella riga per lo scontro. [`fianco` sì]
 > 4. **Risonanza [tipo]** (§12.2): la carta in campo scatta la prima volta in ogni turno in cui giochi un'**altra** carta di quel tipo. Prende il posto della Scia.
@@ -201,16 +201,16 @@ In quest'ordine:
 - **(f)** Controlli di stato (§7.4).
 
 ### 6.2 Pesca
-Peschi **2 carte** [`pesca_turno` 2]. **G1 non pesca nel round 1.** Se devi pescare e il mazzo è vuoto, vedi §9.6: perdi 1 Vita una volta sola per pesca.
+Peschi **1 carta**. **G1 non pesca nel round 1.** Se devi pescare e il mazzo è vuoto, vedi §9.6.
 
-[1.4, Q-035 giro 2. Con 1 carta a turno (set del pacchetto base, IA semplice) si giocavano 1,27 carte per turno e il 12,6% dei turni passava senza carte giocate; con 2 carte e il set del giro 2: 1,76 carte per turno e 4,3% dei turni senza carte, durata media 11,5 round, round 13+ 31,8%, Crepuscolo 4,0%, nessuna vittoria entro il round 5, G1 48,4% (`ab_q35_pacchetto.md`, `ab_giro2_pesca2.md`). Le liste dei mazzi di riferimento sono state ritarate per la pesca 2 (`ab_liste_pesca2.md`: tutti i Leader fra 45 e 55, G1 47,8%).]
+[1.4, Q-035 giri 2 e 4. Con 1 carta a turno e le carte del pacchetto base si giocavano 1,25 carte per turno e il 14% dei turni passava senza carte. Il giro 2 ha provato la pesca di 2 carte (1,78 carte per turno), ma Vittorio ha preferito che la pesca venisse dalle carte. Nel giro 4, 38 carte pescano quando le combini e c'è il Congedo: 1,66 carte per turno, 7,8% di turni senza carte, Risonanze 3,6 a partita, tutti i Leader fra 45 e 55 con l'IA semplice (`ab_giro4_pesca.md`).]
 
 ### 6.3 Fase principale
 Ripeti "scegli un'azione legale, risolvila per intero, controlli di stato" finché decidi di terminare la fase. Le azioni sono, in qualsiasi ordine e quante volte vuoi:
 
 | Azione | Costo | Note |
 |---|---|---|
-| Giocare un'Unità | gemme di Brace | **Entra Pronta** (1.4), ma non attacca in questo turno; con Assalto può attaccare. Massimo 5 Unità |
+| Giocare un'Unità | gemme di Brace | **Entra Pronta** (1.4), ma non attacca in questo turno; con Assalto può attaccare. Massimo 5 Unità: a campo pieno puoi **congedare** una tua Unità (va negli Scarti, non è sconfitta) per far posto, se paghi l'Unità nuova per intero, senza Attizzare né Cicatrice [`congedo`] |
 | Giocare una Reliquia | gemme di Brace | Massimo 2 Reliquie |
 | Giocare una Tattica | gemme di Brace | Si risolve e va negli Scarti. Con "Scegli uno" scegli il modo quando la giochi (§12.5) |
 | **Attizzare** (giocando una delle tre carte sopra) | un'altra carta dalla mano negli Scarti, al posto di 1 gemma | Una volta per turno; carta giocata con costo ≥1; G1 non Attizza nel round 1. La Cenere della carta Attizzata si risolve subito (§12.2) |
@@ -376,7 +376,7 @@ Vinci se un tuo attacco va a segno sul Leader avversario mentre quel Leader è *
 *Esempio.* Nel round 7 il Leader di G2 ha 1 Vita. G1 lo colpisce: la Vita va tra le Cicatrici, fresca, e il Leader è a 0 Vite, Alle Corde. Un secondo colpo nello stesso turno non vince, perché c'è una Cicatrice fresca, e la perdita si ignora (0 Vite). Nella Fine del turno di G1 la Cicatrice si raddrizza. G2 gioca il suo turno; nella sua Fine può mettere sul Leader 1 gemma di Guardia in più, perché è Alle Corde. Nel round 8 il primo attacco di G1 che va a segno è il colpo finale.
 
 ### 9.6 Mazzo vuoto
-Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita, soggetta al Saldo. Se in quel momento il tuo Leader ha già **0 Vite**, **perdi la partita**. Con la pesca di 2 carte (§6.2) conta **una sola volta per pesca**: se il mazzo finisce a metà, peschi quello che c'è e perdi 1 Vita una volta sola [`mazzo_vuoto_per_turno`, Q-035 giro 3: partite finite a mazzo vuoto dal 5,7% al 2,5% insieme alle carte del giro 3, Leader invariati].
+Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita, soggetta al Saldo. Se in quel momento il tuo Leader ha già **0 Vite**, **perdi la partita**. Se un effetto ti fa pescare più carte, conta **una sola volta per pesca**: se il mazzo finisce a metà, peschi quello che c'è e perdi 1 Vita una volta sola [`mazzo_vuoto_per_turno`, Q-035 giro 3].
 
 ### 9.7 Condizioni di vittoria
 Si vince **solo** così:
@@ -446,7 +446,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 ## 11. Compensazione del primo giocatore
 
 - **Nessuno attacca nel round 1** (né con Unità, né con il Leader, né con Assalto).
-- **G1 non pesca nel round 1** (dalla 1.4 vuol dire 2 carte in meno, §6.2) e **non Attizza nel round 1** (§6.3) [`attizzare_no_g1_r1`].
+- **G1 non pesca nel round 1**  e **non Attizza nel round 1** (§6.3) [`attizzare_no_g1_r1`].
 - Mano iniziale: 5 carte per entrambi [`g2_hand_extra` 0].
 - **G2 prende 1 gemma di Brace in più nei round 1 e 3 e in ogni round dispari dal 7 (7, 9, 11, …)** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; round dispari dal 7: Q-034 giro 12]**. La regola è stampata sul tracciato: non serve un segnalino Scintilla.
 - A Vite pari allo spareggio del Crepuscolo perde il giocatore attivo (G1): anche questo fa parte del vantaggio di posto, e la compensazione di G2 (P6) lo tiene già nel conto.
@@ -692,7 +692,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 
 ## 16. Parametri numerici v0.2
 
-Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo ratificato), `V024` (con Q-019), `V026` (con Q-022), `V027` (V026 più la costruzione di Q-026; partite identiche a V026), **`V0212` (V027 più Tempra 3 dal round 10: è il default dalla v0.2.12)**, `V10` (1.0), `V11` (1.1), `V12` (1.2). `V13` (1.3) = `V11` più `reazione_paga` cicatrice, `rim_ruota` no, `no_giocate_a_vuoto` sì e `ia_valore_reliquia` 0.4 (solo IA); `spezza_c4_costo` resta 0, con il set `tcg/set/v1.3/`. Le regole della 1.2 tolte restano spente: `marea_round` 0, `ferita_brace` vuoto, `cicatrice_paga` no. **`V14` (1.4) = `V13` più `fianco` sì, `entra_pronta` sì, `bruciare` sì (Attizzare), `attizzare_no_g1_r1` sì, `passaggio_unico` sì, `raddrizza_una_volta` sì e `pesca_turno` 2**, con il set `tcg/set/v1.4/`; Risonanza, Cenere e Stirpe stanno nelle carte (trigger `on_own_play`, campo `cenere`, condizione `stirpe` con il campo `race`). In `V14` restano accesi i parametri della Scia (`scia_profondita` 2, `ia_scia`), ma nessuna carta del set 1.4 la usa.
+Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo ratificato), `V024` (con Q-019), `V026` (con Q-022), `V027` (V026 più la costruzione di Q-026; partite identiche a V026), **`V0212` (V027 più Tempra 3 dal round 10: è il default dalla v0.2.12)**, `V10` (1.0), `V11` (1.1), `V12` (1.2). `V13` (1.3) = `V11` più `reazione_paga` cicatrice, `rim_ruota` no, `no_giocate_a_vuoto` sì e `ia_valore_reliquia` 0.4 (solo IA); `spezza_c4_costo` resta 0, con il set `tcg/set/v1.3/`. Le regole della 1.2 tolte restano spente: `marea_round` 0, `ferita_brace` vuoto, `cicatrice_paga` no. **`V14` (1.4) = `V13` più `fianco` sì, `entra_pronta` sì, `bruciare` sì (Attizzare), `attizzare_no_g1_r1` sì, `passaggio_unico` sì, `raddrizza_una_volta` sì e `congedo` sì; `pesca_turno` resta 1**, con il set `tcg/set/v1.4/`; Risonanza, Cenere e Stirpe stanno nelle carte (trigger `on_own_play`, campo `cenere`, condizione `stirpe` con il campo `race`). In `V14` restano accesi i parametri della Scia (`scia_profondita` 2, `ia_scia`), ma nessuna carta del set 1.4 la usa.
 
 | Regola | Valore | Parametro del simulatore | Note |
 |---|---|---|---|
@@ -723,7 +723,8 @@ Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo 
 | Crepuscolo di round | un solo controllo nel Ripristino di G1, per entrambi i Leader | `crepuscolo_simultaneo` sì | Q-019, ratificata 8/8 |
 | Spareggio del Crepuscolo | meno Vite, poi giocatore attivo (G1) | `crepuscolo_spareggio` vite_attivo | Q-019, ratificata 8/8 |
 | Nessun attacco | round 1 | `no_attack_round` 1 | |
-| Pesca a inizio turno | 2 carte; G1 nessuna nel round 1 | `pesca_turno` 2, `pesca_turno_dal` 1 | Q-035 giro 2; prima 1 carta |
+| Pesca a inizio turno | 1 carta; G1 nessuna nel round 1 | `pesca_turno` 1 | Q-035: la pesca 2 del giro 2 è stata provata e tolta nel giro 4; la pesca viene dalle carte |
+| Congedo | a campo pieno, giocando un'Unità (pagata per intero) ne metti una tua negli Scarti per far posto | `congedo` sì | Q-035 giro 4: turni senza carte 8,7% → 7,8% |
 | Ingresso pronto | le Unità entrano Pronte, non attaccano nel turno d'ingresso salvo Assalto | `entra_pronta` sì | Q-035 N5; cancello della scettica: si spegne per primo se le vittorie entro il round 5 superano il 5% (misurato: 0,0% con la pesca 2) |
 | Fianco | un Fianco per lato, prima l'attaccante, al più +1 Forza | `fianco` sì | Q-035 N1 (7/7) |
 | Attizzare | una volta per turno, 1 gemma pagata da una carta della mano; G1 non nel round 1 | `bruciare` sì, `bruciare_min_mano` 0, `attizza_per_turno` 1, `attizzare_no_g1_r1` sì | Q-035 N2 (= leva Bruciare di Q-028) |
@@ -773,7 +774,7 @@ Storia: misure del nucleo v0.2 e della 1.0, non della 1.3. Mazzi convertiti da v
 La 1.4 parte dalle regole della 1.3 e aggiunge le decisioni di Q-035 (`swarm/questioni/Q-035_rifondazione_combo/`: `esito_voto.md`, 7 votanti, maggioranza 4/7; `guida_carte.md`; giro 2 sulla pesca e sulle liste). Le carte sono il set `tcg/set/v1.4/` (`rilascio/congela_v14.sh` con le patch di `rilascio/q035/`, comprese `fix1_liste`, `fix2_carte` e `fix3_liste`). Preset `V14`.
 
 **Novità**
-1. **Pesca 2** (§6.2, §9.6): 2 carte a inizio turno; G1 non pesca nel round 1 (giro 2). [`pesca_turno` 2]
+1. **La pesca sta nelle carte** (§6.2): si pesca 1 a turno; 38 carte pescano quando le combini; Congedo a campo pieno (giro 4). La pesca 2 del giro 2 è stata tolta. [`pesca_turno` 1, `congedo`]
 2. **Ingresso pronto** (§7.1, §7.2, §8, §12.2 Assalto): le Unità entrano Pronte ma non attaccano nel turno d'ingresso; Assalto toglie il divieto (N5). [`entra_pronta`]
 3. **Fianco** (§8 C1b, §12.2): un Fianco per lato, prima l'attaccante poi il difensore, al più +1 Forza e un effetto; l'Unità ruotata non può più opporsi; senza attaccante l'attacco svanisce, senza preda va sul Leader (N1, 7/7). [`fianco`]
 4. **Risonanza [tipo]** (§12.2, §8 C6 e): una volta per turno per carta, quando giochi un'altra carta di quel tipo, anche una Reazione in difesa; senza bersaglio non scatta e non si consuma (N3). Sostituisce la Scia.
@@ -928,4 +929,4 @@ I moduli di v0.1 §17 (campo di battaglia, zone contese, round condiviso, Fulcro
 | 1.1 | 2026-12-22 | Solo carte (Q-032 R1 + C1, `tcg/set/v1.1/`), regole della 1.0 invariate (preset V11). |
 | **1.2** | 2026-12-22 | Q-033: quattro regole nuove (storia nel §17.0b; nella 1.3 resta solo Rimarginare rapido). Carte della 1.1; preset V12; `tcg/set/v1.2/`. IA forte: round 13+ 49.7 → 33.7%, Crepuscolo 22.7 → 11.3%. |
 | **1.3 (bozza)** | 2026-12-22 | Q-034, non congelata: regole della 1.1 più Rimarginare rapido (§6.3, §10.2), Cicatrice che para (§8 C4, §9.9), Spezza e Spezza in difesa (§6.3, §7.1, §8 C4, §12.2), Scia (§12.2), regole degli Scarti (§3.3), verbi delle Reazioni (§12.4), Esumare, Sigilla, Stritola una Reliquia e Tattiche "Scegli uno" (§12.5); tolte le altre tre regole della 1.2 (§5.2, §8, §9.4, §9.9, §16); durata non più vincolo (§1); §11 compensazione invariata (tarata sull'IA forte); glossario, §16 e §17.0. Preset `V13`, set `tcg/set/v1.3/`. |
-| **1.4 (bozza)** | 2026-12-23 | Q-035, in prova: regole della 1.3 più pesca 2 (§6.2, §9.6), Ingresso pronto (§6.3, §7.1, §7.2, §8, §12.2), Fianco (§8 C1b, §12.2), Risonanza (§12.2, §8 C6 e), Attizzare e Cenere con il passaggio unico (§3.3, §6.3, §12.2), Stirpe e razze (§7.1, §12.2), Raddrizzare una volta (§7.2); tolta la Scia (§3.3, §12.2, §12.5, glossario); resta la Cicatrice che para (§9.9); §5.2, §6.1 e §16 scrivono anche la gemma di G2 nei round dispari dal 7; riquadro, §1, §11, §14, glossario, §16 e §17.0. Preset `V14`, set `tcg/set/v1.4/`. |
+| **1.4 (bozza)** | 2026-12-23 | Q-035, in prova: regole della 1.3 più pesca dalle carte e Congedo (§6.2, §7.1, §9.6), Ingresso pronto (§6.3, §7.1, §7.2, §8, §12.2), Fianco (§8 C1b, §12.2), Risonanza (§12.2, §8 C6 e), Attizzare e Cenere con il passaggio unico (§3.3, §6.3, §12.2), Stirpe e razze (§7.1, §12.2), Raddrizzare una volta (§7.2); tolta la Scia (§3.3, §12.2, §12.5, glossario); resta la Cicatrice che para (§9.9); §5.2, §6.1 e §16 scrivono anche la gemma di G2 nei round dispari dal 7; riquadro, §1, §11, §14, glossario, §16 e §17.0. Preset `V14`, set `tcg/set/v1.4/`. |

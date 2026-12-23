@@ -1,0 +1,1147 @@
+{
+ "id": "Q35-F5",
+ "nota": "Q-035 giro 4 (decisione di Vittorio del 2026-12-23: si torna a pescare 1 a turno, la pesca viene dalle carte). Pesca condizionata alle sinergie, per colore: rosso pesca scartando (Cenere 'pesca 1'), blu pesca molto (Risonanza e Fianco), nero pesca dagli Scarti e con le Cicatrici, verde pesca con la Stirpe e con le Unità grandi. Nessuna carta pesca più di 2.",
+ "carte": {
+  "ROS-007": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1, sconfiggila. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4 (pesca 1 a turno): il rosso pesca scartando. Attizzata, la Testata paga 1 gemma e torna in mano come una carta nuova (era 'sconfiggi una Reliquia ≤2', che resta su VER-025, Q35-VER-12 e Q34-ROS-12). Carburante per ROS-013, Q35-ROS-01 e i Diavoletti."
+  },
+  "ROS-024": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** L'attaccante ha −2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1; con almeno 4 Cicatrici, pesca 2 invece. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: Cenere senza la soglia di Cicatrici (era 'se hai almeno 2 Cicatrici'): Attizzare il Ghigno è un filtro, giocarlo da ferito pesca di più."
+  },
+  "Q35-ROS-11": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Raddrizza una tua Unità Ruotata con costo ≤2. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: la Scintilla o raddrizza un piccolo che ha attaccato (con ROS-006, Q35-ROS-12, VER-005) o si Attizza per pescare. Scelta di ogni turno."
+  },
+  "BLU-012": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      },
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** raddrizzalo; se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il Portascudo diventa il motore blu della difesa: ogni turno avversario la prima Reazione lo raddrizza e pesca. Con BLU-009, BLU-021, BLU-025, Q35-BLU-12 e il suo stesso Fianco, che riprende la Reazione."
+  },
+  "Q34-BLU-04": {
+   "play": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 3
+    },
+    "do": [
+     {
+      "op": "bounce",
+      "target": "chosen"
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: rimanda e pesca; accende il Baluardo BLU-008 e il Mantice Q34-ROS-01 (Risonanza Tattica)."
+  },
+  "BLU-005": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "fianco": null,
+   "text": "**Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 4: la Sirena passa dal Fianco che pesca a un motore di Risonanza Tattica (una volta per turno): con BLU-013, Q34-BLU-12, Q34-BLU-04, BLU-017, Q35-BLU-11."
+  },
+  "NER-004": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "if": [
+      {
+       "scars_ge": 1
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Risonanza Unità:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza.",
+   "intent": "Q-035 giro 4: Germoglio motore di Unità da ferito (era Risonanza Reliquia, che nelle liste nere scattava poco). Con Q35-NER-11, NER-006, Q35-ROS-12 (Unità da 1)."
+  },
+  "NER-002": {
+   "play": {
+    "costs": [
+     {
+      "any": [
+       {
+        "lose_life": 1,
+        "floor": 1
+       },
+       {
+        "stanca_own": 3
+       }
+      ]
+     }
+    ],
+    "do": [
+     {
+      "op": "draw",
+      "n": 1
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 3
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1; con almeno 3 Cicatrici, pesca 2 invece.",
+   "intent": "Q-035 giro 4: più ferito, più carte (al massimo 2)."
+  },
+  "NER-003": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 1
+      }
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 1
+      }
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 1
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice) ed è ancora in gioco, torna in mano al suo proprietario. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "intent": "Q-035 giro 4: la Spina riprende un piccolo dagli Scarti (Q35-NER-11, NER-006, NER-004), il nero pesca dagli Scarti."
+  },
+  "NER-018": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "unit",
+        "cost_le": 2
+       }
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 giro 4: Treant grande che riporta un Treant o un Non-morto piccolo (NER-001 no, costo 3; NER-004, NER-006, Q35-NER-01, Q35-NER-11)."
+  },
+  "NER-022": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "power_le": {
+       "scars": "own"
+      }
+     },
+     "do": [
+      {
+       "op": "defeat",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "scars_ge": 2
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, sconfiggi un'Unità avversaria con Forza attuale pari o inferiore alle tue Cicatrici. Poi, se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il Mietitore da ferito ricarica la mano."
+  },
+  "Q35-NER-12": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      },
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 1
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il Rintocco finisce un piccolo o pesca; accende le Risonanze Tattica nere (Q35-NER-02, NER-009, NER-017, Q35-NER-01)."
+  },
+  "VER-005": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 4: Goblin che si ripaga se il branco c'è già (VER-004, VER-008, VER-011, VER-019, Q34-VER-11)."
+  },
+  "Q35-VER-11": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale ≤1.",
+   "intent": "Q-035 giro 4: Elfa che pesca se c'è un'altra Elfa (VER-014, Q35-VER-01)."
+  },
+  "VER-020": {
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "target_is_unit": true
+      },
+      {
+       "scars_ge": 2
+      }
+     ],
+     "value": 1
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Se hai almeno 2 Cicatrici, il suo Bracconiere dà +3 invece di +2. **Risonanza Unità:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: l'Unità grande verde è il motore del branco: ogni turno la prima Unità che giochi pesca (era 'Stanca ≤1')."
+  },
+  "VER-019": {
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_enter",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 giro 4: le Unità grandi verdi si ripagano con una carta."
+  },
+  "VER-023": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "relic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 4
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_enter",
+     "do": [
+      {
+       "op": "draw",
+       "n": 2,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 2. **Risonanza Reliquia:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
+   "intent": "Q-035 giro 4: il 6 verde ricarica la mano."
+  },
+  "VER-004": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; se ti attacca un'Unità con costo ≤1, torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 4: la Stirpe statica '+1 Forza' (invisibile, validazione 3) diventa una pesca: il Goblin si ripaga nel branco (VER-005, VER-008, VER-011, Q34-VER-11)."
+  },
+  "Q35-BLU-12": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "cenere": null,
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Reazione:** raddrizzalo.",
+   "intent": "Q-035 giro 4: il Tritone da 1 pesca se c'è già un Tritone (BLU-001, BLU-007, BLU-008, BLU-012); la Cenere che riprendeva il Remo esce (ciclo del Remo, validazione 3)."
+  },
+  "ROS-005": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Fianco:** +1 Forza. **Risonanza Reazione:** raddrizza una tua Unità Ruotata con costo ≤2. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il rosso pesca scartando; la Cenere 'sconfiggi ≤1' resta sul Tizzone Q35-ROS-12."
+  },
+  "NER-006": {
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "furia": 1
+      }
+     ],
+     "value": 1
+    },
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "reaction",
+        "cost_le": 1
+       }
+      }
+     ]
+    }
+   ],
+   "text": "Furia 1: +1 *(se hai almeno 1 Cicatrice, +1 in questo scontro)*. **Stirpe:** quando entra, riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Fianco:** nel tuo turno, sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤1.",
+   "intent": "Q-035 giro 4: il nero pesca dagli Scarti: il Virgulto riporta una Reazione (NER-003, NER-024, NER-025, ROS-024)."
+  },
+  "NER-011": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 4,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "scars_ge": 2
+         },
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      },
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "scars_ge": 2
+         },
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: da ferito il Brivido pesca."
+  },
+  "BLU-024": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -1
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il blu pesca molto: il Maroso para poco ma rimanda e pesca. Accende BLU-012 e BLU-018 (Risonanza Reazione)."
+  },
+  "BLU-025": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: la Reazione che resta in mano nel tuo turno si può Attizzare per pescare."
+  },
+  "NEW-I06": {
+   "cenere": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice), sconfiggila. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035 giro 4: il nero pesca dagli Scarti: Attizzata, la Stretta riporta un'Unità piccola (Q35-NER-11, Q34-NER-03, NER-004)."
+  },
+  "NER-025": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 1
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con Forza attuale pari o inferiore alle tue Cicatrici, sconfiggila. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: Cenere che pesca da ferito."
+  },
+  "NER-024": {
+   "cenere": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Rialza.** Il bersaglio ha +2 in questo scontro. Se la giochi da una tua Cicatrice, dopo lo scontro, se una tua Unità si è opposta ed è ancora in gioco, raddrizzala. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035 giro 4: il nero pesca dagli Scarti (NER-006, Q35-NER-01, Q35-NER-11)."
+  },
+  "VER-024": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se il bersaglio era una tua Unità e l'attaccante è un'Unità con costo ≤3, l'attaccante torna in mano al suo proprietario. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: la Reazione verde si gioca o si Attizza per pescare."
+  },
+  "VER-025": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Subito, sconfiggi la Reliquia avversaria più cara con costo ≤2. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: contro chi non gioca Reliquie la Carica si Attizza per pescare."
+  },
+  "NEW-I05": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: filtro: si gioca da una Cicatrice per pescare o si Attizza per pescare."
+  },
+  "VER-002": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 3
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: Tattica da 1 che non resta mai in mano: apre la strada (con VER-008, VER-020, ROS-016) o pesca e accende le Risonanze Tattica (BLU-008, Q34-VER-04, BLU-005)."
+  },
+  "NEU-011": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 3
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 4: lo Sgambetto pesca quando non c'è niente da Stancare; accende le Risonanze Tattica."
+  },
+  "Q35-VER-12": {
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 2
+        }
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-035 giro 4: contro chi non gioca Reliquie i Tarli pescano invece di restare in mano."
+  },
+  "VER-012": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 5
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-035 giro 4: l'Edera Stanca un grosso o pesca."
+  },
+  "Q35-BLU-11": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: il blu pesca molto: lo Sciabordio rimanda, pesca o si Attizza per pescare. Accende BLU-008 e BLU-005."
+  },
+  "VER-014": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      },
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza; nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo. **Risonanza Reazione:** raddrizzala; se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: la Scudiera para, la Reazione la raddrizza e pesca. Con VER-024, VER-025, NER-024, NER-025 e l'Ascoltatrice Q35-VER-01 (Elfi)."
+  },
+  "Q34-ROS-12": {
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 3
+        }
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "own",
+       "ready": false
+      },
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤3. • Raddrizza una tua Unità Ruotata. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** sconfiggi la Reliquia avversaria più cara con costo ≤1.",
+   "intent": "Q-035 giro 4: il Maglio ha sempre un modo utile; accende il Mantice Q34-ROS-01 e il Baluardo BLU-008 (Risonanza Tattica)."
+  },
+  "ROS-002": {
+   "play": {
+    "target": {
+     "side": "own",
+     "ready": false
+    },
+    "do": [
+     {
+      "op": "raddrizza",
+      "target": "chosen"
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Raddrizza una tua Unità Ruotata. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: chi ha attaccato torna Pronto e si pesca; con ROS-003, ROS-015, ROS-020 e la Risonanza Tattica di BLU-008 e Q34-ROS-01."
+  }
+ },
+ "mazzi": {
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "NER-007",
+    "NEU-019"
+   ],
+   "+": [
+    "Q35-NER-02",
+    "Q35-NER-02"
+   ]
+  },
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "NEU-013",
+    "NER-015",
+    "VER-007"
+   ],
+   "+": [
+    "VER-002",
+    "Q35-NER-12",
+    "Q35-NER-12"
+   ]
+  },
+  "rif_LDR02_muro_di_parata": {
+   "-": [
+    "NEW-I04",
+    "NEU-003"
+   ],
+   "+": [
+    "Q35-BLU-11",
+    "Q35-BLU-11"
+   ]
+  }
+ }
+}
