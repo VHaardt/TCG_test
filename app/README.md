@@ -94,7 +94,7 @@ Serve un servizio che esegua un container. Il repo ha `Dockerfile` e `render.yam
 
 ## Partita guidata
 
-È una partita vera del motore (modalità `guidata`) con mani, Vite e mosse di entrambi scritte in `dati/guida.json` (`copione`, con la sintassi nella nota del file): ogni situazione capita per forza e il server accetta solo la mossa prevista, finché il giocatore non sceglie «Gioca senza guida». I testi stanno in `docs/manuale/app.json` (`lezioni`, `promemoria`): numeri e definizioni vengono dal preset e dal glossario, quindi basta rilanciare `tools/manuale/build.py`. Se una regola o una carta rende impossibile una mossa, `tests/test_app.py` si ferma e dice quale riga del copione riscrivere.
+È una partita vera del motore (modalità `guidata`) con mani, Vite e mosse di entrambi scritte in `dati/guida.json` (`copione`, con la sintassi nella nota del file): ogni situazione capita per forza e il server accetta solo la mossa prevista, finché il giocatore non sceglie «Gioca senza guida». L'ultima riga del copione è `libero`: nell'ultimo turno chi impara fa quello che vuole, fra le mosse che gli lasciano la vittoria. I testi stanno in `docs/manuale/app.json` (`lezioni`, `promemoria`): numeri e definizioni vengono dal preset e dal glossario, quindi basta rilanciare `tools/manuale/build.py`. Se una regola o una carta rende impossibile una mossa, `tests/test_app.py` si ferma e dice quale riga del copione riscrivere.
 
 ## Ripresa dopo un riavvio
 

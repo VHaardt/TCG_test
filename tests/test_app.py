@@ -1,6 +1,7 @@
 """Checks of the online app (app/): rooms, deck building, draft and full games through the API."""
 import itertools
 import json
+import random
 import os
 import re
 import sys
@@ -698,8 +699,9 @@ def test_guided_match_follows_its_script_to_victory():
         gruppi.add(v["azioni"][g["mossa"]]["gruppo"])
         _api("/api/azione", {**a, "versione": v["versione"], "indice": g["mossa"]})
         passi += 1
-    assert v["fine"]["hai_vinto"] and v["round"] <= 8 and len(server.REG.get(a["codice"]).partita["mosse"]) == len(core.GUIDA["copione"])
+    assert v["fine"]["hai_vinto"] and v["round"] <= 8 and len(server.REG.get(a["codice"]).partita["mosse"]) > len(core.GUIDA["copione"])
     assert gruppi == {"gioca", "attacca", "gemme", "parata", "opposizione", "rimargina", "turno"}
+    assert core.GUIDA["copione"][-1]["io"] == "libero"
     tipi = {core.CARDS[x["io"].split()[1]].type for x in core.GUIDA["copione"] if x.get("io", "").startswith("gioca")}
     assert tipi == {"unit", "tactic", "relic"} and any(" con " in x.get("io", "") for x in core.GUIDA["copione"])
     a = _api("/api/stanza", {"nome": "V", "modalita": "guidata", "contro_ia": True})
@@ -707,6 +709,28 @@ def test_guided_match_follows_its_script_to_victory():
     assert "guida" not in v
     _api("/api/azione", {**a, "versione": v["versione"], "indice": 0})
     assert server.api("POST", "/api/stanza", {}, {"nome": "V", "modalita": "guidata"})[0] == 400
+
+
+def test_ultimo_turno_della_guida_e_libero_e_si_vince_sempre():
+    """Qualunque cosa faccia chi impara fra le mosse non bloccate, vince in quel turno; di solito ne può fare più d'una."""
+    rng, numero = random.Random(1), []
+    for _ in range(25):
+        a = _api("/api/stanza", {"nome": "V", "modalita": "guidata", "contro_ia": True})
+        libere = 0
+        for _ in range(200):
+            v = _api("/api/stato", a, "GET")["partita"]
+            if "fine" in v:
+                break
+            if v.get("bersaglio"):
+                _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": rng.choice(v["bersaglio"]["cands"])["uid"]})
+                continue
+            si = [x["i"] for x in v["azioni"] if not x["bloccata"]]
+            assert v["guida"]["mossa"] in si and v["round"] <= 6
+            libere += v["guida"]["libero"]
+            _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(si) if v["guida"]["libero"] else v["guida"]["mossa"]})
+        assert v["fine"]["hai_vinto"]
+        numero.append(libere)
+    assert max(numero) >= 4
 
 
 def test_guided_lessons_are_all_used_and_complete():

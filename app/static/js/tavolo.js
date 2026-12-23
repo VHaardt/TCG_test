@@ -409,7 +409,7 @@ function disegnaFoglio(p, mio) {
   if (p.fase === "pugno_att" || p.fase === "impeto") {
     const zero = az.find((a) => !a.n), oltre = (a) => (zero && a.fa != null ? a.fa - zero.fa - a.n * p.regole.forza_gemma : 0);
     h = `<h3>Quante gemme metti nell'attacco?</h3><div class="scelte">${az.map((a) => b(a, `<b>${a.n}</b>${gemme(a.n, 0, "brace")}${verdetto(a)}${oltre(a) ? `<i>abilità ${oltre(a) > 0 ? "+" : "−"}${Math.abs(oltre(a))}</i>` : ""}`)).join("")}</div>
-      <p class="nota">Hai ${plurale(p.io.brace, "gemma", "gemme")}: quelle che tieni servono per altre carte o diventano Guardia. ${p.avversario.guardia ? `Chi difende ha ${p.avversario.guardia} di Guardia: può aggiungere fino a +${p.avversario.guardia * p.regole.parata}` : "Chi difende non ha Guardia"}${p.avversario.guardia ? (p.avversario.mano_n ? ", o giocare una Reazione." : ".") : az.some((a) => / salvo Reazioni/.test(a.esito?.t)) ? ", ma una sua Cicatrice dritta può pagare una Reazione." : "."}</p>`;
+      <p class="nota">Hai ${plurale(p.io.brace, "gemma", "gemme")}: quelle che tieni servono per altre carte o diventano Guardia. ${p.avversario.guardia ? `Chi difende ha ${p.avversario.guardia} di Guardia: può aggiungere fino a +${p.avversario.guardia * p.regole.parata}` : "Chi difende non ha Guardia"}${p.avversario.guardia ? (p.avversario.mano_n ? ", o giocare una Reazione." : ".") : az.some((a) => / salvo Reazioni/.test(a.esito?.t)) ? (p.avversario.cicatrici.length ? ", ma una sua Cicatrice dritta può pagare una Reazione." : ", ma potrebbe avere una Reazione gratuita.") : "."}</p>`;
   } else if (p.fase === "pugno_def" || p.fase === "risposta") {
     const gruppi = new Map();
     for (const a of az.filter((x) => x.gruppo === "parata")) { const k = a.carta ? `${a.carta}|${a.da}` : ""; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(a); }
@@ -587,6 +587,7 @@ function apriScheda(el, subs = attivo() ? Object.values(intenzioni(P.azioni)[chi
 // perché adesso con questa carta non si può fare niente
 function percheNo(el) {
   const id = el.dataset.mano, c = CARTA[id];
+  if (c && P.guida && !P.guida.libero) return "La userai più avanti: adesso segui il bordo illuminato.";
   if (c) {
     if (c.tipo === "Reazione") return `Si gioca mentre vieni attaccato e si paga con la Guardia (${c.costo}).`;
     if (!P.attivo_sei_tu || P.combattimento) return "Si gioca nel tuo turno, fuori dagli attacchi.";
@@ -597,6 +598,7 @@ function percheNo(el) {
   const rel = CARTA[el.dataset.rel];
   if (rel?.spezza_difesa && !P.combattimento) return `Si spezza mentre vieni attaccato, quando scegli come difenderti.${rel.spezza ? " Nel tuo turno serve un bersaglio valido." : ""}`;
   if (rel) return rel.spezza ? "Si spezza nel tuo turno, fuori dagli attacchi, se c'è un bersaglio valido." : "Il suo effetto vale finché resta in gioco.";
+  if (el.dataset.ent === "io:L" && P.attivo_sei_tu && !P.combattimento) return !P.io.leader.pronto ? "È ruotato: ha già agito in questo turno. Si raddrizza all'inizio del prossimo." : P.round === 1 && P.sei === "G1" ? "Nel primo round chi comincia non attacca." : "";
   const u = el.dataset.ent?.startsWith("io:") && P.io.unita.find((x) => `io:${x.uid}` === el.dataset.ent);
   if (u && !u.pronta) return "È ruotata: ha già agito o è appena arrivata. Si raddrizza all'inizio del tuo prossimo turno.";
   return "";
@@ -681,13 +683,20 @@ function lineaFreccia([x1, y1], [x2, y2], cl = "") {
   const a = Math.atan2(y2 - my, x2 - mx), p = (g, k) => `${x2 - Math.cos(a + g) * k},${y2 - Math.sin(a + g) * k}`;
   $("#frecce").innerHTML = `<path class="asta ${cl}" d="M${x1},${y1}Q${mx},${my} ${x2 - Math.cos(a) * 16},${y2 - Math.sin(a) * 16}"/><path class="punta ${cl}" d="M${x2},${y2}L${p(0.42, 26)}L${p(0, 17)}L${p(-0.42, 26)}Z"/>`;
 }
+// il punto del bordo di una carta verso cui guarda l'altra: la freccia non passa sopra figure e nomi
+function bordo(r, [x, y], [vx, vy]) {
+  const dx = vx - x, dy = vy - y, k = Math.min(r.width / 2 / Math.max(1, Math.abs(dx)), r.height / 2 / Math.max(1, Math.abs(dy)), 0.45) * 0.92;
+  return [x + dx * k, y + dy * k];
+}
 function freccia() {
   $("#frecce").innerHTML = "";
   requestAnimationFrame(() => {
     const c = P?.combattimento;
     if (!c || P.fine || !$("#tavolo")) return;
     const a = entita(c.attacca_tu ? "io" : "avv", c.att_ref), d = entita(c.attacca_tu ? "avv" : "io", c.bersaglio_ref ?? "L");
-    if (a && d) lineaFreccia(centro(R($(".ritratto", a) || a)), centro(R($(".ritratto", d) || d)));
+    if (!a || !d) return;
+    const ra = R($(".ritratto", a) || a), rd = R($(".ritratto", d) || d), ca = centro(ra), cd = centro(rd);
+    lineaFreccia(bordo(ra, ca, cd), bordo(rd, cd, ca));
   });
 }
 addEventListener("resize", () => { if (P && $("#tavolo") && $("#foglio")) { spazioFoglio(); freccia(); } });      // anche quando si gira il telefono
@@ -824,6 +833,7 @@ function notaAmico() {
   if (t) { $("dialog.fine .f-esito").after(nodo(`<p id="nota-amico" class="consiglio">${esc(t)}</p>`)); $("#nota-amico").scrollIntoView({ block: "nearest" }); }
 }
 function graficoVite(p, n) {
+  if (p.round < 4) return "";                                 // troppo corta: sarebbe una riga piatta
   const w = 260, h = 64, rr = Math.max(p.round, 2);
   const linea = (perse, tot) => { let v = tot, d = `M0,${y(tot)}`; for (let r = 1; r <= rr; r++) { v -= perse.filter((x) => x === r).length; d += `L${((r / rr) * w).toFixed(1)},${y(v)}`; } return d; };
   const max = Math.max(p.io.leader.vite_iniziali, p.avversario.leader.vite_iniziali), y = (v) => (h - 6 - (v / max) * (h - 12)).toFixed(1);
@@ -832,7 +842,7 @@ function graficoVite(p, n) {
 }
 function questionarioHTML() {
   const r = (n, vs) => vs.map((v) => `<label><input type="radio" name="${n}" value="${v}"><span>${v}</span></label>`).join("");
-  return `<details class="questionario"><summary>Tre domande veloci sulla partita</summary><fieldset><legend>Hai capito le regole?</legend>${r("capito", ["sì", "in parte", "no"])}</fieldset>
+  return `<details class="questionario"><summary>Dicci com'è andata</summary><fieldset><legend>Hai capito le regole?</legend>${r("capito", ["sì", "in parte", "no"])}</fieldset>
     <fieldset><legend>Quanto ti sei divertito? (5 = tanto)</legend>${r("divertito", [1, 2, 3, 4, 5])}</fieldset><fieldset><legend>Rigiocheresti?</legend>${r("rigiocheresti", ["sì", "forse", "no"])}</fieldset>
     <label class="q-testo">Qualcosa di confuso, inutile o bello?<textarea rows="2" maxlength="500"></textarea></label><button class="btn" id="q-invia">Invia le risposte</button></details>`;
 }
