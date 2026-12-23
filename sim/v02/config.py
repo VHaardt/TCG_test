@@ -89,6 +89,8 @@ class Rules2:
     raddrizza_una_volta: bool = False  # Q-035: un'Unità si raddrizza per effetto di carta al massimo una volta per turno
     attizza_per_turno: int = 1
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
+    pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
+    mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
     pesca_turno_dal: int = 1           # ... dal round N (prima 1)         # Q-035 giro 2 (A/B): quante volte per turno si Attizza   # Q-035 Attizzare (= bruciare): G1 non Attizza nel round 1
     scia_profondita_reazione: int = 0  # Q-034 giro 11: la Scia Reazione guarda N carte (0 = come scia_profondita)
     scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
@@ -171,7 +173,8 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
 # round 1). La Cicatrice che para resta (A/B Q-035: senza, le Reazioni scendevano da 1.6 a 0.7 a partita e la distanza da
 # 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
 PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True,
-                      passaggio_unico=True, raddrizza_una_volta=True, pesca_turno=2)   # Q-035 giro 2: si pesca 2
+                      passaggio_unico=True, raddrizza_una_volta=True, pesca_turno=2,   # Q-035 giro 2: si pesca 2
+                      mazzo_vuoto_per_turno=True)   # Q-035 giro 3
 
 
 def rules_from(spec, base=B0):

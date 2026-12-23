@@ -1,0 +1,899 @@
+{
+ "id": "Q35-F4",
+ "nota": "Q-035 giro 3, editor delle carte (validazione3 problemi 2, 3, 6, 7, 8, 9). (1) Risonanza meno pesca e su più carte: Conchiglia BLU-018 rimanda, Urna Q34-NER-01 sconfigge; Risonanza nuova su ROS-005, VER-020, VER-008, NER-008, NER-009, NER-017, Q35-NER-01, Q35-BLU-12, BLU-012, VER-014, NER-016; Gabbia Q34-NER-02 a Cicatrici più 1. (2) Reazioni morte a costo 1 o con effetto anche dalla mano: NEW-I06, BLU-024, BLU-025, NER-003, VER-025, NER-025. (3) Remo BLU-009: Cenere da 'rimanda' a 'Stanca ≤1'; Cenere nuova su carte non Reazione (BLU-005, Q34-BLU-12, Q34-ROS-12). (4) Costo 'Stanca' a tre Unità (NER-009, NER-002, ROS-008): il motore non distingue le Unità entrate in questo turno. (5) Stirpe con trigger: BLU-007, NER-001 (F3 stampata), Q35-ROS-12, Q35-NER-11. (6) Fianco di difesa (op sull'attaccante, che vale solo per chi difende): VER-004, NEU-013, NER-014, Q34-ROS-04, ROS-019; Fianco +1 su NER-004. Cantatrice Q35-BLU-01 costo 3→2",
+ "carte": {
+  "BLU-018": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Reazione:** un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Più copie non si sommano.",
+   "intent": "Q-035 giro 3 (era 'pesca 1', 23% delle Risonanze): la prima Reazione del turno avversario, dopo lo scontro, rimanda in mano un attaccante piccolo che ha già attaccato. Si combina con BLU-009, BLU-021, BLU-023 (le Reazioni da 1), con il Portascudo BLU-012 che le riprende e con la Cantatrice Q35-BLU-01 (la stessa Reazione la raddrizza)."
+  },
+  "Q34-NER-01": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "defeat",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Reazione:** sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤2. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-035 giro 3 (era 'pesca 1'): verbo nero, la prima Reazione del turno avversario finisce un attaccante piccolo dopo lo scontro, più grosso quanto più sei ferito. Con NER-003, NER-024, NER-025, NEW-I06 (le Reazioni nere), con Q34-NER-03 che le riprende e con NER-004 (Risonanza Reliquia) quando entra."
+  },
+  "ROS-005": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza. **Risonanza Reazione:** raddrizza una tua Unità Ruotata con costo ≤2. **Cenere:** sconfiggi un'Unità avversaria Ruotata con costo ≤1.",
+   "intent": "Q-035: il Nano che soffia sul fuoco. Giocato presta +1 a chi attacca (ROS-001, ROS-003, ROS-023 con Impeto; il Leader). Attizzato mentre paghi un'altra carta finisce la piccola Unità Stancata da ROS-006, ROS-010 o Q35-ROS-01. Accende Stirpe di ROS-015/ROS-021. Giro 3 Q-035: Risonanza Reazione (verbo rosso): nel turno avversario la prima Reazione (ROS-007, ROS-024) rimette in piedi chi si è opposto o ha fatto Fianco, anche il Nano stesso. Con Q34-ROS-04, VER-004, NEU-013; un'Unità si raddrizza una volta per turno."
+  },
+  "VER-020": {
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "target_is_unit": true
+      },
+      {
+       "scars_ge": 2
+      }
+     ],
+     "value": 1
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 1
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Se hai almeno 2 Cicatrici, il suo Bracconiere dà +3 invece di +2. **Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤1.",
+   "intent": "Gancio N/V (LDR-06): caccia a F5, F6 con 2 Cicatrici (Bracconiere 3), F7 con LDR-06 Risvegliato. Giro 3 Q-035: Risonanza Unità (verbo verde): ogni turno la prima Unità che giochi ruota un bloccante da 1, che il Bracconiere poi caccia o che VER-008 e VER-021 finiscono."
+  },
+  "NER-008": {
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "furia": 2
+      }
+     ],
+     "value": 2
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2.",
+   "intent": "Q-035 giro 2 (verbo nero: le Cicatrici): giocalo come corpo, o Attizzalo mentre paghi un'altra carta per finire una piccola Ruotata (una che ha attaccato o fatto Fianco); più sei ferito, più grossa. Dagli Scarti torna con Q35-NER-03 (Esumare, dal turno dopo) e fa crescere Q34-NER-21. Giro 3 Q-035: Risonanza Unità (verbo nero, cresce con le Cicatrici): la prossima Unità che giochi ruota un bloccante, che poi NER-011, NER-019, Q35-NER-12 o ROS-013 finiscono. Ordine: Unità prima, Tattica dopo."
+  },
+  "Q35-BLU-12": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Risonanza Reazione:** raddrizzalo. **Cenere:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤1.",
+   "intent": "Q-035 giro 2, innesco blu: giocato è un Tritone da 1 con Scudo che accende la Stirpe di BLU-001 e BLU-007 e la Risonanza Unità del Fanale Q34-BLU-01; Attizzato riprende una Reazione da 1 caduta nei turni prima (BLU-002, BLU-021, BLU-009) per il turno avversario, dove accende BLU-018 e Q35-BLU-01. Giro 3 Q-035: Risonanza Reazione: il piccolo Tritone si oppone, la Reazione che riprende con la Cenere (BLU-009, BLU-021, BLU-023) lo rimette in piedi e accende insieme Conchiglia BLU-018 e Cantatrice Q35-BLU-01: una carta, tre effetti."
+  },
+  "VER-014": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza; nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo. **Risonanza Reazione:** raddrizzala.",
+   "intent": "Q-035 giro 2 (verbo verde: Stancare, qui sugli Scudi): la scudiera si oppone a F4, oppure presta +1 e nel tuo turno ruota lo Scudo avversario che fermerebbe chi attacca; la Stancata è preda di VER-020, VER-021 e della Caccia. Elfa per la Stirpe. Giro 3 Q-035: Risonanza Reazione: si oppone a F4, poi la prima Reazione del turno (VER-024, VER-007, VER-025) la rimette in piedi per opporsi di nuovo. Una volta per turno."
+  },
+  "VER-008": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 1
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. **Fianco:** nel tuo turno, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2. **Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤1.",
+   "intent": "Q-035 giro 2: il sicario dei Goblin. Caccia, oppure resta indietro e col Fianco finisce una piccola Ruotata dopo VER-002, Q34-VER-11 o il Totem Q34-VER-02. Solo nel tuo turno: in difesa non tocca chi attacca (prima sconfiggeva l'attaccante stesso). Tolto il +2 sulla preda Ruotata: testo più corto. Giro 3 Q-035: Risonanza Unità: la prossima Unità che giochi ruota un piccolo, che il Fianco del Sgozzaprede finisce nello stesso turno. Due tempi sulla stessa carta."
+  },
+  "Q35-NER-01": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti un'Unità con costo ≤1. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "intent": "Q-035 Fianco Treant: il rovo spinge chi combatte e tira su dalle tombe un'Unità da 1 (NER-004, NER-005, NER-006) da rigiocare per riaccendere la Stirpe o la Risonanza di Q34-NER-02. Treant per la Stirpe di NER-001 e NER-017. Giro 3 Q-035: Risonanza Tattica: la prima Tattica del turno (NER-002, Q35-NER-12, ROS-013) ruota anche un bloccante, che NER-006 col Fianco o NER-019 finiscono."
+  },
+  "BLU-005": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 1
+    },
+    "do": [
+     {
+      "op": "bounce",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Fianco:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "intent": "Q-035: Fianco puro, attaccare con lei non conviene mai. Pesca a ogni scontro (in attacco o in difesa) e trova le Reazioni per BLU-018 Conchiglia e Q35-BLU-01 Cantatrice (Stirpe Sirene con lei). Giro 3 Q-035: prende la Cenere che era del Remo BLU-009 (rimanda un piccolo): il carburante blu di Attizzare è un'Unità, e il Remo resta una Reazione da giocare. Giocata accende la Stirpe della Cantatrice Q35-BLU-01."
+  },
+  "NER-004": {
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "**Risonanza Reliquia:** pesca 1. **Fianco:** +1 Forza.",
+   "intent": "Q-035 Risonanza Reliquia (ex Scia): fa giocare le Reliquie nere (Q34-NER-01, Q34-NER-02, NER-016, NER-021) e le rimpiazza; Treant da 1 che accende la Stirpe di NER-001 e NER-017. Giro 3 Q-035: Fianco: il Treant da 1 che resta indietro presta +1 a chi attacca (NER-001, NER-009 con Caccia) e tiene accesa la Stirpe Treant di NER-001 e NER-017."
+  },
+  "Q34-NER-02": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. **Spezza:** sconfiggi un'Unità avversaria Ruotata con costo ≤2. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "intent": "Q-035 giro 2: le radici crescono con le ferite (verbo nero): presto afferrano solo i piccoli, da ferito anche un 3. La Stancata la finiscono la Spezza, NER-011 (modo 2), NER-019 o la Cenere di NER-008. Accende NER-004 quando entra. Giro 3 Q-035: la soglia passa a Cicatrici più 1 (si accendeva 0,01 volte a partita): ruota un bloccante anche presto, poi la Spezza lo finisce."
+  },
+  "NER-016": {
+   "abilities": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "opposing": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "keyword": "furia"
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano o si oppongono. **Risonanza Reazione:** raddrizza una tua Unità Ruotata con Furia. Più copie non si sommano.",
+   "intent": "Q-035: unica aura nera, scende a Rara (le Epiche non sono più solo Reliquie). Le Unità con Furia (NER-001, NER-006, NER-008, NER-013, NER-020) diventano muri mentre il Leader prende le ferite; accende la Risonanza di NER-004. Giro 3 Q-035: Risonanza Reazione: nel turno avversario la Furia che si è opposta (NER-001, NER-008, NER-017, NER-020) si rialza con la prima Reazione nera (NER-003, NER-024, NER-025) e si oppone di nuovo."
+  },
+  "ROS-019": {
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "power_le": {
+        "scars": "own"
+       },
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "Furia 2: +3 *(se hai almeno 2 Cicatrici, +3 in questo scontro)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila.",
+   "intent": "Chiusura per chi ha già perso 2 Vite (o le ha pagate): F6 senza gemme. Giro 3 Q-035: Fianco di difesa: il Nano vendicatore resta Pronto nel turno avversario e abbatte il piccolo che attacca quando sei ferito; nel tuo presta +1."
+  },
+  "BLU-012": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** raddrizzalo.",
+   "intent": "Q-035 giro 2: il Portascudo copre e ricarica: col Fianco (anche in difesa) riprende BLU-002, BLU-021, BLU-023 o BLU-009 caduti nei turni prima, che poi accendono BLU-018 e Q35-BLU-01. Tritone per la Stirpe di BLU-001/BLU-007. Giro 3 Q-035: Risonanza Reazione: fa Fianco in difesa (riprende una Reazione da 1), la gioca nello stesso scontro e si rialza per il secondo attacco. Con BLU-009, BLU-021, BLU-023, BLU-025 e Conchiglia BLU-018."
+  },
+  "NER-017": {
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "furia": 3
+      }
+     ],
+     "value": 4
+    },
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "power_le": {
+       "scars": "own"
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Furia 3: +4 *(se hai almeno 3 Cicatrici, +4 in questo scontro)*. **Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "intent": "Q-035 Stirpe Treant: entra e ruota il bloccante che proteggerebbe la preda; la preda Ruotata va a NER-019, NER-011 (modo 2) o alla Spezza di Q34-NER-02. Vuole un Treant in campo (NER-004, NER-006, Q35-NER-01). Giro 3 Q-035: Risonanza Tattica: la Tattica del turno (NER-011, NER-019, Q35-NER-12, VER-002) ruota anche il bloccante che proteggerebbe la preda della Caccia."
+  },
+  "Q34-BLU-12": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 1
+    },
+    "do": [
+     {
+      "op": "bounce",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "intent": "Q-034 fix1, giro 2 Q-035: modale blu; toglie dagli Scarti avversari la carta da riprendere o Esumare e pesca, oppure rimanda in mano l'Unità Ruotata. Accende BLU-008 (Risonanza Tattica). Giro 3 Q-035: Cenere blu: giocarla (pesca o rimanda ≤2) o Attizzarla per rimandare un piccolo; così il carburante blu non è il Remo BLU-009."
+  },
+  "Q34-ROS-12": {
+   "cenere": {
+    "do": [
+     {
+      "op": "defeat_relic",
+      "sel": {
+       "cost_le": 1
+      }
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤3. • Raddrizza una tua Unità Ruotata. **Cenere:** sconfiggi la Reliquia avversaria più cara con costo ≤1.",
+   "intent": "Q-034 fix1 F8/F10: modale rossa; risposta alle Reliquie oppure secondo attacco. Giro 3 Q-035: Cenere rossa (spacca Reliquie): Attizzato toglie una Reliquia da 1 (Urna Q34-NER-01); giocato sceglie fra Reliquia ≤3 e raddrizzare."
+  },
+  "Q35-BLU-01": {
+   "cost": 2,
+   "intent": "Q-035: motore di Risonanza Reazione su Unità. Si oppone, giochi BLU-002 Boa o BLU-023 Spalla e si raddrizza per opporsi di nuovo (una volta per turno). Stirpe Sirene con BLU-005 Veggente. Con BLU-018 Conchiglia la stessa Reazione pesca e raddrizza. Giro 3 Q-035: costo 3→2: entra presto nella lista di Maera, che con la Conchiglia senza pesca giocava meno carte per turno; resta il motore Reazione → raddrizza, insieme a Conchiglia BLU-018 (rimanda) e Portascudo BLU-012."
+  },
+  "NEW-I06": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 1
+      }
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice), sconfiggila.",
+   "intent": "Q-035 giro 3 (giocata 0,14 per copia): sconfigge i piccoli anche dalla mano, dalla Cicatrice fino a costo 3 (Spina nel Palmo NER-003 rimanda, questa sconfigge). Accende l'Urna Q34-NER-01 e il Gong Q35-NEU-02."
+  },
+  "BLU-024": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -1
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 3 (giocata 0,18 per copia): costo 2→1, −2→−1, rimanda fino a costo 3. Si gioca quando chi si oppone regge già lo scontro; accende Conchiglia BLU-018 (che rimanda un secondo piccolo) e Cantatrice Q35-BLU-01."
+  },
+  "BLU-025": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -1
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila.",
+   "intent": "Q-035 giro 3 (giocata 0,21 per copia): costo 2→1, −2→−1, sconfigge fino a costo 2 invece di 3. Si gioca quando chi si oppone regge già lo scontro: la difesa diventa rimozione. Accende Conchiglia BLU-018 e Cantatrice Q35-BLU-01."
+  },
+  "NER-003": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 1
+      }
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice) ed è ancora in gioco, torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 3 (giocata 0,25 per copia): rimanda indietro i piccoli anche dalla mano; dalla Cicatrice fino a costo 3. Accende l'Urna Q34-NER-01."
+  },
+  "VER-025": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat_relic",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Subito, sconfiggi la Reliquia avversaria più cara con costo ≤2.",
+   "intent": "Q-035 giro 3 (giocata 0,28 per copia): costo 2→1, −4→−2, Reliquia ≤3→≤2. Para e spacca il motore avversario (Conchiglia, Urna, Gong, Totem, Stendardo no). Accende l'Ascoltatrice Q35-VER-01, la Scudiera VER-014 e il Gong Q35-NEU-02."
+  },
+  "NER-025": {
+   "react": {
+    "do": [
+     {
+      "op": "att_mod",
+      "n": -2
+     },
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "power_le": {
+        "scars": "own"
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con Forza attuale pari o inferiore alle tue Cicatrici, sconfiggila.",
+   "intent": "Q-035 giro 3 (giocata 0,34 per copia): −1→−2, come le altre Reazioni da 1. Più sei ferito più grosso è ciò che abbatte; accende l'Urna Q34-NER-01."
+  },
+  "BLU-009": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 1
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2 ed è ancora in gioco, torna in mano al suo proprietario. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤1.",
+   "intent": "Q-035 giro 3 (Attizzato 6,5 volte per ogni volta che si gioca): la Cenere scende da 'rimanda in mano un piccolo' a 'Stanca un piccolo', e il carburante blu passa a carte che non sono Reazioni (Sirena BLU-005, Gorgo Q34-BLU-12, Guardiano Q35-BLU-12), che si Attizzano prima. Giocato resta la Reazione che accende Conchiglia BLU-018, Cantatrice Q35-BLU-01 e Portascudo BLU-012."
+  },
+  "NER-009": {
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "intent": "Caccia presto pagata con 1 Vita: toglie un'Unità piccola e accende la Furia. Giro 2 Q-035: l'altro modo costa due Unità Stancate (Ingresso pronto). Giro 3 Q-035: l'altro modo costa tre Unità Stancate: con l'Ingresso pronto due le pagavano le Unità appena entrate (validazione 3, problema 9; il motore non distingue le Unità entrate in questo turno). Risonanza Tattica: la Tattica (NER-002, Q35-NER-12, ROS-013) ruota anche un bloccante, che il Segugio poi caccia.",
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "power_le": {
+       "n": {
+        "scars": "own"
+       },
+       "plus": 1
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "costs": [
+    {
+     "any": [
+      {
+       "lose_life": 1,
+       "floor": 1
+      },
+      {
+       "stanca_own": 3
+      }
+     ]
+    }
+   ]
+  },
+  "NER-002": {
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1.",
+   "intent": "Converte 1 Vita in una carta e in una Cicatrice (Furia, Reazione dalle Cicatrici, Rimarginare). Accende Q35-NER-02. Giro 2 Q-035: l'altro modo costa due Unità Stancate (Ingresso pronto). Giro 3 Q-035: l'altro modo costa tre Unità Stancate: con l'Ingresso pronto due le pagavano le Unità appena entrate (validazione 3, problema 9; il motore non distingue le Unità entrate in questo turno).",
+   "play": {
+    "costs": [
+     {
+      "any": [
+       {
+        "lose_life": 1,
+        "floor": 1
+       },
+       {
+        "stanca_own": 3
+       }
+      ]
+     }
+    ],
+    "do": [
+     {
+      "op": "draw",
+      "n": 1
+     }
+    ]
+   }
+  },
+  "ROS-008": {
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte.",
+   "intent": "Pressione pagata in Vita: F2 che attacca subito; la Cicatrice accende Furia 2 (ROS-011/019, Vey). Giro 2 Q-035: l'altro modo costa due Unità Stancate, perché con Ingresso pronto una sola la pagava l'Unità appena entrata. Giro 3 Q-035: l'altro modo costa tre Unità Stancate: con l'Ingresso pronto due le pagavano le Unità appena entrate (validazione 3, problema 9; il motore non distingue le Unità entrate in questo turno).",
+   "costs": [
+    {
+     "any": [
+      {
+       "lose_life": 1,
+       "floor": 1
+      },
+      {
+       "stanca_own": 3
+      }
+     ]
+    }
+   ]
+  },
+  "BLU-007": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 1
+      },
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro e raddrizza una tua Unità Ruotata con costo ≤2 *(anche questo Tritone)*.",
+   "intent": "Q-035 giro 3 (era '+1 Forza' statico: ora il +1 vale quando si oppone, insieme al raddrizzare): il muro dei Tritoni si passa il turno di guardia: chi si oppone rimette in piedi un compagno per il prossimo attacco. Con BLU-001, BLU-008, BLU-012, Q35-BLU-12 (Tritoni) e il Gong Q35-NEU-02."
+  },
+  "NER-001": {
+   "power": 3,
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "furia": 2
+      }
+     ],
+     "value": 2
+    },
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "power_le": {
+       "scars": "own"
+      }
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici.",
+   "intent": "Q-035 giro 3 (era '+1 Forza' statico con la Stirpe; ora F3 stampata): il Treant che attacca col bosco ruota un bloccante prima delle opposizioni; la Ruotata è preda di NER-006 (Fianco), NER-008 (Cenere), Q34-NER-02. Treant con NER-004, NER-006, NER-014, Q35-NER-01."
+  },
+  "Q35-ROS-12": {
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 1
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando attacca, raddrizza una tua Unità Ruotata con costo ≤1 *(anche questo Tizzone)*. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2.",
+   "intent": "Q-035 giro 2, innesco rosso: giocato è un Demone da 1 che accende la Stirpe di ROS-006 e ROS-014 e le Risonanze Unità (ROS-021, Stendardo Q35-ROS-01); Attizzato mentre paghi un'Unità finisce una piccola Ruotata (dopo il Fianco di ROS-010 o una che ha attaccato). Da solo è un F1. Giro 3 Q-035: Stirpe con una scelta d'ordine: prima fai Fianco o attacchi con un piccolo (ROS-005, ROS-006, ROS-008), poi il Tizzone attacca e lo rimette in piedi (se non c'è un altro piccolo Ruotato, rimette in piedi sé stesso: da tenere d'occhio). Demone con ROS-006, ROS-010, Q34-ROS-04."
+  },
+  "Q35-NER-11": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "power_le": {
+       "scars": "own"
+      },
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2. **Cenere:** rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤1 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
+   "intent": "Q-035 giro 2, innesco nero: giocato è un Non-morto da 1 che accende la Stirpe di NER-005 e Q35-NER-03; Attizzato mentre paghi un'altra carta rimette in gioco Ruotata un'Unità da 1 caduta nei turni prima (NER-004, NER-006, NER-005, ROS-008), i cui effetti 'quando entra' si attivano. Non riprende sé stessa (passaggio unico). Giro 3 Q-035: Stirpe Non-morti: accanto a NER-008, NER-009, NER-015, Q34-NER-03 entra e ruota un piccolo; la scelta è giocarlo (Stanca) o Attizzarlo (Esuma)."
+  },
+  "VER-004": {
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 1
+      }
+     }
+    ]
+   },
+   "text": "**Stirpe:** ha +1 Forza. **Fianco:** +1 Forza; se ti attacca un'Unità con costo ≤1, torna in mano al suo proprietario.",
+   "intent": "Q-035: il Goblin che non va mai da solo. F2 accanto a un altro Goblin (Q34-VER-11, VER-005, Q35-VER-03), e quando non attacca presta +1 a chi attacca: con VER-008 o VER-011 il cacciatore passa la soglia senza gemme. Giro 3 Q-035: Fianco anche per la difesa: nel turno avversario il Goblin rimanda in mano il piccolo che attacca (prima delle opposizioni), così i Goblin si tengono Pronti."
+  },
+  "NEU-013": {
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con costo ≤2, torna in mano al suo proprietario.",
+   "intent": "Q-035: il vessillo che sta di lato, Unità semplice per chi impara. Si tiene Pronto: nel tuo turno dà +1 a chi attacca, nel turno avversario si oppone con Scudo oppure presta +1 a chi difende. Combo: con NEU-012 e le Unità con Caccia, con Q35-NEU-02 (il Gong lo raddrizza dopo il Fianco in difesa), con le Unità con Furia (NEU-008, NER-001, NER-013). Giro 3 Q-035: Fianco pensato per la difesa: chi attacca con un piccolo davanti al vessillo Pronto se lo vede rimandare in mano; contro un grosso presta +1 o si oppone con Scudo. Con il Gong Q35-NEU-02 che lo raddrizza."
+  },
+  "NER-014": {
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "power_le": {
+        "scars": "own"
+       },
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila.",
+   "intent": "Q-035 Fianco (era pesca quando si oppone): il vecchio muro resta indietro e spinge chi combatte, anche in difesa (dopo aver visto il Fianco avversario). Con NER-001 (Stirpe Treant) e le Reazioni nere la carta pescata è la Reazione del turno dopo; Q34-NER-01 la ripaga. Giro 3 Q-035: Fianco di difesa (era 'pesca 1 con 3 Cicatrici'): il vecchio muro stritola l'attaccante quando sei ferito. Treant con NER-001, NER-006, Q35-NER-01."
+  },
+  "Q34-ROS-04": {
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "power_le": {
+        "scars": "own"
+       },
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Reazione:** raddrizza questo Diavoletto.",
+   "intent": "Q-035 giro 2: il difensore che si rialza. Fa Fianco (o si oppone) nel primo scontro del turno avversario, poi la prima Reazione del turno (ROS-007, ROS-024, ROS-025) lo raddrizza per il secondo: una volta per turno. Demone per la Stirpe di ROS-006 e ROS-014. Giro 3 Q-035: Fianco di difesa: da ferito, nel turno avversario abbatte il piccolo che attacca (la Rivalsa), poi la prima Reazione lo raddrizza per il Fianco del secondo attacco."
+  }
+ }
+}
