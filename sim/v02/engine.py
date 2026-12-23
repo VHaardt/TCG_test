@@ -415,7 +415,7 @@ class GameState:
                 return False
             if k == "awakened" and self.p[q].awakened != v:
                 return False
-            if k == "attacking" and ctx.get("attacker_uid") != ctx.get("self"):
+            if k == "attacking" and (ctx.get("attacker_uid") == ctx.get("self")) != v:   # Q-035: anche "attacking": false
                 return False
             if k == "pugno_ge" and ctx.get("pugno", -1) < v:
                 return False
