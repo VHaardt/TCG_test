@@ -216,7 +216,9 @@ function animMorte(copia, r) {
 }
 
 async function animRisveglio(lato, leader) {
-  const id = leader.id, nuovo = leaderFrase(LEAD[id].risvegliato), base = leaderFrase(LEAD[id].base), perde = base && base !== nuovo ? base : "";
+  // le frasi parlano a chi ha il Leader: per quello dell'altro «le tue Unità» sono «le sue»
+  const di = (t) => (lato === "io" ? t : t.replace(/\b(t)(uoi|uo|ua|ue)\b/gi, (_, c, x) => (c === "T" ? "S" : "s") + x));
+  const id = leader.id, nuovo = di(leaderFrase(LEAD[id].risvegliato)), base = di(leaderFrase(LEAD[id].base)), perde = base && base !== nuovo ? base : "";
   const L = $(`#leader-${lato}`), r = L && $(".ritratto", L);
   suono("risveglio");
   if (r) muovi(r, [{ transform: "perspective(600px) rotateY(0)" }, { transform: "perspective(600px) rotateY(90deg)", filter: "brightness(2)" }, { transform: "perspective(600px) rotateY(0)" }], 700);

@@ -72,7 +72,7 @@ function apriIdee() {
       <div class="bottoni"><button class="btn" id="i-ind">${k ? "Indietro" : "Salta"}</button><button class="btn pieno" id="i-av">${k === idee.length - 1 ? "Giochiamo" : "Avanti"}</button></div>`;
     $("#i-ind", d).onclick = () => (k ? (k--, disegna()) : d.close());
     $("#i-av", d).onclick = () => (k < idee.length - 1 ? (k++, disegna()) : d.close());
-    $("#i-av", d).focus();
+    $("#i-av", d).focus({ preventScroll: true });
   };
   disegna();
 }
