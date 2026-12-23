@@ -654,7 +654,7 @@ class GameState:
         self.stat_add("brace_presa", a, n=pl.brace)
         self.state_checks()
         if not (a == G1 and self.round == 1):               # 8
-            self.draw(a)
+            self.draw(a, self.r.pesca_turno if self.round >= self.r.pesca_turno_dal else 1)   # Q-035 giro 2: leva pesca_turno
         self.state_checks()
         self.phase = "main"
         if self.stats is not None and self.round >= self.r.crepuscolo_round - 1:   # Q-022 (critico): stato a inizio turno
@@ -1308,8 +1308,9 @@ class GameState:
         for key, cid, ctx in srcs:
             if key in self.risonati:
                 continue
-            abs_ = [ab for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") == c.type]
-            if not abs_ or not any(self.cond_ok(a, ab.get("if"), ctx) for ab in abs_):
+            abs_ = [ab for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") == c.type
+                    and self.cond_ok(a, ab.get("if"), ctx) and ("target" not in ab or self._targets(a, ab["target"]))]
+            if not abs_:                                    # senza bersaglio non scatta e non si consuma
                 continue
             if key[0] == "U" and self.unit(a, key[1]) is None:
                 continue
@@ -1574,7 +1575,14 @@ class GameState:
         """Q-035: Unità Pronte di q con una riga Fianco, tranne chi attacca e l'Unità cacciata."""
         cb = self.combat
         return [u.uid for u in self.p[q].units
-                if u.ready and CARDS[u.cid].fianco and u.uid != cb.att and u.uid != cb.hunted]
+                if u.ready and CARDS[u.cid].fianco and u.uid != cb.att and u.uid != cb.hunted
+                and self._fianco_utile(q, CARDS[u.cid].fianco)]
+
+    def _fianco_utile(self, q, f):
+        """Q-035: un Fianco senza Forza e senza bersaglio non si offre."""
+        if f.get("power", 0):
+            return True
+        return "target" not in f or bool(self._targets(q, f["target"]))
 
     def _fianco(self, q, uid):
         """Q-035: l'Unità si ruota e presta la sua riga Fianco a chi combatte per il lato q."""
