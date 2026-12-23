@@ -394,6 +394,10 @@ class RuleAgent2:
                 return plays[0][5]
             plays.sort(key=lambda t: (t[0], t[1], t[2], t[3]), reverse=True)
             return plays[0][4]
+        # 2b. Q-035 giro 5: nessuna carta da giocare, Attizzare da sola una Reazione con una Cenere che fa qualcosa
+        att = self._attizza_sola(s, by_kind.get("attizza", []))
+        if att:
+            return att
         # 3. attacks: units first, then the Leader
         attacks = by_kind.get("attack", [])
         hunt = self._hunt(s, [act for act in attacks if len(act) > 2])
@@ -431,6 +435,30 @@ class RuleAgent2:
             rim.sort(key=lambda act: (CARDS[act[1]].type == "reaction", CARDS[act[1]].cost), reverse=True)
             return rim[0]
         return ("end",)
+
+    @staticmethod
+    def _attizza_sola(s, acts):
+        """Q-035 giro 5 (attizza_senza_giocata): solo a mano ferma (non c'è una carta da giocare). Una Reazione con
+        Cenere che pesca o riprende dagli Scarti (un filtro), tenendo in mano almeno un'altra Reazione; a mano piena (6+)
+        anche l'ultima."""
+        if not acts:
+            return None
+        pl = s.p[s.active]
+        n_reaz = sum(1 for x in pl.hand if CARDS[x].type == "reaction")
+        best = None
+        for act in acts:
+            ce = CARDS[act[1]].cenere
+            if not ce or ("target" in ce and not s._targets(s.active, ce["target"])):
+                continue
+            do = ce.get("do", [])
+            draws = any(o.get("op") == "draw" for o in do) and bool(pl.deck) or any(
+                o.get("op") == "recover" and s.recover_choice(s.active, o.get("sel", {})) is not None for o in do)
+            if not draws or (n_reaz < 2 and len(pl.hand) < 6):  # solo come filtro, e tiene una Reazione per il turno avversario
+                continue
+            key = (draws, -CARDS[act[1]].cost, act[1])        # prima la Cenere che pesca, poi la Reazione più economica
+            if best is None or key > best[0]:
+                best = (key, act)
+        return best[1] if best else None
 
     @staticmethod
     def _plan_life(plan):
@@ -502,7 +530,10 @@ class RuleAgent2:
             return 0
         side = s.active if sp.get("target", {}).get("side", "own") == "own" else 1 - s.active
         u = s.unit(side, tg)
-        return s.unit_power(side, u) if u else 0
+        if not u:
+            return 0
+        ops = {o.get("op") for o in sp.get("do", [])}         # Q-035 giro 5: fra i modi, sconfiggere vale più di Stancare
+        return s.unit_power(side, u) + (3 if "defeat" in ops else 1 if "bounce" in ops else 0)
 
 
 class BestResponseAgent(RuleAgent2):

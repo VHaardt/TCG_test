@@ -88,6 +88,8 @@ class Rules2:
     passaggio_unico: bool = False      # Q-035: una carta Attizzata non si riprende né si Esuma nello stesso turno
     raddrizza_una_volta: bool = False  # Q-035: un'Unità si raddrizza per effetto di carta al massimo una volta per turno
     attizza_per_turno: int = 1
+    attizza_senza_giocata: bool = False  # Q-035 giro 5: nella fase principale una Reazione dalla mano va negli Scarti senza giocare
+                                       # un'altra carta e si risolve la sua Cenere; conta come l'Attizzare del turno (niente gemma)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
@@ -173,7 +175,8 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
 # round 1). La Cicatrice che para resta (A/B Q-035: senza, le Reazioni scendevano da 1.6 a 0.7 a partita e la distanza da
 # 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
 PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True,
-                      passaggio_unico=True, raddrizza_una_volta=True, congedo=True,    # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
+                      passaggio_unico=True, raddrizza_una_volta=True, congedo=True, attizza_senza_giocata=True,   # Q-035 giro 5 (in prova)
+                         # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
                       mazzo_vuoto_per_turno=True)   # Q-035 giro 3
 
 

@@ -1644,6 +1644,52 @@ def test_q035_cenere_and_no_g1_round1():
     assert ce in s.p[0].discard and len(s.p[0].hand) == n - 2 + 1
 
 
+def test_q035_attizza_senza_giocata():
+    """Giro 5: una Reazione va negli Scarti senza giocare altro, la Cenere si risolve, conta come l'Attizzare del turno."""
+    re_ = _card("t35_as", type="reaction", cost=1, power=None, react={"do": []},
+                cenere={"do": [{"op": "draw", "n": 1}]})
+    c2 = _card("t35_as2", cost=1, power=1)
+    s = _q35(bruciare=True, attizzare_no_g1_r1=True, passaggio_unico=True)
+    s.p[0].hand += [re_, c2]
+    assert not any(x[0] == "attizza" for x in s.legal_actions())       # leva spenta: niente
+    s = _q35(bruciare=True, attizzare_no_g1_r1=True, passaggio_unico=True, attizza_senza_giocata=True)
+    s.p[0].hand += [re_, c2]
+    s.p[0].brace = 0
+    s.round = 1
+    assert not any(x[0] == "attizza" for x in s.legal_actions())       # G1 non Attizza nel round 1
+    s.round = 3
+    assert ("attizza", re_) in s.legal_actions()
+    assert ("attizza", c2) not in s.legal_actions()                    # solo Reazioni
+    n = len(s.p[0].hand)
+    s.step(("attizza", re_))
+    assert re_ in s.p[0].discard and re_ in s.passati and len(s.p[0].hand) == n          # -1 la Reazione, +1 la Cenere
+    assert s.stats["cenere"][0].get(re_) == 1 and s.stats["attizza_sola"][0] == 1
+    s.p[0].hand.append(re_)
+    s.p[0].brace = 1
+    acts = s.legal_actions()
+    assert not any(x[0] == "attizza" for x in acts)                    # una volta per turno
+    assert not any(len(x) > 4 and x[4] == "brucia" for x in acts)      # e l'Attizzare del turno è usato
+
+
+def test_q035_giro5_conditions():
+    """stirpe_turno (un'altra Unità della razza entrata nel turno), units_le_opp, played_cost_ge (Risonanza)."""
+    s = _q35()
+    g1 = _card("t35_g1", cost=1, power=1, race="Goblin",
+               abilities=({"trigger": "on_enter", "if": [{"stirpe_turno": True}], "do": [{"op": "draw", "n": 1}]},))
+    s.p[0].units.append(Unit(97, g1, True))                 # in campo da prima: non è entrato in questo turno
+    s.p[0].hand += [g1, g1]
+    n = len(s.p[0].hand)
+    s._play(0, g1, None)
+    assert len(s.p[0].hand) == n - 1                         # il primo Goblin del turno non pesca
+    s._play(0, g1, None)
+    assert len(s.p[0].hand) == n - 1                         # il secondo sì (-1 +1)
+    assert s.cond_ok(0, [{"units_le_opp": True}], {}) is (len(s.p[0].units) <= len(s.p[1].units))
+    s.p[1].units.extend(Unit(200 + i, g1, True) for i in range(4))
+    assert s.cond_ok(0, [{"units_le_opp": True}], {})
+    assert s.cond_ok(0, [{"played_cost_ge": 2}], {"played_cost": 2})
+    assert not s.cond_ok(0, [{"played_cost_ge": 2}], {"played_cost": 1})
+
+
 def test_q035_stirpe_condition():
     s = _q35()
     a1 = _card("t35_r1", race="Goblin")

@@ -112,6 +112,7 @@ def mech_table(recs):
             g["r_scontate"] += st.get("reazioni_scontate", [0, 0])[q]
             g["setacci"] += st.get("setacci", [0, 0])[q]
             g["congedi"] += st.get("congedi", [0, 0])[q]
+            g["attizza_sola"] += st.get("attizza_sola", [0, 0])[q]          # Q-035 giro 5
             g["scia_on"] += st.get("scia", [{}, {}])[q].get("accesa", 0)
             g["fianco"] += sum(st.get("fianco", [{}, {}])[q].values())          # Q-035
             g["risonanze"] += sum(st.get("risonanze", [{}, {}])[q].values())
@@ -131,6 +132,7 @@ def mech_table(recs):
             g["turni"] += st["turns"][q]
             rt = st["ritmo"][q]
             g["vuoti"] += rt.get("turni", 0) - rt.get("giocata", 0)
+            g["vuoti_carta"] += rt.get("turni", 0) - rt.get("giocata_carta", rt.get("giocata", 0))
             g["r13"] += rt.get("r13", 0)
             g["r13_vuoti"] += rt.get("r13", 0) - rt.get("r13_attivo", 0)
             g["unit_turns"] += st["unit_turns"][q]

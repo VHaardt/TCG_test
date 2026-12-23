@@ -204,7 +204,7 @@ def new_stats():
         "reazioni_scontate": [0, 0],    # Q-034: Reazioni con 1 gemma pagata da una carta
         "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
-        "setacci": [0, 0], "congedi": [0, 0],
+        "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
@@ -237,6 +237,7 @@ class GameState:
         self.risonati = set()       # Q-035: carte la cui Risonanza è già scattata in questo turno
         self.passati = []           # Q-035 passaggio unico: carte Attizzate in questo turno (non tornano nello stesso turno)
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
+        self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
         self.setacciato = False     # Q-034 giro 5: Setaccio già usato in questo turno
         self.sfregiato = False      # Q-033: Cicatrice che paga già usata in questo turno
@@ -258,6 +259,7 @@ class GameState:
         s.risonati = set(self.risonati)
         s.passati = list(self.passati)
         s.raddrizzate = set(self.raddrizzate)
+        s.entrate = set(self.entrate)
         s.rimmed = self.rimmed
         s.sfregiato = self.sfregiato
         s.rsconto = self.rsconto
@@ -464,6 +466,16 @@ class GameState:
                 has = bool(race) and any(CARDS[u.cid].race == race for u in self.p[q].units if mu is None or u.uid != mu.uid)
                 if has != bool(v):
                     return False
+            if k == "stirpe_turno":                         # Q-035 giro 5: un'altra tua Unità della sua razza entrata nel turno
+                mu = self.unit(q, ctx.get("self")) if ctx.get("self") not in (None, "L") else None
+                has = bool(mu and CARDS[mu.cid].race) and any(
+                    CARDS[u.cid].race == CARDS[mu.cid].race and u.uid != mu.uid and u.uid in self.entrate for u in self.p[q].units)
+                if has != bool(v):
+                    return False
+            if k == "units_le_opp" and (len(self.p[q].units) <= len(self.p[1 - q].units)) != bool(v):
+                return False
+            if k == "played_cost_ge" and ctx.get("played_cost", -1) < v:
+                return False
             if k not in CONDS:
                 raise ValueError(f"condizione sconosciuta in v0.2: {k}")
         return True
@@ -639,7 +651,7 @@ class GameState:
         pl.guard = 0                                        # 7c
         self.burned = False                                 # R-028: Bruciare, una volta per turno
         self.risonati = set()                               # Q-035: Risonanza, una volta per turno per carta
-        self.passati, self.raddrizzate = [], set()
+        self.passati, self.raddrizzate, self.entrate = [], set(), set()
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
         self.rsconto = False                                # Q-034: sconto della Reazione, una volta per turno
@@ -950,6 +962,8 @@ class GameState:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
             if sfregio:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("cicatrice",) for x in plays]
+        if self.r.attizza_senza_giocata and self.can_attizzare(a):   # Q-035 giro 5: Attizzare una Reazione da sola
+            acts += [("attizza", cid) for cid in sorted({x for x in pl.hand if CARDS[x].type == "reaction"})]
         for rid in sorted(set(pl.relics)):                 # Q-034: Spezza nella tua fase principale
             sp = CARDS[rid].spezza
             if sp:
@@ -990,10 +1004,14 @@ class GameState:
         """R-028 V1, Bruciare: una volta per turno, una carta con costo ≥1 si gioca con 1 gemma in meno
         scartando un'altra carta dalla mano (con bruciare_min_mano: solo con almeno N carte in mano)."""
         pl = self.p[a]
-        if self.r.attizzare_no_g1_r1 and a == G1 and self.round == 1:
-            return False                                    # Q-035: G1 non Attizza nel round 1
-        return (self.r.bruciare and int(self.burned) < self.r.attizza_per_turno and c.cost >= 1 and c.cost - 1 <= pl.brace
+        return (self.can_attizzare(a) and c.cost >= 1 and c.cost - 1 <= pl.brace
                 and len(pl.hand) >= max(2, self.r.bruciare_min_mano))
+
+    def can_attizzare(self, a):
+        """Q-035: l'Attizzare del turno è ancora libero (G1 mai nel round 1 con attizzare_no_g1_r1)."""
+        if self.r.attizzare_no_g1_r1 and a == G1 and self.round == 1:
+            return False
+        return self.r.bruciare and int(self.burned) < self.r.attizza_per_turno
 
     def can_sfregio(self, a, c):
         """Q-033 V1, Cicatrice che paga: una volta per turno, una Cicatrice dritta va negli Scarti
@@ -1163,6 +1181,10 @@ class GameState:
             sp = CARDS[act[1]].spezza
             self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), act[2]))
             pl.discard.append(act[1])                       # negli Scarti dopo il suo effetto, come una Tattica
+        elif k == "attizza":                                # Q-035 giro 5: una Reazione Attizzata senza giocare altro
+            self.burned = int(self.burned) + 1
+            self.stat_add("attizza_sola", a)
+            self._attizza(a, act[1], sola=True)
         elif k == "setaccio":
             pl.brace -= 1
             pl.hand.remove(act[1])
@@ -1236,11 +1258,14 @@ class GameState:
                           ("r13", self.round <= 3)):
                 if ok:
                     R[k] = R.get(k, 0) + 1
-            t = self._turn = [key, False, False]
-        if act[0] == "play" and not t[1]:
+            t = self._turn = [key, False, False, False]
+        if act[0] in ("play", "attizza") and not t[1]:    # Q-035 giro 5: anche una Reazione Attizzata da sola
             t[1] = True
             R["giocata"] = R.get("giocata", 0) + 1
-        if act[0] in ("play", "attack", "rim", "ability") and not t[2]:
+        if act[0] == "play" and not t[3]:                   # ... e a parte i turni con una carta giocata davvero
+            t[3] = True
+            R["giocata_carta"] = R.get("giocata_carta", 0) + 1
+        if act[0] in ("play", "attack", "rim", "ability", "attizza") and not t[2]:
             t[2] = True
             if self.round <= 3:
                 R["r13_attivo"] = R.get("r13_attivo", 0) + 1
@@ -1251,21 +1276,26 @@ class GameState:
         pl = self.p[a]
         cid, target, plan = self.pending
         self.pending, self.phase, self.burned = None, "main", int(self.burned) + 1
-        pl.hand.remove(act[1])
-        pl.discard.append(act[1])
-        self.passati.append(act[1])
+        self._attizza(a, act[1])
+        self._play(a, cid, target, plan, burn=1)
+
+    def _attizza(self, a, cid, sola=False):
+        """La carta Attizzata va negli Scarti (passaggio unico) e si risolve la sua Cenere, se ha un bersaglio."""
+        pl = self.p[a]
+        pl.hand.remove(cid)
+        pl.discard.append(cid)
+        self.passati.append(cid)
         self.stat_add("ritmo", a, "bruciate")
-        self.say(f"  P{a+1} brucia {CARDS[act[1]].name}")
-        ce = CARDS[act[1]].cenere                           # Q-035 Cenere: effetto della carta Attizzata
+        self.say(f"  P{a+1} brucia {CARDS[cid].name}" + (" senza giocare altro" if sola else ""))
+        ce = CARDS[cid].cenere                              # Q-035 Cenere: effetto della carta Attizzata
         if ce:
             ctx = {}
             cands = self._targets(a, ce.get("target")) if "target" in ce else [None]
             if cands:
                 if "target" in ce:
                     ctx = self._chosen(a, ce["target"], self.trigger_target(a, ce["target"], cands))
-                self.stat_add("cenere", a, act[1])
+                self.stat_add("cenere", a, cid)
                 self.run_ops(a, ce.get("do", []), ctx)
-        self._play(a, cid, target, plan, burn=1)
 
     def _play(self, a, cid, target, plan=None, burn=0):
         pl = self.p[a]
@@ -1290,6 +1320,7 @@ class GameState:
             u = Unit(self.next_uid, cid, ready=c.has("assalto") or pronta, nuova=pronta)
             self.next_uid += 1
             pl.units.append(u)
+            self.entrate.add(u.uid)
             self.fire(a, CARDS[cid].abilities, "on_enter", {"self": u.uid})
         elif c.type == "relic":
             pl.relics.append(cid)
@@ -1307,8 +1338,8 @@ class GameState:
         if self.over:
             return
         pl = self.p[a]
-        srcs = [((a, "U", u.uid), u.cid, {"self": u.uid}) for u in pl.units if u.uid != played_uid]
-        srcs += [((a, "R", r), r, {}) for r in dict.fromkeys(pl.relics) if not (c.type == "relic" and r == c.id and pl.relics.count(r) == 1)]
+        srcs = [((a, "U", u.uid), u.cid, {"self": u.uid, "played_cost": c.cost}) for u in pl.units if u.uid != played_uid]
+        srcs += [((a, "R", r), r, {"played_cost": c.cost}) for r in dict.fromkeys(pl.relics) if not (c.type == "relic" and r == c.id and pl.relics.count(r) == 1)]
         for key, cid, ctx in srcs:
             if key in self.risonati:
                 continue
@@ -1455,6 +1486,7 @@ class GameState:
                     u = Unit(self.next_uid, cid, ready=False, nuova=self.r.entra_pronta)   # Q-035: entrata in questo turno
                     self.next_uid += 1
                     pl.units.append(u)
+                    self.entrate.add(u.uid)
                     self.stat_add("recovers", q)
                     self.stat_add("rianimate", q)
                     self.say(f"    P{q+1} rimette in gioco {CARDS[cid].name} dagli Scarti")
