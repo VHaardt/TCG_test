@@ -198,9 +198,10 @@ def new_stats():
         "ferita_gemme": [0, 0],         # Q-033: gemme prese perdendo Vita
         "slancio_gemme": [0, 0],        # Q-033: gemme prese colpendo l'avversario
         "cicatrici_spese": [0, 0],      # Q-033: Cicatrici dritte spese come gemma
-        "reazioni_scontate": [0, 0],
-        "spezza": [{}, {}],
-        "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9             # Q-034: Reliquie spezzate, in fase principale o in C4    # Q-034: Reazioni con 1 gemma pagata da una carta
+        "reazioni_scontate": [0, 0],    # Q-034: Reazioni con 1 gemma pagata da una carta
+        "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4
+        "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
+        "setacci": [0, 0],              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -229,6 +230,7 @@ class GameState:
         self.track = None           # stato delle metriche M6/M7 (solo la partita vera, non i cloni)
         self.burned = False         # R-028: Bruciare già usato in questo turno
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
+        self.setacciato = False     # Q-034 giro 5: Setaccio già usato in questo turno
         self.sfregiato = False      # Q-033: Cicatrice che paga già usata in questo turno
         self.rimmed = False         # 1.1 (Q-032): Rimarginare già usato in questo turno (solo con rim_ruota falso)
         self.ferite = [0, 0]        # Q-033: gemme posate sulle Cicatrici nate nel turno avversario (ferita_brace "tutte")
@@ -248,6 +250,7 @@ class GameState:
         s.rimmed = self.rimmed
         s.sfregiato = self.sfregiato
         s.rsconto = self.rsconto
+        s.setacciato = self.setacciato
         s.ferite = list(self.ferite)
         s.first_kw = dict(self.first_kw)
         s.rng = random.Random(self.rng.random())
@@ -607,6 +610,7 @@ class GameState:
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
         self.rsconto = False                                # Q-034: sconto della Reazione, una volta per turno
+        self.setacciato = False
         self.first_kw = {}                                  # R-031: primi attacchi per parola chiave, per turno
         if self.r.raddrizzo == "ripristino":                # 7d
             self._straighten(a)
@@ -908,6 +912,9 @@ class GameState:
             if sp:
                 for t in self._targets(a, sp.get("target")):
                     acts.append(("spezza", rid, t))
+        if self.round <= self.r.setaccio_round and not self.setacciato and pl.brace >= 1 and pl.deck:
+            for cid in sorted(set(pl.hand)):               # Q-034 giro 5, Setaccio: 1 Brace, scarta 1, pesca 1
+                acts.append(("setaccio", cid))
         rim_cost = self.modifier(a, "rim_cost", self.r.rim_brace)
         if (pl.l_ready if self.r.rim_ruota else not self.rimmed) and pl.brace >= rim_cost:
             for cid in sorted({sc[0] for sc in pl.scars if not sc[1]}):
@@ -1102,6 +1109,14 @@ class GameState:
             sp = CARDS[act[1]].spezza
             self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), act[2]))
             pl.discard.append(act[1])                       # negli Scarti dopo il suo effetto, come una Tattica
+        elif k == "setaccio":
+            pl.brace -= 1
+            pl.hand.remove(act[1])
+            pl.discard.append(act[1])
+            self.setacciato = True
+            self.stat_add("setacci", a)
+            self.say(f"  P{a+1} setaccia: scarta {CARDS[act[1]].name} e pesca 1")
+            self.draw(a, 1)
         elif k == "rim":
             if self.r.rim_ruota:
                 pl.l_ready = False
