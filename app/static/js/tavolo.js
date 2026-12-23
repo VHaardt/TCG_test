@@ -112,7 +112,7 @@ async function passaggio(prima, f) {
   if (pescate > 0) suono("pesca");
   if (vie.io > 0 || vie.avv > 0) fretta = 1;
   for (const lato of ["io", "avv"]) if (vie[lato] > 0) await animVita(lato, vie[lato]);
-  for (const lato of ["io", "avversario"]) if (f[lato].alle_corde && !prima[lato].alle_corde && !f.fine) { suono("battito"); await fascia(`<b>Alle Corde</b><span>${lato === "io" ? "Sei a 0 Vite: dal prossimo turno un colpo a segno ti sconfigge" : `${esc(nomeA)} è a 0 Vite: dal prossimo turno un colpo a segno vince`}</span>`, "rossa", 1100); }
+  for (const lato of ["io", "avversario"]) if (f[lato].alle_corde && !prima[lato].alle_corde && !f.fine) { suono("battito"); await fascia(`<b>Alle Corde</b><span>${`${f[lato].vite ? `Dal round ${f.regole.corde_a_1} basta avere 1 Vita: il prossimo colpo a segno` : `${lato === "io" ? "Sei" : `${esc(nomeA)} è`} a 0 Vite: dal prossimo turno un colpo a segno`} ${lato === "io" ? "ti sconfigge" : "vince"}`}</span>`, "rossa", 1100); }
   for (const e of ev) {
     if (e.t === "risveglio") await animRisveglio(e.chi, (e.chi === "io" ? f.io : f.avversario).leader);
     if (e.t === "abilita") { const L = $(`#leader-${e.chi} .ritratto`); suono("gemma"); muovi(L, [{ filter: "brightness(1.8)" }, { filter: "none" }], 500); await attesa(350); }
@@ -252,21 +252,21 @@ function spiegaVite(g) {
   else if (fresche >= Rg.saldo) t = `Saldo pieno: in questo turno non perde altre Vite`;
   return t ? `<p class="l-stato ${rosso ? "rosso" : ""}">${t}</p>` : "";
 }
-let P_regole = { saldo: 2 };
+let P_regole = { saldo: 2 }, P_forze = {};
 
 function disponiMano(mano, prime) {
   const visti = {}, n = mano.length;
   riconcilia($("#mano"), mano.map((id, k) => {
     visti[id] = (visti[id] || 0) + 1;
     const off = k - (n - 1) / 2;
-    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, ""),
+    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)),
       stile: `--o:${off};--n:${Math.max(n, 1)};z-index:${k + 1}` };
   }));
   $$("#mano .nata").forEach((el, k) => { el.classList.remove("nata"); muovi(el, [{ translate: "40vw -10vh", rotate: "25deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], 420, { delay: k * 60 * ritmo(), fill: "backwards" }); });
 }
 
 function disegna(p, scelte, prima = P) {
-  P_regole = p.regole;
+  P_regole = p.regole; P_forze = p.io.forza_mano || {};
   mira = null; chiudiMenu(); nascondiAnteprima();
   const stesso = prima && prima.io ? prima : null;
   pannelloLeader(p.avversario, p.nomi.avversario, "avv", stesso && stesso.avversario);
@@ -716,13 +716,13 @@ function disegnaMulligan(p) {
 function lezioneFinale(p, vinta) {
   const c = p.fine.colpo;
   if (vinta || !c) return "";
-  const gemme_ = Math.ceil((c.fa - c.db + 1) / (p.regole.parata || 2));
-  return `<p class="consiglio">${c.d + gemme_ <= p.io.guardia_max ? `Per fermarlo ${gemme_ === 1 ? "bastava 1 gemma di Guardia" : `bastavano ${gemme_} gemme di Guardia`} in più.` : "La sola Guardia non bastava: serviva un'Unità dritta da opporre, o una Reazione."}</p>`;
+  const punti = c.fa - c.db + 1;
+  return `<p class="consiglio">Per fermarlo ${punti === 1 ? "mancava 1 punto" : `mancavano ${punti} punti`} di difesa. ${c.d + Math.ceil(punti / (p.regole.parata || 2)) <= p.io.guardia_max ? "Con più gemme in Guardia l'avversario avrebbe dovuto spendere di più." : "Contro colpi così serve un'Unità dritta da opporre, una Reliquia da spezzare o una Reazione pagata da una Cicatrice."}</p>`;
 }
 // la scala: quali Leader del computer sono stati battuti, e a che livello (resta su questo dispositivo)
 function segnaVittoria(p, vinta) {
   const altro = stato.giocatori[1 - stato.io], id = p.avversario.leader.id, liv = stato.livello || "normale";
-  if (!vinta || !altro?.ia) return "";
+  if (!vinta || !altro?.ia || stato.modalita === "draft") return "";
   const s = leggiLocale("cic_scala"), nuovo = !s[id]?.[liv];
   (s[id] ||= {})[liv] = (s[id][liv] || 0) + 1;
   localStorage.setItem("cic_scala", JSON.stringify(s));

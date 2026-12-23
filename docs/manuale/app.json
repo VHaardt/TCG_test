@@ -51,7 +51,7 @@
    "capitolo": "lattacco"
   },
   "parata": {
-   "testo": "Ogni gemma di Guardia dà +{{parata_per_gemma}}. La Guardia non usata torna comunque nella scorta all'inizio del tuo turno. In pareggio vince l'attacco.",
+   "testo": "Ogni gemma di Guardia dà +{{parata_per_gemma}}. Quella non usata si perde all'inizio del tuo turno. In pareggio il colpo al Leader va a segno; fra Unità cadono entrambe, salvo **Scudo**.",
    "capitolo": "le-gemme"
   },
   "mulligan": {
@@ -107,7 +107,7 @@
    "id": "rinforza",
    "titolo": "Rinforza il colpo",
    "testo": "Ogni gemma dà **+{{forza_per_gemma}}** all'attacco. Sotto ogni scelta leggi attacco contro difesa: **in pareggio vince l'attacco**.",
-   "azione": "Metti 1 gemma e vediamo se para.",
+   "azione": "Metti 1 gemma: 4 contro 4, a segno.",
    "capitolo": "lattacco"
   },
   {
@@ -192,8 +192,8 @@
   },
   {
    "id": "non_basta",
-   "titolo": "Questo colpo è troppo forte",
-   "testo": "Con la tua gemma sarebbe 6 contro 6, e in pareggio vince l'attacco. Non sprecarla: perdi una Vita, ma l'avversario può attaccare ancora.",
+   "titolo": "Questo lascialo passare",
+   "testo": "Con la sola Guardia sarebbe 6 contro 6, e in pareggio vince l'attacco. Le difese con ✓ lo fermerebbero, ma ti serviranno fra poco: perdi una Vita e tieni la gemma.",
    "azione": "Non parare e tieni la gemma.",
    "capitolo": "lattacco"
   },
