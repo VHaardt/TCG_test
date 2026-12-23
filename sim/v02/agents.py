@@ -272,13 +272,38 @@ class RuleAgent2:
             return self._risposta(s, acts)
         if ph == "brucia":
             return self._burn_choice(s, acts)
+        if ph in ("fianco_att", "fianco_def"):
+            return self._fianco(s, acts)
         return self._main(s, acts)
+
+    def _fianco(self, s, acts):
+        """Q-035: Fianco se cambia l'esito dello scontro più di quanto vale tenere l'Unità Pronta
+        (attaccante: può ancora attaccare; difensore: può opporsi)."""
+        att = s.phase == "fianco_att"
+        q = s.active if att else 1 - s.active
+        sign = 1 if att else -1
+        def val(act):
+            c = s.clone()
+            c.step(act)
+            if c.over:
+                return sign * (1.0 if c.winner == s.active else 0.0)
+            if c.combat is None or c.phase not in ("oppose", "pugno_att", "pugno_def", "fianco_def", "impeto", "oppose_after"):
+                return sign * evaluate(c, s.active)
+            return sign * self.game_value(c, c.combat.opposer if c.phase != "oppose" else None)
+        best, best_v = acts[0], val(acts[0])
+        for act in acts[1:]:
+            u = s.unit(q, act[1])
+            keep = 0.04 if (att and not u.nuova) or (not att and u.uid in s.opposer_options()) else 0.01
+            v = val(act) - keep
+            if v > best_v:
+                best, best_v = act, v
+        return best
 
     @staticmethod
     def _burn_choice(s, acts):
         """R-028: brucia una carta che non sia una Reazione; fino al round 5 la più cara (lontana dalla Brace), poi la meno cara."""
         late = s.round >= 6
-        return min(acts, key=lambda act: (CARDS[act[1]].type == "reaction",
+        return min(acts, key=lambda act: (not CARDS[act[1]].cenere, CARDS[act[1]].type == "reaction",
                                           CARDS[act[1]].cost if late else -CARDS[act[1]].cost, act[1]))
 
     # ------------------------------------------------ V2 control: face-up single answer
@@ -339,13 +364,22 @@ class RuleAgent2:
             eff = c.cost - burn - sfregio
             if pl.brace - eff < reserve and eff > 1:
                 continue
-            if burn and not (pl.brace - c.cost < reserve or len(pl.hand) >= 6):
+            cenere = any(CARDS[x].cenere for x in pl.hand if x != act[1])   # Q-035: Attizzare anche per la Cenere
+            if burn and not (pl.brace - c.cost < reserve or len(pl.hand) >= 6 or cenere):
                 continue
             if sfregio and not pl.brace - c.cost < reserve:
                 continue
             plays.append((c.cost, self._target_score(s, act), self._plan_score(s, act[3] if len(act) > 3 else None),
                           int(burn and len(pl.hand) >= 6), act))
         if plays:
+            res = {ab.get("tipo") for key, cid in [(("U", u.uid), u.cid) for u in pl.units] + [(("R", r), r) for r in pl.relics]
+                   if key not in s.risonati for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play"}
+            if res:                                            # Q-035: prima la carta che fa risuonare quelle in campo
+                plays = [t for t in plays if CARDS[t[4][1]].type in res] + [t for t in plays if CARDS[t[4][1]].type not in res]
+                top = [t for t in plays if CARDS[t[4][1]].type in res]
+                if top:
+                    top.sort(key=lambda t: (t[0], t[1], t[2], t[3]), reverse=True)
+                    return top[0][4]
             if s.r.ia_scia:                                    # Q-034: prima la carta che accende la Scia delle altre
                 wants = set()
                 for cid in pl.hand:

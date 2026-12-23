@@ -25,6 +25,9 @@ class Card:
     react: dict = field(default=None, hash=False, compare=False)   # reactions
     costs: tuple = field(default=(), hash=False, compare=False)    # extra costs on any card type (R-002 #1)
     spezza: dict = field(default=None, hash=False, compare=False)  # v0.2 Q-034: Spezza nella fase principale (Reliquie)
+    fianco: dict = field(default=None, hash=False, compare=False)  # v0.2 Q-035: riga "Fianco:" (power, target, do)
+    cenere: dict = field(default=None, hash=False, compare=False)  # v0.2 Q-035: riga "Cenere:" quando la carta è Attizzata
+    race: str = ""                                                  # v0.2 Q-035: razza (Stirpe)
     text: str = ""
     test: bool = False
 
@@ -66,6 +69,7 @@ def load(path=None):
             keywords=frozenset(c.get("keywords", [])), kw_params=c.get("kw_params", {}),
             abilities=_tuple(c.get("abilities")), play=c.get("play"), react=c.get("react"),
             costs=_tuple(c.get("costs")), spezza=c.get("spezza"),
+            fianco=c.get("fianco"), cenere=c.get("cenere"), race=c.get("race", ""),
             text=c.get("text", ""), test=c.get("test", False))
     leaders = {}
     for l in raw["leaders"]:

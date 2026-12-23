@@ -7,13 +7,14 @@ import numbers
 
 DESCRIPTIVE = {"text", "name", "rarity", "slot", "tags", "intent", "vanilla_delta", "note", "notes", "test"}
 CARD_KEYS = {"id", "type", "cost", "colors", "power", "keywords", "kw_params", "abilities", "play", "react", "costs",
-             "spezza"}                                   # Q-034: Spezza, la Reliquia va negli Scarti per un effetto
+             "spezza", "fianco", "cenere", "race"}               # Q-035: Fianco, Cenere, razza (Stirpe)                                   # Q-034: Spezza, la Reliquia va negli Scarti per un effetto
 LEADER_KEYS = {"id", "colors", "base", "awakened", "life", "tempra", "tempra_fissa"}   # life, tempra, tempra_fissa: R-032
 TYPES = {"unit", "tactic", "reaction", "relic"}
 KEYWORDS = {"assalto", "scudo", "bracconiere", "caccia", "impeto", "infuso", "furia", "rinnovo", "breccia"}
 KW_PARAMS = {"bracconiere"}
 EVENTS = {"on_enter", "on_attack", "on_oppose", "on_defeats_attacker", "on_own_unit_defeats_unit",
-          "on_attack_defeats_unit", "on_own_unit_attack_defeats_unit", "on_own_reaction", "on_rim"}
+          "on_attack_defeats_unit", "on_own_unit_attack_defeats_unit", "on_own_reaction", "on_rim",
+          "on_own_play"}                                 # Q-035 Risonanza: giochi un'altra carta del tipo "tipo"
 COMBAT_EVENTS = {"on_attack", "on_oppose"}           # where att_mod / def_mod are read
 STATICS = {"power": {"value", "if", "applies_to", "stack"},
            "guard_max": {"value", "cap", "if", "stack"},
@@ -26,7 +27,8 @@ CONDITIONS = {"furia": int, "scars_ge": int, "awakened": bool, "attacking": bool
               "deck_nonempty": bool, "target_is_unit": bool, "opposing": bool, "attacker_has": str,
               "target_has": str, "first_attack_kw": str,                   # R-031
               "react_from_scars": bool, "hunted_ready": bool, "survived": bool,
-              "scia": str}                                                 # Q-034: tipo della carta in cima ai tuoi Scarti
+              "scia": str,
+              "stirpe": bool}                                              # Q-035: controlli un'altra Unità della stessa razza                                                 # Q-034: tipo della carta in cima ai tuoi Scarti
 SELECTOR = {"side", "cost_le", "ready", "power_le", "keyword", "attacker", "kind", "any", "if"}
 OPS = {"draw": {"n"}, "att_mod": {"n"}, "def_mod": {"n"},
        "stanca": {"target", "sel"}, "defeat": {"target", "sel"}, "raddrizza": {"target", "sel"},
@@ -244,7 +246,9 @@ class _V:
                 self.selector(where + ".applies_to", ab["applies_to"])
             self.conds(where + ".if", ab.get("if"))
         elif kind == "trigger":
-            self.keys(where, ab, {"trigger", "if", "target", "do", "stack"})
+            self.keys(where, ab, {"trigger", "if", "target", "do", "stack", "tipo"})
+            if ab.get("trigger") == "on_own_play" and ab.get("tipo") not in TYPES:
+                self.err(where, "Risonanza: 'tipo' vuole unit/tactic/relic/reaction")
             if "stack" in ab and not isinstance(ab["stack"], bool):
                 self.err(where, "'stack' vuole true/false")
             if ab["trigger"] not in EVENTS:
@@ -321,6 +325,19 @@ class _V:
                 return isinstance(x, dict) and ("lose_life" in x or any(life(y) for y in x.get("any") or []))
             if any(life(x) for x in c.get("costs") or []):
                 self.err(cid, "R-027 (1): una Reazione non ha costi in Vita (si paga nel turno avversario)")
+        for fld in ("fianco", "cenere"):                     # Q-035: Fianco (Unità) e Cenere (quando Attizzata)
+            if c.get(fld) is not None:
+                sp = c[fld]
+                if fld == "fianco" and c.get("type") != "unit":
+                    self.err(cid + ".fianco", "solo le Unità hanno Fianco")
+                if self.keys(cid + "." + fld, sp, {"target", "do", "power"} if fld == "fianco" else {"target", "do"}):
+                    if fld == "fianco" and not 0 <= sp.get("power", 0) <= 1:
+                        self.err(cid + ".fianco.power", "al massimo +1 Forza (Q-035)")
+                    if "target" in sp:
+                        self.selector(cid + "." + fld + ".target", sp["target"])
+                    self.ops(cid + "." + fld + ".do", sp.get("do", []), "target" in sp, False)
+        if c.get("race") is not None and not isinstance(c.get("race"), str):
+            self.err(cid + ".race", "testo")
         if c.get("spezza") is not None:                      # Q-034: Spezza nella tua fase principale
             sp = c["spezza"]
             if c.get("type") != "relic":
