@@ -486,6 +486,7 @@ Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.*
 - **Stritola una Reliquia** (sconfiggi una Reliquia): la Reliquia avversaria indicata (nel set: "la più cara con costo ≤N") va negli Scarti del suo proprietario e smette di dare i suoi effetti. Non è "spezzare": i suoi effetti Spezza non si risolvono.
 - **Sigilla**: la carta in cima agli Scarti avversari va in fondo al mazzo del suo proprietario. Il mazzo non si rimescola.
 - **Tattiche "Scegli uno"**: la Tattica stampa due o più modi, separati da •. **Scegli un modo quando la giochi** (bersagli compresi) e risolvi solo quello. Le parti fuori dall'elenco (per esempio una Scia prima di "Poi scegli uno") si risolvono come scritto.
+- **"Per ogni"** *(1.3, Q-034 giro 8)*: "ha +1 Forza per ogni Unità nei tuoi Scarti (al massimo +3)" conta le carte di quel tipo nei tuoi Scarti in ogni momento; il tetto è sempre stampato. Una carta che lascia i tuoi Scarti (Esumare, Riprendi, Sigilla avversario) abbassa il conto.
 - **Niente giocate a vuoto** [`no_giocate_a_vuoto`]: non puoi giocare una Tattica senza bersaglio, o sceglierne un modo, se nessuno dei suoi effetti ha qualcosa su cui agire: nessuna carta da riprendere o da Esumare nei tuoi Scarti (o hai già 5 Unità), nessuna Reliquia avversaria che rispetta il filtro, Scarti avversari vuoti, mazzo vuoto per una pesca. Un effetto con una condizione spenta (per esempio una Scia) non conta. Una Tattica con un bersaglio si gioca come sempre.
 
 ---

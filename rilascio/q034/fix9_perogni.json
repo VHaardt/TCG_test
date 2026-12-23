@@ -1,0 +1,82 @@
+{
+ "id": "fix9",
+ "nota": "Q-034 giro 8 (E3 di validazione4.md): carte \"per ogni\" che crescono con i tuoi Scarti, tetto +3",
+ "nuove": [
+  {
+   "id": "Q34-NER-21",
+   "name": "Il Mietitore delle Fosse",
+   "type": "unit",
+   "cost": 3,
+   "colors": [
+    "K"
+   ],
+   "rarity": "R",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "value": {
+      "discard": "unit",
+      "max": 3
+     }
+    }
+   ],
+   "text": "Ha +1 Forza per ogni Unità nei tuoi Scarti (al massimo +3).",
+   "intent": "Q-034 giro 8 E3: cresce con le Unità cadute; premia chi usa gli Scarti (Esumare lo indebolisce: scelta)."
+  },
+  {
+   "id": "Q34-VER-21",
+   "name": "Goblin Rovistatore",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "C",
+   "power": 1,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "value": {
+      "discard": "tactic",
+      "max": 3
+     }
+    }
+   ],
+   "text": "Ha +1 Forza per ogni Tattica nei tuoi Scarti (al massimo +3).",
+   "intent": "Q-034 giro 8 E3: cresce con le Tattiche giocate."
+  }
+ ],
+ "nomi": {
+  "Q34-NER-21": "Il Mietitore delle Fosse",
+  "Q34-VER-21": "Goblin Rovistatore"
+ },
+ "razza": {
+  "Q34-NER-21": "Non-morti",
+  "Q34-VER-21": "Goblin"
+ },
+ "mazzi": {
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "VER-008",
+    "VER-008"
+   ],
+   "+": [
+    "Q34-NER-21",
+    "Q34-NER-21"
+   ]
+  },
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "VER-009",
+    "VER-009"
+   ],
+   "+": [
+    "Q34-VER-21",
+    "Q34-VER-21"
+   ]
+  }
+ }
+}

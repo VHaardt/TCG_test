@@ -1504,6 +1504,19 @@ def test_q034_setaccio_once_per_turn_in_early_rounds():
     assert not [x for x in s.legal_actions() if x[0] == "setaccio"]
 
 
+def test_q034_per_ogni_counts_own_scarti_with_a_cap():
+    s = _arena()
+    u = _card("t_po", cost=3, power=2, abilities=({"static": "power", "value": {"discard": "unit", "max": 3}},))
+    pl = s.p[0]
+    pl.units = [E.Unit(700, u, ready=True)]
+    pl.discard = []
+    assert s.unit_power(0, pl.units[0]) == 2
+    pl.discard = [u, u, _card("t_po_t", type="tactic", cost=0, power=None, play={"do": []})]
+    assert s.unit_power(0, pl.units[0]) == 4
+    pl.discard += [u, u, u]
+    assert s.unit_power(0, pl.units[0]) == 5
+
+
 def test_q034_congedo_makes_room_on_a_full_board():
     s = _arena()
     s.r = s.r.with_(congedo=True)
