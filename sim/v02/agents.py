@@ -16,7 +16,7 @@ import random
 
 import numpy as np
 
-from .engine import CARDS, split_target
+from .engine import CARDS, split_target, scia_types as _scia_types
 
 LAMBDA = 0.03
 
@@ -346,6 +346,18 @@ class RuleAgent2:
             plays.append((c.cost, self._target_score(s, act), self._plan_score(s, act[3] if len(act) > 3 else None),
                           int(burn and len(pl.hand) >= 6), act))
         if plays:
+            if s.r.ia_scia:                                    # Q-034: prima la carta che accende la Scia delle altre
+                wants = set()
+                for cid in pl.hand:
+                    wants |= _scia_types(cid)
+                for u in pl.units:
+                    wants |= _scia_types(u.cid)
+                for r in pl.relics:
+                    wants |= _scia_types(r)
+                plays = [(int(CARDS[t[4][1]].type in wants and CARDS[t[4][1]].type not in _scia_types(t[4][1])),) + t[:4]
+                         + (t[4],) for t in plays]
+                plays.sort(key=lambda t: t[:5], reverse=True)
+                return plays[0][5]
             plays.sort(key=lambda t: (t[0], t[1], t[2], t[3]), reverse=True)
             return plays[0][4]
         # 3. attacks: units first, then the Leader
