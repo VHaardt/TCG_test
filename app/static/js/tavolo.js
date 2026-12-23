@@ -93,6 +93,7 @@ async function passaggio(prima, f) {
     else if (e.t === "gioca") suono("carta");
     else if (e.t === "rimargina") { suono("cura"); await mostraCarta(e.carta, io ? "Rimargini: la Cicatrice torna in mano" : `${nomeA} Rimargina`, e.chi, 700); }
     else if (e.t === "paga_cicatrice") { suono("sconfitta"); await mostraCarta(e.carta, io ? "Questa Cicatrice paga 1 gemma" : `${nomeA} paga con una Cicatrice`, e.chi, scontro ? 380 : 650); }
+    else if (e.t === "congeda") { suono("sconfitta"); await mostraCarta(e.carta, `${io ? "Congedi" : `${nomeA} congeda`}: lascia il posto`, e.chi, io ? 450 : 800); }
     else if (e.t === "attizza") { suono("cura"); await mostraCarta(e.carta, `${io ? "Attizzi" : `${nomeA} Attizza`}: paga 1 gemma`, e.chi, io ? 450 : 800); }
     else if (e.t === "scarta") await mostraCarta(e.carta, io ? "Scarti: hai più di 8 carte" : `${nomeA} scarta: ha più di 8 carte`, e.chi, io ? 350 : 700);
     else if (e.t === "rimbalzo") await mostraCarta(e.carta, "Torna in mano", e.chi, 650);
@@ -507,7 +508,7 @@ function intenzioni(azioni) {
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice || a.attizza ? 1 : 0);
-    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
+    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
       + (a.pagamento ? `, ${pulito(a.pagamento)}` : "");
     out[k] ||= {};
     (out[k][sub] ||= { titolo, gruppo: a.gruppo, opts: [], da: k, paga: a.paga }).opts.push(a);
@@ -549,7 +550,7 @@ function clicTavolo(e) {
 function eseguiSub(sub) {
   chiudiMenu();
   if (["opposizione", "fianco", "attizza"].includes(sub.gruppo) || (sub.opts.length === 1 && !sub.opts[0].bersaglio)) return manda(sub.opts[0]);
-  if ((tattile() || sub.gruppo === "attacca") && sub.opts.length === 1) return manda(sub.opts[0]);
+  if ((tattile() || sub.gruppo === "attacca") && sub.opts.length === 1 && sub.opts[0].congedo == null) return manda(sub.opts[0]);
   iniziaMira(sub);
 }
 
@@ -578,7 +579,7 @@ function iniziaMira(sub) {
   const f = $("#foglio");
   f.className = "foglio basso";
   const testo = sub.obbligo && P.bersaglio?.testo ? `<p class="nota">${testoCarta(P.bersaglio.testo)}</p>` : "";
-  f.innerHTML = `<h3>${esc(sub.titolo.replace(/\.$/, "").replace(/\*\(.*?\)\*\s*/g, ""))}: scegli il bersaglio</h3>${testo}${sub.obbligo ? "" : '<button class="btn" id="lascia">Annulla</button>'}`;
+  f.innerHTML = `<h3>${esc(sub.titolo.replace(/\.$/, "").replace(/\*\(.*?\)\*\s*/g, ""))}${sub.opts[0]?.congedo != null ? ": scegli chi va negli Scarti" : ": scegli il bersaglio"}</h3>${testo}${sub.obbligo ? "" : '<button class="btn" id="lascia">Annulla</button>'}`;
   spazioFoglio();
   if ($("#lascia")) $("#lascia").onclick = annullaMira;
   fuocoSu($("#tavolo .bersagliabile"));
