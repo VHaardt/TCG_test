@@ -539,8 +539,9 @@ class MCTSAgent2:
     played with the equilibrium strategy (never by peeking at the hidden pugno)."""
     name = "forte"
 
-    def __init__(self, iterations=100, c=0.9, seed=None, lam=LAMBDA, v2=True, margin=0.04):
+    def __init__(self, iterations=100, c=0.9, seed=None, lam=LAMBDA, v2=True, margin=0.04, v3=False):
         self.iterations = iterations
+        self.v3 = v3                # Q-035: con più mosse che iterazioni, la mossa della semplice si prova per prima e vince i pareggi
         self.c = c
         self.rng = random.Random((seed or 0) * 104729 + 3)
         self.v2 = v2                # R-011: lam cap, no null attacks, default to the simple AI's move
@@ -580,6 +581,8 @@ class MCTSAgent2:
             default = self.base.act(s)
             if default not in acts:
                 default = None
+        if self.v3 and default is not None:
+            acts = [default] + [x for x in acts if x != default]
         stats = {a: [0, 0.0] for a in acts}
         for it in range(self.iterations):
             total = sum(n for n, _ in stats.values()) + 1
@@ -594,7 +597,10 @@ class MCTSAgent2:
             v = evaluate(c, me)
             stats[act][0] += 1
             stats[act][1] += v
-        best = max(acts, key=lambda a: stats[a][0])
+        if self.v3:
+            best = max(acts, key=lambda a: (stats[a][0], stats[a][1] / stats[a][0] if stats[a][0] else -1e9))
+        else:
+            best = max(acts, key=lambda a: stats[a][0])
         if default is not None and stats[default][0] and best != default:
             mean = lambda a: stats[a][1] / stats[a][0]
             if mean(best) - mean(default) < self.margin:
@@ -631,6 +637,8 @@ def make_agent(spec, seed=None):
         return BestResponseAgent(seed=seed, lam=lam, opponent=rest or "eq")
     if name == "forte":                                 # R-011: forte v2 (default)
         return MCTSAgent2(iterations=int(rest) if rest else 100, seed=seed, lam=lam)
+    if name == "forte3":                                # Q-035: forte con la mossa della semplice provata per prima
+        return MCTSAgent2(iterations=int(rest) if rest else 100, seed=seed, lam=lam, v3=True)
     if name == "forte1":                                # forte di E-000 v0.2, per confronto
         return MCTSAgent2(iterations=int(rest) if rest else 100, seed=seed, lam=lam, v2=False)
     raise ValueError(spec)
