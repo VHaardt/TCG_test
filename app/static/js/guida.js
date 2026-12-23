@@ -74,7 +74,8 @@ const Guida = {
     const sopra = (q, [a, b]) => (q ? Math.max(0, Math.min(q.right, a + w) - Math.max(q.left, a)) * Math.max(0, Math.min(q.bottom, b + h) - Math.max(q.top, b)) : 0);
     // quando si attacca il bersaglio è lontano dall'attaccante: neanche quello va coperto
     const b2 = this.mossa?.bersaglio, br = l.fai && b2 ? entita(b2.lato, b2.uid) : null, bersaglio = br ? R(br) : null;
-    const [a, b] = posti.map((p, i) => [p, sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + i]).sort((p, q) => p[1] - q[1])[0][0];
+    const c = $("#centro"), numeri = P.combattimento && c ? R(c) : null;     // i due numeri dello scontro restano in vista, se c'è posto
+    const [a, b] = posti.map((p, i) => [p, sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + sopra(numeri, p) + i]).sort((p, q) => p[1] - q[1])[0][0];
     Object.assign(el.style, { left: a + "px", top: b + "px" });
   },
   togli() { this.ora = null; $("#lezione")?.remove(); $("#faro")?.remove(); },

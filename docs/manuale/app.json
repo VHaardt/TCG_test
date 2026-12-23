@@ -79,7 +79,7 @@
   {
    "id": "gemme",
    "titolo": "Le gemme pagano tutto",
-   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Servono per giocare carte e per rinforzare gli attacchi. Nel tuo turno si chiamano **Brace**.",
+   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Pagano le carte e rinforzano gli attacchi. Nel tuo turno si chiamano **Brace**.",
    "indica": "gemme-io",
    "capitolo": "le-gemme"
   },
@@ -114,7 +114,7 @@
    "id": "segno",
    "titolo": "A segno!",
    "testo": "Il Leader avversario ha perso una Vita e il suo ritratto si è incrinato. La carta girata è diventata una sua **Cicatrice**.",
-   "indica": "leader-avv",
+   "indica": "vite-avv",
    "capitolo": "vite-e-cicatrici"
   },
   {
@@ -175,7 +175,7 @@
    "titolo": "La tua prima Cicatrice",
    "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: puoi usarla per difenderti o riprenderla in mano. Le vedrai fare entrambe.",
    "capitolo": "vite-e-cicatrici",
-   "indica": "leader-io"
+   "indica": "vite-io"
   },
   {
    "id": "reliquia",
@@ -200,7 +200,7 @@
   {
    "id": "reazione",
    "titolo": "Gioca una Reazione",
-   "testo": "Ogni linguetta è un modo di difenderti. La Reazione ferma il colpo quanto una Parata, ma fa anche altro: **Attingi** vuol dire che peschi, e con 2 Cicatrici funziona.",
+   "testo": "Il colpo non passa già da solo, 4 contro 5. Ma la gemma che non usi andrebbe persa: con la Reazione **Attingi**, cioè peschi, e averla in cima agli Scarti ti servirà fra poco. Ogni linguetta è un modo di difenderti.",
    "azione": "Tocca la Reazione, poi conferma con 1 gemma.",
    "capitolo": "lattacco"
   },
@@ -235,7 +235,7 @@
   {
    "id": "corde",
    "titolo": "È Alle Corde",
-   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. Il **colpo finale** si dà dal prossimo turno.",
+   "testo": "Il Leader avversario non ha più Vite, ma l'ultima ferita è **fresca** e lo protegge fino a fine turno. In ogni turno un Leader perde al massimo **2 Vite**: il **colpo finale** si dà dal prossimo.",
    "azione": "Passa il turno.",
    "capitolo": "come-si-vince_1"
   },
@@ -269,8 +269,8 @@
   },
   {
    "id": "tutte",
-   "titolo": "Metti tutto",
-   "testo": "Ha 1 gemma di Guardia: anche se para, con tutte le tue gemme non basta. Guarda i numeri sotto ogni scelta.",
+   "titolo": "Metti quasi tutto",
+   "testo": "Non ha Guardia, ma può pagare una Reazione con una Cicatrice. È il colpo che chiude: meglio abbondare che restare corti di un punto.",
    "azione": "Metti 4 gemme."
   }
  ],

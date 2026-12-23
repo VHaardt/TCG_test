@@ -648,7 +648,7 @@ class Stanza:
             self._turni_ia()
 
     def annullabile(self, i):
-        """Si può tornare a prima dell'ultima scelta di i finché l'avversario umano non ha scelto
+        """Si può tornare a prima dell'ultima scelta di i finché l'avversario, umano o computer, non ha scelto
         nulla e non si è scoperta nessuna carta nascosta (pescate, Vite girate, carte dalla mano
         dell'avversario): tornare indietro non deve far vedere niente di nuovo."""
         m = self.partita
@@ -733,6 +733,7 @@ class Stanza:
                 return
             g = self.passo_guida()
             m["attesa"] = {"act": mossa_guida(s, g["avv"]) if g else self.agente.act(s), "scelte": [], "domanda": None}
+            m["storia"] = []                    # come con un amico: dopo una sua scelta non si torna indietro
             if not self._esegui():
                 return
 
@@ -786,6 +787,13 @@ class Stanza:
         q = self.q_di(i)
         diario.scrivi("questionario", stanza=self.codice, partita=self.n_partita, versione=VERSIONE["versione"],
                       leader=p.leader, mazzo=p.mazzo, ha_vinto=m["s"].winner == q, contro_ia=any(x.ia for x in self.posti), **rec)
+
+    def abbandono(self, i):
+        """L'altro giocatore non dà notizie da SPARITO secondi: chi è rimasto può chiudere e vincere."""
+        altro = next((k for k, p in enumerate(self.posti) if k != i and not p.ia), None)
+        if altro is None or time.time() - self.posti[altro].visto < SPARITO:
+            raise ValueError("l'altro giocatore è ancora collegato")
+        self.resa(altro)
 
     def resa(self, i):
         m = self.partita
@@ -899,7 +907,8 @@ class Stanza:
         me.visto = self.ultimo
         out = {"codice": self.codice, "modalita": self.modalita, "io": i,
                "giocatori": [{"nome": p.nome, "ia": p.ia, "pronto": p.pronto, "uscito": p.uscito, "rivincita": p.rivincita,
-                              "assente": not p.ia and p is not me and self.ultimo - p.visto > ASSENTE}
+                              "assente": not p.ia and p is not me and self.ultimo - p.visto > ASSENTE,
+                              "sparito": not p.ia and p is not me and self.ultimo - p.visto > SPARITO}
                              for p in self.posti],
                "fase": "partita" if self.partita else "preparazione", "n_partita": self.n_partita}
         if self.partita:
@@ -965,6 +974,8 @@ def vista_partita(stanza, i, leggera=False):
                        "hai_vinto": s.winner == q, "motivo": FINE.get(s.end_reason, s.end_reason)}
         if not leggera:
             out["fine"]["numeri"] = numeri_partita(s.log, q)
+            if s.end_reason == "colpo_finale":
+                out["fine"]["colpo"] = colpo_finale(s.log)
     elif domanda:
         side = domanda["side"]
         out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "testo": domanda["testo"],
@@ -988,6 +999,7 @@ def vista_partita(stanza, i, leggera=False):
 
 STORIA_MAX = 30
 ASSENTE = 25                 # secondi senza notizie da un giocatore prima di dirlo all'altro
+SPARITO = 120                # secondi senza notizie dopo i quali l'altro può chiudere la partita vincendo
 FOTOGRAMMI_MAX = 120
 
 
@@ -1273,6 +1285,18 @@ def numeri_partita(log, q):
     return out
 
 
+def colpo_finale(log):
+    """Chi ha dato l'ultimo colpo e con quali numeri: {"chi": nome, "fa", "db"} (None se il registro non lo dice)."""
+    n = next((n for n in range(len(log) - 1, -1, -1) if EVENTI_RX["scontro"].search(log[n])), None)
+    riga = next((x for x in reversed(log[:n or 0]) if EVENTI_RX["attacco"].search(x)), None)
+    m = riga and re.search(r"attacca con (.+?)(?: \(Caccia.*)?$", riga)
+    if not m:
+        return None
+    x = EVENTI_RX["scontro"].search(log[n])
+    chi = re.sub(r"#\d+", "", m[1]).replace("Leader ", "").split(",")[0].strip()
+    return {"chi": chi, "fa": int(x["fa"]), "db": int(x["db"])}
+
+
 CAUSE_VITA = {"attacco_leader": "", "attacco": "", "costo": " come costo", "breccia": " per la Breccia", "crepuscolo": " per il Crepuscolo", "mazzo_vuoto": " perché il mazzo è vuoto"}
 
 
@@ -1398,10 +1422,18 @@ def conto_scontro(s, cb, a_gems, d_gems):
     fonti = lambda side: sorted({cid for qq, cid in trace["src"] if qq == side and (not react or cid != react[0])})
     att = [{"t": nome_a, "v": base_a}, {"t": f"{a_gems} gemme di Brace", "v": gem_a}]
     dif = [{"t": nome_d, "v": base_d}, {"t": f"Parata ({d_gems - costo} gemme)", "v": parata}]
-    ra, rd = fa - base_a - gem_a, db - base_d - parata
-    if giocata:
-        dif.append({"t": f"spezza {CARDS[react[0]].name}" if react[1] == "relic" else
-                    f"Reazione {CARDS[react[0]].name}" + (" (gratis)" if not costo else ""), "v": None})
+    va = vd = 0
+    if giocata:                                 # quanto sposta da sola la carta giocata in difesa, separato dal resto
+        fa0, db0, _ = s.compute(a_gems, d_gems - costo, None, cb.opposer)
+        va, vd = fa - fa0, db - db0
+        nome = CARDS[react[0]].name
+        come = "" if react[1] == "relic" or costo else " (la paga una Cicatrice)" if len(react) > 2 and react[2] else " (gratis)"
+        nome = (f"spezza {nome}" if react[1] == "relic" else f"Reazione {nome}") + come
+        if va:
+            att.append({"t": nome, "v": va})
+        if vd or not va:
+            dif.append({"t": nome, "v": vd or None})
+    ra, rd = fa - base_a - gem_a - va, db - base_d - parata - vd
     if ra:
         att.append({"t": "abilità ed effetti" + (": " + ", ".join(_nome(x) for x in fonti(a)) if fonti(a) else ""), "v": ra})
     if rd:
@@ -1562,7 +1594,9 @@ def _etichetta(s, q, act):
     if k == "spezza":
         c = CARDS[act[1]]
         effetto = parte(c.text, "Spezza")
-        return {"gruppo": "spezza", "testo": f"Spezza {c.name}" + (_verso(s, q, c.spezza, act[2]) if act[2] is not None else "") + f": {effetto}",
+        riprende = [x for x in c.spezza.get("do", ()) if x.get("op") == "recover"]
+        vuota = bool(riprende) and not any(candidati_recupero(s, q, x.get("sel") or {}) for x in riprende)
+        return {"gruppo": "spezza", "vuota": vuota, "testo": f"Spezza {c.name}" + (_verso(s, q, c.spezza, act[2]) if act[2] is not None else "") + f": {effetto}",
                 "carta": c.id, "effetto": effetto, "bersaglio": _ref(q, c.spezza, act[2])}
     if k == "rim":
         return {"gruppo": "rimargina", "testo": f"Rimargina {CARDS[act[1]].name}: {'ruota il Leader, ' if s.r.rim_ruota else ''}{s.modifier(q, 'rim_cost', 1)} Brace, la carta torna in mano",
