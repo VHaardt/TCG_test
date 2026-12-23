@@ -287,7 +287,7 @@ function disegna(p, scelte, prima = P) {
   if (cb) { entita(cb.attacca_tu ? "io" : "avv", cb.att_ref)?.classList.add("attacca"); entita(cb.attacca_tu ? "avv" : "io", cb.bersaglio_ref ?? "L")?.classList.add("bersaglio"); }
   if (mio) {
     const int = intenzioni(p.azioni);
-    $$("[data-ent],[data-mano],[data-scar],[data-rel]").forEach((el) => { if (int[chiaveEl(el)]) el.classList.add("giocabile"); });
+    $$("[data-ent],[data-mano],[data-scar],[data-rel]").forEach((el) => { const x = int[chiaveEl(el)]; if (x) el.classList.add(Object.values(x).every((s) => s.gruppo === "spezza") ? "spezzabile" : "giocabile"); });
   }
   daTastiera();
   disegnaFoglio(p, mio);
@@ -340,12 +340,26 @@ function aiuto(k) {
   const a = REGOLE && REGOLE.aiuti[k];
   return a && PREF.aiuti && P?.azioni?.length !== 1 && !Guida.attiva && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
 }
+let detto = "";                                             // la partita in cui si è già spiegato perché non ci si può difendere
+function daSolo(attesa) {
+  const qui = `${partitaId}/${P.versione}`;                 // P è un oggetto nuovo a ogni risposta del server
+  if (autoMossa === qui) return;
+  autoMossa = qui;
+  setTimeout(function via() {
+    if (`${partitaId}/${P?.versione}` !== qui || !$("#tavolo")) return;
+    if (!attivo() || $("dialog")) return setTimeout(via, 300);
+    manda(P.azioni[0]);
+  }, attesa);
+}
 function disegnaFoglio(p, mio) {
   const f = $("#foglio");
   f.className = "nascosto";
   f.innerHTML = "";
   spazioFoglio();
   if (!mio) return;
+  const inutile = p.fase !== "pugno_att" && p.fase !== "impeto" && p.azioni.length === 1 && !p.guida?.lezioni.length;
+  // niente da decidere e niente da imparare: si va avanti senza aprire il pannello
+  if (inutile && !(PREF.aiuti && detto !== partitaId && p.io.mano.some((id) => CARTA[id].tipo === "Reazione"))) return daSolo(p.guida ? 900 : 300);
   const az = p.azioni, b = (a, dentro, cl = "", con = "", via = false) => `<button class="scelta ${a.bloccata ? "bloccata" : cl} ${via ? "nascosto" : ""}" data-con="${con}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
   let h = "";
   if (p.fase === "pugno_att" || p.fase === "impeto") {
@@ -364,22 +378,19 @@ function disegnaFoglio(p, mio) {
     const inerme = az.length === 1 && !az[0].n && !az[0].carta;
     const reaz = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
     h = `<h3>${!inerme ? "Come ti difendi?" : reaz ? `Hai ${plurale(reaz, "Reazione", "Reazioni")}, ma ora non puoi giocarl${reaz === 1 ? "a" : "e"}` : "Non hai Guardia né Reazioni da usare"}</h3>
-      ${inerme ? (reaz ? '<p class="nota">Le gemme che avanzi a fine turno diventano Guardia: la prossima volta tienine qualcuna.</p>' : "") : `<p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia</p>`}${gruppi.size > 1 ? `<div class="difese" role="tablist">${difese.map(([k, xs], n) => `<button role="tab" data-dif="${n}" aria-selected="${n === scelta}">${ico(k ? TIPO[CARTA[xs[0].carta].tipo] : "tempra")}<span>${k ? esc(nomeC(xs[0].carta)) : "Solo Guardia"}<small>${{ scar: "dalle Cicatrici", relic: "da spezzare", hand: "Reazione" }[xs[0].da] || ""}</small></span>${xs.some(regge) ? '<b title="Può fermare l\'attacco">✓</b>' : ""}</button>`).join("")}</div>` : ""}
+      ${inerme ? (reaz && PREF.aiuti ? '<p class="nota">Le gemme che avanzi a fine turno diventano Guardia: la prossima volta tienine qualcuna.</p>' : "") : `<p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia</p>`}${gruppi.size > 1 ? `<div class="difese" role="tablist">${difese.map(([k, xs], n) => `<button role="tab" data-dif="${n}" aria-selected="${n === scelta}">${ico(k ? TIPO[CARTA[xs[0].carta].tipo] : "tempra")}<span>${k ? esc(nomeC(xs[0].carta)) : "Solo Guardia"}<small>${{ scar: "dalle Cicatrici", relic: "da spezzare", hand: "Reazione" }[xs[0].da] || ""}</small></span>${xs.some(regge) ? '<b title="Può fermare l\'attacco">✓</b>' : ""}</button>`).join("")}</div>` : ""}
       ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
       ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     const xs = az.filter((a) => a.gruppo === "opposizione");
-    h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, "<b>No</b><span>il colpo va al bersaglio</span>") : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>`))).join("")}</div>${aiuto("opposizione")}`;
+    h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>`))).join("")}</div>${aiuto("opposizione")}`;
   }
   if (!h) return;
   f.innerHTML = h + (p.puoi_annullare ? '<button class="link" id="ripensaci">Torna indietro</button>' : "");
   f.className = "foglio";
   spazioFoglio();
   // una sola possibilità non è una scelta: si mostra un momento e si va avanti da soli
-  if (az.length === 1 && !p.guida?.lezioni.length) {
-    const qui = `${partitaId}/${p.versione}`;               // P è un oggetto nuovo a ogni risposta del server
-    if (autoMossa !== qui) { autoMossa = qui; setTimeout(function via() { if (`${partitaId}/${P?.versione}` !== qui || !$("#tavolo")) return; if (!attivo() || $("dialog")) return setTimeout(via, 300); manda(P.azioni[0]); }, p.guida || p.io.mano.some((id) => CARTA[id].tipo === "Reazione") ? 1500 : 700); }
-  }
+  if (inutile) { detto = partitaId; daSolo(2200); }
   $$("[data-dif]", f).forEach((x) => (x.onclick = (e) => {
     e.stopPropagation();
     $$("[data-dif]", f).forEach((y) => y.setAttribute("aria-selected", y === x));
@@ -426,7 +437,7 @@ function intenzioni(azioni) {
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice ? 1 : 0);
-    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}`, spezza: `Spezza: ${a.effetto}`, attacca: "Attacca", rimargina: "Rimargina: torna in mano", opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
+    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", rimargina: "Rimargina: torna in mano", opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
       + (a.pagamento ? `, ${pulito(a.pagamento)}` : "");
     out[k] ||= {};
     (out[k][sub] ||= { titolo, gruppo: a.gruppo, opts: [], da: k, paga: a.paga }).opts.push(a);
@@ -674,7 +685,7 @@ function disegnaMulligan(p) {
   const testo = () => (viaMull.size ? `Cambia ${viaMull.size} ${viaMull.size === 1 ? "carta" : "carte"}` : "Tieni questa mano");
   $("#gioco").innerHTML = `<div id="mulligan"><div class="m-sfida">${leaderHTML(m.leader)}<span>contro</span>${leaderHTML(m.leader_avv)}</div>
     ${m.fatto ? `<h2>Mano pronta</h2><p>${m.avversario_fatto ? "Si comincia." : `Aspetto che ${esc(p.nomi.avversario)} scelga la sua mano.`}</p>` : `
-    <h2>La tua mano iniziale</h2><p>${p.sei === "G1" ? "Cominci tu." : `Comincia ${esc(p.nomi.avversario)}.`} Tocca le carte che vuoi cambiare, fino a ${m.max}.${tattile() ? " Tieni premuta una carta per leggerla da vicino." : ""}</p>
+    <h2>La tua mano iniziale</h2><p>${p.sei === "G1" ? "Cominci tu." : `Comincia ${esc(p.nomi.avversario)}: per compensare, tu hai 1 gemma in più nei round 1 e 3.`} Tocca le carte che vuoi cambiare, fino a ${m.max}.${tattile() ? " Tieni premuta una carta per leggerla da vicino." : ""}</p>
     <div class="m-mano">${m.mano.map((id, k) => cartaHTML(id, { cl: viaMull.has(k) ? "scartata" : "", attr: `data-k="${k}" data-spiega="1" role="button" tabindex="0"` })).join("")}</div>
     <button class="btn pieno grande" id="m-ok">${testo()}</button>${aiuto("mulligan")}`}<button class="link" id="m-esci">Esci dalla partita</button></div>`;
   $("#m-esci").onclick = async () => { if (await conferma("Uscire dalla partita? Da qui non potrai rientrare.", "Esci", "Resto")) esci(); };
@@ -702,11 +713,12 @@ function mostraFine(p) {
   const riga = (t, k) => (n ? `<tr><td>${n.io[k]}</td><th scope="row">${t}</th><td>${n.avv[k]}</td></tr>` : "");
   const crepe = (g) => Math.max(0, (g.leader.vite_iniziali || 5) - g.vite);
   const d = finestra(`<div class="f-esito ${v ? "vinta" : "persa"}"><div class="f-leader">${ritratto((v ? p.io : p.avversario).leader.id, crepe(v ? p.io : p.avversario))}</div>
-      <h2>${v ? "Vittoria" : "Caduta con onore"}</h2><p>${v ? "Hai vinto" : `Vince ${esc(p.fine.vincitore || p.nomi.avversario)}`} al round ${p.round}: ${esc(p.fine.motivo)}.</p></div>
-    ${n ? `<table class="f-numeri"><thead><tr><td>${esc(p.nomi.io)}</td><th></th><td>${esc(p.nomi.avversario)}</td></tr></thead><tbody>${riga("carte giocate", "gioca")}${riga("attacchi", "attacco")}${riga("Unità sconfitte dell'altro", "sconfitte")}${riga("Reazioni", "reazioni")}${riga("Cicatrici rimarginate", "rimargina")}${n.io.paga_cicatrice + n.avv.paga_cicatrice ? riga("Cicatrici usate per pagare", "paga_cicatrice") : ""}${n.io.spezza + n.avv.spezza ? riga("Reliquie spezzate", "spezza") : ""}${riga("Vite perse", "vita")}</tbody></table>${graficoVite(p, n)}` : ""}
+      <h2>${v ? "Vittoria" : "Caduta con onore"}</h2><p>${v ? "Hai vinto" : `Vince ${esc(p.fine.vincitore || p.nomi.avversario)}`} al round ${p.round}: ${esc(p.fine.motivo)}${p.fine.colpo ? ` di ${esc(p.fine.colpo.chi)}, ${p.fine.colpo.fa} contro ${p.fine.colpo.db}` : ""}.</p></div>
+    ${n ? `${graficoVite(p, n)}<details class="f-dettagli" ${innerWidth > 860 && innerHeight > 860 ? "open" : ""}><summary>I numeri della partita</summary><table class="f-numeri"><thead><tr><td>${esc(p.nomi.io)}</td><th></th><td>${esc(p.nomi.avversario)}</td></tr></thead><tbody>${riga("carte giocate", "gioca")}${riga("attacchi", "attacco")}${riga("Unità sconfitte dell'altro", "sconfitte")}${riga("Reazioni", "reazioni")}${riga("Cicatrici rimarginate", "rimargina")}${n.io.paga_cicatrice + n.avv.paga_cicatrice ? riga("Cicatrici usate per pagare", "paga_cicatrice") : ""}${n.io.spezza + n.avv.spezza ? riga("Reliquie spezzate", "spezza") : ""}${riga("Vite perse", "vita")}</tbody></table></details>` : ""}
     ${guidata ? `<p class="consiglio">${v ? "Ora conosci le basi." : "Le basi le hai viste tutte: la prossima andrà meglio."} Il resto si impara giocando, e le regole sono sempre a portata di mano col libro in alto.</p>` : ""}
     ${p.fine.questionario && !guidata && !sessionStorage.getItem(`cic_q_${partitaId}`) ? questionarioHTML() : ""}
     <div class="bottoni">${guidata ? '<button class="btn pieno grande" data-f="vera">Gioca una partita vera</button><button class="btn" data-f="cambia">Ripeti la guida</button>' : '<button class="btn pieno grande" data-f="ancora">Rivincita</button><button class="btn" data-f="cambia">Cambia mazzo</button>'}<button class="btn" data-f="casa">Menu iniziale</button><button class="btn" data-chiudi>Guarda il tavolo</button></div>`, { classe: "fine" });
+  $("[data-f]", d)?.focus({ preventScroll: true });
   collegaQuestionario(d);
   notaAmico();
   d.addEventListener("click", async (e) => {

@@ -271,6 +271,18 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 }
 @media (max-width: 400px) and (orientation: portrait) { .l-dati { grid-template-columns: 1fr !important; } .l-pile { gap: .9rem !important; } .l-pile button { min-height: 30px !important; margin-block: -4px !important; } .l-quadro { height: 104px !important; } }
 /* in mano, su schermi bassi, il testo piccolo non si legge: si vede quando la carta si alza */
-@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover) .c-testo { visibility: hidden; } .in-mano:not(:hover):not(:last-child) .c-nome { right: auto; width: 74cqw; justify-items: start; text-align: left; font-size: 9cqw; left: 5cqw; padding: 0; white-space: normal; } }
+@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover) .c-testo { visibility: hidden; } .in-mano:not(:hover):not(:last-child) .c-nome { right: auto; width: 74cqw; justify-items: start; text-align: left; font-size: 7.8cqw; line-height: .95; left: 5cqw; padding: 0; white-space: normal; } }
 @media (min-width: 1500px) { .draft { max-width: 1240px; margin-inline: auto; } .d-offerta .carta { --l: 250px; } }
 @media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome::before, .in-mano:not(:hover):not(:last-child) .c-nome::after { display: none; } }
+
+/* ------------------------------------------------------------------ giro 5 */
+.unita.reliquia.spezzabile .u-corpo { box-shadow: 0 0 0 2px var(--osso); } .spezzabile { cursor: pointer; }
+#foglio #ripensaci { position: sticky; bottom: -.4rem; background: #10152b; width: 100%; }
+@media (min-width: 861px) { #foglio .scelte:has(> .scelta:nth-child(6)) { flex-wrap: nowrap; gap: .35rem; } #foglio .scelte:has(> .scelta:nth-child(6)) .scelta { min-width: 0; flex: 1 1 0; padding: .3rem .4rem; min-height: 0; line-height: 1.15; } #foglio .scelte:has(> .scelta:nth-child(6)) .gemme { display: none; } }
+.f-dettagli { margin-top: .8rem; } .f-dettagli summary { cursor: pointer; color: var(--tenue); padding: .4rem; }
+#assente .btn { display: block; margin: .6rem auto 0; }
+@media (max-width: 860px) {
+  #foglio .scelta .gemme.tante, #foglio .scelte:has(> .scelta:nth-child(6)) .gemme { display: none; } #foglio .scelte:has(> .scelta:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } #foglio .scelte:has(> .scelta:nth-child(7)) .scelta em { font-size: .78rem; }
+  .reliquia .u-nome { display: none; } .m-mano .carta { --l: min(43vw, 210px); }
+}
+@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome.stretto { font-size: 7.6cqw; } }

@@ -96,6 +96,8 @@ def _api(method, path, q, body):
             st.mulligan(i, body.get("carte"))
         elif path == "/api/bersaglio":
             st.bersaglio(i, int(body.get("versione", -1)), body.get("uid"))
+        elif path == "/api/abbandono":
+            st.abbandono(i)
         elif path == "/api/resa":
             st.resa(i)
         elif path == "/api/rivincita":

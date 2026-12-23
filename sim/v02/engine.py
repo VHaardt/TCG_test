@@ -201,7 +201,7 @@ def new_stats():
         "reazioni_scontate": [0, 0],    # Q-034: Reazioni con 1 gemma pagata da una carta
         "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
-        "setacci": [0, 0],              # Q-034 giro 5: Setaccio usato
+        "setacci": [0, 0], "congedi": [0, 0],              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -893,6 +893,11 @@ class GameState:
             plays = []
             if c.type == "unit" and len(pl.units) < self.r.max_units:
                 plays = [("play", cid, None) + _plan(pp) for pp in plans]
+            elif c.type == "unit" and self.r.congedo and normal:   # Q-034 giro 7, Congedo: a campo pieno una tua Unità
+                plays = [("play", cid, None, pp, ("congedo", u.uid))   # va negli Scarti per far posto
+                         for pp in plans for u in pl.units
+                         if not pp or all(x[1] != u.uid for x in pp if x[0] in ("stanca", "sacrifica"))]
+                normal = burn = sfregio = False
             elif c.type == "relic" and len(pl.relics) < self.r.max_relics:
                 plays = [("play", cid, None) + _plan(pp) for pp in plans]
             elif c.type == "tactic":
@@ -904,7 +909,7 @@ class GameState:
                         tt = ("modo", i, t) if modes else t
                         plays += [("play", cid, tt) + _plan(pp) for pp in plans
                                   if t is None or pp is None or ("sacrifica", t) not in pp]
-            if normal:
+            if normal or (plays and len(plays[0]) > 4):
                 acts += plays
             if burn:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
@@ -1100,6 +1105,13 @@ class GameState:
                 self.stat_add("cicatrici_spese", a)
                 self.say(f"  P{a+1} spende la Cicatrice {CARDS[sc[0]].name}")
                 self._play(a, act[1], act[2], act[3], burn=1)
+            elif len(act) > 4 and isinstance(act[4], tuple) and act[4][0] == "congedo":
+                u = self.unit(a, act[4][1])
+                pl.units.remove(u)
+                pl.discard.append(u.cid)
+                self.stat_add("congedi", a)
+                self.say(f"  P{a+1} congeda {CARDS[u.cid].name} per far posto")
+                self._play(a, act[1], act[2], act[3])
             elif len(act) > 4 and act[4] == "brucia":       # R-028: prima si sceglie la carta da bruciare
                 self.pending = (act[1], act[2], act[3])
                 self.phase = "brucia"

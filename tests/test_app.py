@@ -957,3 +957,57 @@ if __name__ == "__main__":
             f()
             print("ok", k)
     teardown_module()
+
+
+def test_no_undo_after_the_computer_has_chosen():
+    """Tornare indietro dopo una scelta del computer farebbe vedere le sue gemme: non si può, come fra due persone."""
+    import random
+    st = core.Stanza("pronti", "Prova", True)
+    st.scegli_pronto(0, core.dati().riferimento[0]["nome"])
+    st.mulligan(0, [])
+    m, rng, visti = st.partita, random.Random(3), 0
+    for _ in range(400):
+        s = m["s"]
+        if s.over or m["attesa"]:
+            break
+        prima = len(m["mosse"])
+        st.azione(0, m["versione"], rng.randrange(len(s.legal_actions())))
+        if len(m["mosse"]) > prima + 1:
+            visti += 1
+            assert not st.annullabile(0)
+    assert visti
+
+
+def test_win_by_abandonment_only_when_the_other_is_gone():
+    st = core.Stanza("pronti", "Anna")
+    st.entra("Bruno")
+    for i in (0, 1):
+        st.scegli_pronto(i, core.dati().riferimento[i]["nome"])
+    for i in (0, 1):
+        st.mulligan(i, [])
+    try:
+        st.abbandono(0)
+        assert False, "l'altro è collegato"
+    except ValueError:
+        pass
+    st.posti[1].visto -= core.SPARITO + 1
+    st.abbandono(0)
+    s = st.partita["s"]
+    assert s.over and s.winner == st.q_di(0)
+
+
+def test_computer_does_not_waste_attack_gems():
+    """Se un impegno colpisce chi non si difende, il computer non ne sceglie uno che fallisce comunque."""
+    from app.avversario import Avversario
+    from sim.v02 import engine
+    rif, visti = core.dati().riferimento, 0
+    mazzo = lambda m: (m["leader"], [c for c, k in m["carte"].items() for _ in range(k)])
+    for seme in range(6):
+        s, ia = engine.new_game(*mazzo(rif[seme]), *mazzo(rif[seme + 1]), rules=core.dati().rules, seed=seme), Avversario("normale", seme)
+        while not s.over:
+            act = ia.act(s)
+            if s.phase == "pugno_att" and any(ia._riesce(s, k) for k in range(s.p[s.active].brace + 1)):
+                visti += 1
+                assert ia._riesce(s, act[1])
+            s.step(act)
+    assert visti

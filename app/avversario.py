@@ -29,6 +29,8 @@ class Avversario(MCTSAgent2):
 
     def _sensate(self, s):
         acts = s.legal_actions()
+        if s.phase in ("pugno_att", "impeto"):
+            return self._impegni(s, acts)
         if s.phase != "main":
             return self._salvezza(s, acts)
         inutile = protetto(s, 1 - s.active)
@@ -39,7 +41,33 @@ class Avversario(MCTSAgent2):
             if self._null_attack(s, act):
                 return True
             return inutile and self._senza_effetti(s, act)
-        return [a for a in acts if not vana(a)] or acts
+        buone = [a for a in acts if not vana(a)] or acts
+        # il Leader non serve a difendere: se colpisce già senza gemme e nessuno può opporsi, il turno non finisce lì
+        if ("attack", "L") in buone and not inutile and not any(u.ready for u in s.p[1 - s.active].units):
+            c = s.clone()
+            c.step(("attack", "L"))
+            if c.phase in ("pugno_att", "impeto") and self._riesce(c, 0):
+                buone = [a for a in buone if a[0] != "end"]
+        return buone
+
+    @staticmethod
+    def _riesce(s, a, k=0):
+        """L'impegno di a gemme colpisce, se chi difende mette k gemme di Guardia e nessuna carta."""
+        cb = s.combat
+        fa, db, _ = s.compute(a, k, None, cb.opposer)
+        hit, _, dif_ko = s.outcome(fa, db, cb.opposer, a_gems=a)
+        return hit or dif_ko
+
+    def _impegni(self, s, acts):
+        """Via gli impegni che falliscono anche contro chi non si difende, quando un altro riesce. Sul colpo
+        finale si mette quanto basta a superare tutta la Guardia, o almeno a costringere a usarla."""
+        d = 1 - s.active
+        utili = [x for x in acts if x[0] == "gems" and self._riesce(s, x[1])]
+        if not utili:
+            return acts
+        if s.combat.target() is None and s.alle_corde(d) and not protetto(s, d):
+            return [x for x in utili if self._riesce(s, x[1], s.p[d].guard)][:1] or utili[-1:]
+        return utili
 
     def _salvezza(self, s, acts):
         """Se il colpo chiuderebbe la partita, restano solo le difese che lo fermano (quando ce ne sono)."""
@@ -79,7 +107,7 @@ class Avversario(MCTSAgent2):
         mossa = self._semplice(s, acts)
         if mossa not in acts:                   # l'agente semplice pesa le difese da sé: fra quelle rimaste, la meno cara
             spesa = lambda x: x[1] + (0 if x[0] != "parry" or x[2] is None else 1.5 if x[2][1] == "relic" else 1 + 0.5 * (len(x[2]) > 2))
-            return min((x for x in acts if x[0] == "parry"), key=spesa, default=acts[0])
+            return min((x for x in acts if x[0] == "parry"), key=spesa, default=acts[0])     # negli impegni: il primo che colpisce
         if self.livello != "difficile" or s.phase not in ("main", "oppose", "oppose_after"):
             return mossa
         turno = (s.round, s.active)

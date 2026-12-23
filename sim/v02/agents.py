@@ -329,6 +329,11 @@ class RuleAgent2:
                     continue
             elif self._play_life(s, act) and not self.pay_life and len(pl.life) < 4:
                 continue                                       # costo in Vita su Unità/Reliquie: stesso freno delle ⟳
+            if len(act) > 4 and isinstance(act[4], tuple):    # Q-034 Congedo: solo la tua Unità più debole, per una più forte
+                victim = s.unit(a, act[4][1])
+                weakest = min(pl.units, key=lambda u: (self._unit_value(s, a, u.uid), u.uid))
+                if victim is not weakest or (c.power or 0) + c.cost <= self._unit_value(s, a, victim.uid):
+                    continue
             burn = len(act) > 4 and act[4] == "brucia"       # R-028: Bruciare se serve per pagare o con la mano piena
             sfregio = len(act) > 4 and act[4] == "cicatrice"  # Q-033: Cicatrice che paga, solo se serve per pagare
             eff = c.cost - burn - sfregio

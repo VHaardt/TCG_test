@@ -1515,3 +1515,19 @@ def test_q034_per_ogni_counts_own_scarti_with_a_cap():
     assert s.unit_power(0, pl.units[0]) == 4
     pl.discard += [u, u, u]
     assert s.unit_power(0, pl.units[0]) == 5
+
+
+def test_q034_congedo_makes_room_on_a_full_board():
+    s = _arena()
+    s.r = s.r.with_(congedo=True)
+    pl = s.p[0]
+    small, big = _card("t_cg_s", cost=1, power=1), _card("t_cg_b", cost=2, power=3)
+    pl.units = [E.Unit(800 + i, small, ready=True) for i in range(s.r.max_units)]
+    pl.hand, pl.brace = [big], 2
+    acts = [x for x in s.legal_actions() if x[0] == "play"]
+    assert acts and all(len(x) > 4 and x[4][0] == "congedo" for x in acts)
+    s.step(acts[0])
+    assert len(pl.units) == s.r.max_units and pl.discard[-1] == small and pl.units[-1].cid == big
+    s.r = s.r.with_(congedo=False)
+    pl.hand, pl.brace = [big], 2
+    assert not [x for x in s.legal_actions() if x[0] == "play"]
