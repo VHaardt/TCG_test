@@ -84,7 +84,10 @@ class Rules2:
     ia_scia: bool = False              # Q-034: l'IA semplice gioca prima la carta che accende la Scia delle altre (solo IA)
     entra_pronta: bool = False         # Q-035 Ingresso pronto: le Unità entrano Pronte ma non attaccano nel turno in cui entrano
     fianco: bool = False               # Q-035 Fianco: un'Unità Pronta si ruota per prestare la sua riga Fianco a chi combatte
-    attizzare_no_g1_r1: bool = False   # Q-035 Attizzare (= bruciare): G1 non Attizza nel round 1
+    attizzare_no_g1_r1: bool = False
+    passaggio_unico: bool = False      # Q-035: una carta Attizzata non si riprende né si Esuma nello stesso turno
+    raddrizza_una_volta: bool = False  # Q-035: un'Unità si raddrizza per effetto di carta al massimo una volta per turno
+    attizza_per_turno: int = 1         # Q-035 giro 2 (A/B): quante volte per turno si Attizza   # Q-035 Attizzare (= bruciare): G1 non Attizza nel round 1
     scia_profondita_reazione: int = 0  # Q-034 giro 11: la Scia Reazione guarda N carte (0 = come scia_profondita)
     scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
     setaccio_round: int = 0            # Q-034 giro 5: fino a questo round, 1 Brace per scartare 1 carta e pescarne 1 (una volta per turno)
@@ -165,7 +168,8 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
 # CICATRICI 1.4 (Q-035, rifondazione per le combo, in prova): V13 + Fianco, Ingresso pronto, Attizzare (= bruciare, non G1 nel
 # round 1). La Cicatrice che para resta (A/B Q-035: senza, le Reazioni scendevano da 1.6 a 0.7 a partita e la distanza da
 # 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
-PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True)
+PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True,
+                      passaggio_unico=True, raddrizza_una_volta=True)
 
 
 def rules_from(spec, base=B0):
