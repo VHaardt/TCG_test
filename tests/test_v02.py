@@ -1695,3 +1695,17 @@ def test_la_risonanza_gia_scattata_si_vede_nell_app():
     assert not vista()["unita"][-1]["risonata"] and vista()["reliquie_risonate"] == []
     s._play(0, tat, None)
     assert vista()["unita"][-1]["risonata"] and vista()["reliquie_risonate"] == [rel]
+
+
+def test_il_congedo_nell_app_chiede_quale_unita_lascia_il_posto():
+    from app import core
+    from sim.v02.engine import Unit
+    s = _q35(congedo=True, entra_pronta=True)
+    u = _card("tapp_cg", cost=0, power=2)
+    s.p[0].units[:] = [Unit(90 + k, u, True) for k in range(s.r.max_units)]
+    s.p[0].hand.append(u)
+    voci = [core.etichetta(s, 0, a) for a in s.legal_actions() if a[:2] == ("play", u)]
+    assert [v["bersaglio"] for v in voci] == [{"lato": "io", "uid": 90 + k} for k in range(s.r.max_units)]
+    s.log = []
+    s.step(next(a for a in s.legal_actions() if a[:2] == ("play", u)))
+    assert any(e["t"] == "congeda" for e in core.eventi(s.log, 0, 0))

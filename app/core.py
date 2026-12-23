@@ -1315,6 +1315,7 @@ EVENTI = [
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
     ("attizza", re.compile(r"^  P(?P<p>[12]) brucia (?P<carta>.+)$")),
+    ("congeda", re.compile(r"^  P(?P<p>[12]) congeda (?P<carta>.+) per far posto$")),
     ("fianco", re.compile(r"^    P(?P<p>[12]): (?P<carta>.+) fa Fianco$")),
     ("risuona", re.compile(r"^    (?:P(?P<p>[12]): )?(?P<carta>.+) risuona$")),
     ("oppone", re.compile(r"^    P(?P<p>[12]) oppone (?P<carta>.+)$")),
@@ -1443,6 +1444,7 @@ def cronaca(log, nomi, q, ultime=160):
         t = re.sub(r"( di P[12]): sconfitta\b", r"\1 va negli Scarti", t)
         t = re.sub(r"^(.+?)( di P[12]): in fondo al mazzo", r"\1 lascia gli Scarti\2 e va in fondo al mazzo", t)
         t = re.sub(r"^(.+): Stancata", r"\1: ruotata (Stanca)", t)
+        t = re.sub(r"^(P[12]) congeda (.+) per far posto$", r"\1 congeda \2: va negli Scarti per far posto", t)
         t = re.sub(r"^(P[12]) brucia ", r"\1 Attizza ", t)
         t = re.sub(r"^(P[12]): (.+) fa Fianco\b", r"\2 di \1 fa Fianco", t)
         t = re.sub(r"fa il mulligan di (\d+) carte", lambda mm: "cambia 1 carta" if mm[1] == "1" else f"cambia {mm[1]} carte", t)
@@ -1790,6 +1792,10 @@ def etichetta(s, q, act):
         out["attizza"] = True
         out["pagamento"] = ", ".join(x for x in (out.get("pagamento"), "Attizzi una carta al posto di 1 gemma") if x)
         out["testo"] += " · Attizzi un'altra carta per pagare 1 gemma"
+    if act[0] == "play" and len(act) > 4 and isinstance(act[4], tuple) and act[4][0] == "congedo":
+        out["congedo"] = act[4][1]                          # campo pieno: il bersaglio è la tua Unità che lascia il posto
+        out["bersaglio"] = {"lato": "io", "uid": act[4][1]}
+        out["testo"] += f" · {s.describe(q, act[4][1])} va negli Scarti per farle posto"
     return out
 
 
