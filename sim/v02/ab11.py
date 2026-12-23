@@ -106,6 +106,7 @@ def mech_totals(recs):
         "Cicatrici spese come gemma per partita (Q-033)": f("cic_spese"),
         "Recuperi dagli Scarti per partita (Q-034)": f("recuperi"),
         "Setacci per partita (Q-034)": f("setacci"),
+        "Congedi per partita (Q-034)": f("congedi"),
         "Reliquie spezzate per partita (Q-034)": f("spezza"),
         "Reazioni pagate anche con una Cicatrice per partita (Q-034)": f("r_scontate"),
         "Unità sulle carte giocate % (Q-034)": 100 * tot["unit_pl"] / max(1, tot["unit_pl"] + tot["reaz"] + tot["relic"] + tot["tactic"]),
