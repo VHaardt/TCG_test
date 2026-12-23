@@ -9,6 +9,8 @@ let codaF = [], suonando = false, inviando = false;
 let mira = null;              // scelta del bersaglio in corso: {titolo, opts, da, obbligo}
 let trascina = null;
 let partitaId = "";           // stanza e numero di partita a cui si riferisce tutto ciò
+let invii = 0;                // azioni mandate finora: una risposta chiesta prima dell'ultima è vecchia
+let turnoVisto = "", turnoDa = 0;
 let autoMossa = "";           // stanza e versione per cui è già partito il passaggio automatico
 let fineVista = "";          // la schermata finale si apre da sola una volta per partita
 
@@ -173,7 +175,8 @@ function montaTavolo() {
 }
 
 function fineTurno() {
-  if (!attivo()) return;
+  // un doppio clic non deve chiudere anche il turno dopo
+  if (!attivo() || performance.now() - turnoDa < 500) return;
   const a = P.azioni.find((x) => x.gruppo === "turno");
   if (a) manda(a);
 }
@@ -210,7 +213,7 @@ function voceUnita(u, lato) {
   return { k: `${lato}:${u.uid}`, cl: `unita ${classeCol(c.colori)} ${u.pronta ? "" : "ruotata"}`,
     dati: { ent: `${lato}:${u.uid}`, card: u.id, ...(mod.length ? { mod: JSON.stringify(mod) } : {}) },
     html: `<div class="u-corpo"><div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
-      <div class="u-segni">${c.parole.filter((k) => SEGNI[k]).map((k) => `<span title="${SEGNI[k]}">${ico(k)}</span>`).join("")}</div>
+      <div class="u-segni">${c.parole.filter((k) => SEGNI[k]).map((k) => (k === "furia" && u.furia ? `<span class="${u.furia[0] < u.furia[1] ? "spenta" : ""}" title="Furia: ${u.furia[0] < u.furia[1] ? "spenta" : "accesa"}, hai ${u.furia[0]} Cicatrici su ${u.furia[1]}">${ico(k)}<small>${Math.min(u.furia[0], u.furia[1])}/${u.furia[1]}</small></span>` : `<span title="${SEGNI[k]}">${ico(k)}</span>`)).join("")}</div>
       <div class="u-nome">${esc(c.nome)}</div><div class="c-forza ${d}"><b>${u.forza}</b>${cond ? `<small>${cond > 0 ? "+" : ""}${cond}</small>` : ""}</div>
       <div class="u-giro" title="Ruotata: ha già agito">${ico("rinnovo")}</div></div>` };
 }
@@ -265,7 +268,7 @@ function disponiMano(mano, prime) {
   riconcilia($("#mano"), mano.map((id, k) => {
     visti[id] = (visti[id] || 0) + 1;
     const off = k - (n - 1) / 2;
-    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)),
+    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)) + '<i class="zona"></i>',
       stile: `--o:${off};--n:${Math.max(n, 1)};z-index:${k + 1}` };
   }));
   $$("#mano .nata").forEach((el, k) => { el.classList.remove("nata"); muovi(el, [{ translate: "40vw -10vh", rotate: "25deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], 420, { delay: k * 60 * ritmo(), fill: "backwards" }); });
@@ -289,7 +292,8 @@ function disegna(p, scelte, prima = P) {
   $("#rotta").innerHTML = rottaHTML(p);
   if (p.log) disegnaRacconto(p.log);
   const mio = scelte && p.tocca_a_te && !p.fine, main = mio && p.fase === "main" && !p.bersaglio;
-  const b = $("#fine-turno");
+  const b = $("#fine-turno"), turno = `${partitaId}/${p.round}/${!!p.attivo_sei_tu}`;
+  if (turno !== turnoVisto) { turnoVisto = turno; turnoDa = performance.now(); }
   b.className = main ? "pronto" : ""; b.disabled = !main && !p.fine;
   b.innerHTML = p.fine ? "Esito" : main ? "Fine turno" : mio ? "Scegli" : p.attivo_sei_tu ? "Attendi" : "Turno avversario";
   if (p.fine) b.onclick = () => mostraFine(p); else b.onclick = fineTurno;
@@ -398,7 +402,7 @@ function disegnaFoglio(p, mio) {
       ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     const xs = az.filter((a) => a.gruppo === "opposizione");
-    h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>`))).join("")}</div>${aiuto("opposizione")}`;
+    h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>${verdetto(a)}`))).join("")}</div>${aiuto("opposizione")}`;
   }
   if (!h) return;
   f.innerHTML = h + (p.puoi_annullare ? '<button class="link" id="ripensaci">Torna indietro</button>' : "");
@@ -569,7 +573,11 @@ function percheNo(el) {
 }
 
 function manda(a) {
-  if (!attivo() || Guida.blocca(a)) return;
+  if (!attivo()) return;
+  // la scheda di una carta può essere rimasta aperta mentre il tavolo cambiava: l'indice di prima vorrebbe dire un'altra mossa
+  const ora = P.azioni.find((x) => x.i === a.i && x.testo === a.testo);
+  if (!ora) return avviso("Il tavolo è cambiato: scegli di nuovo.");
+  if (Guida.blocca(ora)) return;
   mira = null; chiudiMenu(); nascondiAnteprima();
   if (a.gruppo === "gemme" || a.gruppo === "parata") for (let k = 0; k < Math.min(a.n, 5); k++) setTimeout(() => suono("gemma", k), k * 60);
   else suono("clic");
@@ -577,9 +585,9 @@ function manda(a) {
 }
 
 async function agisci(path, extra) {
-  if (inviando) return;
+  if (inviando) return false;
   Guida.togli();
-  inviando = true;
+  inviando = true; invii++;
   $("#tavolo")?.classList.add("in-attesa");
   $("#foglio") && ($("#foglio").className = "nascosto");
   $$(".giocabile,.bersagliabile").forEach((x) => x.classList.remove("giocabile", "bersagliabile"));
@@ -587,10 +595,11 @@ async function agisci(path, extra) {
   $("#frecce").innerHTML = "";
   let st = null;
   try { st = await call(path, { ...sess, visto: vistoN ?? "", salvato: impronta(), ...(extra || {}) }); }
-  catch (e) { if (!/inesistente/.test(e.message)) avviso(e.message, "errore"); if (P) P = { ...P, piena: false }; }
+  catch (e) { if (!/inesistente/.test(e.message)) avviso(e.message, "errore"); autoMossa = ""; if (P) P = { ...P, piena: false }; }
   inviando = false;
   $("#tavolo")?.classList.remove("in-attesa");
   if (st) aggiornaStato(st); else poll();
+  return !!st;
 }
 
 // ------------------------------------------------------------------ trascinare: carta sul tavolo, freccia sul bersaglio
@@ -715,7 +724,7 @@ function disegnaMulligan(p) {
     el.onclick = () => gira(el);
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gira(el); } };
   });
-  $("#m-ok").onclick = () => { const carte = [...viaMull].map((k) => m.mano[k]); viaMull = new Set(); agisci("/api/mulligan", { carte }); };
+  $("#m-ok").onclick = async () => { if (await agisci("/api/mulligan", { carte: [...viaMull].map((k) => m.mano[k]) })) viaMull = new Set(); };
 }
 
 // ------------------------------------------------------------------ fine partita
@@ -723,8 +732,8 @@ function disegnaMulligan(p) {
 function lezioneFinale(p, vinta) {
   const c = p.fine.colpo;
   if (vinta || !c) return "";
-  const punti = c.fa - c.db + 1;
-  return `<p class="consiglio">Per fermarlo ${punti === 1 ? "mancava 1 punto" : `mancavano ${punti} punti`} di difesa. ${c.d + Math.ceil(punti / (p.regole.parata || 2)) <= p.io.guardia_max ? "Con più gemme in Guardia l'avversario avrebbe dovuto spendere di più." : "Contro colpi così serve un'Unità dritta da opporre, una Reliquia da spezzare o una Reazione pagata da una Cicatrice."}</p>`;
+  const punti = c.fa - c.db + 1, ruotate = p.io.unita.filter((u) => !u.pronta).length;
+  return `<p class="consiglio">Per fermarlo ${punti === 1 ? "mancava 1 punto" : `mancavano ${punti} punti`} di difesa. ${c.d_turno + Math.ceil(punti / (p.regole.parata || 2)) <= p.io.guardia_max ? `In quel turno avevi speso ${plurale(c.d_turno, "gemma", "gemme")} di Guardia, e potevi averne fino a ${p.io.guardia_max}: avanzane di più a fine turno.` : ruotate ? `Avevi già speso ${plurale(c.d_turno, "gemma", "gemme")} di Guardia, e ${ruotate === 1 ? "un'Unità era ruotata" : `${ruotate} Unità erano ruotate`}: un'Unità che non attacca resta dritta e può opporsi.` : "Contro colpi così serve un'Unità dritta da opporre, una Reliquia da spezzare o una Reazione pagata da una Cicatrice."}</p>`;
 }
 // la scala: quali Leader del computer sono stati battuti, e a che livello (resta su questo dispositivo)
 function segnaVittoria(p, vinta) {
@@ -761,7 +770,8 @@ function mostraFine(p) {
       // in due serve il sì dell'altro: intanto si resta qui
       mazzoRivincita = f === "ancora" && stato.modalita !== "draft" ? ultimoMazzo() : null;
       $$("[data-f=ancora],[data-f=cambia]", d).forEach((x) => (x.disabled = true));
-      return agisci("/api/rivincita");
+      if (!(await agisci("/api/rivincita"))) $$("[data-f=ancora],[data-f=cambia]", d).forEach((x) => (x.disabled = false));
+      return;
     }
     d.close();
     if (f === "casa") return esci();

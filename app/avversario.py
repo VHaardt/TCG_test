@@ -10,6 +10,7 @@ import math
 import time
 
 from sim.v02.agents import MCTSAgent2, determinize, evaluate
+from sim.v02.engine import CARDS
 
 LIVELLI = {"normale": "Normale", "difficile": "Difficile"}
 TEMPO_MOSSA, TEMPO_TURNO = 0.6, 2.0         # secondi: il server risponde quando il computer ha finito il turno
@@ -36,6 +37,9 @@ class Avversario(MCTSAgent2):
         inutile = protetto(s, 1 - s.active)
 
         def vana(act):
+            if act[0] == "spezza":                          # riprende una carta che negli Scarti non c'è
+                rec = [x.get("sel") or {} for x in CARDS[act[1]].spezza.get("do", ()) if x.get("op") == "recover"]
+                return bool(rec) and all(s.recover_choice(s.active, {**f, **({"cost_le": s.num(f["cost_le"], s.active)} if "cost_le" in f else {})}) is None for f in rec)
             if act[0] != "attack" or len(act) != 2:
                 return False
             if self._null_attack(s, act):

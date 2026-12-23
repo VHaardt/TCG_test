@@ -371,6 +371,7 @@ class Stanza:
         self.mazzo_ia = None                # mazzo scelto per il computer; None = a caso
         self.rev = 0                        # cresce a ogni modifica: dice quale di due salvataggi è più recente
         self.attese = set()                 # dopo una ripresa: chi non ha ancora restituito la sua busta
+        self.ripresa = float("inf")         # il rev della busta da cui si è ripreso; mai ripresa = nessuna busta vale di più
         self.ultimo = time.time()
         self.livello, self.mazzo_ia, self.cambia_ia = livello or "normale", mazzo_ia, False
         if contro_ia:
@@ -836,7 +837,7 @@ class Stanza:
         """Tutto ciò che serve a rifare la stanza, in JSON (vedi salvataggio.py)."""
         m = self.partita
         out = {"codice": self.codice, "modalita": self.modalita, "n_partita": self.n_partita, "libera": self.libera, "rev": self.rev,
-               "livello": self.livello, "mazzo_ia": self.mazzo_ia,
+               "livello": self.livello, "mazzo_ia": self.mazzo_ia, "cambia_ia": self.cambia_ia,
                "posti": [{"nome": p.nome, "token": p.token, "ia": p.ia, "leader": p.leader, "carte": p.carte,
                           "pronto": p.pronto, "mazzo": p.mazzo, "uscito": p.uscito, "rivincita": p.rivincita, "questionario": sorted(p.questionario),
                           "draft": p.draft and [p.draft.seme, p.draft.passi]} for p in self.posti]}
@@ -855,6 +856,7 @@ class Stanza:
         st.lock, st.rng, st.ultimo = threading.RLock(), random.Random(secrets.randbits(64)), time.time()
         st.libera = d.get("libera", False)
         st.livello, st.mazzo_ia = d.get("livello", "normale"), d.get("mazzo_ia")
+        st.cambia_ia = d.get("cambia_ia", False)
         st.partita = st.agente = None
         st.rev = st.ripresa = d.get("rev", 0)
         st.attese = {x["token"] for x in d["posti"] if not x["ia"] and not x.get("uscito")}
@@ -1303,7 +1305,9 @@ def colpo_finale(log):
         return None
     x = EVENTI_RX["scontro"].search(log[n])
     chi = re.sub(r"#\d+", "", m[1]).replace("Leader ", "").split(",")[0].strip()
-    return {"chi": chi, "fa": int(x["fa"]), "db": int(x["db"]), "d": int(x["d"])}
+    inizio = next((k for k in range(n, -1, -1) if EVENTI_RX["turno"].search(log[k])), 0)
+    guardia = sum(int(y["d"]) for riga in log[inizio:n + 1] if (y := EVENTI_RX["scontro"].search(riga)))
+    return {"chi": chi, "fa": int(x["fa"]), "db": int(x["db"]), "d": int(x["d"]), "d_turno": guardia}
 
 
 CAUSE_VITA = {"attacco_leader": "", "attacco": "", "costo": " come costo", "breccia": " per la Breccia", "crepuscolo": " per il Crepuscolo", "mazzo_vuoto": " perché il mazzo è vuoto"}
@@ -1361,7 +1365,7 @@ def vista_giocatore(s, q, mio):
         "guardia_max": s.guard_max(q), "mazzo": len(pl.deck), "mano_n": len(pl.hand),
         "cicatrici": [{"id": sc[0], "fresca": bool(sc[1])} for sc in pl.scars],
         "unita": [{"uid": u.uid, "id": u.cid, "pronta": u.ready, "forza": s.unit_power(q, u, outside=True),
-                   "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u)} for u in pl.units],
+                   "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u)} for u in pl.units],
         "reliquie": list(pl.relics), "scarti": list(pl.discard),
     }
     if mio:
@@ -1379,6 +1383,12 @@ def forza_mano(s, q):
         if piu:
             out[cid] = CARDS[cid].power + piu
     return out
+
+
+def _furia(s, q, u):
+    """[Cicatrici che contano adesso, Cicatrici che servono] per un'Unità con Furia, None per le altre."""
+    n = next((k["furia"] for ab in CARDS[u.cid].abilities for k in ab.get("if") or [] if "furia" in k), None)
+    return n and [s.furia(q), n]
 
 
 def modificatori(s, q, u):
@@ -1535,8 +1545,10 @@ def _esito_gemme(s, q, n):
     e = _esito(s, q, n)
     if e and e["colpo"]:
         palesi = [x for x in s._parry_options(1 - s.active) if x[2] is None or x[2][1] != "hand"]
-        if any((x := _esito(s, q, n, k, react)) and not x["colpo"] for _, k, react in palesi):
-            return {"t": "Può pararlo", "colpo": True}
+        ferma = [(k, react) for _, k, react in palesi if (x := _esito(s, q, n, k, react)) and not x["colpo"]]
+        if ferma:                                           # con che cosa: la Guardia da sola, o le carte che servono
+            con = "" if any(not react for _, react in ferma) else " con " + " o ".join(dict.fromkeys(_nome(react[0]) for _, react in ferma))
+            return {"t": "Può pararlo" + con, "colpo": True}
         if _reazione_possibile(s, 1 - s.active):
             return {**e, "t": e["t"] + ", salvo Reazioni"}
     return e
@@ -1658,7 +1670,15 @@ def _etichetta(s, q, act):
         except Exception:                       # anteprima: mai bloccare l'azione
             pass
         testo = f"difesa {forza}" if forza is not None else f"Forza {s.unit_power(q, u, outside=True)}"
-        return {"gruppo": "opposizione", "testo": f"Opponi {s.describe(q, act[1])} ({testo})", "sorgente": act[1]}
+        out = {"gruppo": "opposizione", "testo": f"Opponi {s.describe(q, act[1])} ({testo})", "sorgente": act[1]}
+        try:                                    # i numeri e l'esito se si oppone, prima della Guardia
+            c = s.clone()
+            c.combat.opposer = act[1]
+            fa, db, _ = c.compute(s.combat.a or 0, 0, None, c.combat.opposer)
+            out |= {"fa": fa, "db": db, "esito": _esito(c, q, s.combat.a) if s.combat.a is not None else None}
+        except Exception:
+            pass
+        return out
     if k == "parry":
         gems, react = act[1], act[2]
         txt = f"Impegna {gems} gemme di Guardia"
@@ -1734,6 +1754,8 @@ class Registro:
             if noto and token not in c.attese:
                 return c
             c.attese.discard(token)
+            if not noto and c.ripresa == float("inf"):
+                raise PermissionError("la partita è stata annullata mentre non c'eri")
             if d.get("rev", 0) <= c.ripresa or {p.token for p in c.posti} - {p["token"] for p in d["posti"]}:
                 return c
             st = Stanza.riprendi(d)

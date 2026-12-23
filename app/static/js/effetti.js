@@ -148,12 +148,12 @@ async function animScontro(prima, e, ignorata, cadute = []) {
   }
   suono(colpo ? "colpo" : "parata");
   if (d && !unita && innerWidth > 860) punto = [R(d).right + 60, punto[1]];          // l'esito sta accanto al Leader, non sopra Vite e Cicatrici
-  else if (d && !unita) punto = [innerWidth / 2, innerHeight / 2];
+  else if (d && innerWidth <= 860) punto = [innerWidth / 2, centro(R($("#centro")))[1]];          // sul telefono fra i due campi: non copre le Unità
   schegge(...(d ? centro(R($(".ritratto", d) || d)) : punto), colpo ? 14 : 7, colpo ? "var(--sangue)" : "var(--oro)");
   if (d) scossa(d, colpo ? 10 : 4);
   if (colpo) scossa($("#tavolo"), Math.min(8, 3 + (+e.fa - +e.db)), 380);
   const el = effimero(`<div class="numeri"><span class="att">${e.fa}</span><i>contro</i><span class="dif">${e.db}</span></div>
-    <b class="${colpo ? "colpo" : "parato"}">${esito}</b>${ignorata ? `<p>Nessuna Vita persa: ${esc(ignorata.perche)}.</p>` : ""}`, "esito-scontro", [Math.max(170, Math.min(innerWidth - 170, punto[0])), Math.max(110, Math.min(innerHeight - 130, punto[1]))]);
+    <b class="${colpo ? "colpo" : "parato"}">${esito}</b>${e.carta ? `<small>con ${esc(nomeC(e.carta))}</small>` : ""}${ignorata ? `<p>Nessuna Vita persa: ${esc(ignorata.perche)}.</p>` : ""}`, "esito-scontro", [Math.max(170, Math.min(innerWidth - 170, punto[0])), Math.max(110, Math.min(innerHeight - 130, punto[1]))]);
   // l'esito resta in vista mentre il tavolo va avanti; ci si ferma solo quando c'è una regola da leggere
   const letto = appare(el, ignorata ? 1700 : 1000, { da: "scale(.4)" });
   await (ignorata ? letto : attesa(330));
@@ -216,11 +216,11 @@ function animMorte(copia, r) {
 }
 
 async function animRisveglio(lato, leader) {
-  const id = leader.id, nuovo = leaderFrase(LEAD[id].risvegliato);
+  const id = leader.id, nuovo = leaderFrase(LEAD[id].risvegliato), base = leaderFrase(LEAD[id].base), perde = base && base !== nuovo ? base : "";
   const L = $(`#leader-${lato}`), r = L && $(".ritratto", L);
   suono("risveglio");
   if (r) muovi(r, [{ transform: "perspective(600px) rotateY(0)" }, { transform: "perspective(600px) rotateY(90deg)", filter: "brightness(2)" }, { transform: "perspective(600px) rotateY(0)" }], 700);
-  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia: Forza ${leader.forza}</span>${nuovo ? `<p>${testoCarta(nuovo)}</p>` : ""}`, "oro", nuovo ? 1500 : 900);
+  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia: Forza ${leader.forza}</span>${nuovo ? `<p>${testoCarta(nuovo)}</p>` : ""}${perde ? `<p class="perde">Non vale più: ${testoCarta(perde)}</p>` : ""}`, "oro", nuovo ? (perde ? 2000 : 1500) : 900);
 }
 
 const leaderFrase = (xs) => { const t = xs.map((x) => String(x).replace(RX_SPIEGA, "$1")).join(" "); return t.length > 150 ? "" : t; };

@@ -1033,3 +1033,32 @@ def test_computer_does_not_waste_attack_gems():
                 assert ia._riesce(s, act[1])
             s.step(act)
     assert visti
+
+
+def test_annullata_prima_di_cominciare():
+    """Sparisce chi ha creato la stanza: l'altro la libera senza errori, e chi torna non la rimette in piedi."""
+    a = _api("/api/stanza", {"modalita": "costruito", "nome": "Ada"})
+    b = _api("/api/entra", {"codice": a["codice"], "nome": "Zeno"})
+    for g in (b, a):
+        _api("/api/mazzo/pronto", {"codice": a["codice"], "token": g["token"], "nome": core.dati().riferimento[0]["nome"]})
+    busta = _api("/api/stato", {"codice": a["codice"], "token": a["token"], "salvato": "-"}, "GET")["salvataggio"]["busta"]
+    st = server.REG.get(a["codice"])
+    st.posti[0].visto -= core.SPARITO + 1
+    v = _api("/api/abbandono", {"codice": a["codice"], "token": b["token"]})
+    assert v["io"] == 0 and v["fase"] == "preparazione"
+    code, out = server.api("POST", "/api/riprendi", {}, {"busta": busta, "token": a["token"]})
+    assert code == 403 and "annullata" in out["errore"]
+
+
+def test_cambia_mazzo_dopo_un_riavvio():
+    """Contro il computer: «Cambia mazzo», il server si riavvia, si sceglie il mazzo e si gioca."""
+    a = _api("/api/stanza", {"modalita": "costruito", "nome": "Ada", "contro_ia": True})
+    chi = {"codice": a["codice"], "token": a["token"]}
+    nome = core.dati().riferimento[0]["nome"]
+    _api("/api/mazzo/pronto", {**chi, "nome": nome})
+    _api("/api/mulligan", {**chi, "carte": []})
+    _api("/api/resa", chi)
+    v = _api("/api/rivincita", {**chi, "altro": True, "salvato": "-"})
+    server.REG.stanze.clear()
+    _api("/api/riprendi", {"busta": v["salvataggio"]["busta"], "token": a["token"]})
+    assert _api("/api/mazzo/pronto", {**chi, "nome": nome})["fase"] == "partita"
