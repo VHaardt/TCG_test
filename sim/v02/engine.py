@@ -376,6 +376,9 @@ class GameState:
         if isinstance(v, dict):                             # valori dinamici
             if "scars" in v:                                # {"scars": "own"|"opp"}
                 return len(self.p[q if v["scars"] == "own" else 1 - q].scars)
+            if "discard" in v:                              # Q-034 giro 8, "per ogni": {"discard": tipo|"any", "max": N}
+                k = sum(1 for c in self.p[q].discard if v["discard"] == "any" or CARDS[c].type == v["discard"])
+                return min(k, v["max"]) if "max" in v else k
             if "n" in v:                                    # {"n": 2, "plus": 1, "if": [...]}
                 return self.num(v["n"], q) + (self.num(v.get("plus", 0), q) if self.cond_ok(q, v.get("if"), {}) else 0)
             raise ValueError(f"valore dinamico sconosciuto: {v}")

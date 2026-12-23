@@ -74,6 +74,14 @@ class _V:
             if "scars" in v:
                 if set(v) != {"scars"} or v["scars"] not in ("own", "opp"):
                     self.err(where, f"valore dinamico {v!r} (atteso {{\"scars\": \"own\"|\"opp\"}})")
+            elif "discard" in v:                            # Q-034 giro 8: per ogni carta di un tipo nei tuoi Scarti
+                self.keys(where, v, {"discard", "max"})
+                if v["discard"] != "any" and v["discard"] not in TYPES:
+                    self.err(where, f"tipo '{v['discard']}' (atteso un tipo di carta o \"any\")")
+                if "max" not in v:
+                    self.err(where, "un valore \"per ogni\" vuole un tetto \"max\"")
+                else:
+                    self.num(where + ".max", v["max"], dyn=False)
             elif "n" in v:
                 self.keys(where, v, {"n", "plus", "if"})
                 self.num(where + ".n", v["n"])

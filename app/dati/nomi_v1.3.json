@@ -163,7 +163,9 @@
   "Q34-NER-11": "Palata di Terra",
   "Q34-NER-12": "Il Sudario Strappato",
   "Q34-VER-11": "Goblin Fischiatore",
-  "Q34-VER-12": "Il Cuculo Beffardo"
+  "Q34-VER-12": "Il Cuculo Beffardo",
+  "Q34-NER-21": "Il Mietitore delle Fosse",
+  "Q34-VER-21": "Goblin Rovistatore"
  },
  "leader": {
   "LDR-01": "Arden, Re delle Forge del Bosco",
@@ -340,7 +342,9 @@
   "Q34-BLU-12": "—",
   "Q34-NER-11": "—",
   "Q34-NER-12": "—",
-  "Q34-VER-12": "—"
+  "Q34-VER-12": "—",
+  "Q34-NER-21": "Non-morti",
+  "Q34-VER-21": "Goblin"
  },
  "rarita": {
   "BLU-001": "R",
