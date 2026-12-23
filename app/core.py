@@ -185,6 +185,13 @@ def parte(testo, titolo):
     return m[1].strip() if m else ""
 
 
+def riga_eco(testo):
+    """Che cosa fa la Risonanza di una carta, senza ripetere quando scatta e le postille."""
+    t = re.sub(r"\s*\*\([^)]*\)\*|\s*Più copie non si sommano\.", "", parte(testo, r"Risonanza \w+"))
+    t = re.sub(r"^(quando giochi|dopo uno scontro in cui giochi) un[^,]*, ", "", t)
+    return t[:1].upper() + t[1:]
+
+
 def modi(testo):
     """Le voci "• ..." di una carta con scelta."""
     return [x.strip() for x in (testo or "").split("•")[1:]]
@@ -195,6 +202,8 @@ def card_dict(c, rarity=None, razza=None):
     risonanza |= {TIPI["reaction"] for ab in c.abilities if ab.get("trigger") == "on_own_reaction"}
     return {"risonanza": sorted(risonanza), "fianco": parte(c.text, "Fianco") if getattr(c, "fianco", None) else "",
             "cenere": parte(c.text, "Cenere") if getattr(c, "cenere", None) else "",
+            "eco": riga_eco(c.text) if risonanza else "",
+            "stirpe": parte(c.text, "Stirpe"),
             "scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
             "id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
             "colori": list(c.colors), "forza": c.power if c.type == "unit" else None,
@@ -768,11 +777,28 @@ class Stanza:
             sel, q = spec.get("target") or {}, s.decider()
             su = (q if sel.get("side", "own") == "own" else 1 - q, t) if t is not None else None
         m["mosse"].append([att["act"], list(att["scelte"])])
-        esegui_con_scelte(s, att["act"], att["scelte"])
+        self._a_catena(s, lambda: esegui_con_scelte(s, att["act"], att["scelte"]))
         m["attesa"] = None
         m["versione"] += 1
         self._scatta(su)
         return True
+
+    def _a_catena(self, s, fai):
+        """Esegue fai() fotografando la partita a ogni anello di una combo (la carta Attizzata, poi la giocata, poi
+        ogni Risonanza): il client li mostra uno alla volta invece che tutti insieme."""
+        def dici(msg):
+            if ANELLO.search(msg) and len(s.log) > self.partita["log_visto"]:
+                try:
+                    self._scatta()
+                except Exception:                           # è solo un'immagine intermedia: la mossa va avanti comunque
+                    pass
+            engine.GameState.say(s, msg)
+        if s.log is not None:
+            s.say = dici
+        try:
+            fai()
+        finally:
+            s.__dict__.pop("say", None)
 
     def _turni_ia(self):
         m = self.partita
@@ -1307,6 +1333,7 @@ EVENTI = [
     ("riprende", re.compile(r"^    P(?P<p>[12]) riprende (?P<carta>.+?) dagli Scarti")),
 ]
 EVENTI_RX = dict(EVENTI)
+ANELLO = re.compile(r"^  P[12] gioca |^    P[12]: .+ risuona$")
 
 
 def id_da_nome(nome):
@@ -1406,12 +1433,18 @@ def cronaca(log, nomi, q, ultime=160):
         elif re.search(r"P[12] perde \(", riga):
             motivo = re.search(r"\((\w+)\)", riga)
             t = f"P{re.search(r'P([12])', riga)[1]} perde: {FINE.get(motivo[1], motivo[1]) if motivo else ''}"
+        elif e["t"] in ("attizza", "fianco", "risuona") and e.get("carta") in CARDS:
+            come = {"attizza": "Cenere", "fianco": "Fianco", "risuona": r"Risonanza \w+"}[e["t"]]
+            testo = CARDS[e["carta"]].text
+            riga_carta = re.sub(r"\s*\*\([^)]*\)\*|\*", "", riga_eco(testo) if e["t"] == "risuona" else parte(testo, come)).rstrip(".")
+            if riga_carta:
+                t += f" (Cenere: {riga_carta})" if come == "Cenere" else f": {riga_carta}"
         t = re.sub(r" è sconfitta\b", " va negli Scarti", t)
         t = re.sub(r"( di P[12]): sconfitta\b", r"\1 va negli Scarti", t)
         t = re.sub(r"^(.+?)( di P[12]): in fondo al mazzo", r"\1 lascia gli Scarti\2 e va in fondo al mazzo", t)
         t = re.sub(r"^(.+): Stancata", r"\1: ruotata (Stanca)", t)
         t = re.sub(r"^(P[12]) brucia ", r"\1 Attizza ", t)
-        t = re.sub(r"^(P[12]): (.+) fa Fianco$", r"\2 di \1 fa Fianco", t)
+        t = re.sub(r"^(P[12]): (.+) fa Fianco\b", r"\2 di \1 fa Fianco", t)
         t = re.sub(r"fa il mulligan di (\d+) carte", lambda mm: "cambia 1 carta" if mm[1] == "1" else f"cambia {mm[1]} carte", t)
         for l in LEADERS.values():
             for prima, dopo in (("con ", "con il Leader"), ("di ", "del Leader"), ("", l.name.split(",")[0])):
@@ -1433,7 +1466,7 @@ def vista_giocatore(s, q, mio):
         "cicatrici": [{"id": sc[0], "fresca": bool(sc[1])} for sc in pl.scars],
         "unita": [{"uid": u.uid, "id": u.cid, "pronta": u.ready, "forza": s.unit_power(q, u, outside=True),
                    "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u),
-                   "nuova": getattr(u, "nuova", False), "risonata": ("U", u.uid) in getattr(s, "risonati", ())} for u in pl.units],
+                   "nuova": getattr(u, "nuova", False), "risonata": ("U", u.uid) in getattr(s, "risonati", ()), "stirpe": _stirpe(s, q, u)} for u in pl.units],
         "reliquie": list(pl.relics), "reliquie_risonate": [x for x in dict.fromkeys(pl.relics) if ("R", x) in getattr(s, "risonati", ()) and s.active == q],
         "scarti": list(pl.discard),
     }
@@ -1452,6 +1485,53 @@ def forza_mano(s, q):
         if piu:
             out[cid] = CARDS[cid].power + piu
     return out
+
+
+def _stirpe(s, q, u):
+    """True o False se la Stirpe di un'Unità in campo è accesa o spenta; None se non ne ha una che conta da lì."""
+    for ab in CARDS[u.cid].abilities:
+        if ab.get("trigger") != "on_enter" and any("stirpe" in k for k in ab.get("if") or []):
+            return bool(s.cond_ok(q, [{"stirpe": True}], {"self": u.uid}))
+    return None
+
+
+def _impronta(s):
+    """Ciò che un effetto può cambiare: serve a sapere se una scelta va a vuoto."""
+    cb = s.combat
+    return ([(sorted(p.hand), list(p.discard), len(p.deck), len(p.life), list(p.scars), list(p.relics), p.brace, p.guard,
+              [(u.uid, u.ready) for u in p.units]) for p in s.p], cb and (cb.att_mod, cb.def_mod))
+
+
+def cenere_a_vuoto(s, cid):
+    """La Cenere di cid, Attizzata adesso, non farebbe niente."""
+    try:
+        c, a, ce = s.clone(), s.active, CARDS[cid].cenere
+        c.p[a].hand.remove(cid)
+        c.p[a].discard.append(cid)
+        ctx, prima = {}, _impronta(c)
+        if "target" in ce:
+            cands = c._targets(a, ce["target"])
+            if not cands:
+                return True
+            ctx = c._chosen(a, ce["target"], c.trigger_target(a, ce["target"], cands))
+        c.run_ops(a, ce.get("do", []), ctx)
+        return _impronta(c) == prima
+    except Exception:                                       # anteprima: mai bloccare l'azione
+        return False
+
+
+def dopo_fianco(s, q, uid):
+    """(va a vuoto, attacco, difesa) se q chiama il Fianco di uid (None: nessuno), prima di gemme e carte."""
+    try:
+        c, prima = s.clone(), s.clone()
+        c.step(("fianco", uid))
+        if uid is not None:
+            prima.unit(q, uid).ready = False
+        if c.combat is None or c.over:
+            return False, None, None
+        return uid is not None and _impronta(c) == _impronta(prima), *_forza_su(c, 0)
+    except Exception:
+        return False, None, None
 
 
 def _furia(s, q, u):
@@ -1534,6 +1614,12 @@ def conto_scontro(s, cb, a_gems, d_gems):
         if vd or not va:
             dif.append({"t": nome, "v": vd or None})
     ra, rd = fa - base_a - gem_a - va, db - base_d - parata - vd
+    for lato, uid in ((a, getattr(cb, "fianco_a", None)), (d, getattr(cb, "fianco_d", None))):
+        u = s.unit(lato, uid) if uid is not None else None
+        piu = ((CARDS[u.cid].fianco or {}).get("power") or 0) if u else 0
+        if piu:
+            (att if lato == a else dif).append({"t": f"Fianco di {_nome(u.cid)}", "v": piu})
+            ra, rd = (ra - piu, rd) if lato == a else (ra, rd - piu)
     if ra:
         att.append({"t": "abilità ed effetti" + (": " + ", ".join(_nome(x) for x in fonti(a)) if fonti(a) else ""), "v": ra})
     if rd:
@@ -1762,13 +1848,16 @@ def _etichetta(s, q, act):
     if k == "brucia":
         c = CARDS[act[1]]
         effetto = parte(c.text, "Cenere") if getattr(c, "cenere", None) else ""
-        return {"gruppo": "attizza", "testo": f"Attizza {c.name}" + (f": {effetto}" if effetto else ""), "carta": c.id, "effetto": effetto}
+        return {"gruppo": "attizza", "testo": f"Attizza {c.name}" + (f": {effetto}" if effetto else ""), "carta": c.id, "effetto": effetto,
+                "vuota": bool(effetto) and cenere_a_vuoto(s, c.id)}
     if k == "fianco":
+        vuota, fa, db = dopo_fianco(s, q, act[1])
         if act[1] is None:
-            return {"gruppo": "fianco", "testo": "Nessun Fianco"}
+            return {"gruppo": "fianco", "testo": "Nessun Fianco", "fa": fa, "db": db}
         c = CARDS[s.unit(q, act[1]).cid]
         effetto = parte(c.text, "Fianco")
-        return {"gruppo": "fianco", "testo": f"Fianco di {s.describe(q, act[1])}: {effetto}", "sorgente": act[1], "carta": c.id, "effetto": effetto}
+        return {"gruppo": "fianco", "testo": f"Fianco di {s.describe(q, act[1])}: {effetto}", "sorgente": act[1], "carta": c.id, "effetto": effetto,
+                "vuota": vuota, "fa": fa, "db": db}
     if k == "no_oppose":
         fa = db = None
         try:                                    # quanto vale il colpo se nessuno si mette in mezzo

@@ -3,7 +3,7 @@ e che cosa offre. Il client incrocia le due liste (`legami` in static/js/legami.
 
 Una ricerca è {"p", "r", "dove", ...filtri}: "p" è il titolo visto dalla carta che cerca, "r" quello visto
 dalla carta trovata; "dove" è "scarti" se l'altra carta serve già lì, "crescita" se
-conta da lì ma ha senso anche averla in mano. Filtri: tipo, parola, razza, costo (massimo), offre.
+conta da lì ma ha senso anche averla in mano, "campo" se chi cerca deve essere già in gioco e l'altra si gioca dalla mano. Filtri: tipo, parola, razza, costo (massimo), offre.
 
 Una meccanica nuova nei dati si aggiunge qui in una riga di `_cerca` (o di `_offre`)."""
 
@@ -55,7 +55,7 @@ def _cerca(n):
         yield {"p": "Le fa attaccare due volte", "r": "La fa attaccare due volte", "offre": "attacco"}
     t = n.get("trigger")
     if t == "on_own_play" and n.get("tipo") in TIPI:
-        yield {"p": "La fanno risuonare", "r": "Fa risuonare", "tipo": TIPI[n["tipo"]]}
+        yield {"p": "La fanno risuonare", "r": "Fa risuonare", "dove": "campo", "tipo": TIPI[n["tipo"]]}
     if t == "on_own_reaction":
         yield {"p": "La fanno scattare", "r": "Fa scattare", "tipo": "Reazione"}
     if t in ("on_own_unit_attack_defeats", "on_own_unit_defeats_unit"):
