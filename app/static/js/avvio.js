@@ -8,7 +8,8 @@ function aggiornaStato(st) {
   if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; ricordaStanza(); }
   const lontano = !(st.partita && st.partita.fine) && st.giocatori.find((g, i) => i !== st.io && g.assente);
   $("#assente")?.remove();
-  if (lontano) document.body.append(nodo(`<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.</div>`));
+  if (lontano) document.body.append(nodo(`<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.${lontano.sparito && st.partita && !st.partita.mulligan ? '<button class="btn" id="a-chiudi">Chiudi la partita: vinci per abbandono</button>' : ""}</div>`));
+  if ($("#a-chiudi")) $("#a-chiudi").onclick = () => agisci("/api/abbandono");
   stato = st;
   const inPartita = st.fase === "partita";
   document.body.classList.toggle("in-partita", inPartita);

@@ -45,28 +45,28 @@
       "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici."
     },
     "mix_M4_arden_sanguinante": {
-      "titolo": "Arden Sanguinante",
+      "titolo": "La Fucina dei Cimeli",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti. Arden si ferisce da solo per Risvegliarsi presto e dare +1 a tutte le Unità con Assalto."
+      "descrizione": "Mazzo da esperti, Arden. Reliquie da poco che spezzi e riprendi con la Scia Reliquia, mentre il Maglio e la Carica stritolano quelle avversarie."
     },
     "mix_M2_vey_blitz": {
-      "titolo": "Lampo di Vey",
+      "titolo": "La Forca e il Sudario",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti. Curva bassa, tanti costi in Vita e nessuna Reazione: attacca dal primo turno e chiudi prima che l'avversario si riprenda."
+      "descrizione": "Mazzo da esperti, Vey. Tattiche da poco accendono la Scia Tattica delle tue Unità, il Ceppo aiuta la Furia e il Sudario richiama i caduti dagli Scarti."
     },
     "mix_M3_thorn_lucchetto": {
-      "titolo": "Lucchetto di Rovi",
+      "titolo": "Lupi nella Radura",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti. Tante Tattiche che Stancano e rimuovono, ancora e ancora, per bloccare il campo avversario."
+      "descrizione": "Mazzo da esperti, Rovenna. Stanca i difensori con le Tattiche: in cima agli Scarti fanno entrare Lupa e Mozzo già dritti, pronti ad attaccare."
     },
     "mix_M1_maera_bunker": {
-      "titolo": "Bunker dell'Abisso",
+      "titolo": "La Diga di Cocci",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti. Venti Reazioni: difendi tutto, logora l'avversario e chiudi dal round 10 in poi."
+      "descrizione": "Mazzo da esperti, Maera. Reliquie che si spezzano in difesa e il Palombaro che le riprende, mentre svuoti gli Scarti avversari delle carte migliori."
     }
   }
 }
