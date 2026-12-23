@@ -373,3 +373,9 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .filo b { position: absolute; padding: 1px 10px 3px; border-radius: 99px; background: var(--oro); color: #23180a; font: 700 1.25rem/1.2 var(--titoli); }
 .n-legami { font-size: .85rem; line-height: 1.2; color: var(--oro-chiaro); text-align: center; } .n-legami:empty { display: none; }
 @media (max-width: 860px) and (orientation: portrait) { .d-offerta .slot > :not(.carta) { grid-column: 2; margin-inline: 0; justify-self: start; } .d-offerta .n-legami { text-align: left; } }
+.eco { padding: 2px 12px 4px; border-radius: 99px; background: var(--oro); color: #23180a; font: 700 1.1rem/1.2 var(--titoli); white-space: nowrap; }
+.u-segni .risonanza { display: inline-flex; gap: 1px; width: auto; padding-inline: 3px; } #attizza[aria-pressed="true"] { background: var(--oro); color: #23180a; }
+.fa-eco::after { content: "Risuona"; position: absolute; z-index: 3; top: -9px; left: 38%; padding: 1px 7px 2px; border-radius: 99px; background: var(--oro); color: #23180a; font-weight: 700; font-size: 12px; line-height: 1.3; }
+.scelte.larghe .cenere { font-style: normal; color: var(--oro-chiaro); } .unita.nuova .u-corpo { outline: 2px dashed color-mix(in srgb, var(--oro) 45%, transparent); outline-offset: 2px; }
+.reliquia .u-segni { left: 50%; translate: -50% 0; } .reliquia .u-segni span { border-radius: 0 0 5cqw 5cqw; } #attizza { min-height: 44px; line-height: 1.1; }
+@media (max-width: 860px) { #foglio .scelte.elenco { display: grid !important; grid-template-columns: 1fr !important; gap: .35rem; } #foglio .elenco .scelta { padding: .4rem .7rem; min-height: 44px; } #foglio .elenco .scelta b { font-size: 1.1rem; } .eco { font-size: .85rem; padding: 1px 8px 3px; } .eco .ico { display: none; } }

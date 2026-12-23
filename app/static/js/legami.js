@@ -2,7 +2,7 @@
 // Combo e sinergie: quali carte si aiutano e perché. Il server ricava dai dati che cosa cerca e che cosa offre ogni
 // carta (app/legami.py); qui le due liste si incrociano e si fanno vedere sul tavolo, nelle schede e nel mazzo.
 
-const trova = (w, c) => (!w.tipo || c.tipo === w.tipo) && (!w.parola || (c.parole || []).includes(w.parola)) && (w.costo == null || c.costo <= w.costo) && (!w.offre || c.legami.offre.includes(w.offre));
+const trova = (w, c) => (!w.tipo || c.tipo === w.tipo) && (!w.parola || (c.parole || []).includes(w.parola)) && (!w.razza || c.razza === w.razza) && (w.costo == null || c.costo <= w.costo) && (!w.offre || c.legami.offre.includes(w.offre));
 const _legami = new Map();
 // i legami fra a e b (carte o Leader) visti da a: [{ t: titolo, dove, da }]; "da" è chi dei due ha l'effetto
 function legami(a, b) {
@@ -85,6 +85,27 @@ async function animLegami(prima, f) {
   });
   suono("gemma", 3);
   await attesa(500);
+}
+
+// Fianco: un filo da chi presta la riga a chi combatte. Risonanza: la carta che scatta si illumina e lo dice
+async function animCombo(prima, f, ev) {
+  if (!ritmo() || f.fine) return;
+  let n = 0;
+  for (const e of ev) {
+    if (e.t === "fianco") {
+      const g = e.chi === "io" ? "io" : "avversario", cb = f.combattimento, attacca = cb && cb.attacca_tu === (e.chi === "io");
+      const u = f[g].unita.find((x) => x.id === e.carta && !x.pronta && prima[g].unita.some((y) => y.uid === x.uid && y.pronta));
+      if (u && cb) filo(entita(e.chi, u.uid), entita(e.chi, (attacca ? cb.att_ref : cb.bersaglio_ref) ?? "L"), "Fianco", n++ * 90);
+    } else if (e.t === "risuona") {
+      const chi = e.chi || (prima.attivo_sei_tu ? "io" : "avv"), el = $$(`#campo-${chi} [data-card="${e.carta}"]`).pop();
+      if (!el) continue;
+      const [x, y] = centro(R(el)), s = effimero(`${ico("risonanza")} Risuona`, "eco", [x, y]);
+      muovi(el, [{ filter: "none" }, { filter: "drop-shadow(0 0 16px var(--oro)) brightness(1.35)" }, { filter: "none" }], 700);
+      muovi(s, [{ opacity: 0, transform: "translate(-50%,-20%) scale(.6)" }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.25 }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.75 }, { opacity: 0, transform: "translate(-50%,-130%)" }], 1100).then(() => s.remove());
+      n++;
+    }
+  }
+  if (n) { suono("gemma", 4); await attesa(ev.some((e) => e.t === "fianco") ? 1200 : 700); }
 }
 
 // ------------------------------------------------------------------ nel mazzo
