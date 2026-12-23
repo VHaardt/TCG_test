@@ -1659,3 +1659,22 @@ def test_q035_v14_preset():
     v13, v14 = rules_from("V13"), rules_from("V14")
     assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == "cicatrice"
     assert v14.scintilla_extra_rounds == v13.scintilla_extra_rounds
+
+
+def test_q035_raddrizza_once_per_turn_and_passaggio_unico():
+    s = _q35(raddrizza_una_volta=True, passaggio_unico=True, bruciare=True)
+    from sim.v02.engine import Unit
+    u = _card("t35_rd", cost=0, power=1)
+    s.p[0].units.append(Unit(96, u, False))
+    op = [{"op": "raddrizza", "target": "self"}]
+    s.run_ops(0, op, {"self": 96})
+    assert s.unit(0, 96).ready
+    s.unit(0, 96).ready = False
+    s.run_ops(0, op, {"self": 96})
+    assert not s.unit(0, 96).ready
+    t = _card("t35_pu", type="tactic", cost=1, power=None, play={"do": []})
+    s.p[0].discard.append(t)
+    s.passati.append(t)
+    assert s.recover_choice(0, {"kind": "tactic"}) is None
+    s.passati.clear()
+    assert s.recover_choice(0, {"kind": "tactic"}) == t
