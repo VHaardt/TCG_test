@@ -32,6 +32,7 @@ class Rules2:
     hand: int = 5
     mulligan_max: int = 3
     brace_max: int = 8                 # Brace = min(round, brace_max)
+    brace_base: int = 0                # Q-034 giro 12: Brace = min(round + brace_base, brace_max)
     scintilla_g2_gems: int = 1         # G2 +1 gemma nel round 1
     scintilla_extra_gems: int = 0      # Scintilla divisa: gemme in più per G2 ...
     scintilla_extra_round: int = 2     # ... in questo round
@@ -156,7 +157,8 @@ PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True,
 # paga", niente Cicatrice che paga) + Cicatrice che para, Rimarginare rapido, Spezza in difesa gratis (a 1 gemma non conveniva mai); compensazione di G2
 # come la 1.1 (tarata sull'IA forte, scelta di Vittorio); set tcg/set/v1.3 da rilascio/congela_v13.sh (Spezza, Scia, Esumare, Sigilla, Tattiche modali).
 PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False,
-                      ia_valore_reliquia=0.4, no_giocate_a_vuoto=True, scia_profondita=2, ia_scia=True)
+                      ia_valore_reliquia=0.4, no_giocate_a_vuoto=True, scia_profondita=2, ia_scia=True,
+                      scintilla_extra_rounds=(7, 9, 11, 13, 15, 17))   # Q-034 giro 12: G2 +1 gemma anche nei round dispari dal 7
 
 
 def rules_from(spec, base=B0):
