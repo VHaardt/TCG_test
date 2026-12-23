@@ -82,6 +82,9 @@ class Rules2:
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
     ia_scia: bool = False              # Q-034: l'IA semplice gioca prima la carta che accende la Scia delle altre (solo IA)
+    entra_pronta: bool = False         # Q-035 Ingresso pronto: le Unità entrano Pronte ma non attaccano nel turno in cui entrano
+    fianco: bool = False               # Q-035 Fianco: un'Unità Pronta si ruota per prestare la sua riga Fianco a chi combatte
+    attizzare_no_g1_r1: bool = False   # Q-035 Attizzare (= bruciare): G1 non Attizza nel round 1
     scia_profondita_reazione: int = 0  # Q-034 giro 11: la Scia Reazione guarda N carte (0 = come scia_profondita)
     scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
     setaccio_round: int = 0            # Q-034 giro 5: fino a questo round, 1 Brace per scartare 1 carta e pescarne 1 (una volta per turno)
@@ -159,6 +162,9 @@ PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True,
 PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False,
                       ia_valore_reliquia=0.4, no_giocate_a_vuoto=True, scia_profondita=2, ia_scia=True,
                       scintilla_extra_rounds=(7, 9, 11, 13, 15, 17))   # Q-034 giro 12: G2 +1 gemma anche nei round dispari dal 7
+# CICATRICI 1.4 (Q-035, rifondazione per le combo, in prova): V13 + Fianco, Ingresso pronto, Attizzare (= bruciare, non G1 nel
+# round 1); via la Cicatrice che para. Risonanza e Cenere stanno nelle carte (set tcg/set/v1.4).
+PRESETS["V14"] = dict(PRESETS["V13"], reazione_paga="", fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True)
 
 
 def rules_from(spec, base=B0):

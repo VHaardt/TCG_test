@@ -1567,3 +1567,95 @@ def test_q034_brace_base_adds_to_round():
     assert s.round == 1 and s.p[0].brace == 2
     s.step(("end",))
     assert s.p[1].brace == 2 + B0.scintilla_g2_gems
+
+
+# ---------------------------------------------------------------- Q-035 rifondazione per le combo
+def _q35(seed=0, **rules):
+    s = _arena(seed)
+    s.r = s.r.with_(**rules)
+    return s
+
+
+def test_q035_entra_pronta_cannot_attack_that_turn():
+    s = _q35(entra_pronta=True)
+    u = _card("t35_u", cost=0, power=2)
+    s.p[0].hand.append(u)
+    s.step(("play", u, None))
+    nu = s.p[0].units[-1]
+    assert nu.ready and nu.nuova
+    assert ("attack", nu.uid) not in s.legal_actions()
+    s.step(("end",))
+    assert not nu.nuova
+
+
+def test_q035_fianco_lends_power_and_rotates_helper():
+    s = _q35(fianco=True)
+    att = _card("t35_att", cost=0, power=2)
+    hlp = _card("t35_hlp", cost=0, power=1, fianco={"power": 1, "do": [{"op": "draw", "n": 1}]})
+    from sim.v02.engine import Unit
+    s.p[0].units += [Unit(90, att, True), Unit(91, hlp, True)]
+    hand = len(s.p[0].hand)
+    s.step(("attack", 90))
+    assert s.phase == "fianco_att" and ("fianco", 91) in s.legal_actions()
+    s.step(("fianco", 91))
+    assert not s.unit(0, 91).ready and s.combat.att_mod == 1 and len(s.p[0].hand) == hand + 1
+    assert s.phase in ("oppose", "pugno_att")
+
+
+def test_q035_defender_fianco_after_attacker():
+    s = _q35(fianco=True)
+    att = _card("t35_att2", cost=0, power=2)
+    dh = _card("t35_dh", cost=0, power=1, fianco={"power": 1})
+    from sim.v02.engine import Unit
+    s.p[0].units.append(Unit(90, att, True))
+    s.p[1].units.append(Unit(92, dh, True))
+    s.step(("attack", 90))
+    assert s.phase == "fianco_def" and s.decider() == 1
+    s.step(("fianco", 92))
+    assert s.combat.def_mod == 1 and s.phase == "pugno_att"     # l'Unità ruotata non può più opporsi
+
+
+def test_q035_risonanza_once_per_turn():
+    s = _q35()
+    eng = _card("t35_eng", cost=0, power=1, abilities=({"trigger": "on_own_play", "tipo": "tactic", "do": [{"op": "draw", "n": 1}]},))
+    t1 = _card("t35_t1", type="tactic", cost=0, power=None, play={"do": []})
+    from sim.v02.engine import Unit
+    s.p[0].units.append(Unit(93, eng, True))
+    s.p[0].hand += [t1, t1]
+    n = len(s.p[0].hand)
+    s._play(0, t1, None)
+    assert len(s.p[0].hand) == n           # -1 giocata +1 pescata
+    s._play(0, t1, None)
+    assert len(s.p[0].hand) == n - 1       # la seconda non risuona
+
+
+def test_q035_cenere_and_no_g1_round1():
+    s = _q35(bruciare=True, attizzare_no_g1_r1=True)
+    s.round = 1
+    c2 = _card("t35_c2", cost=1, power=1)
+    assert not s.can_burn(0, E.CARDS[c2])
+    s.round = 3
+    s.p[0].brace = 0
+    ce = _card("t35_ce", type="tactic", cost=3, power=None, play={"do": []}, cenere={"do": [{"op": "draw", "n": 1}]})
+    s.p[0].hand += [c2, ce]
+    n = len(s.p[0].hand)
+    s.step(("play", c2, None, None, "brucia"))
+    s.step(("brucia", ce))
+    assert ce in s.p[0].discard and len(s.p[0].hand) == n - 2 + 1
+
+
+def test_q035_stirpe_condition():
+    s = _q35()
+    a1 = _card("t35_r1", race="Goblin")
+    a2 = _card("t35_r2", race="Goblin")
+    from sim.v02.engine import Unit
+    s.p[0].units.append(Unit(94, a1, True))
+    assert not s.cond_ok(0, [{"stirpe": True}], {"self": 94})
+    s.p[0].units.append(Unit(95, a2, True))
+    assert s.cond_ok(0, [{"stirpe": True}], {"self": 94})
+
+
+def test_q035_v14_preset():
+    v13, v14 = rules_from("V13"), rules_from("V14")
+    assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == ""
+    assert v14.scintilla_extra_rounds == v13.scintilla_extra_rounds

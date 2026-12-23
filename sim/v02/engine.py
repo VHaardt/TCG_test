@@ -70,13 +70,14 @@ def _plan(plan):
 
 
 class Unit:
-    __slots__ = ("uid", "cid", "ready")
+    __slots__ = ("uid", "cid", "ready", "nuova")
 
-    def __init__(self, uid, cid, ready):
+    def __init__(self, uid, cid, ready, nuova=False):
         self.uid, self.cid, self.ready = uid, cid, ready
+        self.nuova = nuova          # Q-035 Ingresso pronto: entrata in questo turno, non attacca
 
     def clone(self):
-        return Unit(self.uid, self.cid, self.ready)
+        return Unit(self.uid, self.cid, self.ready, self.nuova)
 
 
 class Player:
@@ -118,7 +119,7 @@ COMBAT_CONDS = {"attacking", "opposing", "pugno_ge", "target_is_unit", "attacker
 
 class Combat:
     __slots__ = ("att", "opposer", "hunted", "hunted_ready", "a", "d", "react", "a_visible", "att_mod", "def_mod",
-                 "opened", "rim_legal")
+                 "opened", "rim_legal", "fianco_a", "fianco_d", "dopo_fianco")
 
     def __init__(self, att, hunted=None, hunted_ready=None):
         self.att = att              # "L" or uid of the attacking unit
@@ -133,6 +134,8 @@ class Combat:
         self.att_mod = 0            # from triggers resolved in this combat
         self.def_mod = 0
         self.opened = False
+        self.fianco_a = self.fianco_d = None    # Q-035: uid dell'Unità che fa Fianco, per lato
+        self.dopo_fianco = None                 # Q-035: fase che segue le dichiarazioni di Fianco
 
     def clone(self):
         c = Combat.__new__(Combat)
@@ -202,6 +205,7 @@ def new_stats():
         "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
         "setacci": [0, 0], "congedi": [0, 0],
+        "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
@@ -230,6 +234,7 @@ class GameState:
         self.crep = {}
         self.track = None           # stato delle metriche M6/M7 (solo la partita vera, non i cloni)
         self.burned = False         # R-028: Bruciare già usato in questo turno
+        self.risonati = set()       # Q-035: carte la cui Risonanza è già scattata in questo turno
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
         self.setacciato = False     # Q-034 giro 5: Setaccio già usato in questo turno
         self.sfregiato = False      # Q-033: Cicatrice che paga già usata in questo turno
@@ -248,6 +253,7 @@ class GameState:
         s.combat = self.combat.clone() if self.combat else None
         s.winner, s.end_reason, s.next_uid = self.winner, self.end_reason, self.next_uid
         s.burned, s.pending, s._turn = self.burned, self.pending, None
+        s.risonati = set(self.risonati)
         s.rimmed = self.rimmed
         s.sfregiato = self.sfregiato
         s.rsconto = self.rsconto
@@ -283,7 +289,7 @@ class GameState:
     def decider(self):
         if self.over:
             return None
-        if self.phase in ("main", "impeto", "pugno_att", "brucia"):
+        if self.phase in ("main", "impeto", "pugno_att", "brucia", "fianco_att"):
             return self.active
         return 1 - self.active
 
@@ -446,6 +452,13 @@ class GameState:
             if k == "scia":                                 # Q-034: la carta in cima ai tuoi Scarti è di quel tipo
                 dis = self.p[q].discard[-self.scia_depth(v):]     # Q-034 giri 9 e 11: quante carte in cima guarda
                 if not any(CARDS[c].type == v for c in dis):
+                    return False
+            if k == "stirpe":                               # Q-035: controlli un'altra Unità della stessa razza
+                me = ctx.get("self")
+                mu = self.unit(q, me) if me not in (None, "L") else None
+                race = CARDS[mu.cid].race if mu else ctx.get("race", "")
+                has = bool(race) and any(CARDS[u.cid].race == race for u in self.p[q].units if mu is None or u.uid != mu.uid)
+                if has != bool(v):
                     return False
             if k not in CONDS:
                 raise ValueError(f"condizione sconosciuta in v0.2: {k}")
@@ -617,6 +630,7 @@ class GameState:
                     self.lose_life(a, "crepuscolo", ignore_saldo=True)
         pl.guard = 0                                        # 7c
         self.burned = False                                 # R-028: Bruciare, una volta per turno
+        self.risonati = set()                               # Q-035: Risonanza, una volta per turno per carta
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
         self.rsconto = False                                # Q-034: sconto della Reazione, una volta per turno
@@ -731,6 +745,8 @@ class GameState:
             tr.pop("lead_act", None)
             if self.both_022(a):
                 self.stat_add("turns_both022", a)              # R-009 #6
+        for u in pl.units:                                  # Q-035: dal prossimo turno può attaccare
+            u.nuova = False
         stored = min(pl.brace, self.guard_max(a))           # 10b
         if self.r.guardia_stop_round and self.round >= self.r.guardia_stop_round:
             stored = 0                                      # Q-019 C
@@ -771,6 +787,9 @@ class GameState:
             return [("brucia", cid) for cid in sorted(set(rest))]
         if ph in ("impeto", "pugno_att"):
             return [("gems", k) for k in range(self.p[a].brace + 1)]
+        if ph in ("fianco_att", "fianco_def"):              # Q-035
+            q = a if ph == "fianco_att" else d
+            return [("fianco", None)] + [("fianco", uid) for uid in self.fianco_options(q)]
         if ph in ("oppose", "oppose_after"):
             return [("no_oppose",)] + [("oppose", uid) for uid in self.opposer_options()]
         if ph == "pugno_def":
@@ -952,7 +971,7 @@ class GameState:
                 acts.append(("attack", "L"))
             foes = [v.uid for v in self.p[1 - a].units]
             for u in pl.units:
-                if u.ready:
+                if u.ready and not u.nuova:
                     acts.append(("attack", u.uid))
                     if CARDS[u.cid].has("caccia"):          # Caccia: bersaglio un'Unità, Pronta o Ruotata
                         acts += [("attack", u.uid, t) for t in foes]
@@ -962,6 +981,8 @@ class GameState:
         """R-028 V1, Bruciare: una volta per turno, una carta con costo ≥1 si gioca con 1 gemma in meno
         scartando un'altra carta dalla mano (con bruciare_min_mano: solo con almeno N carte in mano)."""
         pl = self.p[a]
+        if self.r.attizzare_no_g1_r1 and a == G1 and self.round == 1:
+            return False                                    # Q-035: G1 non Attizza nel round 1
         return (self.r.bruciare and not self.burned and c.cost >= 1 and c.cost - 1 <= pl.brace
                 and len(pl.hand) >= max(2, self.r.bruciare_min_mano))
 
@@ -1064,6 +1085,8 @@ class GameState:
             self._main_step(act)
         elif ph == "brucia":
             self._burn_step(act)
+        elif ph in ("fianco_att", "fianco_def"):            # Q-035
+            self._fianco(self.active if ph == "fianco_att" else 1 - self.active, act[1])
         elif ph == "impeto":
             self.combat.a = act[1]
             self.combat.a_visible = True
@@ -1223,6 +1246,15 @@ class GameState:
         pl.discard.append(act[1])
         self.stat_add("ritmo", a, "bruciate")
         self.say(f"  P{a+1} brucia {CARDS[act[1]].name}")
+        ce = CARDS[act[1]].cenere                           # Q-035 Cenere: effetto della carta Attizzata
+        if ce:
+            ctx = {}
+            cands = self._targets(a, ce.get("target")) if "target" in ce else [None]
+            if cands:
+                if "target" in ce:
+                    ctx = self._chosen(a, ce["target"], self.trigger_target(a, ce["target"], cands))
+                self.stat_add("cenere", a, act[1])
+                self.run_ops(a, ce.get("do", []), ctx)
         self._play(a, cid, target, plan, burn=1)
 
     def _play(self, a, cid, target, plan=None, burn=0):
@@ -1244,7 +1276,8 @@ class GameState:
         else:
             self.pay_costs(a, c.costs)
         if c.type == "unit":
-            u = Unit(self.next_uid, cid, ready=c.has("assalto"))
+            pronta = self.r.entra_pronta and not c.has("assalto")   # Q-035 Ingresso pronto
+            u = Unit(self.next_uid, cid, ready=c.has("assalto") or pronta, nuova=pronta)
             self.next_uid += 1
             pl.units.append(u)
             self.fire(a, CARDS[cid].abilities, "on_enter", {"self": u.uid})
@@ -1257,6 +1290,27 @@ class GameState:
             sp, t = split_target(cid, target)
             self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), t))
             pl.discard.append(cid)
+        self._risuona(a, c, u.uid if c.type == "unit" else None)
+
+    def _risuona(self, a, c, played_uid=None):
+        """Q-035 Risonanza [tipo]: le tue carte in campo con on_own_play di quel tipo scattano, una volta per turno per carta."""
+        if self.over:
+            return
+        pl = self.p[a]
+        srcs = [(("U", u.uid), u.cid, {"self": u.uid}) for u in pl.units if u.uid != played_uid]
+        srcs += [(("R", r), r, {}) for r in dict.fromkeys(pl.relics) if not (c.type == "relic" and r == c.id and pl.relics.count(r) == 1)]
+        for key, cid, ctx in srcs:
+            if key in self.risonati:
+                continue
+            abs_ = [ab for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") == c.type]
+            if not abs_ or not any(self.cond_ok(a, ab.get("if"), ctx) for ab in abs_):
+                continue
+            if key[0] == "U" and self.unit(a, key[1]) is None:
+                continue
+            self.risonati.add(key)
+            self.stat_add("risonanze", a, cid)
+            self.say(f"    {CARDS[cid].name} risuona")
+            self.fire(a, abs_, "on_own_play", ctx, src=cid)
 
     # ------------------------------------------------------------------ effects (small DSL)
     def _stancata_rimossa(self, q, owner, u):
@@ -1497,6 +1551,54 @@ class GameState:
             opts = self.opposer_options()                   # M9: Unità che potrebbero opporsi
             self.stats["opp_elig"][d] += len(opts)
             self.stats["opp_elig_impeto"][d] += sum(CARDS[self.unit(d, x).cid].has("impeto") for x in opts)
+        if self.r.fianco:                                   # Q-035: prima il Fianco dell'attaccante, poi quello del difensore
+            self.combat.dopo_fianco = self.phase
+            if self.fianco_options(a):
+                self.phase = "fianco_att"
+            elif self.fianco_options(d):
+                self.phase = "fianco_def"
+
+    def fianco_options(self, q):
+        """Q-035: Unità Pronte di q con una riga Fianco, tranne chi attacca e l'Unità cacciata."""
+        cb = self.combat
+        return [u.uid for u in self.p[q].units
+                if u.ready and CARDS[u.cid].fianco and u.uid != cb.att and u.uid != cb.hunted]
+
+    def _fianco(self, q, uid):
+        """Q-035: l'Unità si ruota e presta la sua riga Fianco a chi combatte per il lato q."""
+        cb = self.combat
+        a = self.active
+        if uid is not None:
+            u = self.unit(q, uid)
+            u.ready = False
+            f = CARDS[u.cid].fianco
+            if q == a:
+                cb.fianco_a = uid
+                cb.att_mod += f.get("power", 0)
+            else:
+                cb.fianco_d = uid
+                cb.def_mod += f.get("power", 0)
+            self.stat_add("fianco", q, "att" if q == a else "def")
+            self.stat_add("activations", q, u.cid)
+            self.say(f"    P{q+1}: {CARDS[u.cid].name} fa Fianco")
+            ctx = dict(self.combat_ctx(cb), self=cb.att if q == a else None)
+            ok = True
+            if "target" in f:
+                cands = self._targets(q, f["target"])
+                ok = bool(cands)
+                if ok:
+                    ctx.update(self._chosen(q, f["target"], self.trigger_target(q, f["target"], cands)))
+            if ok:
+                self.run_ops(q, f.get("do", []), ctx)
+        if self.over:
+            return
+        if q == a and self.fianco_options(1 - a):
+            self.phase = "fianco_def"
+            return
+        nxt = cb.dopo_fianco
+        if nxt == "oppose" and not self.opposer_options():
+            nxt = "pugno_att"
+        self.phase = nxt
 
     def _oppose(self, uid):
         a, d = self.active, 1 - self.active
