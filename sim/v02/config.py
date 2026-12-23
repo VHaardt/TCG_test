@@ -163,8 +163,9 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
                       ia_valore_reliquia=0.4, no_giocate_a_vuoto=True, scia_profondita=2, ia_scia=True,
                       scintilla_extra_rounds=(7, 9, 11, 13, 15, 17))   # Q-034 giro 12: G2 +1 gemma anche nei round dispari dal 7
 # CICATRICI 1.4 (Q-035, rifondazione per le combo, in prova): V13 + Fianco, Ingresso pronto, Attizzare (= bruciare, non G1 nel
-# round 1); via la Cicatrice che para. Risonanza e Cenere stanno nelle carte (set tcg/set/v1.4).
-PRESETS["V14"] = dict(PRESETS["V13"], reazione_paga="", fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True)
+# round 1). La Cicatrice che para resta (A/B Q-035: senza, le Reazioni scendevano da 1.6 a 0.7 a partita e la distanza da
+# 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
+PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True)
 
 
 def rules_from(spec, base=B0):

@@ -1309,7 +1309,7 @@ class GameState:
                 continue
             self.risonati.add(key)
             self.stat_add("risonanze", a, cid)
-            self.say(f"    {CARDS[cid].name} risuona")
+            self.say(f"    P{a+1}: {CARDS[cid].name} risuona")
             self.fire(a, abs_, "on_own_play", ctx, src=cid)
 
     # ------------------------------------------------------------------ effects (small DSL)
@@ -1592,6 +1592,13 @@ class GameState:
                 self.run_ops(q, f.get("do", []), ctx)
         if self.over:
             return
+        if cb.att != "L" and self.unit(a, cb.att) is None:      # il Fianco ha tolto chi attaccava: niente scontro
+            self.say("    l'attacco svanisce")
+            self.combat = None
+            self.phase = "main"
+            return
+        if cb.hunted is not None and self.unit(1 - a, cb.hunted) is None:
+            cb.hunted = cb.hunted_ready = None                  # la preda è sparita: si attacca il Leader
         if q == a and self.fianco_options(1 - a):
             self.phase = "fianco_def"
             return
@@ -1996,6 +2003,7 @@ class GameState:
             self.run_ops(d, late_ops, rctx)                             # es. raddrizza l'Unità che si opponeva
         if paid and not self.over and cb.react[1] != "relic":          # Q-034: Spezzare non è giocare una Reazione
             self.fire_global(d, "on_own_reaction", {})                  # N4: dopo lo scontro
+            self._risuona(d, CARDS[cb.react[0]])                         # Q-035: Risonanza Reazione
 
 
 _SCIA_T = {}

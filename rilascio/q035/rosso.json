@@ -1,0 +1,500 @@
+{
+ "id": "Q35-ROSSO",
+ "nota": "Q-035, Rosso (Nani della forgia, Demoni del branco). Via la Scia da ROS-009, ROS-022, Q34-ROS-03/04/05/11. Unità vanilla o solo-Impeto riscritte (ROS-005, ROS-006, ROS-010, ROS-014, ROS-015, ROS-020, ROS-021); restano semplici ROS-001 e ROS-004; Impeto solo su ROS-001, ROS-003, ROS-023. Fianco su 7 Unità (ROS-005 +1, ROS-010 Stanca, ROS-015 +1, ROS-020 sconfigge, ROS-022 +1 e pesca, Q34-ROS-04 +1, Q34-ROS-11 riprende Reliquia); Risonanza su 5 carte di 4 tipi (ROS-009 Tattica, ROS-021 Unità, Q34-ROS-05 Reliquia, Q34-ROS-04 Reazione, Q35-ROS-01 Reliquia-motore di tipo Unità); Cenere su 5 (ROS-005, ROS-007, ROS-012, ROS-024, Q35-ROS-02); Stirpe su 4 (ROS-006, ROS-014, ROS-015, ROS-021). Linee che si incrociano: Stanca-poi-finisci (ROS-006/010/007/Q35-ROS-01 -> ROS-013/020/005/Q34-ROS-02), Reliquie che tornano (Q34-ROS-11/Q34-ROS-05/ROS-025 -> Q34-ROS-01/02), Fianco e raddrizza (ROS-021, ROS-002, Q34-ROS-12, Q34-ROS-04). ROS-021 diventa Epica (Unità), così non tutte le Epiche rosse sono Reliquie. Campo race messo sulle Unità rosse per Stirpe. Per l'ingegneria: Q34-ROS-04 usa Risonanza Reazione (on_own_play tipo reaction), che richiede di chiamare la Risonanza quando si gioca una Reazione.",
+ "carte": {
+  "ROS-001": {
+   "race": "Nani"
+  },
+  "ROS-003": {
+   "race": "Nani"
+  },
+  "ROS-005": {
+   "race": "Nani",
+   "power": 1,
+   "keywords": [],
+   "abilities": [],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 1
+    },
+    "do": [
+     {
+      "op": "defeat",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Fianco:** +1 Forza. **Cenere:** sconfiggi un'Unità avversaria Ruotata con costo ≤1.",
+   "intent": "Q-035: il Nano che soffia sul fuoco. Giocato presta +1 a chi attacca (ROS-001, ROS-003, ROS-023 con Impeto; il Leader). Attizzato mentre paghi un'altra carta finisce la piccola Unità Stancata da ROS-006, ROS-010 o Q35-ROS-01. Accende Stirpe di ROS-015/ROS-021."
+  },
+  "ROS-006": {
+   "race": "Demoni",
+   "power": 1,
+   "keywords": [],
+   "kw_params": null,
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035: il Demone che arriva in branco. Con ROS-010, ROS-014, Q34-ROS-04 o Q35-ROS-02 in campo Stanca un bloccante, che poi ROS-013, ROS-005 (Cenere), ROS-020 (Fianco) o la Spezza di Q34-ROS-02 finiscono. Torna in mano con Q35-ROS-02 (Cenere) o ROS-014."
+  },
+  "ROS-008": {
+   "race": "Demoni"
+  },
+  "ROS-009": {
+   "race": "Demoni",
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3,
+      "keyword": "scudo"
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤3. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035: via la Scia. Ogni Tattica del turno (ROS-002, ROS-013, Q34-ROS-03, Q34-ROS-12) toglie anche un bloccante; ROS-013 o ROS-012 subito dopo lo finiscono. Demone per Stirpe."
+  },
+  "ROS-010": {
+   "race": "Demoni",
+   "power": 2,
+   "keywords": [],
+   "fianco": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Fianco:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2 *(solo nel tuo turno)*.",
+   "intent": "Q-035: ex vanilla. Quando un altro attacca, il Demone toglie l'opposizione piccola: chi attacca passa, oppure la Stancata resta per ROS-013/ROS-005 (Cenere) o per la Caccia di ROS-016. Accende Stirpe di ROS-006/ROS-014."
+  },
+  "ROS-011": {
+   "race": "Nani"
+  },
+  "ROS-014": {
+   "race": "Demoni",
+   "abilities": [
+    {
+     "trigger": "on_attack_defeats_unit",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "unit",
+        "cost_le": 2
+       }
+      }
+     ]
+    }
+   ],
+   "text": "Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. **Stirpe:** quando attacca e sconfigge un'Unità, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035: il cacciatore di Scudo che nutre il branco: sconfiggendo chi si oppone riprende ROS-006, ROS-010, Q34-ROS-04 o Q35-ROS-02, che riaccendono Stirpe e le Risonanze Unità (ROS-021, Q35-ROS-01)."
+  },
+  "ROS-015": {
+   "race": "Nani",
+   "power": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "value": 1
+    }
+   ],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "**Stirpe:** ha +1 Forza. **Fianco:** +1 Forza.",
+   "intent": "Q-035: ex solo-Impeto. Con un altro Nano (ROS-005, Q34-ROS-11, Q34-ROS-05) è un 3 da F4; oppure resta indietro e presta +1 a ROS-003/ROS-023 con Impeto o al Leader. Raddrizzato da ROS-021 o ROS-002 può fare Fianco e poi attaccare."
+  },
+  "ROS-016": {
+   "race": "Demoni"
+  },
+  "ROS-017": {
+   "race": "Demoni"
+  },
+  "ROS-019": {
+   "race": "Nani"
+  },
+  "ROS-020": {
+   "race": "Nani",
+   "power": 3,
+   "keywords": [],
+   "abilities": [],
+   "fianco": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "defeat",
+      "target": "chosen",
+      "if": [
+       {
+        "attacking": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Fianco:** se è il tuo turno, sconfiggi un'Unità avversaria Ruotata con costo ≤2 *(non quella che attacca né quella cacciata)*.",
+   "intent": "Q-035: ex solo-Impeto, ora il martello della linea Stanca-poi-finisci: ROS-006, ROS-010, ROS-007 (Cenere) o Q35-ROS-01 ruotano, lo Sfondatore di Fianco sconfigge. Solo nel tuo turno: in difesa non tocca chi attacca. Nano: accende Stirpe di ROS-015/ROS-021."
+  },
+  "ROS-021": {
+   "race": "Nani",
+   "power": 4,
+   "keywords": [],
+   "rarity": "E",
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "value": 1
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** ha +1 Forza. **Risonanza Unità:** raddrizza un'altra tua Unità Ruotata con costo ≤2.",
+   "intent": "Q-035: ex solo-Impeto, Epica non Reliquia. Il maestro di forgia che rimette in piedi i piccoli: ROS-005, ROS-010, Q34-ROS-11 o Q34-ROS-04 fanno Fianco, poi giochi un'Unità e il Fonditore li raddrizza per un altro Fianco o un attacco. Un'Unità si raddrizza per effetto di carta una volta per turno."
+  },
+  "ROS-022": {
+   "race": "Nani",
+   "abilities": [
+    {
+     "trigger": "on_attack_defeats_unit",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Rinnovo *(quando attacca e sconfigge un'Unità, si raddrizza)*. **Fianco:** +1 Forza; se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035: via la Scia. Il veterano che decide ogni turno: attacca (Rinnovo contro chi si oppone, poi può fare Fianco) o resta a fianco e paga +1 e una carta. Con ROS-002/Q34-ROS-12 fa Fianco e attacca nello stesso turno."
+  },
+  "ROS-023": {
+   "race": "Demoni"
+  },
+  "Q34-ROS-04": {
+   "race": "Demoni",
+   "power": 2,
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "**Fianco:** +1 Forza. **Risonanza Reazione:** raddrizza questo Diavoletto.",
+   "intent": "Q-035: via la Scia. Il difensore che si rialza: fa Fianco (o si oppone) nel primo scontro del turno avversario, poi una Reazione (ROS-007, ROS-024, ROS-025) lo raddrizza per il secondo. Demone per Stirpe di ROS-006/ROS-014. Nota per l'ingegneria: la Risonanza Reazione chiede che giocare una Reazione chiami la Risonanza."
+  },
+  "Q34-ROS-05": {
+   "race": "Nani",
+   "power": 2,
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "relic",
+        "cost_le": 2
+       }
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "relic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2. **Risonanza Reliquia:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035: via la Scia. Il motore delle Reliquie: entra e riprende Q34-ROS-01/Q34-ROS-02 spezzate, rigiocarle pesca. Con Q34-ROS-11 (Fianco), ROS-025 (Richiama) e Q35-ROS-01 ogni Reliquia rigiocata è una carta. Nano per Stirpe."
+  },
+  "Q34-ROS-11": {
+   "race": "Nani",
+   "cost": 2,
+   "power": 2,
+   "abilities": [],
+   "fianco": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "relic",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Fianco:** riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "intent": "Q-035: via la Scia. Il Garzone riporta in mano le Reliquie spezzate (Q34-ROS-01 in difesa, Q34-ROS-02 per sconfiggere): rigiocarle accende la Risonanza Reliquia di Q34-ROS-05. Nano per Stirpe di ROS-015/ROS-021. Costo 2: il ritorno è ripetibile."
+  },
+  "ROS-007": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1, sconfiggila. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035: nel turno avversario è una Reazione (accende la Risonanza Reazione di Q34-ROS-04); nel tuo, Attizzata, toglie un'opposizione piccola e la prepara per ROS-013, ROS-012 (se ha Scudo), la Spezza di Q34-ROS-02 o il Fianco di ROS-020."
+  },
+  "ROS-012": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "keyword": "scudo",
+     "cost_le": 4
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Sconfiggi un'Unità avversaria Ruotata con Scudo e costo ≤3. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤4.",
+   "intent": "Q-035: contro gli Scudo la scelta è il punto: giocarla toglie il muro che si è opposto; Attizzarla lo Stanca prima degli attacchi (poi ROS-016 lo caccia o ROS-020 lo finisce di Fianco se costa ≤2)."
+  },
+  "ROS-024": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** L'attaccante ha −2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1; con almeno 4 Cicatrici, pesca 2 invece. **Cenere:** se hai almeno 2 Cicatrici, pesca 1.",
+   "intent": "Q-035: la Reazione del Rosso ferito: tenuta per il turno avversario (accende Q34-ROS-04) o Attizzata per pagare ROS-017/ROS-008 e rimpiazzarsi. Lega Furia (ROS-011, ROS-019) e Q34-ROS-03."
+  },
+  "Q34-ROS-03": {
+   "play": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": {
+        "n": 3,
+        "plus": 2,
+        "if": [
+         {
+          "scars_ge": 2
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3; se hai almeno 2 Cicatrici, con costo ≤5 invece.",
+   "intent": "Q-035: via la Scia, la soglia passa alle Cicatrici (lega ROS-008, ROS-017, Furia). È una Tattica: accende la Risonanza Tattica di ROS-009. Riprende ROS-021 o ROS-022 quando il Rosso è ferito."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q35-ROS-01",
+   "name": "Lo Stendardo dei Tizzoni",
+   "type": "relic",
+   "cost": 3,
+   "colors": [
+    "R"
+   ],
+   "rarity": "R",
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. Più copie non si sommano.",
+   "intent": "Q-035: motore di Risonanza su Reliquia. Ogni turno in cui giochi un'Unità (meglio due: la prima Stanca, le altre attaccano) apre la strada; la Stancata è preda di ROS-013, ROS-020 (Fianco), ROS-005 (Cenere), ROS-016 (Caccia)."
+  },
+  {
+   "id": "Q35-ROS-02",
+   "name": "Diavoletto di Fuliggine",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "race": "Demoni",
+   "power": 2,
+   "keywords": [
+    "assalto"
+   ],
+   "cenere": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 1
+      }
+     }
+    ]
+   },
+   "text": "Assalto *(entra Pronta)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "intent": "Q-035: la scelta Demone: giocarlo (attacca subito, accende Stirpe di ROS-006/ROS-014 e le Risonanze Unità di ROS-021 e Q35-ROS-01) o Attizzarlo per pagare un'altra carta e riprendere ROS-006, ROS-008, ROS-001 o ROS-005. Una carta finita negli Scarti in questo turno non torna nello stesso turno."
+  }
+ ],
+ "nomi": {
+  "Q35-ROS-01": "Lo Stendardo dei Tizzoni",
+  "Q35-ROS-02": "Diavoletto di Fuliggine"
+ },
+ "razza": {
+  "Q35-ROS-01": "—",
+  "Q35-ROS-02": "Demoni",
+  "ROS-020": "Nani"
+ }
+}

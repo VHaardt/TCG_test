@@ -1,0 +1,283 @@
+{
+ "id": "Q35-NEU",
+ "nota": "Q-035, designer delle neutre: le neutre diventano la colla fra i colori. Via la Scia (Q34-NEU-03, -04, -05) e l'Impeto (NEU-013). Risonanza su 3 Reliquie nuove comuni da 2 (Tattica, Reazione, Unità) e su un'Unità (Reliquia): ogni tipo di carta accende qualcosa. Cenere su 2 Tattiche (NEU-011, NEU-016) e 2 Reazioni (NEU-006, NEU-019), così una Reazione in mano serve anche nel tuo turno. Fianco su 3 Unità (NEU-010 Stanca, NEU-013 +1 Forza, Q34-NEU-03 pesca). Restano semplici NEU-004, NEU-005, NEU-012 per chi impara. Nessuna Stirpe (le neutre non hanno razza). Nota di motore: oggi _risuona() è chiamato solo da _play(); per la Risonanza Reazione (Q35-NEU-02) va chiamato anche quando una Reazione è pagata in C4 (non per Spezza in difesa).",
+ "carte": {
+  "NEU-006": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "scars_ge": 2
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 colla: Reazione da tenere per il turno avversario oppure da Attizzare nel tuo (paga 1 gemma di un'Unità e, da ferito, rimpiazza sé stessa). Combo: con Q35-NEU-02 (la giochi in difesa, il Tamburo raddrizza un'Unità piccola), con NEU-016 e Q34-NEU-05 nei mazzi in rimonta; legge le Cicatrici come NER-007 e ROS-024."
+  },
+  "NEU-010": {
+   "abilities": [],
+   "fianco": {
+    "power": 0,
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "**Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 Fianco generico: la rete si lancia mentre attacca un altro, prima delle opposizioni; toglie un difensore piccolo o il suo Fianco. Combo: con NEU-003 Agguato e NEU-017 (l'Unità Stancata resta Ruotata e si toglie dopo l'attacco), con Q35-NEU-01 (due Stanca nello stesso turno aprono la strada al Leader), con le Unità con Caccia (NEU-012, Verde) che preferiscono prede Ruotate.",
+   "vanilla_delta": "tabella 3 − 1 (Fianco con Stanca ≤2, solo nel tuo turno) − 1 (neutrale) = 1"
+  },
+  "NEU-011": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 Cenere: giocata piena (2 gemme, costo ≤3) o Attizzata mentre giochi altro (costo ≤2, la gemma risparmiata va nell'attacco). Combo: con NEU-003 Agguato (la Stancata resta Ruotata), con Q35-NEU-01 (Sgambetto è una Tattica: accende i Ceppi, due Stanca per 2 gemme), con NEU-010."
+  },
+  "NEU-013": {
+   "keywords": [
+    "scudo"
+   ],
+   "power": 2,
+   "abilities": [],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza.",
+   "intent": "Q-035 Fianco generico (via l'Impeto, T2): il vessillo che sta di lato. Si tiene Pronto: nel tuo turno dà +1 a chi attacca, nel turno avversario si oppone con Scudo oppure presta +1 a chi difende. Combo: con NEU-012 e le Unità con Caccia (+1 sulla preda), con Q35-NEU-02 (il Tamburo lo raddrizza dopo il Fianco in difesa), con le Unità con Furia del Nero (NEU-008, NER-…) quando servono 1 Forza in più.",
+   "vanilla_delta": "tabella 4 − 1 (Scudo) − 1 (Fianco +1) = 2"
+  },
+  "NEU-016": {
+   "cenere": {
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "awakened": true
+       },
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Pesca 2. Se il tuo Leader è Risvegliato, pesca 1 in più. **Cenere:** se il tuo Leader è Risvegliato e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 Cenere: la ricarica di rimonta; a 4 gemme è lenta, ma da Risvegliato si può Attizzare per pagare un'Unità e non perdere la carta. Combo: con Q35-NEU-03 (stesso Leader Risvegliato: Vessillo e Dispacci riempiono la mano), con Q34-NEU-05, con NEU-008 e le carte con Furia."
+  },
+  "NEU-019": {
+   "cenere": {
+    "do": [
+     {
+      "op": "seal"
+     }
+    ]
+   },
+   "text": "**Sigilla.** L'attaccante ha −2 in questo scontro. Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-035 Cenere: la Reazione che serve anche nel tuo turno: Attizzata toglie dagli Scarti avversari la carta che vuole Riardere o Esumare (Unità Non-morti, Q34-NER, carte con Riarde). Combo: con Q35-NEU-02 in difesa, con i mazzi che giocano molte Unità (la Attizzi pagando un'Unità)."
+  },
+  "Q34-NEU-03": {
+   "power": 1,
+   "abilities": [],
+   "fianco": {
+    "power": 0,
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Fianco:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 Fianco generico (via la Scia): la borsaiola lavora mentre gli altri combattono, in attacco e in difesa; tenerla Pronta costa un difensore. Combo: con Q35-NEU-02 (raddrizzata dal Tamburo può fare Fianco anche nello scontro dopo), con NEU-013 (un Fianco per lato: scegli carta o Forza), con le Unità d'attacco del Rosso che non vogliono fermarsi.",
+   "vanilla_delta": "tabella 3 − 2 (Fianco che pesca, ripetibile) = 1"
+  },
+  "Q34-NEU-04": {
+   "power": 2,
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "relic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Risonanza Reliquia:** quando giochi una Reliquia, se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 Risonanza (via la Scia): fa delle Reliquie una giocata che pesca. Combo: con Q35-NEU-01, Q35-NEU-02, Q35-NEU-03, Q34-NEU-02 (Reliquia da 1: la giochi accanto a un'altra carta), con Spezza + Q34-NEU-05 o ROS-025 (spezzi, riprendi la Reliquia, la rigiochi il turno dopo e peschi).",
+   "vanilla_delta": "tabella 4 − 2 (Risonanza che pesca) = 2"
+  },
+  "Q34-NEU-05": {
+   "play": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 3
+      }
+     },
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "relic",
+       "cost_le": 2
+      },
+      "if": [
+       {
+        "awakened": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. Se il tuo Leader è Risvegliato, riprendi anche una Reliquia con costo ≤2.",
+   "intent": "Q-035 (via la Scia): ritorno dagli Scarti per ogni mazzo; da Risvegliato riporta anche una Reliquia spezzata. Combo: con Q34-NEU-01 e Q34-NEU-02 (Spezza, poi le riprendi), con Q34-NEU-04 (Reliquia rigiocata = carta pescata), con NEU-010 e Q34-NEU-03 (riprendi l'Unità di Fianco sconfitta); è una Tattica: accende Q35-NEU-01."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q35-NEU-01",
+   "name": "I Ceppi del Carceriere",
+   "type": "relic",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Tattica:** quando giochi una Tattica, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. Più copie non si sommano.",
+   "intent": "Q-035 colla: ogni Tattica diventa anche una Stanca piccola, così l'ordine del turno conta (prima la Tattica, poi l'attacco). Combo: con NEU-003 Agguato e NEU-017 (Agguato stesso accende i Ceppi; la Stancata resta Ruotata per la Tattica dopo), con NEU-011 (due Stanca), con Q34-NEU-05 e NEU-016 (Tattiche di carte che aprono anche la strada), con le Tattiche Verdi e Blu.",
+   "vanilla_delta": "Reliquia comune da 2: effetto da 1 gemma (Stanca ≤2) al massimo una volta per turno, solo se giochi una Tattica"
+  },
+  {
+   "id": "Q35-NEU-02",
+   "name": "Il Tamburo di Guardia",
+   "type": "relic",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Reazione:** quando giochi una Reazione, raddrizza una tua Unità Ruotata con costo ≤2. Più copie non si sommano.",
+   "intent": "Q-035 colla: rende le Reazioni una giocata che rimette in piedi un difensore piccolo (anche quello che ha appena fatto Fianco o si è opposto), una volta per turno. Combo: con NEW-I04 (Reazione da 0 gemme: il Tamburo costa solo la carta), NEU-006, NEU-019, NEU-020, con NEU-010 e Q34-NEU-03 (fanno Fianco in difesa e tornano Pronte), con NEU-004 e NEU-007 (si oppongono due volte); con le Reazioni Rialza (VER-007, NER-024) raddrizza un'altra Unità.",
+   "vanilla_delta": "Reliquia comune da 2: raddrizza ≤2 una volta per turno, solo nel turno avversario in pratica (le Reazioni si giocano lì)"
+  },
+  {
+   "id": "Q35-NEU-03",
+   "name": "Il Vessillo Lacero",
+   "type": "relic",
+   "cost": 2,
+   "colors": [],
+   "rarity": "C",
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "if": [
+      {
+       "awakened": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Unità:** quando giochi un'Unità, se il tuo Leader è Risvegliato e il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano.",
+   "intent": "Q-035 colla di rimonta: una Reliquia da posare presto che si accende quando sei sotto; ogni turno la prima Unità giocata pesca. Combo: con NEU-016 (Dispacci da Risvegliato, anche come Cenere), con le Unità da 1–2 (NEU-005 Staffetta: due carte per una), con Q34-NEU-04 (il Vessillo è una Reliquia: accende la Raccoglitrice), con i Leader che si Risvegliano presto (Furia del Nero).",
+   "vanilla_delta": "Reliquia comune da 2: pesca 1 per turno, solo da Risvegliato e giocando un'Unità"
+  }
+ ],
+ "nomi": {
+  "Q35-NEU-01": "I Ceppi del Carceriere",
+  "Q35-NEU-02": "Il Tamburo di Guardia",
+  "Q35-NEU-03": "Il Vessillo Lacero"
+ },
+ "razza": {
+  "Q35-NEU-01": "—",
+  "Q35-NEU-02": "—",
+  "Q35-NEU-03": "—"
+ }
+}

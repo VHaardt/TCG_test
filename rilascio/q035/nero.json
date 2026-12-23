@@ -1,0 +1,133 @@
+{
+ "id": "Q35-NERO",
+ "nota": "Q-035, Nero (Non-morti e Treant), il colore degli Scarti. Via la Scia (8 carte riscritte). Fianco su 6 Unità (Virgulto, Scorzadura, Olmo, Becchino, Corvo, Rovo dei Sepolcri), Risonanza su 4 carte di 4 tipi (Germoglio: Reliquia; Gabbia di Radici: Unità, su Reliquia; Urna delle Ceneri: Reazione, su Reliquia; Campanaro Spettrale: Tattica), Cenere su 5 carte (Zombi, Quercia, Sepoltura, Palata, Corteccia), Stirpe su 4 Unità (Scheletro, Treant Intaccato, Faggio, Re dei Tumuli). Unità solo-parola chiave riscritte (Scheletro, Virgulto, Zombi, Treant Intaccato, Olmo); restano semplici Treant Nodoso e le Unità con Caccia/Assalto. 3 carte nuove. Il Ceppo scende a Rara (non tutte le Epiche sono Reliquie; nuova Epica: Re dei Tumuli). Nota per l'ingegneria: la Risonanza Reazione dell'Urna vuole che il motore chiami la Risonanza anche quando giochi una Reazione (oggi _risuona parte solo da _play).",
+ "carte": {
+  "NER-001": {
+   "abilities": [{"static": "power", "if": [{"furia": 2}], "value": 2}, {"static": "power", "if": [{"stirpe": true}], "value": 1}],
+   "text": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Stirpe:** +1 Forza *(se controlli un altro Treant)*.",
+   "intent": "Q-035 Stirpe Treant: corpo di metà curva che cresce col bosco (F3 con un altro Treant, F5 ferito). Si combina con NER-006, NER-014, NER-018, Q35-NER-01 (Treant con Fianco: uno attacca, l'altro fa Fianco) e con NER-004 come Treant economico che accende la Stirpe al turno 1."
+  },
+  "NER-004": {
+   "abilities": [{"trigger": "on_own_play", "tipo": "relic", "do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]}],
+   "text": "**Risonanza Reliquia:** pesca 1 *(la prima volta in ogni turno in cui giochi un'altra Reliquia)*.",
+   "intent": "Q-035 Risonanza Reliquia (ex Scia): fa giocare le Reliquie nere (Q34-NER-01, Q34-NER-02, NER-016, NER-021) e le rimpiazza; Treant da 1 che accende la Stirpe di NER-001 e NER-017.",
+   "vanilla_delta": "F1 = vanilla−1 (motore di Risonanza)"
+  },
+  "NER-005": {
+   "abilities": [{"static": "power", "if": [{"attacking": true}, {"stirpe": true}], "value": 1}],
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, ha +1 in questo scontro *(se controlli un altro Non-morto)*.",
+   "intent": "Q-035 (era solo Assalto): l'unico Non-morto che attacca subito; con Q34-NER-03, Q34-NER-04, NER-008 o Q35-NER-02 in campo colpisce a F2. Riportato in mano da Q35-NER-01 (Fianco) e in gioco da Q35-NER-03.",
+   "vanilla_delta": "0 (2−1 Assalto); +1 condizionato in attacco"
+  },
+  "NER-006": {
+   "fianco": {"power": 1, "do": []},
+   "text": "Furia 1: +1 *(se hai almeno 1 Cicatrice, +1 in questo scontro)*. **Fianco:** +1 Forza.",
+   "intent": "Q-035 Fianco semplice (era solo Furia): l'Unità da 1 che insegna il Fianco; regge un attacco di NER-001/NER-013 o una difesa di NER-014 invece di attaccare da sola. Recuperabile da Q35-NER-01.",
+   "vanilla_delta": "base 1 = vanilla−1; il Fianco costa il suo attacco"
+  },
+  "NER-007": {
+   "cenere": {"do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": 2}}]},
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035 Cenere: la Reazione che, se non serve, si Attizza per ridare un corpo piccolo (NER-008, Q34-NER-03, Q34-NER-04, Q35-NER-01) caduto o Attizzato prima. Scelta: tenerla per lo scontro o bruciarla ora."
+  },
+  "NER-008": {
+   "cenere": {"target": {"side": "opp", "ready": true, "cost_le": 2}, "do": [{"op": "stanca", "target": "chosen"}]},
+   "text": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 Cenere (era solo Furia): giocalo come corpo o Attizzalo per Stancare un bloccante piccolo, poi sconfiggilo con NER-019, NER-011 (modo 2) o la Spezza di Q34-NER-02; dagli Scarti torna con Q35-NER-03 (Esumare) o Q34-NER-12, e fa crescere Q34-NER-21."
+  },
+  "NER-011": {
+   "play": {"modes": [{"target": {"side": "opp", "ready": true, "cost_le": 4, "power_le": {"scars": "own"}}, "do": [{"op": "stanca", "target": "chosen"}]}, {"target": {"side": "opp", "ready": false, "cost_le": 2, "power_le": {"scars": "own"}}, "do": [{"op": "defeat", "target": "chosen"}]}]},
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2.",
+   "intent": "Q-035 (via la Scia Reazione): modale nera senza pesca, la Stanca sale a costo ≤4. Accende Q35-NER-02 (Risonanza Tattica); il modo 2 chiude ciò che hanno ruotato NER-008 (Cenere), Q34-NER-02 o NER-018 (Fianco)."
+  },
+  "NER-012": {
+   "play": {"costs": [{"lose_life": 1, "floor": 1}], "do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": 4}}, {"op": "recover", "sel": {"kind": "reaction", "cost_le": 1}}]},
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤4 e una Reazione con costo ≤1.",
+   "intent": "Q-035 (via la Scia Unità): il due per uno della Cripta è sempre acceso ma vuole Scarti pieni: Attizzare (NER-008, NER-020) e le Reazioni giocate li riempiono. Accende Q35-NER-02; la Vita persa accende la Furia.",
+   "vanilla_delta": "Tattica 2 = pesca 2 dagli Scarti; la Vita paga la Cicatrice"
+  },
+  "NER-014": {
+   "abilities": [],
+   "fianco": {"power": 1, "do": [{"op": "draw", "n": 1, "if": [{"scars_ge": 3}, {"deck_nonempty": true}]}]},
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se hai almeno 3 Cicatrici e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 Fianco (era pesca quando si oppone): il vecchio muro resta indietro e spinge chi combatte, anche in difesa (dopo aver visto il Fianco avversario). Con NER-001 (Stirpe Treant) e le Reazioni nere la carta pescata è la Reazione del turno dopo; Q34-NER-01 la ripaga."
+  },
+  "NER-016": {
+   "rarity": "R",
+   "intent": "Q-035: unica aura nera, scende a Rara (le Epiche non sono più solo Reliquie). Le Unità con Furia (NER-001, NER-006, NER-008, NER-013, NER-020) diventano muri mentre il Leader prende le ferite; accende la Risonanza di NER-004."
+  },
+  "NER-017": {
+   "abilities": [{"static": "power", "if": [{"furia": 3}], "value": 4}, {"trigger": "on_enter", "if": [{"stirpe": true}], "target": {"side": "opp", "ready": true, "power_le": {"scars": "own"}}, "do": [{"op": "stanca", "target": "chosen"}]}],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Furia 3: +4 *(se hai almeno 3 Cicatrici, +4 in questo scontro)*. **Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici *(se controlli un altro Treant)*.",
+   "intent": "Q-035 Stirpe Treant: entra e ruota il bloccante che proteggerebbe la preda; la preda Ruotata va a NER-019, NER-011 (modo 2) o alla Spezza di Q34-NER-02. Vuole un Treant in campo (NER-004, NER-006, Q35-NER-01)."
+  },
+  "NER-018": {
+   "keywords": [],
+   "abilities": [],
+   "fianco": {"power": 0, "target": {"side": "opp", "ready": true, "cost_le": 3}, "do": [{"op": "stanca", "target": "chosen"}]},
+   "text": "**Fianco:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3 *(solo nel tuo turno)*.",
+   "intent": "Q-035 Fianco (era solo Rinnovo): il grosso tronco non attacca, avvinghia il bloccante prima che si opponga, così passa chi attacca (NER-009, NER-017 con Caccia, Q35-NER-03). L'Unità ruotata è poi preda di NER-019 e della Spezza di Q34-NER-02. Freno: in difesa il suo Fianco non fa nulla.",
+   "vanilla_delta": "4 = vanilla−1; il Fianco costa il suo attacco"
+  },
+  "NER-019": {
+   "cenere": {"target": {"side": "opp", "ready": false, "cost_le": 1}, "do": [{"op": "defeat", "target": "chosen"}]},
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* una tua Unità Pronta. Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1. **Cenere:** sconfiggi un'Unità avversaria Ruotata con costo ≤1.",
+   "intent": "Q-035 Cenere: presto la Attizzi per togliere una Unità da 1 Ruotata (dopo NER-008 Cenere o la Risonanza di Q34-NER-02); tardi la giochi intera dopo NER-018 (Fianco) o NER-017 (Stirpe). Accende Q35-NER-02."
+  },
+  "NER-020": {
+   "cenere": {"do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": 3}}]},
+   "text": "Furia 4: +3 *(se hai almeno 4 Cicatrici, +3 in questo scontro)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-035 Cenere: la chiusura che nei primi turni si brucia per ridare un'Unità caduta (NER-001, NER-014, Q35-NER-02); negli Scarti alza Q34-NER-21. Scelta vera: tenerla per il round 6 o Attizzarla al round 3."
+  },
+  "Q34-NER-01": {
+   "abilities": [{"trigger": "on_own_play", "tipo": "reaction", "do": [{"op": "draw", "n": 1, "if": [{"scars_ge": 2}, {"deck_nonempty": true}]}], "stack": false}],
+   "text": "**Risonanza Reazione:** se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1 *(la prima volta in ogni turno in cui giochi una Reazione)*. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-035 Risonanza Reazione su Reliquia (ex Scia Tattica): il motore delle Reazioni nere (NER-003, NER-007, NER-023, NER-024, NER-025, NEW-I06), che Q34-NER-03 e NER-012 riportano in mano; con NER-021 ogni Reazione dalle Cicatrici è difesa e carta. Spezzata, ridà un'Unità. Gioca bene con NER-004 (Risonanza Reliquia)."
+  },
+  "Q34-NER-02": {
+   "abilities": [{"trigger": "on_own_play", "tipo": "unit", "target": {"side": "opp", "ready": true, "cost_le": 2}, "do": [{"op": "stanca", "target": "chosen"}]}],
+   "text": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2 *(la prima volta in ogni turno in cui giochi un'Unità)*. **Spezza:** sconfiggi un'Unità avversaria Ruotata con costo ≤2. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "intent": "Q-035 Risonanza Unità su Reliquia (ex Scia Unità): le radici afferrano un'Unità piccola a ogni Unità che giochi; poi la Spezza la stritola, oppure la finiscono NER-011 (modo 2), NER-019 o la sua Cenere. Accende NER-004 quando entra."
+  },
+  "Q34-NER-03": {
+   "abilities": [],
+   "fianco": {"power": 0, "do": [{"op": "recover", "sel": {"kind": "reaction", "cost_le": 1}}]},
+   "text": "**Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤1.",
+   "intent": "Q-035 Fianco (ex Scia Tattica): invece di attaccare scava e ridà una Reazione da 1 (NER-003, NER-007, NER-023, NER-024, NEW-I06) per il turno dopo; anche in difesa, dopo aver visto il Fianco avversario. Accende la Stirpe Non-morti di NER-005 e Q35-NER-03; ogni Reazione ripresa alimenta Q34-NER-01."
+  },
+  "Q34-NER-04": {
+   "abilities": [],
+   "fianco": {"power": 1, "do": [{"op": "seal"}]},
+   "text": "**Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-035 Fianco (ex Scia Tattica): il corvo si posa accanto a chi combatte e becca la tomba avversaria, togliendo il bersaglio a Esumare, Riarde e ai recuperi dell'avversario (lo stesso verbo di Q34-NER-11). Non-morto per la Stirpe di NER-005 e Q35-NER-03."
+  },
+  "Q34-NER-11": {
+   "play": {"do": [{"op": "seal"}, {"op": "draw", "n": 1, "if": [{"scars_ge": 2}, {"deck_nonempty": true}]}]},
+   "cenere": {"do": [{"op": "seal"}]},
+   "text": "Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "intent": "Q-035 (via la Scia Unità; Cenere): da 1 gemma accende Q35-NER-02 (Risonanza Tattica); Attizzata paga 1 gemma di un'altra carta e chiude comunque la tomba avversaria. Con Q34-NER-04 lascia l'avversario senza ritorni."
+  },
+  "Q34-NER-21": {
+   "intent": "Q-034 giro 8 E3, Q-035: cresce con le Unità nei tuoi Scarti, quindi con Attizzare (NER-008, NER-020 bruciate); Q34-NER-12 e Q35-NER-03 lo indeboliscono quando esumano (scelta). Non-morto per la Stirpe."
+  }
+ },
+ "nuove": [
+  {"id": "Q35-NER-01", "name": "Rovo dei Sepolcri", "type": "unit", "cost": 2, "colors": ["K"], "rarity": "C", "power": 2, "keywords": [],
+   "fianco": {"power": 1, "do": [{"op": "recover", "sel": {"kind": "unit", "cost_le": 1}}]},
+   "text": "**Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "intent": "Q-035 Fianco Treant: il rovo spinge chi combatte e tira su dalle tombe un'Unità da 1 (NER-004, NER-005, NER-006) da rigiocare per riaccendere la Stirpe o la Risonanza di Q34-NER-02. Treant per la Stirpe di NER-001 e NER-017.",
+   "vanilla_delta": "F2 = vanilla−1; Fianco +1 e recupero piccolo al posto dell'attacco"},
+  {"id": "Q35-NER-02", "name": "Campanaro Spettrale", "type": "unit", "cost": 3, "colors": ["K"], "rarity": "R", "power": 2, "keywords": [],
+   "abilities": [{"trigger": "on_own_play", "tipo": "tactic", "do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": true}]}]}],
+   "text": "**Risonanza Tattica:** pesca 1 *(la prima volta in ogni turno in cui giochi una Tattica)*.",
+   "intent": "Q-035 Risonanza Tattica: il motore delle Tattiche nere: Q34-NER-11 (1 gemma), NER-002, NER-011, NER-012, NER-019, Q34-NER-12. Non-morto per la Stirpe di NER-005 e Q35-NER-03. Freno: una volta per turno, F2 per 3 gemme.",
+   "vanilla_delta": "F2 = vanilla−2 (motore)"},
+  {"id": "Q35-NER-03", "name": "Il Re dei Tumuli", "type": "unit", "cost": 5, "colors": ["K"], "rarity": "E", "power": 4, "keywords": [],
+   "abilities": [{"trigger": "on_enter", "if": [{"stirpe": true}], "do": [{"op": "reanimate", "sel": {"cost_le": 2}}]}],
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤2 che non riprende carte dagli Scarti *(se controlli un altro Non-morto)*. I suoi effetti \"quando entra\" si attivano.",
+   "intent": "Q-035 Stirpe Non-morti ed Esumare: il re chiama i suoi dalla tomba. Le Unità Attizzate (NER-008 dopo la sua Cenere, Q34-NER-04) o cadute tornano in gioco; un Non-morto in campo (NER-005, Q34-NER-03, Q35-NER-02) la accende. Riduce Q34-NER-21 (scelta).",
+   "vanilla_delta": "F4 = vanilla−2; Esumare ≤2 condizionato"}
+ ],
+ "nomi": {"Q35-NER-01": "Rovo dei Sepolcri", "Q35-NER-02": "Campanaro Spettrale", "Q35-NER-03": "Il Re dei Tumuli"},
+ "razza": {"Q35-NER-01": "Treant", "Q35-NER-02": "Non-morti", "Q35-NER-03": "Non-morti"}
+}
