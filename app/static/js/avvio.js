@@ -1,15 +1,20 @@
 "use strict";
 // Avvio dell'app e filo con il server: lo stato arriva a intervalli regolari e dopo ogni azione.
 
+let assenteVisto = "";
 function aggiornaStato(st) {
   if (!sess || st.codice !== sess.codice) return;
   // l'altro ha ripreso per primo: prima di accettare il suo salvataggio si restituisce il nostro, che può essere più avanti
   if (st.serve_busta && salvata.busta && salvata.codice === st.codice && !resa) return restituisci();
   if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; ricordaStanza(); }
   const lontano = !(st.partita && st.partita.fine) && st.giocatori.find((g, i) => i !== st.io && g.assente);
-  $("#assente")?.remove();
-  if (lontano) document.body.append(nodo(`<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.${lontano.sparito && st.partita ? `<button class="btn" id="a-chiudi">${st.partita.mulligan ? "Annulla la partita" : "Chiudi la partita: vinci per abbandono"}</button>` : ""}</div>`));
-  if ($("#a-chiudi")) $("#a-chiudi").onclick = () => agisci("/api/abbandono");
+  const avvisoL = lontano ? `<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.${lontano.sparito && st.partita ? `<button class="btn" id="a-chiudi">${st.partita.mulligan ? "Annulla la partita" : "Chiudi la partita: vinci per abbandono"}</button>` : ""}</div>` : "";
+  if (avvisoL !== assenteVisto || !!avvisoL !== !!$("#assente")) {          // si rifà solo se cambia: il tasto tiene fuoco e clic
+    assenteVisto = avvisoL;
+    $("#assente")?.remove();
+    if (avvisoL) document.body.append(nodo(avvisoL));
+    if ($("#a-chiudi")) $("#a-chiudi").onclick = () => agisci("/api/abbandono");
+  }
   stato = st;
   const inPartita = st.fase === "partita";
   document.body.classList.toggle("in-partita", inPartita);
@@ -58,11 +63,11 @@ async function riprendiStanza() {
 async function poll() {
   if (!sess || inVolo || inviando) return;
   inVolo = true;
-  const mia = sess;
+  const mia = sess, prima = invii;
   try {
     const st = await call(`/api/stato?codice=${sess.codice}&token=${sess.token}&visto=${vistoN ?? ""}&salvato=${impronta()}`);
     if (staccato) { staccato = false; document.body.classList.remove("staccato"); }
-    if (sess === mia && !inviando) aggiornaStato(st);
+    if (sess === mia && !inviando && prima === invii) aggiornaStato(st);
   } catch (e) {
     if (sess !== mia) return;
     if (e.stato === 404 || e.stato === 403) {
@@ -85,7 +90,7 @@ async function avvio() {
   montaFigure();
   document.addEventListener("mouseover", anteprima);
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input,textarea") || $("dialog")) return;
+    if (e.target.matches("input,textarea") || $("dialog") || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
     if (e.key === "Escape") { chiudiMenu(); annullaMira(); }
     if (e.key === "r" || e.key === "R") apriRegole();
     if ((e.key === "e" || e.key === "E") && $("#tavolo")) fineTurno();

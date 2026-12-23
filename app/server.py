@@ -98,6 +98,7 @@ def _api(method, path, q, body):
             st.bersaglio(i, int(body.get("versione", -1)), body.get("uid"))
         elif path == "/api/abbandono":
             st.abbandono(i)
+            i, _ = st.posto(token)                          # il posto dell'altro può essersi liberato
         elif path == "/api/resa":
             st.resa(i)
         elif path == "/api/rivincita":

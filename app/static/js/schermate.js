@@ -37,7 +37,7 @@ function ultimoMazzo() {
 
 function legale(leader, id) {
   const c = CARTA[id];
-  if (!leader || !c || !c.colori.length) return true;
+  if (!LEAD[leader] || !c || !c.colori.length) return true;
   const lc = LEAD[leader].colori;
   return CAT.costruzione.multicolore_tutti ? c.colori.every((x) => lc.includes(x)) : c.colori.some((x) => lc.includes(x));
 }
@@ -77,7 +77,7 @@ function sceltaMazzo(cont, tasto, quando) {
     $("#sm-d", cont).innerHTML = `${m.leader ? leaderHTML(m.leader) : ""}<div class="sm-testo"><h2>${esc(titoloMazzo(m))}</h2>${m.descrizione ? `<p>${esc(m.descrizione)}</p>` : ""}${m.consiglio ? `<p class="consiglio">${esc(m.consiglio)}</p>` : ""}
       ${pr.length ? `<ul class="problemi">${pr.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
       <button class="btn pieno grande" id="sm-ok" ${pr.length ? "disabled" : ""}>${tasto}</button>${curva(m.carte)}<details><summary>Le ${contaCarte(m.carte)} carte</summary>${listaMazzo(m.carte)}</details>`;
-    $("#sm-ok", cont).onclick = (e) => { e.target.disabled = true; quando(m); };
+    $("#sm-ok", cont).onclick = async (e) => { const t = e.target; t.disabled = true; await quando(m); t.disabled = false; };
   };
   const scegli = (e) => {
     const x = e.target.closest("[data-m]");
@@ -214,7 +214,7 @@ function editor(el, id) {
   const tutti = mazziMiei(), m = tutti.find((x) => x.id === id);
   if (!m) return vai("mazzi");
   const salva = () => salvaMazzi(tutti);
-  if (!m.leader) {
+  if (!LEAD[m.leader]) {                                      // non ancora scelto, o non c'è più in questo set
     el.innerHTML = testata("Scegli il Leader", "Decide i colori delle carte che potrai usare.", "mazzi") + `<div class="leader-scelta">${CAT.leader.map((l) => `<section>${leaderHTML(l.id)}${leaderTesti(l.id)}<button class="btn pieno" data-l="${l.id}">Scegli ${esc(breveL(l.id))}</button></section>`).join("")}</div>`;
     el.onclick = (e) => { const b = e.target.closest("[data-l]"); if (b) { m.leader = b.dataset.l; salva(); disegnaSchermata(); } };
     return;
