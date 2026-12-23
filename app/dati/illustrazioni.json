@@ -171,7 +171,21 @@
   "VER-022": "fangs-circle",
   "VER-023": "trap-mask",
   "VER-024": "fishing-net",
-  "VER-025": "stag-head"
+  "VER-025": "stag-head",
+  "Q35-ROS-01": "knight-banner+burning-embers",
+  "Q35-ROS-02": "imp+coal-pile",
+  "Q35-BLU-01": "mermaid+musical-notes",
+  "Q35-BLU-02": "female-vampire+pirate-hat",
+  "Q35-NER-01": "thorny-vine+tombstone",
+  "Q35-NER-02": "spectre+ringing-bell",
+  "Q35-NER-03": "crowned-skull+tombstone",
+  "Q35-VER-01": "woman-elf-face+spyglass",
+  "Q35-VER-02": "woman-elf-face+spears",
+  "Q35-VER-03": "goblin-head+rock",
+  "Q35-VER-04": "woman-elf-face+harp",
+  "Q35-NEU-01": "manacles",
+  "Q35-NEU-02": "drum+shield",
+  "Q35-NEU-03": "tattered-banner"
  },
  "riserva": {
   "Treant": "oak",
