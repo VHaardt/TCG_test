@@ -1678,3 +1678,20 @@ def test_q035_raddrizza_once_per_turn_and_passaggio_unico():
     assert s.recover_choice(0, {"kind": "tactic"}) is None
     s.passati.clear()
     assert s.recover_choice(0, {"kind": "tactic"}) == t
+
+
+def test_la_risonanza_gia_scattata_si_vede_nell_app():
+    """La vista legge le chiavi di s.risonati del motore: se cambiano forma, il segno in campo mentirebbe."""
+    from app import core
+    from sim.v02.engine import Unit
+    s = _q35()
+    eco = _card("tapp_eco", cost=0, power=1, abilities=({"trigger": "on_own_play", "tipo": "tactic", "do": [{"op": "draw", "n": 1}]},))
+    rel = _card("tapp_rel", type="relic", cost=0, abilities=({"trigger": "on_own_play", "tipo": "tactic", "do": [{"op": "draw", "n": 1}]},))
+    tat = _card("tapp_tat", type="tactic", cost=0, play={"do": []})
+    s.p[0].units.append(Unit(90, eco, True))
+    s.p[0].relics.append(rel)
+    s.p[0].hand.append(tat)
+    vista = lambda: core.vista_giocatore(s, 0, True)
+    assert not vista()["unita"][-1]["risonata"] and vista()["reliquie_risonate"] == []
+    s._play(0, tat, None)
+    assert vista()["unita"][-1]["risonata"] and vista()["reliquie_risonate"] == [rel]
