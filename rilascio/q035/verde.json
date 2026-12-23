@@ -1,0 +1,504 @@
+{
+ "id": "Q35-VERDE",
+ "nota": "Q-035, Verde (il colore del gruppo: Goblin numerosi, Elfi che si coprono). 15 carte riscritte + 4 nuove. Fianco su 7 Unità (VER-004, VER-008, VER-014, VER-016, Q34-VER-03, Q34-VER-11, Q35-VER-02); Risonanza su 4 carte di 4 tipi (Q34-VER-02 Reliquia/Unità, Q34-VER-04 Tattica, VER-023 Reliquia, Q35-VER-01 Reazione via on_own_reaction); Cenere su 3 (VER-005, VER-006, VER-012); Stirpe su 6 (VER-004, VER-009, VER-011, VER-019, Q35-VER-03, Q35-VER-04). Via la Scia (VER-012, VER-016, VER-023, Q34-VER-03, Q34-VER-04, Q34-VER-11) e Impeto (VER-011, VER-019); il Goblin di Fossa non è più vanilla. Unità semplici tenute: VER-001 e VER-015. Il Totem di Corna diventa motore d'attacco (Risonanza Unità).",
+ "carte": {
+  "VER-004": {
+   "power": 1,
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "value": 1
+    }
+   ],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "**Stirpe:** ha +1 Forza. **Fianco:** +1 Forza.",
+   "intent": "Q-035: il Goblin che non va mai da solo. F2 accanto a un altro Goblin (Q34-VER-11, VER-005, Q35-VER-03), e quando non attacca presta +1 a chi attacca: con VER-008 o VER-011 il cacciatore passa la soglia senza gemme."
+  },
+  "VER-005": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Assalto *(entra Pronta)*. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035: la scelta del Goblin più piccolo: giocarlo (attacca subito, accende Stirpe di VER-004/VER-011/VER-019 e la Risonanza Unità di Q34-VER-02) o Attizzarlo per pagare VER-021 o VER-023 e togliere un'opposizione piccola."
+  },
+  "VER-006": {
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "power_le": 1,
+     "cost_le": 1
+    },
+    "do": [
+     {
+      "op": "defeat",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "⟳, 1 Brace: sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1.",
+   "intent": "Q-035: in campo è un'arma lenta (e un Goblin per la Stirpe), dalla mano è una lama nascosta: Attizzata mentre giochi VER-021 pulisce anche la seconda preda piccola Ruotata."
+  },
+  "VER-008": {
+   "fianco": {
+    "target": {
+     "side": "opp",
+     "ready": false,
+     "power_le": 1,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "defeat",
+      "target": "chosen"
+     }
+    ]
+   },
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Quando attacca, se il suo bersaglio è un'Unità Ruotata scelta con Caccia, +2 in questo scontro. **Fianco:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2.",
+   "intent": "Q-035: cacciatore o sicario: attacca a F3 una preda Ruotata, oppure resta indietro e col Fianco finisce una piccola Ruotata (dopo VER-002, Q34-VER-11 o il Totem Q34-VER-02). Anche in difesa, contro l'Unità piccola che ha attaccato prima."
+  },
+  "VER-009": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "if": [
+      {
+       "stirpe": false
+      }
+     ],
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 5
+     },
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. **Stirpe:** costo ≤5 invece di ≤3.",
+   "intent": "Q-035: gli Elfi si coprono: dopo VER-016, Q34-VER-03 o Q35-VER-02 il Laccio prende anche il muro grande, e Q35-VER-04 può raddrizzare chi ha già fatto Fianco."
+  },
+  "VER-011": {
+   "keywords": [
+    "bracconiere"
+   ],
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "stirpe": true
+      }
+     ],
+     "value": 1
+    }
+   ],
+   "text": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Stirpe:** quando attacca, ha +1 in questo scontro.",
+   "intent": "Q-035 T2 (via Impeto): la carica del branco: F4 contro un'Unità se c'è un altro Goblin, F5 col Fianco di VER-004. Senza gemme: lascia la Brace a Tattiche e Attizzare.",
+   "tags": [
+    "ponte"
+   ]
+  },
+  "VER-012": {
+   "play": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 5
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   },
+   "cenere": {
+    "do": [
+     {
+      "op": "seal"
+     }
+    ]
+   },
+   "text": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. **Cenere:** la carta in cima agli Scarti avversari va in fondo al suo mazzo.",
+   "intent": "Q-035 (via la Scia): giocata apre un attacco; Attizzata nega all'avversario l'Esumare o il Riardere della carta in cima (contro il Nero), come il Fianco di Q35-VER-02. Va negli Scarti: la riprende il Druida VER-016."
+  },
+  "VER-014": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "fianco": {
+    "power": 1,
+    "do": []
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza.",
+   "intent": "Q-035: la scudiera che copre: si oppone a F4, oppure si ruota per dare +1 a un'altra Elfa che si oppone o al cacciatore in attacco. Scelta reale in ogni scontro: muro o spalla. Toglie la pesca (passa al Fianco di Q34-VER-03).",
+   "tags": [
+    "ponte"
+   ]
+  },
+  "VER-016": {
+   "abilities": [],
+   "fianco": {
+    "power": 0,
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "tactic",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Fianco:** riprendi in mano dai tuoi Scarti una Tattica con costo ≤2.",
+   "intent": "Q-035 (via la Scia): ogni attacco può ridare VER-002, VER-012, Q34-VER-12 o NEW-V05, che riaccendono la Risonanza Tattica di Q34-VER-04 il turno dopo. Raddrizzato da Q35-VER-04 fa Fianco di nuovo."
+  },
+  "VER-019": {
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 T2 (via Impeto): la porta cade se il branco c'è: con un altro Goblin toglie un'opposizione mentre attacca (e il Fianco di VER-004 lo porta a F5). Senza Stirpe è un F4 onesto."
+  },
+  "VER-023": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "relic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 4
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta. **Risonanza Reliquia:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
+   "intent": "Q-035 (via la Scia): ogni turno una Reliquia (Q34-VER-02, Q34-VER-01, VER-018, VER-022) toglie un'altra opposizione; il Mastro diventa il motivo per giocare Reliquie nel mazzo d'attacco. Attizzare VER-005 aiuta a pagarlo."
+  },
+  "Q34-VER-02": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "unit",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "spezza": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "reaction",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. **Spezza:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "intent": "Q-035 (guida §9: era inutile in attacco): ogni turno in cui giochi un'Unità toglie un'opposizione piccola, così i Goblin attaccano; poi la Stanca prepara il Fianco di VER-008 e la Coltellata VER-021. Spezzata ridà VER-024/VER-007/VER-025, che alimentano la Vedetta Q35-VER-01."
+  },
+  "Q34-VER-03": {
+   "abilities": [],
+   "fianco": {
+    "power": 0,
+    "do": [
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Fianco:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 (via la Scia): l'elfa resta in sella e paga in carte: ogni scontro in cui fa Fianco pesca, anche in difesa. Pesca materiale per Attizzare (VER-005, VER-006, VER-012, VER-024). Con Q35-VER-04 o VER-009 accende la Stirpe degli Elfi.",
+   "name": "Cavaliera della Lupa"
+  },
+  "Q34-VER-04": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "**Risonanza Tattica:** raddrizzalo.",
+   "intent": "Q-035 (via la Scia): attacca, poi una Tattica (VER-002, VER-012, NEW-V05, Q34-VER-12) lo raddrizza e attacca di nuovo, o resta a opporsi. Il Druida VER-016 ricicla le Tattiche. Una volta per turno.",
+   "name": "Goblin Domaorsi"
+  },
+  "Q34-VER-11": {
+   "abilities": [],
+   "fianco": {
+    "power": 0,
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen",
+      "if": [
+       {
+        "attacking": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Fianco:** se chi combatte attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 (via la Scia): il fischio arriva prima delle opposizioni: toglie un bloccante piccolo all'attacco di VER-011 o VER-019 e lascia la preda Ruotata per VER-008, VER-006 o VER-021. Goblin per la Stirpe."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q35-VER-01",
+   "name": "Vedetta del Canneto",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "R",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_own_reaction",
+     "stack": false,
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Risonanza Reazione:** dopo uno scontro in cui giochi una Reazione, se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 motore di Risonanza sulle Reazioni (dati: on_own_reaction, che oggi scatta nel turno avversario): ogni VER-024, VER-007, VER-025 ripaga una carta; il Totem Q34-VER-02 spezzato le riprende. Elfa per la Stirpe di VER-009."
+  },
+  {
+   "id": "Q35-VER-02",
+   "name": "Sentinella del Frassino",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "C",
+   "power": 1,
+   "keywords": [],
+   "fianco": {
+    "power": 1,
+    "do": [
+     {
+      "op": "seal"
+     }
+    ]
+   },
+   "text": "**Fianco:** +1 Forza; la carta in cima agli Scarti avversari va in fondo al suo mazzo.",
+   "intent": "Q-035: Fianco che tocca le carte avversarie: copre l'Elfa che si oppone e intanto toglie la carta che l'avversario voleva Esumare o Riardere (come la Cenere di VER-012). Elfa per la Stirpe di VER-009 e Q35-VER-04."
+  },
+  {
+   "id": "Q35-VER-03",
+   "name": "Goblin Lanciasassi",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "power_le": 1,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "defeat",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2.",
+   "intent": "Q-035: il branco si vendica sui piccoli che hanno agito; dopo VER-002, VER-012 o il Fianco di Q34-VER-11 (o il Totem Q34-VER-02 acceso da un'Unità giocata prima) la preda è Ruotata. Goblin per VER-004, VER-011, VER-019."
+  },
+  {
+   "id": "Q35-VER-04",
+   "name": "Arpista dei Salici",
+   "type": "unit",
+   "cost": 3,
+   "colors": [
+    "G"
+   ],
+   "rarity": "R",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "own",
+      "ready": false
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, raddrizza un'altra tua Unità Ruotata.",
+   "intent": "Q-035: gli Elfi si coprono: raddrizza chi ha già fatto Fianco (VER-016 riprende un'altra Tattica, Q34-VER-03 pesca ancora) o chi ha attaccato, così resta a opporsi. Una volta, all'ingresso."
+  }
+ ],
+ "nomi": {
+  "Q34-VER-03": "Cavaliera della Lupa",
+  "Q34-VER-04": "Goblin Domaorsi",
+  "Q35-VER-01": "Vedetta del Canneto",
+  "Q35-VER-02": "Sentinella del Frassino",
+  "Q35-VER-03": "Goblin Lanciasassi",
+  "Q35-VER-04": "Arpista dei Salici"
+ },
+ "razza": {
+  "Q34-VER-03": "Elfi",
+  "Q34-VER-04": "Goblin",
+  "Q35-VER-01": "Elfi",
+  "Q35-VER-02": "Elfi",
+  "Q35-VER-03": "Goblin",
+  "Q35-VER-04": "Elfi"
+ }
+}

@@ -113,6 +113,11 @@ def mech_table(recs):
             g["setacci"] += st.get("setacci", [0, 0])[q]
             g["congedi"] += st.get("congedi", [0, 0])[q]
             g["scia_on"] += st.get("scia", [{}, {}])[q].get("accesa", 0)
+            g["fianco"] += sum(st.get("fianco", [{}, {}])[q].values())          # Q-035
+            g["risonanze"] += sum(st.get("risonanze", [{}, {}])[q].values())
+            g["cenere"] += sum(st.get("cenere", [{}, {}])[q].values())
+            g["giocate"] += sum(st["cards_played"][q].values())
+            g["turni_g"] += st["turns"][q]
             for k, v in st.get("scia", [{}, {}])[q].items():    # Q-034 giro 11: per tipo ("unit:accesa", ...)
                 if ":" in k:
                     g["scia_" + k] += v

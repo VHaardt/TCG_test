@@ -112,6 +112,10 @@ def mech_totals(recs):
         **{f"Scia {n} accesa % (Q-034 giro 11)": 100 * tot[f"scia_{t}:accesa"] / max(1, tot[f"scia_{t}:accesa"] + tot[f"scia_{t}:spenta"])
            for t, n in (("unit", "Unità"), ("tactic", "Tattica"), ("relic", "Reliquia"), ("reaction", "Reazione"))},
         "Reliquie spezzate per partita (Q-034)": f("spezza"),
+        "Fianco per partita (Q-035)": f("fianco"),
+        "Risonanze per partita (Q-035)": f("risonanze"),
+        "Cenere per partita (Q-035)": f("cenere"),
+        "Carte giocate per turno (Q-035)": tot["giocate"] / max(1, tot["turni_g"]),
         "Reazioni pagate anche con una Cicatrice per partita (Q-034)": f("r_scontate"),
         "Unità sulle carte giocate % (Q-034)": 100 * tot["unit_pl"] / max(1, tot["unit_pl"] + tot["reaz"] + tot["relic"] + tot["tactic"]),
         "Reliquie giocate per partita": f("relic"),

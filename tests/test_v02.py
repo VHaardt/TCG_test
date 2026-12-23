@@ -1657,5 +1657,5 @@ def test_q035_stirpe_condition():
 
 def test_q035_v14_preset():
     v13, v14 = rules_from("V13"), rules_from("V14")
-    assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == ""
+    assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == "cicatrice"
     assert v14.scintilla_extra_rounds == v13.scintilla_extra_rounds
