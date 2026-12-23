@@ -19,7 +19,7 @@
 > 6. **Verbi delle Reazioni** (§12.4): ogni Reazione apre con un verbo in grassetto preso da un glossario chiuso.
 > 7. **Esumare**, **Sigilla**, **Stritola una Reliquia** e Tattiche **"Scegli uno"** (§12.5).
 >
-> Le altre tre regole della 1.2 (Q-033) **non** fanno parte della 1.3: la storia è nel §17.0. Nessun segnalino nuovo: le Cicatrici sono carte pubbliche sul tavolo e la cima degli Scarti è visibile a tutti.
+> Le altre tre regole della 1.2 (Q-033) **non** fanno parte della 1.3: la storia è nel §17.0. Nessun segnalino nuovo: le Cicatrici sono carte pubbliche sul tavolo e le prime 2 carte degli Scarti, tenute sfalsate, sono visibili a tutti.
 
 > **Cosa cambiava da v0.1** (storia)
 > 1. Componenti: solo carte, gemme di una sola specie e una carta-tracciato del round. Spariscono Fornace, contatori, Scintilla.
@@ -443,7 +443,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - **Stanca**: ruota un'Unità avversaria Pronta. Si usa solo nel tuo turno e mai sul Leader. Un effetto Stanca che si risolverebbe nel turno avversario non ha effetto (Q-016).
 - **Spezza: effetto** *(1.3, Q-034 K1)*: solo sulle Reliquie. Nella tua fase principale, fuori da uno scontro, metti la Reliquia negli Scarti e risolvi l'effetto; la Reliquia va negli Scarti dopo l'effetto (§3.3) e da quel momento non dà più i suoi effetti. Non costa gemme.
 - **Spezza in difesa: effetto** *(1.3, Q-034 K1 e F1)*: solo sulle Reliquie. In C4, quando difendi, **al posto di una Reazione**, senza pagare gemme [`spezza_c4_costo` 0], la Reliquia lascia il gioco e **da subito smette di dare i suoi effetti**, anche in questo scontro; poi si risolve l'effetto e la Reliquia va negli Scarti. Conta come la Reazione dello scontro (al massimo una per scontro, §8 C4), ma **spezzare non è "giocare una Reazione"**: non si paga con la Cicatrice che para e non attiva gli effetti "quando giochi una Reazione".
-- **Scia [tipo]: effetto** *(1.3, Q-034 K2)*: l'effetto vale solo se una delle **prime 2 carte dei tuoi Scarti** (l'ultima arrivata e quella sotto) è del tipo indicato (Unità, Tattica, Reazione o Reliquia) [`scia_profondita` 2; Q-034 giro 9: guardando solo la cima, le carte con Scia si giocavano accese il 18% delle volte, con le prime 2 il 27%, a bilanciamento invariato]. Si legge nel momento in cui l'effetto si applica; con gli Scarti vuoti non vale. **Nessuna carta ha Scia del suo stesso tipo.** "Scia" sta sempre all'inizio della frase che governa. L'ordine degli Scarti è nel §3.3; **Sigilla** (§12.4) toglie la cima degli Scarti avversari e può spegnere la sua Scia (se la carta sotto non è dello stesso tipo).
+- **Scia [tipo]: effetto** *(1.3, Q-034 K2)*: l'effetto vale solo se una delle **prime 2 carte dei tuoi Scarti** (l'ultima arrivata e quella sotto) è del tipo indicato (Unità, Tattica, Reazione o Reliquia) [`scia_profondita` 2; Q-034 giro 9: guardando solo la cima, le carte con Scia si giocavano accese circa il 18% delle volte, con le prime 2 circa il 27% (misura al momento della giocata), a bilanciamento invariato]. Si legge nel momento in cui l'effetto si applica; con gli Scarti vuoti non vale. **Nessuna carta ha Scia del suo stesso tipo.** "Scia" sta sempre all'inizio della frase che governa. L'ordine degli Scarti è nel §3.3; **Sigilla** (§12.4) toglie la cima degli Scarti avversari e può spegnere la sua Scia: la spegne solo se nemmeno le 2 carte che restano in cima sono di quel tipo.
 - **⟳** (simbolo di costo): ruota la carta; legale solo se è Pronta. I costi in gemme si pagano con la Brace (§5.2).
 
 ### 12.3 Conversione da v0.1
@@ -584,7 +584,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Fa** | Forza dell'attaccante nel Confronto. |
 | **Esumare** | Rimettere in gioco dai tuoi Scarti un'Unità: torna Ruotata e i suoi effetti "quando entra" si attivano (§12.5). |
 | **Forza** | Valore di attacco di un personaggio e valore di difesa di un'Unità. |
-| **Forza attuale** (fuori dallo scontro) | Forza stampata + bonus sempre attivi (aure); è quella che leggono i filtri "con Forza ≤N" (Q-015 S-4). |
+| **Forza attuale** (fuori dallo scontro) | Forza stampata + bonus sempre attivi (aure e bonus "per ogni", §12.5); è quella che leggono i filtri "con Forza ≤N" (Q-015 S-4). |
 | **Furia N** | +X al Confronto con almeno N Cicatrici, contandole tutte. |
 | **Gemma** | L'unico segnalino del gioco. Sta nella scorta, in Brace, in Guardia o nell'impegno. |
 | **Gemelle** | Carte con lo stesso nome stampato (stesso tipo, costo, Forza e testo): per il limite di copie sono una carta sola (§2.3). |

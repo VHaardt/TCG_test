@@ -297,7 +297,7 @@
    "name": "mix_M1_maera_bunker",
    "leader": "LDR-02",
    "tipo": "rottura",
-   "note": "Rottura: 20 Reazioni + NEU-002 x3 + BLU-018 x2. Cerca il super-control (Maera Risvegliata + Guardia 4 = Db 16) e la vittoria al Crepuscolo. 2 copie, ciclo 05 (Q-031 D, tcg/swarm/cicli/ciclo-05/mix_2copie.md, playtester competitivo).",
+   "note": "Maera, la Diga di Cocci: Scudi piccoli e Reliquie che si spezzano in difesa (Corallo, Gabbia, Scudo di Cuoio); il Palombaro le riprende con la Scia Reliquia; Folata e Palata sigillano gli Scarti avversari. Q-034 giri 5-6.",
    "cards": [
     "BLU-005",
     "NER-014",
@@ -345,7 +345,7 @@
    "name": "mix_M2_vey_blitz",
    "leader": "LDR-03",
    "tipo": "rottura",
-   "note": "Rottura: 13 costi in Vita, 0 Reazioni, curva 1-2. Cerca la vittoria entro il round 7 (velocita/OTK su piu turni). 2 copie, ciclo 05 (Q-031 D, tcg/swarm/cicli/ciclo-05/mix_2copie.md, playtester competitivo).",
+   "note": "Vey, la Forca e il Sudario: Tattiche da poco (Obolo, Palata, Lumino) accendono la Scia Tattica di Corvo della Forca e Demone Disarmatore; Furia col Ceppo; il Sudario esuma, l'Urna si spezza per riprendere un'Unità. Q-034 giro 5.",
    "cards": [
     "NER-002",
     "NER-002",
@@ -393,7 +393,7 @@
    "name": "mix_M3_thorn_lucchetto",
    "leader": "LDR-04",
    "tipo": "rottura",
-   "note": "Rottura: 13 Tattiche + Stanca/rimozione ripetibile (Thorn, BLU-011 x3, VER-006 x3). Cerca il lucchetto sul campo contro le curve basse. 2 copie, ciclo 05 (Q-031 D, tcg/swarm/cicli/ciclo-05/mix_2copie.md, playtester competitivo).",
+   "note": "Thorn, Lupi nella Radura: Stanca con Laccio, Cuculo e Gorgo (Scegli uno) mentre Scudiere e Lancieri tengono la linea; Lupa e Mozzo entrano già raddrizzati con la Scia Tattica; chiude il Gran Carceriere. Q-034 giri 5-6.",
    "cards": [
     "VER-002",
     "VER-002",
@@ -441,7 +441,7 @@
    "name": "mix_M4_arden_sanguinante",
    "leader": "LDR-01",
    "tipo": "rottura",
-   "note": "Rottura: Arden si risveglia da solo con ROS-017/ROS-008 (Vita 2 al round 4) per dare +1 alle 21 Unita con Assalto. 2 copie, ciclo 05 (Q-031 D, tcg/swarm/cicli/ciclo-05/mix_2copie.md, playtester competitivo).",
+   "note": "Arden, la Fucina dei Cimeli: Reliquie da 2 (Tamburo, Mantice, Cote) che si spezzano; il Fabbro delle Schegge le riprende con la Scia Reliquia; il Maglio stritola le Reliquie avversarie, le Tenaglie le richiamano. Q-034 giro 5.",
    "cards": [
     "ROS-004",
     "VER-005",
