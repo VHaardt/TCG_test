@@ -40,17 +40,20 @@ class Avversario(MCTSAgent2):
             if act[0] == "spezza":                          # riprende una carta che negli Scarti non c'è
                 rec = [x.get("sel") or {} for x in CARDS[act[1]].spezza.get("do", ()) if x.get("op") == "recover"]
                 return bool(rec) and all(s.recover_choice(s.active, {**f, **({"cost_le": s.num(f["cost_le"], s.active)} if "cost_le" in f else {})}) is None for f in rec)
-            if act[0] != "attack" or len(act) != 2:
+            if act[0] == "attack" and len(act) > 2:        # una Caccia che non abbatte neanche con tutte le gemme
+                return not s.preview(act[1], act[2], s.p[s.active].brace, 0)[2][2] and self._senza_effetti(s, act)
+            if act[0] != "attack":
                 return False
             if self._null_attack(s, act):
                 return True
             return (inutile or not s.preview(act[1], None, s.p[s.active].brace, 0)[2][0]) and self._senza_effetti(s, act)
         buone = [a for a in acts if not vana(a)] or acts
-        # il Leader non serve a difendere: se colpisce già senza gemme e nessuno può opporsi, il turno non finisce lì
+        # il Leader non serve a difendere: se colpisce con le gemme che avanzano oltre la Guardia piena e nessuno
+        # può opporsi, il turno non finisce lì
         if ("attack", "L") in buone and not inutile and not any(u.ready for u in s.p[1 - s.active].units):
             c = s.clone()
             c.step(("attack", "L"))
-            if c.phase in ("pugno_att", "impeto") and self._riesce(c, 0):
+            if c.phase in ("pugno_att", "impeto") and self._riesce(c, max(0, s.p[s.active].brace - s.guard_max(s.active))):
                 buone = [a for a in buone if a[0] != "end"]
         return buone
 

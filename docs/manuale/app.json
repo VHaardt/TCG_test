@@ -66,28 +66,16 @@
  "lezioni": [
   {
    "id": "leader",
-   "titolo": "Questo è il tuo Leader",
-   "testo": "Resta sempre in gioco. Il cuore conta le sue **Vite**, le tessere coperte accanto. Per questa prima partita ne hai una in meno del solito.",
-   "indica": "leader-io"
-  },
-  {
-   "id": "obiettivo",
-   "titolo": "E questo è da abbattere",
-   "testo": "Togligli tutte le Vite, poi colpiscilo ancora una volta. La spada è la sua forza, lo scudo la sua difesa (si chiama **Tempra**).",
+   "titolo": "Due Leader, un vincitore",
+   "testo": "In basso c'è il tuo Leader, in alto quello da abbattere. Il cuore conta le **Vite**: toglile tutte, poi colpiscilo ancora una volta. La spada è la forza, lo scudo la difesa (**Tempra**).",
    "indica": "leader-avv"
-  },
-  {
-   "id": "gemme",
-   "titolo": "Le gemme pagano tutto",
-   "testo": "A ogni turno prendi tante gemme quanto il numero del round. Pagano le carte e rinforzano gli attacchi. Nel tuo turno si chiamano **Brace**.",
-   "indica": "gemme-io",
-   "capitolo": "le-gemme"
   },
   {
    "id": "gioca",
    "titolo": "Gioca la tua prima Unità",
-   "testo": "Le **Unità** restano in campo, attaccano e ti difendono. In alto a sinistra c'è il costo, in basso a destra la Forza.",
-   "azione": "Gioca l'Unità illuminata."
+   "testo": "Le **Unità** restano in campo, attaccano e ti difendono. Si pagano in gemme: a ogni turno ne prendi quante dice il numero del round. In alto a sinistra c'è il costo, in basso a destra la Forza.",
+   "azione": "Gioca l'Unità illuminata.",
+   "capitolo": "le-gemme"
   },
   {
    "id": "fine",
@@ -111,16 +99,9 @@
    "capitolo": "lattacco"
   },
   {
-   "id": "segno",
-   "titolo": "A segno!",
-   "testo": "Il Leader avversario ha perso una Vita e il suo ritratto si è incrinato. La carta girata è diventata una sua **Cicatrice**.",
-   "indica": "vite-avv",
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
    "id": "guardia",
-   "titolo": "Tieni una gemma per difenderti",
-   "testo": "Le gemme che non usi diventano **Guardia** (massimo {{guard_max}}) e ti proteggono nel turno avversario. Te ne resta una.",
+   "titolo": "A segno! Ora pensa a difenderti",
+   "testo": "Il Leader avversario ha perso una Vita: la carta girata è una sua **Cicatrice**. Le gemme di **Brace** che non spendi diventano **Guardia** (massimo {{guard_max}}) e ti proteggono nel turno avversario.",
    "azione": "Passa il turno con 1 gemma avanzata.",
    "capitolo": "le-gemme"
   },
@@ -145,43 +126,41 @@
    "azione": "Gioca la Tattica, poi tocca l'Unità avversaria."
   },
   {
-   "id": "strada_libera",
-   "titolo": "La strada è libera",
-   "testo": "Nessuno può opporsi, ma l'avversario ha 1 gemma di Guardia: ti servirà più forza.",
-   "azione": "Attacca di nuovo con il Leader."
-  },
-  {
    "id": "abilita_leader",
    "titolo": "L'abilità del tuo Leader",
-   "testo": "Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1. Tocca un Leader o una carta quando vuoi leggere che cosa fa.",
+   "testo": "Nessuno può opporsi, ma l'avversario ha 1 gemma di Guardia: serve più forza. Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1.",
    "azione": "Metti 2 gemme.",
    "capitolo": "il-leader"
   },
   {
    "id": "opponi",
-   "titolo": "Ora opponi un'Unità",
-   "testo": "Non hai più Guardia. L'Unità può prendere il colpo al posto del Leader: è più debole e andrà negli Scarti, ma la Vita è salva.",
-   "azione": "Opponi l'Unità.",
-   "capitolo": "lattacco"
+   "titolo": "Prova tu: salva la Vita",
+   "testo": "Non hai più Guardia e il colpo passa di sicuro. Chi può prenderlo al posto del Leader?",
+   "azione": "Scegli tu.",
+   "capitolo": "lattacco",
+   "prova": true,
+   "aiuto": "Opponi la tua Unità: è più debole e andrà negli Scarti, ma la Vita è salva."
   },
   {
    "id": "sotto_colpo",
    "titolo": "Questo non lo fermi",
-   "testo": "Non hai né Guardia né Unità dritte. Capita: perdere una Vita non è solo un danno, tra poco vedrai perché.",
+   "testo": "Non hai né Guardia né Unità dritte. Capita: una Vita persa diventa una **Cicatrice**, e tra poco vedrai a che cosa serve.",
    "azione": "Prosegui."
-  },
-  {
-   "id": "ferito",
-   "titolo": "La tua prima Cicatrice",
-   "testo": "La Vita persa si è girata ed è diventata una **Cicatrice**. Resta tua, ed è una risorsa: puoi usarla per difenderti o riprenderla in mano. Le vedrai fare entrambe.",
-   "capitolo": "vite-e-cicatrici",
-   "indica": "vite-io"
   },
   {
    "id": "reliquia",
    "titolo": "Una Reliquia resta sul tavolo",
-   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Alcune si possono anche **spezzare**: tra poco lo farai.",
+   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Alcune si possono anche **spezzare** per difendersi: tra poco lo farai.",
    "azione": "Gioca la Reliquia."
+  },
+  {
+   "id": "prova_gemme",
+   "titolo": "Prova tu: quante gemme?",
+   "testo": "L'avversario non ha Guardia e nessuno può opporsi. Qual è il minimo per andare a segno? Le gemme che avanzi ti difenderanno.",
+   "azione": "Scegli tu.",
+   "prova": true,
+   "aiuto": "Basta 1 gemma: 4 contro 4, e in pareggio vince l'attacco.",
+   "capitolo": "lattacco"
   },
   {
    "id": "tieni",
@@ -200,35 +179,21 @@
   {
    "id": "reazione",
    "titolo": "Gioca una Reazione",
-   "testo": "Il colpo non passa già da solo, 4 contro 5. Ma la gemma che non usi andrebbe persa: con la Reazione **Attingi**, cioè peschi, e averla fra le prime carte degli Scarti ti servirà fra poco. Ogni linguetta è un modo di difenderti.",
+   "testo": "Il colpo è già fermo, ma la gemma che non usi andrebbe persa. Con questa Reazione **Attingi**, cioè peschi, e la carta va negli Scarti, dove ti servirà subito. Ogni linguetta è un modo di difenderti.",
    "azione": "Tocca la Reazione, poi conferma con 1 gemma.",
    "capitolo": "lattacco"
   },
   {
-   "id": "risveglio",
-   "titolo": "Il tuo Leader si è Risvegliato",
-   "testo": "Con {{awaken_at_life}} Vite o meno il Leader cambia lato: ha più Forza, più Guardia e un'altra abilità. È successo anche all'avversario.",
-   "indica": "leader-io",
-   "capitolo": "il-leader"
-  },
-  {
    "id": "scia",
-   "titolo": "Accendi una Scia",
-   "testo": "La Reazione appena usata è fra le prime 2 carte dei tuoi Scarti. Questa Unità ha **Scia Reazione**: per questo la vedi segnata, e quando entra ti fa pescare. L'ordine in cui giochi le carte conta.",
+   "titolo": "Risveglio e Scia",
+   "testo": "Con {{awaken_at_life}} Vite o meno il Leader si è **Risvegliato**: più Forza, più Guardia, un'altra abilità. La Reazione appena usata è fra le prime {{scia_profondita}} carte dei tuoi Scarti: accende la **Scia Reazione** di questa Unità, che entrando ti fa pescare.",
    "azione": "Gioca l'Unità illuminata.",
    "capitolo": "gli-scarti-sono-una-risorsa"
   },
   {
-   "id": "unita_attacca",
-   "titolo": "Attacca anche con l'Unità",
-   "testo": "L'Unità giocata nel turno scorso ora è dritta. Più attaccanti, più problemi per chi difende: ogni Unità che si oppone poi resta ruotata.",
-   "azione": "Attacca il Leader avversario con la tua Unità.",
-   "capitolo": "lattacco"
-  },
-  {
    "id": "avv_oppone",
    "titolo": "L'avversario si oppone",
-   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei, e con lo **Scudo** vince i pareggi. La tua però ha **Impeto 1**: con almeno 1 gemma prende +2.",
+   "testo": "La sua Unità si è messa in mezzo: ora il bersaglio è lei, e con lo **Scudo** vince i pareggi. La tua ha **Impeto 1**: con almeno 1 gemma prende +2.",
    "azione": "Metti 1 gemma e sconfiggila.",
    "capitolo": "lattacco"
   },
@@ -263,15 +228,9 @@
   {
    "id": "finale",
    "titolo": "Il colpo finale",
-   "testo": "Il Leader avversario è Alle Corde e senza ferite fresche. Un colpo a segno e hai vinto.",
+   "testo": "È Alle Corde e senza ferite fresche: un colpo a segno e hai vinto. Non ha Guardia, ma può pagare una Reazione con una Cicatrice: non lesinare le gemme.",
    "azione": "Attacca il Leader avversario.",
    "capitolo": "come-si-vince_1"
-  },
-  {
-   "id": "tutte",
-   "titolo": "Metti quasi tutto",
-   "testo": "Non ha Guardia, ma può pagare una Reazione con una Cicatrice. È il colpo che chiude: meglio abbondare che restare corti di un punto.",
-   "azione": "Metti 4 gemme."
   }
  ],
  "promemoria": {

@@ -222,7 +222,7 @@ async function animRisveglio(lato, leader) {
   const L = $(`#leader-${lato}`), r = L && $(".ritratto", L);
   suono("risveglio");
   if (r) muovi(r, [{ transform: "perspective(600px) rotateY(0)" }, { transform: "perspective(600px) rotateY(90deg)", filter: "brightness(2)" }, { transform: "perspective(600px) rotateY(0)" }], 700);
-  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia: Forza ${leader.forza}</span>${nuovo ? `<p>${testoCarta(nuovo)}</p>` : ""}${perde ? `<p class="perde">Non vale più: ${testoCarta(perde)}</p>` : ""}`, "oro", nuovo ? (perde ? 2000 : 1500) : 900);
+  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia: Forza ${leader.forza}</span>${nuovo ? `<p>${testoCarta(nuovo)}</p>` : ""}${perde ? `<p class="perde">Non vale più: ${testoCarta(perde)}</p>` : ""}`, "oro", nuovo ? (perde ? 3000 : 1500) : 900);
 }
 
 const leaderFrase = (xs) => { const t = xs.map((x) => String(x).replace(RX_SPIEGA, "$1")).join(" "); return t.length > 150 ? "" : t; };

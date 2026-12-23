@@ -297,7 +297,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .fascia span { max-width: min(640px, 84vw); margin-inline: auto; text-align: center; } .in-mano .c-forza.su b { color: var(--oro-chiaro); }
 @media (max-width: 860px), (max-height: 520px) { .fascia { background: #0b1024; } #tavolo:has(#salta:not(.nascosto)) .duello { padding-right: 92px; } }
 .u-segni .spenta { opacity: .75; filter: grayscale(1); } .u-segni small { font: 700 9cqw/1 var(--testo, inherit); margin-top: -3cqw; } .u-segni span:has(small) { height: 27cqw; }
-.fascia .perde { color: var(--tenue); font-size: .92em; } .scelte.larghe em { font-style: normal; display: block; }
+.fascia .perde { color: var(--osso); } .scelte.larghe em { font-style: normal; display: block; }
 @media (hover: hover) and (max-width: 860px), (hover: hover) and (max-height: 520px) { .in-mano { --riga: min(var(--l) * .9, (92vw - var(--l)) / max(var(--n) - 1, 1)); } }
 
 /* ------------------------------------------------------------------ giro 9: Scie in gioco, telefono coricato */
@@ -330,3 +330,9 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 @media (max-width: 860px) and (orientation: portrait) { .m-mano .carta { --l: min(27vw, 190px); } }
 .mano { container-type: inline-size; }
 .unita.reliquia:is(.scia-si, .scia-spenta)::before { bottom: -13px; }
+.in-prova .scelta.bloccata { opacity: 1; }
+@media (max-width: 860px), (max-height: 520px) { .contatore { gap: .3rem; } .contatore .tondo { width: 42px; height: 42px; } .m-riga [data-meno], #e-lista [data-meno] { min-width: 42px; min-height: 42px; } }
+
+/* ------------------------------------------------------------------ giro 10: partite fra amici */
+.duello .attende { grid-column: 1 / -1; order: 9; margin: .2rem 0 0; text-align: center; color: var(--oro-chiaro); font-size: .95rem; }
+.mio-draft { width: min(420px, 92vw); margin: 1.2rem auto 0; text-align: left; }

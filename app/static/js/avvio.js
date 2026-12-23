@@ -7,8 +7,9 @@ function aggiornaStato(st) {
   // l'altro ha ripreso per primo: prima di accettare il suo salvataggio si restituisce il nostro, che può essere più avanti
   if (st.serve_busta && salvata.busta && salvata.codice === st.codice && !resa) return restituisci();
   if (st.salvataggio) { salvata = { ...st.salvataggio, codice: st.codice }; ricordaStanza(); }
-  const lontano = !(st.partita && st.partita.fine) && st.giocatori.find((g, i) => i !== st.io && g.assente);
-  const avvisoL = lontano ? `<div id="assente" role="status">Nessun segnale da ${esc(lontano.nome)}. Se torna, la partita continua.${lontano.sparito && st.partita ? `<button class="btn" id="a-chiudi">${st.partita.mulligan ? "Annulla la partita" : "Chiudi la partita: vinci per abbandono"}</button>` : ""}</div>` : "";
+  annuncia(st);
+  const lontano = !(st.partita && st.partita.fine) && st.giocatori.find((g, i) => i !== st.io && (g.assente || g.altrove));
+  const avvisoL = lontano ? `<div id="assente" role="status">${lontano.altrove ? `${esc(lontano.nome)} ha un'altra app davanti.` : `Nessun segnale da ${esc(lontano.nome)}.`} Appena torna, la partita continua.${lontano.sparito && st.partita ? `<button class="btn" id="a-chiudi">${st.partita.mulligan ? "Annulla la partita" : "Chiudi la partita: vinci per abbandono"}</button>` : ""}</div>` : "";
   if (avvisoL !== assenteVisto || !!avvisoL !== !!$("#assente")) {          // si rifà solo se cambia: il tasto tiene fuoco e clic
     assenteVisto = avvisoL;
     $("#assente")?.remove();
@@ -18,13 +19,39 @@ function aggiornaStato(st) {
   stato = st;
   const inPartita = st.fase === "partita";
   document.body.classList.toggle("in-partita", inPartita);
-  if (inPartita) { chiavePrep = ""; $("#schermo").innerHTML = ""; document.body.dataset.scena = "partita"; riceviPartita(); if (!PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee(); }
+  if (inPartita) { chiavePrep = ""; $("#schermo").innerHTML = ""; document.body.dataset.scena = "partita"; riceviPartita(); }
   else {
     $("dialog.fine")?.close();
     if (partitaId) chiusuraTavolo();
     disegnaPreparazione();
     if (mazzoRivincita) { const m = mazzoRivincita; mazzoRivincita = null; if (!st.giocatori[st.io].pronto) mandaMazzo(m); }
   }
+  // chi non ha mai giocato vede le idee di base: con un amico già nella stanza, così nessuno aspetta a mani in scelta
+  if ((inPartita || !st.giocatori.some((g) => g.ia)) && !PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee();
+}
+
+// in due: chi entra, chi esce e di chi è la scelta si dicono anche nel titolo della scheda, e col suono se si guarda altrove
+let toccava = false, compagno = null;
+function annuncia(st) {
+  const amico = st.giocatori.find((g, i) => i !== st.io), p = st.partita, stanza = st.codice;
+  if (amico?.ia || st.modalita === "guidata") { document.title = "Cicatrici"; compagno = null; return; }
+  const c = amico && !amico.uscito ? amico.nome : "", prima = compagno && compagno.stanza === stanza ? compagno : null;
+  if (prima && c && !prima.nome) { avviso(`${c} è nella stanza.`); suono("risveglio"); }
+  if (prima && !c && prima.nome && !(p && p.fine)) avviso(`${prima.nome} è uscito${p ? "" : " prima di cominciare: puoi invitare qualcun altro"}.`);
+  compagno = { stanza, nome: c };
+  const tocca = !!p && !p.fine && (p.mulligan ? !p.mulligan.fatto : p.tocca_a_te);
+  if (tocca && !toccava && document.hidden) suono("risveglio");
+  toccava = tocca;
+  document.title = p?.fine ? "Partita finita · Cicatrici" : tocca ? "Tocca a te · Cicatrici" : !p && c && document.hidden ? `${c} è nella stanza · Cicatrici` : "Cicatrici";
+}
+// in secondo piano non si anima nulla: si dice al server che si è altrove e si guarda solo se c'è una novità da annunciare
+async function sbircia() {
+  if (!sess || inVolo || inviando || !stato || stato.giocatori.some((g) => g.ia)) return;
+  const mia = sess;
+  try {
+    const st = await call(`/api/stato?codice=${sess.codice}&token=${sess.token}&nascosto=1`);
+    if (sess === mia && document.hidden) annuncia(st);
+  } catch { /* al ritorno ci pensa poll */ }
 }
 
 let mazzoRivincita = null;       // col sì di entrambi la rivincita riparte con questo mazzo
@@ -79,7 +106,7 @@ async function poll() {
 }
 function giro() {
   const ia = stato && stato.giocatori.some((g) => g.ia);
-  setTimeout(async () => { if (sess && !document.hidden) await poll(); giro(); }, staccato ? 4000 : ia ? 5000 : 1000);
+  setTimeout(async () => { if (sess) await (document.hidden ? sbircia() : poll()); giro(); }, document.hidden ? 3000 : staccato ? 4000 : ia ? 5000 : 1000);
 }
 
 async function avvio() {
@@ -97,7 +124,7 @@ async function avvio() {
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#menu-azioni,#tavolo")) chiudiMenu(); });
   addEventListener("hashchange", () => { nascondiAnteprima(); disegnaSchermata(); });
-  addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+  addEventListener("visibilitychange", () => (document.hidden ? sbircia() : poll()));
   const invito = (new URLSearchParams(location.search).get("stanza") || "").toUpperCase();
   const recente = leggiLocale("cic_sess"), ultima = leggiLocale("cic_stanze")[invito || recente.codice] || (invito && invito !== recente.codice ? {} : recente);
   if (ultima.token) {

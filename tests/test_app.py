@@ -1062,3 +1062,43 @@ def test_cambia_mazzo_dopo_un_riavvio():
     server.REG.stanze.clear()
     _api("/api/riprendi", {"busta": v["salvataggio"]["busta"], "token": a["token"]})
     assert _api("/api/mazzo/pronto", {**chi, "nome": nome})["fase"] == "partita"
+
+
+def test_lo_scarto_dalla_mano_non_viaggia_verso_l_altro():
+    """Chi aspetta sa che l'altro sta scegliendo, non fra quali carte."""
+    st = core.Stanza("pronti", "Anna")
+    st.entra("Bea")
+    for i in (0, 1):
+        st.scegli_pronto(i, core.dati().riferimento[i]["nome"])
+    for i in (0, 1):
+        st.mulligan(i, [])
+    m = st.partita
+    i = next(i for i in (0, 1) if st.q_di(i) == m["s"].decider())
+    q = st.q_di(i)
+    mano = list(m["s"].p[q].hand)
+    m["attesa"] = {"act": ("end",), "scelte": [], "domanda": {"q": q, "side": q, "fonte": "", "testo": "", "tipo": "scarto", "cands": mano}}
+    assert core.vista_partita(st, i)["bersaglio"]["carte"] == mano
+    for leggera in (False, True):
+        b = core.vista_partita(st, 1 - i, leggera)["bersaglio"]
+        assert b["tuo"] is False and not {"carte", "cands", "testo"} & set(b)
+
+
+def test_chi_cambia_app_ha_piu_tempo_prima_dell_abbandono():
+    a = _api("/api/stanza", {"modalita": "pronti", "nome": "Ada"})
+    invito = server.api("GET", "/api/invito", {"codice": [a["codice"]]}, {})[1]
+    assert invito == {"nome": "Ada", "modalita": "pronti", "piena": False}
+    b = _api("/api/entra", {"codice": a["codice"], "nome": "Bea"})
+    assert server.api("GET", "/api/invito", {"codice": [a["codice"]]}, {})[1]["piena"]
+    assert server.api("GET", "/api/invito", {"codice": ["ZZZZZ"]}, {})[0] == 404
+    st = server.REG.get(a["codice"])
+    chiedi = lambda t, **x: server.api("GET", "/api/stato", {"codice": [a["codice"]], "token": [t["token"]], **x}, {})[1]
+    chiedi(b, nascosto=["1"])
+    st.posti[1].altrove -= core.ALTROVE + 1
+    st.posti[1].visto -= core.SPARITO + 1
+    g = chiedi(a)["giocatori"][1]
+    assert g["altrove"] and not g["sparito"]
+    st.posti[1].visto -= core.SPARITO_ALTROVE
+    assert chiedi(a)["giocatori"][1]["sparito"]
+    chiedi(b)
+    g = chiedi(a)["giocatori"][1]
+    assert not g["altrove"] and not g["sparito"]

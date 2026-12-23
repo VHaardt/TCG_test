@@ -22,6 +22,7 @@ const attivo = () => !Guida.ferma && !suonando && !inviando && !codaF.length && 
 function chiusuraTavolo() {
   document.body.append($("#frecce"));                          // sta dentro il tavolo, sotto testi e fogli
   Guida.togli();
+  $("dialog.scelta-obbligata")?.close();
   P = null; vistoN = null; codaF = []; mira = null; trascina = null; partitaId = "";
   $("#gioco").innerHTML = ""; $("#effetti").innerHTML = ""; $("#frecce").innerHTML = "";
 }
@@ -64,7 +65,7 @@ async function riproduci() {
   P = p; p.piena = true;
   disegna(p, true, prima);
   notaAmico();
-  if (p.fine && fineVista !== mia) { fineVista = mia; Guida.togli(); mostraFine(p); } else Guida.guarda();
+  if (p.fine && fineVista !== mia) { fineVista = mia; Guida.togli(); $("dialog.scelta-obbligata")?.close(); mostraFine(p); } else Guida.guarda();
 }
 
 let mosseAvv = 0, carteLette = new Set();
@@ -338,6 +339,8 @@ function disegna(p, scelte, prima = P) {
 }
 
 const PASSI = ["Attacco", "Opposizione", "Gemme", "Parata", "Scontro"];
+// in due, mentre si aspetta: che cosa sta decidendo l'altro
+const ATTENDE = { oppose: "decide se opporsi", oppose_after: "decide se opporsi", impeto: "decide quante gemme mettere", pugno_att: "decide quante gemme mettere", risposta: "sceglie la difesa", pugno_def: "sceglie la difesa" };
 const PASSO = { oppose: 1, oppose_after: 1, impeto: 2, pugno_att: 2, risposta: 3, pugno_def: 3 };
 function centroHTML(p) {
   const cb = p.combattimento;
@@ -348,7 +351,7 @@ function centroHTML(p) {
   const passo = PASSO[p.fase] ?? 0, me = p.io.leader.id, lui = p.avversario.leader.id;
   const chi = (ref, testo, mio) => (ref === "L" || ref == null ? breveL(mio ? me : lui) + (me === lui ? (mio ? " (tu)" : " (avversario)") : "") : pulito(testo));
   return `<div class="duello"><div class="d-lato att"><span>${esc(chi(cb.att_ref, cb.attaccante, cb.attacca_tu))}</span>${c ? `<b>${c.fa}</b><small>${parti(c.att)}</small>` : ""}</div>
-    <ol class="passi">${PASSI.map((x, i) => `<li class="${i < passo ? "fatto" : i === passo ? "ora" : ""}">${x}</li>`).join("")}</ol>
+    <ol class="passi">${PASSI.map((x, i) => `<li class="${i < passo ? "fatto" : i === passo ? "ora" : ""}">${x}</li>`).join("")}</ol>${!p.tocca_a_te && !p.fine && ATTENDE[p.fase] && !stato.giocatori.some((g) => g.ia) ? `<p class="attende">${esc(p.nomi.avversario)} ${ATTENDE[p.fase]}</p>` : ""}
     <div class="d-lato dif"><span>${esc(chi(cb.bersaglio_ref, cb.bersaglio, !cb.attacca_tu))}</span>${c ? `<b>${c.db}</b><small>${parti(c.dif)}</small>` : ""}</div></div>`;
 }
 
@@ -702,7 +705,7 @@ function mostraScarti(lato) {
 }
 function sceltaRecupero(b) {
   const d = finestra(`<header class="f-testa"><h2>${{ cicatrice: "Quale Cicatrice paga?", scarto: "Hai troppe carte: scartane una" }[b.tipo] || "Riprendi una carta dagli Scarti"}</h2></header><p class="nota">${{ cicatrice: "Va negli Scarti e vale 1 gemma.", scarto: "Finisce in cima ai tuoi Scarti: può accendere una Scia." }[b.tipo] || ""}</p><p class="nota ${b.tipo === "recupero" ? "" : "nascosto"}">Effetto di ${esc(nomeC(b.fonte) || "una carta")}. ${testoCarta(b.testo || "")}</p>
-    <div class="griglia-carte">${b.carte.map((id) => cartaHTML(id, { attr: `data-riprendi="${esc(id)}" tabindex="0"`, cl: "sceglibile" })).join("")}</div>`, { classe: "larga" });
+    <div class="griglia-carte">${b.carte.map((id) => cartaHTML(id, { attr: `data-riprendi="${esc(id)}" tabindex="0"`, cl: "sceglibile" })).join("")}</div>`, { classe: "larga scelta-obbligata" });
   let scelta = false;
   d.addEventListener("cancel", (e) => e.preventDefault());
   d.addEventListener("click", (e) => { const c = e.target.closest("[data-riprendi]"); if (c && !scelta) { scelta = true; d.close(); agisci("/api/bersaglio", { versione: P.versione, uid: c.dataset.riprendi }); } });
@@ -758,7 +761,11 @@ function disegnaMulligan(p) {
 // che cosa mancava per fermare l'ultimo colpo
 function lezioneFinale(p, vinta) {
   const c = p.fine.colpo;
-  if (vinta || !c) return "";
+  if (vinta) return "";
+  if (p.fine.causa === "crepuscolo") return `<p class="consiglio">Dal round ${p.regole.crepuscolo}, quando il round comincia, chi è Alle Corde perde. Con partite lunghe conviene chiudere prima, o arrivarci con più Vite dell'altro.</p>`;
+  if (p.fine.causa === "mazzo_vuoto") return `<p class="consiglio">Dovevi pescare, ma il mazzo era vuoto e non avevi più Vite. A mazzo vuoto ogni pescata costa 1 Vita: guarda quante carte restano prima di usare effetti che fanno pescare.</p>`;
+  if (!c) return "";
+  if (p.fine.potevi) return `<p class="consiglio">Questo colpo si poteva fermare: ${esc(p.fine.potevi)}. In difesa, sotto ogni scelta leggi se il colpo è fermato.</p>`;
   const punti = c.fa - c.db + 1, ruotate = p.io.unita.filter((u) => !u.pronta).length;
   return `<p class="consiglio">Per fermarlo ${punti === 1 ? "mancava 1 punto" : `mancavano ${punti} punti`} di difesa. ${c.d_turno + Math.ceil(punti / (p.regole.parata || 2)) <= p.io.guardia_max ? `In quel turno avevi speso ${plurale(c.d_turno, "gemma", "gemme")} di Guardia, e potevi averne fino a ${p.io.guardia_max}: avanzane di più a fine turno.` : ruotate ? `Avevi già speso ${plurale(c.d_turno, "gemma", "gemme")} di Guardia, e ${ruotate === 1 ? "un'Unità era ruotata" : `${ruotate} Unità erano ruotate`}: un'Unità che non attacca resta dritta e può opporsi.` : "Contro colpi così serve un'Unità dritta da opporre, una Reliquia da spezzare o una Reazione pagata da una Cicatrice."}</p>`;
 }

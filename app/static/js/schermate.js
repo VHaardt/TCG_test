@@ -101,6 +101,29 @@ function scalaHTML() {
     return `<button data-sfida="${esc(m.nome)}" title="Sfida ${esc(breveL(m.leader))}">${ritratto(m.leader, x.difficile ? 5 : x.normale ? 2 : 0)}<b>${esc(breveL(m.leader))}</b><small class="${x.normale ? "si" : ""}">Normale${x.normale ? " ✓" : ""}</small><small class="${x.difficile ? "si" : ""}">Difficile${x.difficile ? " ✓" : ""}</small></button>`;
   }).join("")}</div></section>`;
 }
+// chi apre il collegamento di un amico: chi lo sfida, a che cosa, e una sola cosa da fare
+async function invitoRicevuto(el, codice) {
+  const altra = '<a class="btn" href="#amico/crea">Crea una stanza tua</a>';
+  el.innerHTML = testata("Sfida un amico", "Cerco la stanza…");
+  let x = null, errore = null;
+  try { x = await call(`/api/invito?codice=${encodeURIComponent(codice)}`); } catch (e) { errore = e; }
+  if (!location.hash.startsWith("#amico") || sess) return;
+  if (!x || x.piena) {
+    el.innerHTML = testata(x ? "La stanza è piena" : errore.stato ? "Questo invito non è attivo" : "Non riesco a collegarmi", x ? `${esc(x.nome)} sta già giocando con qualcun altro.` : errore.stato ? "Chi ti ha invitato può avere chiuso la stanza: chiedi di riaprire il gioco, poi riprova." : "Controlla la connessione, poi riprova.")
+      + `<div class="due-riquadri"><section class="riquadro"><button class="btn pieno" id="i-riprova">Riprova</button>${altra}</section></div>`;
+    $("#i-riprova").onclick = () => invitoRicevuto(el, codice);
+    return;
+  }
+  el.innerHTML = testata(`${x.nome} ti sfida`, "Cicatrici è un duello di carte: ogni ferita che ricevi diventa un'arma.") + `<div class="due-riquadri"><section class="riquadro"><p>${x.modalita === "draft" ? "Giocate in Arena: ognuno costruisce il suo mazzo al momento, una carta su tre." : "Ognuno sceglie un mazzo già pronto, oppure uno dei suoi."}</p>${campoNome()}<button class="btn pieno grande" id="entra">Gioca</button></section></div>`;
+  const entra = async () => {
+    const n = nomeScelto($("#entra"));
+    if (!n) return;
+    try { entraIn(await call("/api/entra", { nome: n, codice })); } catch (e) { avviso(e.message, "errore"); if (e.stato) invitoRicevuto(el, codice); }
+  };
+  $("#entra").onclick = entra;
+  $(".c-nome-g", el).onkeydown = (e) => { if (e.key === "Enter") entra(); };
+}
+
 const SCHERMATE = {
   "": (el) => {
     const m = ultimoMazzo() || CAT.mazzi[0], id = m.leader;
@@ -123,6 +146,7 @@ const SCHERMATE = {
   },
   amico: (el, modo) => {
     const invitato = new URLSearchParams(location.search).get("stanza");
+    if (invitato && modo !== "crea") return invitoRicevuto(el, invitato.toUpperCase());
     el.innerHTML = testata("Sfida un amico", "Crea una stanza e manda il collegamento, oppure entra con un codice.") + `<div class="due-riquadri ${invitato ? "invitato" : ""}">
       <section class="riquadro"><h2>Crea una stanza</h2>${campoNome()}<fieldset class="opzioni"><legend>Come giocate</legend>
         <label><input type="radio" name="modo" value="costruito" ${modo !== "arena" ? "checked" : ""}><span><b>Con i mazzi</b>Ognuno sceglie un mazzo iniziale o uno dei suoi</span></label>
@@ -320,6 +344,8 @@ function esci() {
 let chiavePrep = "";
 function disegnaPreparazione() {
   const io = stato.giocatori[stato.io], altro = stato.giocatori[1 - stato.io], d = stato.draft, ia = altro && altro.ia;
+  const passi = altro && altro.scelte != null && !altro.pronto ? `scelta ${Math.min(altro.scelte + 1, d.totale)} di ${d.totale}` : "sta scegliendo";
+  if ($("#altro-fa")) $("#altro-fa").textContent = altro?.pronto ? "mazzo pronto" : passi;      // senza ridisegnare: le proprie carte restano ferme
   const chiave = JSON.stringify([stato.codice, stato.n_partita, io.pronto, d && [d.leader, d.scelte], altro && [altro.nome, altro.pronto]]);
   if (chiave === chiavePrep) return;
   chiavePrep = chiave;
@@ -329,9 +355,9 @@ function disegnaPreparazione() {
   const link = `${location.origin}${location.pathname}?stanza=${stato.codice}`;
   const invito = `<section class="invito"><p>Manda questo collegamento al tuo amico, o digli il codice</p><b class="codice">${stato.codice}</b><div class="bottoni"><button class="btn pieno" id="copia-link">Copia il collegamento</button>${navigator.share ? '<button class="btn" id="condividi">Condividi</button>' : ""}</div></section>`;
   const sfida = `<header class="s-testa"><button class="tondo" id="lascia-stanza" aria-label="Esci dalla stanza">←</button><div><h1>${io.pronto ? "Tutto pronto" : stato.modalita === "draft" ? (d && d.leader ? `Scelta ${d.scelte + 1} di ${d.totale}` : "Scegli il Leader") : "Scegli il mazzo"}</h1>
-    <p>${ia ? "Contro il computer" : altro ? `Contro ${esc(altro.nome)}: ${altro.pronto ? "mazzo pronto" : "sta scegliendo"}` : `Stanza ${stato.codice}: il tuo amico non è ancora entrato`}</p></div></header>`;
+    <p>${ia ? "Contro il computer" : altro ? `Contro ${esc(altro.nome)}: <span id="altro-fa">${altro.pronto ? "mazzo pronto" : passi}</span>` : `Stanza ${stato.codice}: il tuo amico non è ancora entrato`}</p></div></header>`;
   if (io.pronto) {
-    el.innerHTML = `${sfida}<div class="attesa-amico">${altro ? '<div class="pulsa"></div><p>La partita comincia appena siete pronti in due.</p>' : invito}${stato.modalita !== "draft" ? '<button class="btn" id="ripensa">Cambia mazzo</button>' : ""}</div>`;
+    el.innerHTML = `${sfida}<div class="attesa-amico">${altro ? '<div class="pulsa"></div><p>La partita comincia appena siete pronti in due.</p>' : invito}${d ? `<aside class="e-lato mio-draft"><h2>Il tuo mazzo</h2><div class="e-leader">${leaderHTML(d.leader)}</div>${curva(d.carte)}${listaMazzo(d.carte)}</aside>` : ""}${stato.modalita !== "draft" ? '<button class="btn" id="ripensa">Cambia mazzo</button>' : ""}</div>`;
     if ($("#ripensa")) $("#ripensa").onclick = () => agisci("/api/mazzo/annulla");
   } else if (stato.modalita === "draft") disegnaDraft(el, d, sfida, altro ? "" : invito);
   else { el.innerHTML = `${sfida}${altro ? "" : invito}<div id="sm"></div>`; sceltaMazzo($("#sm"), "Gioca con questo", mandaMazzo); }
