@@ -174,7 +174,7 @@ function nomeScelto(vicino) {
 }
 
 // ------------------------------------------------------------------ filtri delle carte
-const PAROLE = ["scudo", "assalto", "impeto", "furia", "caccia", "bracconiere", "rinnovo"];
+const PAROLE = ["scia", "spezza", "scudo", "assalto", "impeto", "furia", "caccia", "bracconiere", "rinnovo"];
 function filtri(cont, cambiato, leader = null) {
   const s = { testo: "", colore: "", tipo: "", costo: "" };
   const cols = leader ? [...LEAD[leader].colori, "N"] : [...Object.keys(CAT.colori), "N"], tipi = [...new Set(CAT.carte.map((c) => c.tipo))];
@@ -210,15 +210,20 @@ function editor(el, id) {
   el.innerHTML = `<header class="s-testa"><a class="tondo" href="#mazzi" aria-label="Indietro">←</a><div><input id="e-nome" value="${esc(m.nome)}" maxlength="40" aria-label="Nome del mazzo"></div></header>
     <div class="editor"><div><div id="filtri"></div><div class="griglia-carte" id="pool"></div></div>
     <aside class="e-lato"><div id="e-stato"></div><div class="e-leader">${leaderHTML(m.leader)}<button class="btn" id="e-cambia">Cambia Leader</button></div><div id="e-lista"></div>
-      <div class="bottoni"><button class="btn" id="e-copia">Copia il codice</button><button class="btn" id="e-incolla">Incolla un codice</button><button class="btn" id="e-elimina">Elimina il mazzo</button></div></aside></div>`;
+      <div class="bottoni"><button class="btn" id="e-copia">Copia il codice</button><button class="btn" id="e-incolla">Incolla un codice</button><button class="btn" id="e-elimina">Elimina il mazzo</button></div></aside></div><div id="e-barra"></div>`;
   const stato_ = () => {
     const n = contaCarte(m.carte), tot = CAT.costruzione.carte, pr = problemi(m);
     $("#e-stato").innerHTML = `<div class="e-conta"><b>${n}</b> di ${tot} carte</div><div class="avanzamento"><i style="width:${Math.min(100, (100 * n) / tot)}%"></i></div>${curva(m.carte)}
       ${pr.length ? `<ul class="problemi">${pr.slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<p class="ok">Mazzo pronto per giocare.</p><button class="btn pieno grande" id="e-gioca">Gioca con questo mazzo</button>'}`;
+    const fuori = Object.keys(m.carte).filter((c) => !CARTA[c] || !legale(m.leader, c));
+    if (fuori.length) { $("#e-stato").append(nodo(`<button class="btn">Togli le carte che ${breveL(m.leader)} non può usare</button>`)); $("#e-stato").lastElementChild.onclick = () => { fuori.forEach((c) => delete m.carte[c]); salva(); stato_(); }; }
+    $("#e-barra").innerHTML = `<b>${n}</b> di ${tot}<span>${pr.length ? (n < tot ? `ne mancano ${tot - n}` : "da sistemare") : "pronto"}</span><button class="btn">Vedi il mazzo</button>`;
+    $("#e-barra .btn").onclick = () => $(".e-lato").scrollIntoView({ behavior: "smooth" });
     if ($("#e-gioca")) $("#e-gioca").onclick = () => { ricordaMazzo(m); nuovaStanza("costruito", true, m); };
     $("#e-lista").innerHTML = listaMazzo(m.carte, true);
   };
   const cambia = (cid, d) => {
+    if (!CARTA[cid]) { delete m.carte[cid]; salva(); return stato_(); }
     if (d > 0 && copieGruppo(m.carte, cid) >= CARTA[cid].max) return avviso(`${nomeC(cid)}: al massimo ${CARTA[cid].max} ${CARTA[cid].max === 1 ? "copia" : "copie"}.`);
     const k = Math.max(0, (m.carte[cid] || 0) + d);
     if (k) m.carte[cid] = k; else delete m.carte[cid];
@@ -240,7 +245,7 @@ function editor(el, id) {
   };
   $("#e-lista").onclick = (e) => { const b = e.target.closest("[data-meno]"); if (b) cambia(b.dataset.meno, -1); };
   $("#e-nome").onchange = (e) => { m.nome = e.target.value.trim() || m.nome; salva(); };
-  $("#e-cambia").onclick = () => { m.leader = null; salva(); disegnaSchermata(); };
+  $("#e-cambia").onclick = async () => { if (contaCarte(m.carte) && !(await conferma("Cambiare Leader? Le carte restano nel mazzo, ma quelle di altri colori non saranno più valide.", "Cambia"))) return; m.leader = null; salva(); disegnaSchermata(); };
   $("#e-copia").onclick = async () => { const t = JSON.stringify({ leader: m.leader, carte: m.carte }); if (await copia(t)) avviso("Codice del mazzo copiato: incollalo a un amico."); };
   $("#e-incolla").onclick = () => {
     const d = finestra(`<h2>Incolla un codice</h2><p class="nota">Sostituisce Leader e carte di questo mazzo.</p><textarea rows="6" aria-label="Codice del mazzo"></textarea><div class="bottoni"><button class="btn" data-chiudi>Annulla</button><button class="btn pieno" id="i-ok">Usa questo codice</button></div>`, { classe: "piccola" });

@@ -227,6 +227,10 @@ def scrivi_regole_app(corpo, css, meta, p):
             sezioni.append({"id": m.group(1), "titolo": html.unescape(re.sub(r"<[^>]+>", "", m.group(2))), "html": x[m.end():].strip()})
     gloss = next(s for s in sezioni if s["id"] == "glossario")
     voci = {re.sub(r"<[^>]+>", "", a): b for a, b in re.findall(r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>", gloss["html"], re.S)}
+    # parole chiave senza spiegazione stampata sulle carte
+    dt = {re.sub(r"<[^>]+>", "", a): b for s in sezioni for a, b in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", s["html"], re.S)}
+    nudo = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))).strip()
+    chiavi = {"Scia": nudo(dt["Scia Tipo"]), "Spezza in difesa": nudo(dt["Spezza in difesa"]), "Spezza": nudo(dt["Spezza"])}
     with open(TESTI_APP, encoding="utf-8") as fh:
         brevi = json.loads(sostituisci(fh.read(), p, "app.json"))
     piano = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r'<span class="ic-ruota".*?</span>', "ruota", h)))).strip()
@@ -242,7 +246,7 @@ def scrivi_regole_app(corpo, css, meta, p):
     if persi:
         raise SystemExit(f"app.json: capitoli inesistenti per {persi} (capitoli: {sorted(noti)})")
     with open(REGOLE_APP, "w", encoding="utf-8") as fh:
-        json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci,
+        json.dump({"manuale": meta.get("versione"), "preset": p["preset"], "css": css, "sezioni": sezioni, "glossario": voci, "chiavi": chiavi,
                    "idee": brevi["idee"], "aiuti": brevi["aiuti"], "lezioni": brevi["lezioni"], "promemoria": brevi["promemoria"]},
                   fh, ensure_ascii=False)
     print(f"scritto {os.path.relpath(REGOLE_APP, RADICE)} ({len(sezioni)} capitoli, {len(voci)} voci di glossario)")
