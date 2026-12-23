@@ -225,8 +225,10 @@ function schedaCorpo(el) {
     return `<div class="scheda-leader">${leaderHTML(id)}<h3>${esc(nomeL(id))}</h3>${leaderTesti(id, risv)}</div>${spiegaLeader(id)}`;
   }
   const c = CARTA[el.dataset.card];
-  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c ? spiegaHTML(c.testo) : "");
+  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? sciaHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
 }
+// telefono in piedi o coricato; coricato, le decisioni stanno di fianco al tavolo (stessa misura in stile.css)
+const piccolo = () => innerWidth <= 860 || innerHeight <= 520, coricato = () => innerHeight <= 520 && innerWidth > innerHeight;
 // modificatori dal vivo di un'Unità in campo
 function modHTML(el) {
   if (!el.dataset.mod) return "";

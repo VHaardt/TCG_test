@@ -210,16 +210,38 @@ const SEGNI = { scudo: "Scudo", assalto: "Assalto", impeto: "Impeto", furia: "Fu
 function voceUnita(u, lato) {
   const c = CARTA[u.id], mod = u.mod || [], cond = mod.filter((m) => m.scontro).reduce((a, m) => a + m.v, 0);
   const d = u.forza > u.forza_stampata ? "su" : u.forza < u.forza_stampata ? "giu" : "";
-  return { k: `${lato}:${u.uid}`, cl: `unita ${classeCol(c.colori)} ${u.pronta ? "" : "ruotata"}`,
+  return { k: `${lato}:${u.uid}`, cl: `unita ${classeCol(c.colori)} ${u.pronta ? "" : "ruotata"} ${sciaInGioco(c, lato)}`,
     dati: { ent: `${lato}:${u.uid}`, card: u.id, ...(mod.length ? { mod: JSON.stringify(mod) } : {}) },
     html: `<div class="u-corpo"><div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
       <div class="u-segni">${c.parole.filter((k) => SEGNI[k]).map((k) => (k === "furia" && u.furia ? `<span class="${u.furia[0] < u.furia[1] ? "spenta" : ""}" title="Furia: ${u.furia[0] < u.furia[1] ? "spenta" : "accesa"}, hai ${u.furia[0]} Cicatrici su ${u.furia[1]}">${ico(k)}<small>${Math.min(u.furia[0], u.furia[1])}/${u.furia[1]}</small></span>` : `<span title="${SEGNI[k]}">${ico(k)}</span>`)).join("")}</div>
       <div class="u-nome">${esc(c.nome)}</div><div class="c-forza ${d}"><b>${u.forza}</b>${cond ? `<small>${cond > 0 ? "+" : ""}${cond}</small>` : ""}</div>
       <div class="u-giro" title="Ruotata: ha già agito">${ico("rinnovo")}</div></div>` };
 }
+// carte in gioco con una Scia che conta negli scontri: accesa o spenta, secondo le prime carte degli Scarti di chi le gioca
+function sciaInGioco(c, lato) {
+  if (!c.scia?.length || /Scia [^*]*\*\*\s*quando entra/.test(c.testo)) return "";
+  return sciaAccesa(c.id, lato) ? "scia-si" : "scia-spenta";
+}
+function sciaAccesa(id, lato) {
+  const prime = P_scarti[lato].slice(0, P_regole.scia || 1).map((x) => CARTA[x]?.tipo);
+  return CARTA[id].scia.some((t) => prime.includes(t));
+}
+// perché la Scia di una carta è accesa o spenta, detto con le carte che la decidono
+function sciaHTML(el) {
+  const c = CARTA[el.dataset.card], lato = (el.dataset.ent || el.closest?.(".campo")?.id || "io").includes("avv") ? "avv" : "io";
+  if (!c?.scia?.length || !P || P.fine || !el.closest("#tavolo")) return "";
+  const prime = P_scarti[lato].slice(0, P_regole.scia || 1), si = sciaAccesa(c.id, lato), chi = lato === "io" ? "tuoi" : "suoi";
+  return `<p class="scia-perche ${si ? "si" : ""}"><b>Scia ${c.scia.join(" o ")} ${si ? "accesa" : "spenta"}.</b> ${prime.length ? `In cima ai ${chi} Scarti: ${prime.map((x) => `${esc(nomeC(x))} (${esc(CARTA[x]?.tipo || "?")})`).join(", ")}.` : `I ${chi} Scarti sono vuoti.`}</p>`;
+}
+// pagare con una Cicatrice la mette in cima agli Scarti: può spegnere o accendere la Scia della Reazione che si gioca
+function sciaPagando(id, cic) {
+  if (!cic || !CARTA[id]?.scia?.length) return "";
+  const prima = sciaAccesa(id, "io"), dopo = [cic, ...P_scarti.io].slice(0, P_regole.scia || 1).some((x) => CARTA[id].scia.includes(CARTA[x]?.tipo));
+  return prima === dopo ? "" : `${esc(nomeC(cic))} va in cima agli Scarti: la Scia ${CARTA[id].scia.join(" o ")} ${dopo ? "si accende" : "si spegne"}.`;
+}
 function voceReliquia(id, k, lato) {
   const c = CARTA[id];
-  return { k: `${lato}:rel:${id}:${k}`, cl: `unita reliquia ${classeCol(c.colori)}`, dati: { card: id, ...(lato === "io" ? { rel: id } : {}) },
+  return { k: `${lato}:rel:${id}:${k}`, cl: `unita reliquia ${classeCol(c.colori)} ${sciaInGioco(c, lato)}`, dati: { card: id, ...(lato === "io" ? { rel: id } : {}) },
     html: `<div class="u-corpo"><div class="c-arte">${arte(figuraDi(c), c.razza)}</div><div class="u-nome">${esc(c.nome)}</div></div>` };
 }
 
@@ -261,7 +283,7 @@ function spiegaVite(g) {
   else if (fresche >= Rg.saldo) t = `Saldo pieno: in questo turno non perde altre Vite`;
   return t ? `<p class="l-stato ${rosso ? "rosso" : ""}">${t}</p>` : "";
 }
-let P_regole = { saldo: 2 }, P_forze = {};
+let P_regole = { saldo: 2 }, P_forze = {}, P_scarti = { io: [], avv: [] };      // Scarti dalla cima in giù
 
 function disponiMano(mano, prime) {
   const visti = {}, n = mano.length;
@@ -275,7 +297,7 @@ function disponiMano(mano, prime) {
 }
 
 function disegna(p, scelte, prima = P) {
-  P_regole = p.regole; P_forze = p.io.forza_mano || {};
+  P_regole = p.regole; P_forze = p.io.forza_mano || {}; P_scarti = { io: [...p.io.scarti].reverse(), avv: [...p.avversario.scarti].reverse() };
   mira = null; chiudiMenu(); nascondiAnteprima();
   const stesso = prima && prima.io ? prima : null;
   pannelloLeader(p.avversario, p.nomi.avversario, "avv", stesso && stesso.avversario);
@@ -355,7 +377,7 @@ const verdetto = (a) => (a.fa == null ? "" : `<small class="${(a.esito ? a.esito
 const plurale = (n, uno, tanti) => `${n} ${n === 1 ? uno : tanti}`;
 function aiuto(k) {
   const a = REGOLE && REGOLE.aiuti[k];
-  return a && PREF.aiuti && P?.azioni?.length !== 1 && !Guida.attiva && !(innerWidth <= 860 && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
+  return a && PREF.aiuti && P?.azioni?.length !== 1 && !Guida.attiva && !(piccolo() && P?.round > 3) ? `<p class="aiuto">${conGlossario(a.testo)} <button class="link" data-capitolo="${a.capitolo}">Regola</button></p>` : "";
 }
 let detto = "";                                             // la partita in cui si è già spiegato perché non ci si può difendere
 function daSolo(attesa) {
@@ -398,7 +420,7 @@ function disegnaFoglio(p, mio) {
     const reaz = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
     h = `<h3>${!inerme ? "Come ti difendi?" : reaz ? `Hai ${plurale(reaz, "Reazione", "Reazioni")}, ma ora non puoi giocarl${reaz === 1 ? "a" : "e"}` : "Non hai Guardia né Reazioni da usare"}</h3>
       ${inerme ? (reaz && PREF.aiuti ? '<p class="nota">Le gemme che avanzi a fine turno diventano Guardia: la prossima volta tienine qualcuna.</p>' : "") : `<p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia</p>`}${gruppi.size > 1 ? `<div class="difese" role="tablist">${difese.map(([k, xs], n) => `<button role="tab" data-dif="${n}" aria-selected="${n === scelta}">${ico(k ? TIPO[CARTA[xs[0].carta].tipo] : "tempra")}<span>${k ? esc(nomeC(xs[0].carta)) : "Solo Guardia"}<small>${{ scar: "dalle Cicatrici", relic: "da spezzare", hand: "Reazione" }[xs[0].da] || ""}</small></span>${xs.some(regge) ? '<b title="Può fermare l\'attacco">✓</b>' : ""}</button>`).join("")}</div>` : ""}
-      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
+      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div><p class="nota nota-scia">${sciaPagando(k && xs[0].carta, paga(xs))}</p>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
       ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     const xs = az.filter((a) => a.gruppo === "opposizione");
@@ -421,6 +443,7 @@ function disegnaFoglio(p, mio) {
     const pan = x.closest("[data-pan]");
     $$("[data-paga]", pan).forEach((y) => y.setAttribute("aria-pressed", y === x));
     $$(".scelta", pan).forEach((y) => y.classList.toggle("nascosto", y.dataset.con !== x.dataset.paga));
+    $(".nota-scia", pan).textContent = sciaPagando($("[data-card]", pan)?.dataset.card, x.dataset.paga);
     suono("clic"); spazioFoglio(); Guida.disponi();
   }));
   if ($("#ripensaci")) $("#ripensaci").onclick = () => agisci("/api/annulla");
@@ -432,11 +455,13 @@ function spazioFoglio() {
   const t = $("#tavolo"), f = $("#foglio"), c = $("#campo-io");
   t.style.setProperty("--foglio", "0px"); t.classList.remove("alzato");
   const rac = $("#racconto"); setTimeout(() => (rac.scrollTop = rac.scrollHeight), 240);      // il foglio stringe anche il registro
+  t.classList.toggle("di-lato", coricato() && !f.classList.contains("nascosto"));
   if (f.classList.contains("nascosto")) return;
+  if (coricato()) { setTimeout(() => P && P.combattimento && freccia(), 230); return; }          // il foglio sta di fianco al tavolo, non sotto
   // le tue Unità devono restare visibili; se l'altezza basta si alza anche la mano, per scegliere guardando le carte
-  const unita = f.offsetHeight + 6 - (innerHeight - R(c).bottom), mano = innerWidth > 860 ? Math.min(f.offsetHeight + 12, innerHeight - 600) : 0;
+  const unita = f.offsetHeight + 6 - (innerHeight - R(c).bottom), mano = !piccolo() ? Math.min(f.offsetHeight + 12, innerHeight - 600) : 0;
   t.style.setProperty("--foglio", Math.max(0, unita, mano) + "px");
-  t.classList.toggle("alzato", innerWidth > 860);
+  t.classList.toggle("alzato", !piccolo());
   setTimeout(() => P && P.combattimento && freccia(), 230);      // il tavolo ha finito di stringersi
 }
 
