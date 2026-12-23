@@ -1303,8 +1303,8 @@ class GameState:
         if self.over:
             return
         pl = self.p[a]
-        srcs = [(("U", u.uid), u.cid, {"self": u.uid}) for u in pl.units if u.uid != played_uid]
-        srcs += [(("R", r), r, {}) for r in dict.fromkeys(pl.relics) if not (c.type == "relic" and r == c.id and pl.relics.count(r) == 1)]
+        srcs = [((a, "U", u.uid), u.cid, {"self": u.uid}) for u in pl.units if u.uid != played_uid]
+        srcs += [((a, "R", r), r, {}) for r in dict.fromkeys(pl.relics) if not (c.type == "relic" and r == c.id and pl.relics.count(r) == 1)]
         for key, cid, ctx in srcs:
             if key in self.risonati:
                 continue
@@ -1312,7 +1312,7 @@ class GameState:
                     and self.cond_ok(a, ab.get("if"), ctx) and ("target" not in ab or self._targets(a, ab["target"]))]
             if not abs_:                                    # senza bersaglio non scatta e non si consuma
                 continue
-            if key[0] == "U" and self.unit(a, key[1]) is None:
+            if key[1] == "U" and self.unit(a, key[2]) is None:
                 continue
             self.risonati.add(key)
             self.stat_add("risonanze", a, cid)
@@ -1448,7 +1448,7 @@ class GameState:
                     if cid is None:
                         break
                     pl.discard.remove(cid)
-                    u = Unit(self.next_uid, cid, ready=False)
+                    u = Unit(self.next_uid, cid, ready=False, nuova=self.r.entra_pronta)   # Q-035: entrata in questo turno
                     self.next_uid += 1
                     pl.units.append(u)
                     self.stat_add("recovers", q)
