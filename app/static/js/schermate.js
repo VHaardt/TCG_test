@@ -271,10 +271,15 @@ function editor(el, id) {
     const s = $(`#pool [data-slot="${cid}"]`); if (s) { s.classList.toggle("preso", k > 0); $("b.n", s).textContent = k; }
   };
   const pool = () => {
-    $("#pool").innerHTML = f.applica(CAT.carte.filter((c) => legale(m.leader, c.id))).map((c) => `<div class="slot ${m.carte[c.id] ? "preso" : ""}" data-slot="${c.id}">${cartaHTML(c.id, { attr: 'data-spiega="1"' })}
-      <div class="contatore"><button class="tondo" data-d="-1" aria-label="Togli ${esc(c.nome)}">−</button><b class="n">${m.carte[c.id] || 0}</b><button class="tondo" data-d="1" aria-label="Aggiungi ${esc(c.nome)}">+</button></div></div>`).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>';
+    $("#pool").innerHTML = perLegami(f.applica(CAT.carte.filter((c) => legale(m.leader, c.id)))).map((c) => `<div class="slot ${m.carte[c.id] ? "preso" : ""}" data-slot="${c.id}">${cartaHTML(c.id, { attr: 'data-spiega="1"' })}
+      ${segnoLegami(contaLegami(c.id, m.carte, m.leader))}<div class="contatore"><button class="tondo" data-d="-1" aria-label="Togli ${esc(c.nome)}">−</button><b class="n">${m.carte[c.id] || 0}</b><button class="tondo" data-d="1" aria-label="Aggiungi ${esc(c.nome)}">+</button></div></div>`).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>';
   };
+  let prima = false;                                           // prima le carte che si combinano di più con il mazzo di adesso
+  const perLegami = (l) => { if (!prima) return l; const n = new Map(l.map((c) => [c.id, contaLegami(c.id, m.carte, m.leader)])); return [...l].sort((a, b) => n.get(b.id) - n.get(a.id)); };
   const f = filtri($("#filtri"), () => pool(), m.leader);
+  const ord = nodo('<div class="fila"><button id="e-legami" aria-pressed="false">Prima chi si combina</button></div>');
+  $("#filtri").append(ord);
+  $("button", ord).onclick = (e) => { prima = !prima; e.currentTarget.setAttribute("aria-pressed", prima); pool(); };
   pool(); stato_();
   $("#pool").onclick = (e) => {
     const s = e.target.closest("[data-slot]"), b = e.target.closest("[data-d]");
@@ -375,7 +380,7 @@ function disegnaDraft(el, d, sfida, invito) {
     $$("[data-l]", el).forEach((b) => (b.onclick = () => agisci("/api/draft/leader", { leader: b.dataset.l })));
     return;
   }
-  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<div class="d-testo"><b>${esc(nomeC(id))}</b><small>${esc(CARTA[id].tipo)}</small><p>${testoCarta(CARTA[id].testo)}</p></div><span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span><button class="btn pieno d-prendi">Prendi</button></div>`).join("")}</div>
+  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<div class="d-testo"><b>${esc(nomeC(id))}</b><small>${esc(CARTA[id].tipo)}</small><p>${testoCarta(CARTA[id].testo)}</p></div>${segnoLegami(contaLegami(id, d.carte, d.leader))}<span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span><button class="btn pieno d-prendi">Prendi</button></div>`).join("")}</div>
     <aside class="e-lato"><div class="e-leader">${leaderHTML(d.leader)}</div>${curva(d.carte)}${listaMazzo(d.carte)}</aside></div>`;
   $$("[data-c]", el).forEach((b, k) => {
     muovi(b, [{ translate: "0 -40px", opacity: 0 }, { translate: "0 0", opacity: 1 }], 300, { delay: 70 * k, fill: "backwards" });

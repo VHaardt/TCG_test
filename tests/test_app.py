@@ -1137,3 +1137,24 @@ def test_arena_mai_due_reliquie_nella_stessa_scelta():
             assert len(set(d.offerta)) == core.DRAFT_OFFERTA
             assert sum(core.CARDS[c].type == "relic" for c in d.offerta) <= 1
             d.scegli(d.offerta[seme % core.DRAFT_OFFERTA])
+
+
+def test_legami_vengono_dai_dati_delle_carte():
+    """Combo e sinergie: ogni ricerca trova almeno una carta e i casi tipici ci sono."""
+    cat = core.dati().catalogo()
+    carte = {c["id"]: c for c in cat["carte"]}
+
+    def trova(w, c):
+        return (w.get("tipo") in (None, c["tipo"]) and (not w.get("parola") or w["parola"] in c["parole"])
+                and c["costo"] <= w.get("costo", 99) and (not w.get("offre") or w["offre"] in c["legami"]["offre"]))
+    for x in cat["carte"] + cat["leader"]:
+        for w in x["legami"]["cerca"]:
+            assert any(trova(w, c) for c in carte.values()), (x["id"], w)
+    furia = [w for w in carte["NER-016"]["legami"]["cerca"] if w.get("parola") == "furia"]
+    assert len(furia) == 1 and trova(furia[0], carte["ROS-011"]) and not trova(furia[0], carte["VER-008"])
+    ripresa = next(w for w in carte["ROS-025"]["legami"]["cerca"] if w.get("dove") == "scarti")
+    assert (ripresa["tipo"], ripresa["costo"]) == ("Reliquia", 2)
+    assert "cicatrici" in carte["NER-012"]["legami"]["offre"]
+    legate = [c for c in carte.values() if c["legami"]["cerca"] or c["legami"]["offre"]
+              or any(trova(w, c) for x in cat["carte"] for w in x["legami"]["cerca"])]
+    assert len(legate) > 0.6 * len(carte)
