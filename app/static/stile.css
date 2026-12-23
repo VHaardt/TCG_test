@@ -293,3 +293,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .scala { margin: 1.2rem 0; } .scala h2 small { font-size: 1rem; color: var(--tenue); margin-left: .5rem; } .scala > div { display: grid; grid-template-columns: repeat(6, minmax(0, 130px)); gap: .7rem; margin-top: .6rem; }
 .scala button { display: grid; justify-items: center; gap: .15rem; padding: .5rem .3rem; border-radius: 12px; border: 1px solid transparent; background: var(--smalto); color: var(--osso); font: inherit; cursor: pointer; } .scala button[aria-pressed="true"] { border-color: var(--oro); } .scala .ritratto { width: 74px; height: 80px; } .scala small { font-size: .82rem; color: var(--tenue); } .scala small.si { color: var(--oro-chiaro); }
 @media (max-width: 860px) { .scala > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } }
+
+/* ------------------------------------------------------------------ giro 7 */
+.fascia span { max-width: min(640px, 84vw); margin-inline: auto; text-align: center; } .in-mano .c-forza.su b { color: var(--oro-chiaro); }
+@media (max-width: 860px) { .fascia { background: #0b1024; } #tavolo:has(#salta:not(.nascosto)) .duello { padding-right: 92px; } }

@@ -233,7 +233,7 @@ G2 ha 2 gemme di Guardia. Se ne impegna 1, la difesa è {{tempra}} + {{parata_pe
 :::
 
 ::: esempio Una Reazione
-G1 attacca il Leader con attacco **6**. G2 impegna 2 gemme di Guardia e gioca una Reazione da 1 ("L'attaccante ha −3 in questo scontro"): la prima gemma paga la Reazione, la seconda è Parata. Attacco 6 − 3 = **3**, difesa {{tempra}} + {{parata_per_gemma}} = **6**. Fermato.
+G1 attacca il Leader con attacco **6**. G2 impegna 2 gemme di Guardia e gioca una Reazione da 1 ("L'attaccante ha −2 in questo scontro"): la prima gemma paga la Reazione, la seconda è Parata. Attacco 6 − 2 = **4**, difesa {{tempra}} + {{parata_per_gemma}} = **6**. Fermato.
 :::
 
 ::: esempio Una Cicatrice paga
@@ -285,7 +285,7 @@ Ogni Leader può farlo e non si ruota: dopo può ancora attaccare. Rimarginare n
 
 > Una volta per attacco, quando giochi una Reazione puoi mettere negli Scarti una tua Cicatrice **dritta**: paga 1 gemma del costo.
 
-La Cicatrice arriva negli Scarti prima della Reazione: se la Reazione ha una **Scia**, è la Cicatrice ad accenderla. Vale solo per le Reazioni, non per spezzare. Hai quindi tre modi di usare una ferita: riprenderla in mano, giocarla se è una Reazione, spenderla per difenderti. Chi si tiene le Cicatrici, però, rende più forti le carte che le contano.
+La Cicatrice arriva negli Scarti prima della Reazione: conta quindi fra le prime {{scia_profondita}} carte, e può accendere la sua **Scia** o spegnerla spingendo giù un'altra carta. Vale solo per le Reazioni, non per spezzare. Hai quindi tre modi di usare una ferita: riprenderla in mano, giocarla se è una Reazione, spenderla per difenderti. Chi si tiene le Cicatrici, però, rende più forti le carte che le contano.
 
 ### Il Risveglio
 

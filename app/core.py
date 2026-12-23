@@ -1366,6 +1366,18 @@ def vista_giocatore(s, q, mio):
     }
     if mio:
         out["mano"] = list(pl.hand)
+        out["forza_mano"] = forza_mano(s, q)
+    return out
+
+
+def forza_mano(s, q):
+    """Le Unità in mano che entrerebbero con una Forza diversa da quella stampata, perché contano gli Scarti."""
+    out = {}
+    for cid in set(s.p[q].hand):
+        conta = [ab["value"] for ab in CARDS[cid].abilities if ab.get("static") == "power" and isinstance(ab.get("value"), dict) and "discard" in ab["value"]]
+        piu = sum(s.num(v, q) for v in conta)
+        if piu:
+            out[cid] = CARDS[cid].power + piu
     return out
 
 
@@ -1534,7 +1546,8 @@ def _reazione_possibile(s, d):
     """d ha carte in mano e di che pagare una Reazione."""
     p = s.p[d]
     dritta = any(not sc[1] for sc in p.scars)
-    return bool(p.hand and (p.guard or dritta and s.r.reazione_paga == "cicatrice"))
+    gratis = s.combat.target() is not None              # le Reazioni da 0 difendono solo le Unità
+    return bool(p.hand and (p.guard or gratis or dritta and s.r.reazione_paga == "cicatrice"))
 
 
 def pagamento(s, q, plan):
