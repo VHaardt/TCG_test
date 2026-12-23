@@ -4484,7 +4484,7 @@
        "attacking": true
       },
       {
-       "scia": "reaction"
+       "scia": "tactic"
       }
      ],
      "stack": false
@@ -4501,8 +4501,8 @@
      }
     ]
    },
-   "text": "**Scia Reazione:** le tue Unità con Furia che attaccano hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
-   "intent": "Q-034 K1+K2+C2: motore per chi ha parato nel turno avversario e attacca prima di giocare Tattiche; spezzata, riporta un'Unità."
+   "text": "**Scia Tattica:** le tue Unità con Furia che attaccano hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa l'11%); nella lista di Vey le Tattiche da poco la accendono."
   },
   {
    "id": "Q34-NER-02",
@@ -4746,13 +4746,13 @@
        "attacking": true
       },
       {
-       "scia": "reaction"
+       "scia": "tactic"
       }
      ]
     }
    ],
-   "text": "**Scia Reazione:** quando attacca, ha +2 in questo scontro.",
-   "intent": "Q-034 K2: la Reazione del turno avversario carica il contrattacco; giocare una Tattica prima dell'attacco lo spegne, quindi l'ordine conta."
+   "text": "**Scia Tattica:** quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa il 18%; un'Unità non può avere Scia Unità); prima la Tattica, poi l'attacco dell'Orso."
   },
   {
    "id": "Q34-NEU-01",
@@ -4947,13 +4947,13 @@
        "attacking": true
       },
       {
-       "scia": "reaction"
+       "scia": "tactic"
       }
      ]
     }
    ],
-   "text": "**Scia Reazione:** quando attacca, ha +2 in questo scontro.",
-   "intent": "Q-034 fix1 F7: 1 gemma con Scia per i primi round; la Reazione del turno avversario carica il primo attacco.",
+   "text": "**Scia Tattica:** quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa il 13%; un'Unità non può avere Scia Unità); prima la Tattica, poi il Garzone colpisce forte.",
    "name": "Garzone della Fucina"
   },
   {
@@ -5153,13 +5153,13 @@
      ],
      "if": [
       {
-       "scia": "reaction"
+       "scia": "tactic"
       }
      ]
     }
    ],
-   "text": "**Scia Reazione:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
-   "intent": "Q-034 fix1 F7: 1 gemma con Scia; dopo una Reazione apre la strada ai cacciatori.",
+   "text": "**Scia Tattica:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa l'11%); una Tattica, poi il Fischiatore apre la strada.",
    "name": "Goblin Fischiatore"
   },
   {

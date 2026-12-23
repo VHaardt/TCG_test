@@ -81,6 +81,7 @@ class Rules2:
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
     ia_scia: bool = False              # Q-034: l'IA semplice gioca prima la carta che accende la Scia delle altre (solo IA)
+    scia_profondita_reazione: int = 0  # Q-034 giro 11: la Scia Reazione guarda N carte (0 = come scia_profondita)
     scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
     setaccio_round: int = 0            # Q-034 giro 5: fino a questo round, 1 Brace per scartare 1 carta e pescarne 1 (una volta per turno)
     congedo: bool = False              # Q-034 giro 7: a campo pieno, giocando un'Unità ne metti una tua negli Scarti

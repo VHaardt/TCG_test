@@ -1543,3 +1543,17 @@ def test_q034_scia_profondita_reads_the_top_two():
     assert s.cond_ok(0, [{"scia": "relic"}], {})
     s.p[0].discard = [rel, un, un]
     assert not s.cond_ok(0, [{"scia": "relic"}], {})
+
+
+def test_q034_scia_profondita_reazione_only_for_reactions():
+    s = _arena()
+    rea = _card("t_spr_rea", type="reaction", cost=1, power=None)
+    rel = _card("t_spr_rel", type="relic", cost=1, power=None)
+    un = _card("t_spr_u", cost=1, power=1)
+    s.r = s.r.with_(scia_profondita=2)
+    s.p[0].discard = [rea, un, un]
+    assert not s.cond_ok(0, [{"scia": "reaction"}], {})
+    s.r = s.r.with_(scia_profondita=2, scia_profondita_reazione=3)
+    assert s.cond_ok(0, [{"scia": "reaction"}], {})
+    s.p[0].discard = [rel, un, un]
+    assert not s.cond_ok(0, [{"scia": "relic"}], {})

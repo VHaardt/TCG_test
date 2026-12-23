@@ -1,0 +1,90 @@
+{
+ "id": "fix11_scia",
+ "nota": "Q-034 giro 11: Scia Reazione su 4 carte nelle liste di riferimento accesa 11-18%: diventa Scia Tattica (il Fanale resta Reazione: con la Tattica Maera saliva a 57,9)",
+ "carte": {
+  "Q34-NER-01": {
+   "abilities": [
+    {
+     "static": "power",
+     "value": 1,
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "tactic"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Scia Tattica:** le tue Unità con Furia che attaccano hanno +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa l'11%); nella lista di Vey le Tattiche da poco la accendono."
+  },
+  "Q34-ROS-11": {
+   "abilities": [
+    {
+     "static": "power",
+     "value": 2,
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "tactic"
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Tattica:** quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa il 13%; un'Unità non può avere Scia Unità); prima la Tattica, poi il Garzone colpisce forte."
+  },
+  "Q34-VER-04": {
+   "abilities": [
+    {
+     "static": "power",
+     "value": 2,
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "scia": "tactic"
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Tattica:** quando attacca, ha +2 in questo scontro.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa il 18%; un'Unità non può avere Scia Unità); prima la Tattica, poi l'attacco dell'Orso."
+  },
+  "Q34-VER-11": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "if": [
+      {
+       "scia": "tactic"
+      }
+     ]
+    }
+   ],
+   "text": "**Scia Tattica:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-034 giro 11: Scia Tattica (Scia Reazione accesa l'11%); una Tattica, poi il Fischiatore apre la strada."
+  }
+ }
+}

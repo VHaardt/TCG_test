@@ -390,6 +390,12 @@ class GameState:
             return -v if neg else v
         return v
 
+    def scia_depth(self, kind):
+        """Q-034: how many cards on top of the Scarti a Scia of this type reads (giro 11: Reazioni may read more)."""
+        if kind == "reaction" and self.r.scia_profondita_reazione:
+            return self.r.scia_profondita_reazione
+        return max(1, self.r.scia_profondita)
+
     def cond_ok(self, q, conds, ctx):
         for c in conds or ():
             (k, v), = c.items()
@@ -438,7 +444,7 @@ class GameState:
                 if att is None or att == "L" or self.first_kw.get(KW_ALIAS.get(v, v)) != att:
                     return False
             if k == "scia":                                 # Q-034: la carta in cima ai tuoi Scarti è di quel tipo
-                dis = self.p[q].discard[-max(1, self.r.scia_profondita):]   # Q-034 giro 9: quante carte in cima guarda
+                dis = self.p[q].discard[-self.scia_depth(v):]     # Q-034 giri 9 e 11: quante carte in cima guarda
                 if not any(CARDS[c].type == v for c in dis):
                     return False
             if k not in CONDS:
@@ -1227,8 +1233,11 @@ class GameState:
         self.stat_add("cards_played", a, cid)
         if self.stats is not None:                          # Q-034: la Scia della carta è accesa quando la giochi?
             for t in scia_types(cid):
-                dis = pl.discard[-max(1, self.r.scia_profondita):]
-                self.stat_add("scia", a, "accesa" if any(CARDS[x].type == t for x in dis) else "spenta")
+                dis = pl.discard[-self.scia_depth(t):]
+                acc = "accesa" if any(CARDS[x].type == t for x in dis) else "spenta"
+                self.stat_add("scia", a, acc)
+                self.stat_add("scia", a, f"{t}:{acc}")       # Q-034 giro 11: per tipo
+                self.stat_add("scia", a, f"{cid}|{acc}")      # e per carta
         self.say(f"  P{a+1} gioca {c.name}")
         if plan is not None:
             self.pay_plan(a, plan, cid)                     # tutti i costi della carta, nel modo scelto

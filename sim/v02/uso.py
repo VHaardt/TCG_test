@@ -113,6 +113,9 @@ def mech_table(recs):
             g["setacci"] += st.get("setacci", [0, 0])[q]
             g["congedi"] += st.get("congedi", [0, 0])[q]
             g["scia_on"] += st.get("scia", [{}, {}])[q].get("accesa", 0)
+            for k, v in st.get("scia", [{}, {}])[q].items():    # Q-034 giro 11: per tipo ("unit:accesa", ...)
+                if ":" in k:
+                    g["scia_" + k] += v
             g["scia_off"] += st.get("scia", [{}, {}])[q].get("spenta", 0)
             g["unit_pl"] += sum(v for cid, v in st["cards_played"][q].items()
                                 if cid in engine.CARDS and engine.CARDS[cid].type == "unit")
