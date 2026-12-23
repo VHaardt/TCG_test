@@ -212,7 +212,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 #mulligan { position: fixed; inset: 0; overflow: auto; background: var(--smalto); display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 1.2rem; text-align: center; } #mulligan > :first-child { margin-top: auto; } #mulligan > :last-child { margin-bottom: auto; } .m-sfida { display: flex; align-items: center; gap: 1.6rem; } .m-sfida > span { font: 500 1.6rem/1 var(--titoli); color: var(--tenue); } .m-sfida .carta-leader { width: clamp(120px, 21dvh, 200px); } .m-sfida .cl-nome span, .m-sfida .cl-valori { display: none; } .m-mano { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; } .m-mano .carta { --l: clamp(128px, 26dvh, 200px); cursor: pointer; transition: transform .2s, filter .2s; } .m-mano .carta:hover { transform: translateY(-6px); } .m-mano .scartata { transform: translateY(14px) scale(.93) !important; filter: grayscale(.85) brightness(.55); } .m-mano .scartata::after { content: "Da cambiare"; position: absolute; inset: auto 0 38%; font: 700 1.4rem/1.6 var(--titoli); background: var(--sangue); color: #fff; }
 
 /* ------------------------------------------------------------------ telefono e finestre strette */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 520px) {
   h1 { font-size: 2rem; } .casa { grid-template-columns: 1fr; align-content: center; gap: 1.4rem; min-height: calc(100dvh - 2.4rem); } .casa-leader { width: min(46vw, 25dvh); order: -1; justify-self: start; } .casa-leader .ritratto { box-shadow: 0 8px 20px rgba(3,5,16,.45); } .casa-leader p { display: none; } .motto { margin: .8rem 0 1.2rem; font-size: 1.15rem; } .casa-menu :is(a, button) { font-size: 1.6rem; line-height: 1.4; } .casa-menu .primo { font-size: 1.55rem; } .casa-sotto { margin-top: 1rem; }
   .scelta-mazzo, .editor, .draft { grid-template-columns: minmax(0, 1fr); } .sm-dettaglio, .e-lato { position: static; max-height: none; } .griglia-carte { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; } .fila { overflow-x: auto; flex: none; } .fila button { padding: 0 .55rem; white-space: nowrap; } .filtri { flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 8; background: var(--notte); margin: .4rem -1.2rem .6rem; padding: .5rem 1.2rem; scrollbar-width: none; } .filtri input { flex: 0 0 11rem; } .leader-fila .carta-leader { width: 27vw; padding: 5px; } .leader-fila .cl-nome b { font-size: 1.15rem; } .leader-fila :is(.cl-nome span, .cl-valori) { display: none; }
   .leader-scelta { grid-template-columns: 1fr; gap: .8rem; } .leader-scelta section { padding: .7rem; gap: .5rem; } .leader-scelta .carta-leader { width: 100%; display: grid; grid-template-columns: 84px 1fr; column-gap: .8rem; } .leader-scelta .ritratto { grid-row: span 2; } .leader-scelta .cl-nome { align-self: end; } .leader-scelta .lati { font-size: .92rem; gap: .35rem; line-height: 1.25; } .leader-scelta .btn { width: 100%; }
@@ -231,22 +231,19 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
   #lezione { padding: .7rem .9rem; font-size: .98rem; line-height: 1.3; } #lezione h3 { font-size: 1.35rem; } #lezione .bottoni { margin-top: .5rem; }
   .carta.grande { --l: min(250px, 62vw); } .m-mano { gap: .5rem; } .m-mano .carta { --l: 28vw; } .foglio .nota, .aiuto { margin-top: .4rem; font-size: .88rem; line-height: 1.3; } .scelta { min-height: 56px; } .m-sfida .carta-leader { width: 27vw; } .numeri { font-size: 3.4rem; } .invitato section:first-child { order: 2; }
 }
-@media (max-height: 520px) and (orientation: landscape) { #tavolo { gap: 2px 10px; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) 84px; } .l-quadro { height: 62px; } .l-nome, .l-stato, .l-gemme i { display: none; } .l-gemme { display: flex; } .l-gemme small { min-width: 0; } .centro { min-height: 40px; } .d-lato b { font-size: 2rem; } .passi, .l-riga1 { display: none; } .in-mano { --l: 84px; } #racconto { visibility: hidden; } #fine-turno { min-height: 48px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
-@media (max-width: 860px) { #r-testo figure { overflow-x: auto; } #r-testo figure svg { width: 880px; max-width: none; } #r-testo figure figcaption { position: sticky; left: 0; width: max-content; max-width: 100%; } #r-testo figure:has(svg) figcaption::after { content: " Scorri di lato per vederla tutta."; } }
+@media (max-width: 860px), (max-height: 520px) { #r-testo figure { overflow-x: auto; } #r-testo figure svg { width: 880px; max-width: none; } #r-testo figure figcaption { position: sticky; left: 0; width: max-content; max-width: 100%; } #r-testo figure:has(svg) figcaption::after { content: " Scorri di lato per vederla tutta."; } }
 .avversario { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-bottom: 1.4rem; } .avversario label { display: grid; gap: .3rem; font-weight: 700; } .avversario select { background: var(--smalto); color: var(--osso); border: 1px solid var(--linea); border-radius: 8px; min-height: 46px; padding: 0 .8rem; font: inherit; font-weight: 500; max-width: 88vw; } .invitato section:first-child { opacity: .75; }
 .btn:disabled { opacity: .5; cursor: default; }
-/* telefono coricato: il tavolo è pensato in piedi */
-#gira { display: none; } @media (orientation: landscape) and (max-height: 460px) and (pointer: coarse) { .in-partita #gira { display: grid; place-content: center; justify-items: center; gap: .6rem; position: fixed; inset: 0; z-index: 95; background: var(--notte); font: 700 1.6rem/1.2 var(--titoli); text-align: center; } }
-@media (min-width: 861px) { .alzato .l-quadro { height: clamp(80px, 14dvh, 150px); } .alzato .leader { gap: 3px; } .alzato .l-dati { gap: 2px; } .l-quadro { transition: rotate .3s, filter .3s, height .2s; } }
+@media (min-width: 861px) and (min-height: 521px) { .alzato .l-quadro { height: clamp(80px, 14dvh, 150px); } .alzato .leader { gap: 3px; } .alzato .l-dati { gap: 2px; } .l-quadro { transition: rotate .3s, filter .3s, height .2s; } }
 .colpisce #frecce { display: none; }
 .carta-in-scena.minuta .carta.grande { --l: 40vw; }
 /* Scia: la carta in cima ai tuoi Scarti accende gli effetti delle carte in mano */
 .cima { color: var(--oro); border: 1px solid currentColor; border-radius: 4px; padding: 0 .2em; margin-left: .1em; align-self: center; }
 .c-round { display: none; font-style: normal; } .v-conto { font-size: .86em; opacity: .75; padding-left: .8em; }
-@media (max-width: 860px) { .c-round { display: inline; } .l-gemme small, .l-gemme > span { white-space: nowrap; } }
+@media (max-width: 860px), (max-height: 520px) { .c-round { display: inline; } .l-gemme small, .l-gemme > span { white-space: nowrap; } }
 @media (max-width: 380px) { .l-gemme { gap: .45rem !important; } .l-pile { gap: .35rem !important; font-size: .88rem !important; } .l-pile button { min-width: 34px !important; } }
-.scia-si::before { content: "Scia"; position: absolute; z-index: 3; top: -9px; left: 38%; padding: 1px 7px 2px; border-radius: 99px; background: var(--oro); color: #23180a; font: 700 11px/1.3 inherit; font-family: inherit; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.scia-si::before { content: "Scia"; position: absolute; z-index: 3; top: -9px; left: 38%; padding: 1px 7px 2px; border-radius: 99px; background: var(--oro); color: #23180a; font-weight: 700; font-size: 12px; line-height: 1.3; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
 .unita.reliquia.giocabile .u-corpo { box-shadow: 0 0 0 3px var(--oro), 0 0 18px rgba(230,176,76,.45); }
 /* difese: una linguetta per ogni modo di rispondere all'attacco */
 .difese { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .6rem; }
@@ -254,7 +251,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .difese small { display: block; font-weight: 400; color: var(--tenue); } .difese b { color: #7ec8ff; }
 .difese [aria-selected="true"] { border-color: var(--oro); background: var(--rialzo); }
 .d-testo { margin: .6rem auto 0; max-width: 34rem; text-align: center; font-size: .95rem; line-height: 1.35; }
-@media (max-width: 860px) { .foglio:has(.difese) { max-height: 74dvh; } .foglio:has(.difese) .f-riepilogo { margin: .1rem 0; } .difese { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; margin-top: .4rem; } .difese button { padding: .2rem .5rem; font-size: .88rem; min-height: 40px; } .difese span { flex: 1; min-width: 0; } .d-testo { margin-top: .4rem; font-size: .88rem; } .paganti button { font-size: .85rem; } }
+@media (max-width: 860px), (max-height: 520px) { .foglio:has(.difese) { max-height: 74dvh; } .foglio:has(.difese) .f-riepilogo { margin: .1rem 0; } .difese { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; margin-top: .4rem; } .difese button { padding: .2rem .5rem; font-size: .88rem; min-height: 40px; } .difese span { flex: 1; min-width: 0; } .d-testo { margin-top: .4rem; font-size: .88rem; } .paganti button { font-size: .85rem; } }
 .paganti { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .35rem; margin-top: .6rem; font-size: .9rem; color: var(--tenue); }
 .paganti button { padding: .3rem .7rem; min-height: 38px; border-radius: 99px; border: 1px solid var(--linea); color: var(--osso); } .paganti [aria-pressed="true"] { border-color: var(--oro); background: var(--rialzo); }
 
@@ -263,7 +260,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .fascia p { max-width: min(640px, 84vw); margin-top: .5rem; font-size: 1.1rem; line-height: 1.3; }
 .scia-si::before { animation: accende .7s cubic-bezier(.34,1.56,.64,1); } @keyframes accende { from { transform: scale(0) translateY(40px); opacity: 0; box-shadow: 0 0 30px 12px var(--oro); } }
 #e-barra { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 520px) {
   #e-barra { display: flex; align-items: center; gap: .5rem; position: fixed; z-index: 20; inset: auto 0 0; padding: .6rem 1rem max(.6rem, env(safe-area-inset-bottom)); background: #10152b; border-top: 1px solid var(--linea); } #e-barra b { font: 700 1.6rem/1 var(--titoli); color: var(--oro-chiaro); } #e-barra span { color: var(--tenue); flex: 1; } .editor { padding-bottom: 5rem; }
   .m-sfida .cl-nome b { font-size: 1.05rem; } #m-ok { position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 6px 24px rgba(3,5,16,.8); }
 }
@@ -273,32 +270,54 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 }
 @media (max-width: 400px) and (orientation: portrait) { .l-dati { grid-template-columns: 1fr !important; } .l-pile { gap: .9rem !important; } .l-pile button { min-height: 30px !important; margin-block: -4px !important; } .l-quadro { height: 104px !important; } }
 /* in mano, su schermi bassi, il testo piccolo non si legge: si vede quando la carta si alza */
-@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover) .c-testo { visibility: hidden; } .in-mano:not(:hover):not(:last-child) .c-nome { right: auto; width: 74cqw; justify-items: start; text-align: left; font-size: 7.8cqw; line-height: .95; left: 5cqw; padding: 0; white-space: normal; } }
+@media (min-width: 861px) and (min-height: 521px) and (max-height: 900px) { .in-mano:not(:hover) .c-testo { visibility: hidden; } .in-mano:not(:hover):not(:last-child) .c-nome { right: auto; width: 74cqw; justify-items: start; text-align: left; font-size: 7.8cqw; line-height: .95; left: 5cqw; padding: 0; white-space: normal; } }
 @media (min-width: 1500px) { .draft { max-width: 1240px; margin-inline: auto; } .d-offerta .carta { --l: 250px; } }
-@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome::before, .in-mano:not(:hover):not(:last-child) .c-nome::after { display: none; } }
+@media (min-width: 861px) and (min-height: 521px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome::before, .in-mano:not(:hover):not(:last-child) .c-nome::after { display: none; } }
 
 /* ------------------------------------------------------------------ giro 5 */
 .unita.reliquia.spezzabile .u-corpo { box-shadow: 0 0 0 2px var(--osso); } .spezzabile { cursor: pointer; }
 #foglio #ripensaci { position: sticky; bottom: -.4rem; background: #10152b; width: 100%; }
-@media (min-width: 861px) { #foglio .scelte:has(> .scelta:nth-child(6)) { flex-wrap: nowrap; gap: .35rem; } #foglio .scelte:has(> .scelta:nth-child(6)) .scelta { min-width: 0; flex: 1 1 0; padding: .3rem .4rem; min-height: 0; line-height: 1.15; } #foglio .scelte:has(> .scelta:nth-child(6)) .gemme { display: none; } }
+@media (min-width: 861px) and (min-height: 521px) { #foglio .scelte:has(> .scelta:nth-child(6)) { flex-wrap: nowrap; gap: .35rem; } #foglio .scelte:has(> .scelta:nth-child(6)) .scelta { min-width: 0; flex: 1 1 0; padding: .3rem .4rem; min-height: 0; line-height: 1.15; } #foglio .scelte:has(> .scelta:nth-child(6)) .gemme { display: none; } }
 .f-dettagli { margin-top: .8rem; } .f-dettagli summary { cursor: pointer; color: var(--tenue); padding: .4rem; }
 #assente .btn { display: block; margin: .6rem auto 0; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 520px) {
   #foglio .scelta .gemme.tante, #foglio .scelte:has(> .scelta:nth-child(6)) .gemme { display: none; } #foglio .scelte:has(> .scelta:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } #foglio .scelte:has(> .scelta:nth-child(7)) .scelta em { font-size: .78rem; }
   .reliquia .u-nome { display: none; } .m-mano .carta { --l: min(43vw, 210px); }
 }
-@media (min-width: 861px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome.stretto { font-size: 7.6cqw; } }
+@media (min-width: 861px) and (min-height: 521px) and (max-height: 900px) { .in-mano:not(:hover):not(:last-child) .c-nome.stretto { font-size: 7.6cqw; } }
 
 /* ------------------------------------------------------------------ giro 6 */
 .unita.reliquia.spezzabile::after { content: "Spezza"; position: absolute; z-index: 3; top: -9px; left: 50%; translate: -50% 0; padding: 1px 7px 2px; border-radius: 99px; background: var(--osso); color: #1a1f3a; font: 700 11px/1.3 var(--titoli); }
 .fascia.rossa b { color: #ff8f8f; } .traguardo { margin: .8rem auto 0; padding: .5rem .9rem; border-radius: 10px; border: 1px solid var(--oro); color: var(--oro-chiaro); }
 .scala { margin: 1.2rem 0; } .scala h2 small { font-size: 1rem; color: var(--tenue); margin-left: .5rem; } .scala > div { display: grid; grid-template-columns: repeat(6, minmax(0, 130px)); gap: .7rem; margin-top: .6rem; }
 .scala button { display: grid; justify-items: center; gap: .15rem; padding: .5rem .3rem; border-radius: 12px; border: 1px solid transparent; background: var(--smalto); color: var(--osso); font: inherit; cursor: pointer; } .scala button[aria-pressed="true"] { border-color: var(--oro); } .scala .ritratto { width: 74px; height: 80px; } .scala small { font-size: .82rem; color: var(--tenue); } .scala small.si { color: var(--oro-chiaro); }
-@media (max-width: 860px) { .scala > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } }
+@media (max-width: 860px), (max-height: 520px) { .scala > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } }
 
 /* ------------------------------------------------------------------ giro 7 */
 .fascia span { max-width: min(640px, 84vw); margin-inline: auto; text-align: center; } .in-mano .c-forza.su b { color: var(--oro-chiaro); }
-@media (max-width: 860px) { .fascia { background: #0b1024; } #tavolo:has(#salta:not(.nascosto)) .duello { padding-right: 92px; } }
+@media (max-width: 860px), (max-height: 520px) { .fascia { background: #0b1024; } #tavolo:has(#salta:not(.nascosto)) .duello { padding-right: 92px; } }
 .u-segni .spenta { opacity: .75; filter: grayscale(1); } .u-segni small { font: 700 9cqw/1 var(--testo, inherit); margin-top: -3cqw; } .u-segni span:has(small) { height: 27cqw; }
 .fascia .perde { color: var(--tenue); font-size: .92em; } .scelte.larghe em { font-style: normal; display: block; }
-@media (hover: hover) and (max-width: 860px) { .in-mano { --riga: min(var(--l) * .9, (92vw - var(--l)) / max(var(--n) - 1, 1)); } }
+@media (hover: hover) and (max-width: 860px), (hover: hover) and (max-height: 520px) { .in-mano { --riga: min(var(--l) * .9, (92vw - var(--l)) / max(var(--n) - 1, 1)); } }
+
+/* ------------------------------------------------------------------ giro 9: Scie in gioco, telefono coricato */
+.unita:is(.scia-si, .scia-spenta)::before { z-index: 4; top: auto; bottom: -7px; left: 50%; translate: -50% 0; } .scia-spenta::before { content: "Scia"; position: absolute; padding: 1px 7px 2px; border-radius: 99px; background: #2a3158; color: #9aa3cf; font-weight: 700; font-size: 11px; line-height: 1.3; }
+.scia-perche { max-width: 20rem; line-height: 1.3; color: var(--tenue); } .scia-perche.si b { color: var(--oro-chiaro); } .nota-scia:empty { display: none; } .nota-scia { color: var(--oro-chiaro) !important; }
+@media (orientation: landscape) and (max-height: 520px) {
+  #tavolo { gap: 3px 10px; padding-block: 5px 0; grid-template: "la ca ba" minmax(0, 1fr) "la ce ba" auto "li ci ba" minmax(0, 1fr) "li ma ba" 66px / clamp(150px, 21vw, 190px) minmax(0, 1fr) 104px; }
+  #tavolo.di-lato { grid-template-columns: clamp(150px, 21vw, 190px) minmax(0, 1fr) 40vw; } .di-lato .barra { visibility: hidden; }
+  .leader { flex-direction: column; gap: 3px; padding-bottom: 0 !important; justify-content: center; } .l-quadro { width: 100%; height: clamp(50px, 19dvh, 90px); } .l-nome { display: none; } .l-forza, .l-tempra { font-size: 1.15rem; height: 24px; padding: .1em .3em; } .l-dati { gap: 1px; } .l-riga1 { flex-wrap: nowrap; font-size: .85rem; } .targa { font-size: .68rem; padding: .05em .35em; white-space: nowrap; } .corde .targa.oro { display: none; } .vite { min-height: 24px; gap: 2px; } .vita { width: 9px; height: 20px; } .cicatrice { width: 19px; height: 23px; } .l-gemme { display: flex; gap: .6rem; } .l-gemme > span { gap: .2rem; } .l-gemme small { font-size: .74rem; min-width: 0; white-space: nowrap; } .l-gemme i:nth-child(n+2) { display: none; } .l-pile { gap: .5rem; font-size: .86rem; } .l-pile button { min-height: 36px; min-width: 36px; margin-block: -8px; } .l-stato { font-size: .76rem; line-height: 1.1; }
+  .mano-avv, #rotta, #racconto, #t-suoni, .passi, .centro::before, .centro::after { display: none; } .campo.avv { padding-top: 0; } .campo { gap: 6px; } .unita { --h: min(97cqh, calc((100cqw - 4 * 6px) / var(--posti, 4) * 1.32)); }
+  .centro { min-height: 26px; } .centro:has(.duello) { z-index: 7; } .stato-turno b { font-size: 1.1rem; display: inline; } .stato-turno span { font-size: .82rem; margin-left: .5em; } .duello { grid-template-columns: 1fr 1fr; gap: 14px; } .d-lato b { font-size: 1.6rem; } .d-lato span { font-size: .85rem; } .d-lato small { display: none; }
+  .barra { padding: 0 0 max(8px, env(safe-area-inset-bottom)); justify-content: space-between; } .tasti-turno .btn { min-height: 40px; font-size: .85rem; padding: 0 .4rem; } #fine-turno { min-height: 54px; font-size: 1.15rem; padding: 0 .4rem; }
+  .in-mano { --l: 88px; --riga: min(var(--l) * .9, (100cqw - var(--l)) / max(var(--n) - 1, 1)); top: 2px; transform: translateX(calc(var(--o) * var(--riga))); } .mano { container-type: inline-size; } .in-mano .c-nome { display: none; }
+  .foglio, .foglio:has(.difese) { left: auto; translate: 0 0; right: max(6px, env(safe-area-inset-right)); top: 6px; bottom: 6px; width: calc(40vw - 4px); max-height: none; border-radius: 14px; padding: .5rem .6rem; } .foglio h3 { font-size: 1.15rem; } .foglio .scelte { gap: .3rem; } .foglio .scelta { min-height: 44px; padding: .2rem .3rem; } .foglio .nota, .aiuto { font-size: .82rem; }
+  #foglio .scelte:has(> .scelta:nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } #foglio .scelte:has(> .scelta:nth-child(4)) .scelta { min-width: 0; line-height: 1.1; font-size: .82rem; } #foglio .scelte:has(> .scelta:nth-child(4)) .gemme { display: none; } .foglio .scelte.larghe { display: grid !important; grid-template-columns: 1fr !important; } .foglio .difese button { min-height: 36px; font-size: .82rem; } .d-testo { font-size: .8rem; margin-top: .25rem; line-height: 1.2; } .paganti { margin-top: .25rem; font-size: .8rem; gap: .2rem; } .paganti span { flex-basis: 100%; } .paganti button { min-height: 34px; padding: .15rem .6rem; } .foglio .f-riepilogo { display: none; } .difesa .scelte { position: sticky; bottom: -.5rem; padding: .25rem 0 .4rem; background: #10152b; }
+  .scheda-f { width: min(94vw, 620px); max-height: 97dvh; } .scheda-f .f-corpo { padding: .6rem .8rem; } .scheda .carta.grande { --l: min(200px, 46dvh); } .scheda-azioni { flex-direction: row; flex-wrap: wrap; } .scheda-azioni .btn { flex: 1 1 auto; }
+  .casa h1 { font-size: 2.4rem; } .motto { margin: .2rem 0 .5rem; font-size: 1rem; } .casa-menu :is(a, button) { font-size: 1.2rem; line-height: 1.3; } .casa-menu .primo { font-size: 1.25rem; margin-bottom: .2rem; }
+  .scheda { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem 1rem; align-content: start; align-items: start; justify-items: start; text-align: left; } .scheda > .carta { grid-row: 1 / span 6; } .scheda-azioni { margin-top: .4rem; } .scheda-azioni .btn { min-height: 42px; }
+  .carta.grande { --l: min(200px, 44dvh); } .fascia { padding: .6rem 0; } .numeri { font-size: 2.4rem; } .esito-scontro b { font-size: 1.4rem; }
+  #mulligan { gap: .4rem; padding: .5rem 1rem; } .m-sfida { display: none; } .m-mano { flex-wrap: nowrap; } .m-mano .carta { --l: min(17vw, 34dvh); } #mulligan h2 { font-size: 1.3rem; } #mulligan p { font-size: .9rem; line-height: 1.2; } #mulligan .btn.grande { min-height: 44px; } #mulligan .aiuto { display: none; }
+  .casa { grid-template-columns: 1fr auto; min-height: 0; } .casa-leader { order: 1; width: 34dvh; } .scelta-mazzo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #lezione { width: min(300px, 40vw); padding: .5rem .8rem; font-size: .9rem; } #lezione h3 { font-size: 1.15rem; }
+}

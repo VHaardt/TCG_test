@@ -115,8 +115,8 @@ function mostraCarta(id, scritta, lato, tiene = 850, su = null) {
   if (su) {
     const [x, y] = centro(R(su)), destra = x < innerWidth / 2;
     el.style.left = (destra ? Math.min(innerWidth - 150, x + innerWidth * 0.3) : Math.max(150, x - innerWidth * 0.3)) + "px";
-    if (innerWidth <= 860) { el.classList.add("minuta"); el.style.left = "50%"; el.style.top = y > innerHeight / 2 ? "26%" : "66%"; }
-    setTimeout(() => { if (el.isConnected) { su.classList.add("bersaglio"); lineaFreccia(innerWidth <= 860 ? centro(R(el)) : [R(el).left + (destra ? 10 : R(el).width - 10), R(el).top + R(el).height * 0.55], [x, y], "mira"); } }, 320 * ritmo());
+    if ((piccolo() && !coricato())) { el.classList.add("minuta"); el.style.left = "50%"; el.style.top = y > innerHeight / 2 ? "26%" : "66%"; }
+    setTimeout(() => { if (el.isConnected) { su.classList.add("bersaglio"); lineaFreccia((piccolo() && !coricato()) ? centro(R(el)) : [R(el).left + (destra ? 10 : R(el).width - 10), R(el).top + R(el).height * 0.55], [x, y], "mira"); } }, 320 * ritmo());
     setTimeout(() => { su.classList.remove("bersaglio"); $("#frecce").innerHTML = ""; }, (320 + tiene) * ritmo());
   }
   return appare(el, tiene, { da: `translateY(${lato === "avv" ? -120 : 120}px) scale(.6)`, ms: 300 });
@@ -147,8 +147,8 @@ async function animScontro(prima, e, ignorata, cadute = []) {
     muovi(a, [{ translate: `${x}px ${y}px`, scale: 1.1 }, { translate: "0 0", scale: 1 }], 380).then(() => a.classList.remove("in-volo"));
   }
   suono(colpo ? "colpo" : "parata");
-  if (d && !unita && innerWidth > 860) punto = [R(d).right + 60, punto[1]];          // l'esito sta accanto al Leader, non sopra Vite e Cicatrici
-  else if (d && innerWidth <= 860) punto = [innerWidth / 2, centro(R($("#centro")))[1]];          // sul telefono fra i due campi: non copre le Unità
+  if (d && !unita && !piccolo()) punto = [R(d).right + 60, punto[1]];          // l'esito sta accanto al Leader, non sopra Vite e Cicatrici
+  else if (d && piccolo()) punto = [innerWidth / 2, centro(R($("#centro")))[1]];          // sul telefono fra i due campi: non copre le Unità
   schegge(...(d ? centro(R($(".ritratto", d) || d)) : punto), colpo ? 14 : 7, colpo ? "var(--sangue)" : "var(--oro)");
   if (d) scossa(d, colpo ? 10 : 4);
   if (colpo) scossa($("#tavolo"), Math.min(8, 3 + (+e.fa - +e.db)), 380);
