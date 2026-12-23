@@ -32,8 +32,11 @@ const coppieLegami = (id, ids) => [...new Set(ids)].flatMap((x) => legami(id, x)
 function legateOra(id) {
   if (!P?.io || P.fine) return [];
   const g = P.io, qui = [...(g.mano || []), ...g.unita.map((u) => u.id), ...g.reliquie, g.leader.id].filter((x) => x !== id), out = [];
-  for (const x of new Set(qui)) for (const l of legami(id, x)) if (l.dove !== "scarti") out.push([x, l.t]);
-  for (const x of new Set(g.scarti)) for (const l of legami(id, x)) if (l.dove && l.da === id) out.push([x, l.t, true]);
+  const campo = new Set([...g.unita.map((u) => u.id), ...g.reliquie]), mano = new Set(g.mano || []);
+  // una Risonanza scatta solo dal campo, quando giochi dalla mano; le Reazioni si giocano nel turno avversario
+  const adesso = (x, l) => l.dove !== "campo" || (campo.has(l.da) && mano.has(l.da === id ? x : id) && (CARTA[l.da === id ? x : id].tipo !== "Reazione" || !P.attivo_sei_tu));
+  for (const x of new Set(qui)) for (const l of legami(id, x)) if (l.dove !== "scarti" && adesso(x, l)) out.push([x, l.t]);
+  for (const x of new Set(g.scarti)) for (const l of legami(id, x)) if (["scarti", "crescita"].includes(l.dove) && l.da === id) out.push([x, l.t, true]);
   return out;
 }
 const mio = (el) => el && P && !P.fine && el.closest("#tavolo") && !el.closest("#campo-avv, #leader-avv");
@@ -51,7 +54,7 @@ function accendiLegami(el) {
 function filo(da, a, scritta, ritardo = 0) {
   if (!da || !a || da === a || !ritmo()) return;
   const [x1, y1] = centro(R(da)), [x2, y2] = centro(R(a)), cx = (x1 + x2) / 2 + (y2 - y1) * 0.18, cy = (y1 + y2) / 2 - Math.abs(x2 - x1) * 0.18 - 20;
-  const s = nodo(`<div class="filo" aria-hidden="true"><svg><path pathLength="1" d="M${x1},${y1}Q${cx},${cy} ${x2},${y2}"/></svg><b style="left:${x2}px;top:${y2}px">${esc(scritta)}</b></div>`);
+  const s = nodo(`<div class="filo" aria-hidden="true"><svg><path pathLength="1" d="M${x1},${y1}Q${cx},${cy} ${x2},${y2}"/></svg><b style="left:${Math.max(scritta.length > 8 ? 136 : 30, Math.min(innerWidth - (scritta.length > 8 ? 136 : 30), x2))}px;top:${y2}px">${esc(scritta)}</b></div>`);
   document.body.append(s);
   muovi($("path", s), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 520, { delay: ritardo * ritmo(), fill: "both", easing: "ease-out" });
   muovi($("b", s), [{ opacity: 0, transform: "translate(-50%,-50%) scale(.5)" }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)" }], 260, { delay: (ritardo + 400) * ritmo(), fill: "both" });
@@ -95,17 +98,17 @@ async function animCombo(prima, f, ev) {
     if (e.t === "fianco") {
       const g = e.chi === "io" ? "io" : "avversario", cb = f.combattimento, attacca = cb && cb.attacca_tu === (e.chi === "io");
       const u = f[g].unita.find((x) => x.id === e.carta && !x.pronta && prima[g].unita.some((y) => y.uid === x.uid && y.pronta));
-      if (u && cb) filo(entita(e.chi, u.uid), entita(e.chi, (attacca ? cb.att_ref : cb.bersaglio_ref) ?? "L"), "Fianco", n++ * 90);
+      if (u && cb) filo(entita(e.chi, u.uid), entita(e.chi, (attacca ? cb.att_ref : cb.bersaglio_ref) ?? "L"), `Fianco: ${nudo(CARTA[e.carta].fianco)}`, n++ * 90);
     } else if (e.t === "risuona") {
       const chi = e.chi || (prima.attivo_sei_tu ? "io" : "avv"), el = $$(`#campo-${chi} [data-card="${e.carta}"]`).pop();
       if (!el) continue;
-      const [x, y] = centro(R(el)), s = effimero(`${ico("risonanza")} Risuona`, "eco", [x, y]);
+      const [x, y] = centro(R(el)), s = effimero(`<b>${ico("risonanza")} ${esc(nomeC(e.carta))}</b>${CARTA[e.carta].eco ? `<span>${testoCarta(CARTA[e.carta].eco)}</span>` : ""}`, "eco", [Math.max(130, Math.min(innerWidth - 130, x)), y]);
       muovi(el, [{ filter: "none" }, { filter: "drop-shadow(0 0 16px var(--oro)) brightness(1.35)" }, { filter: "none" }], 700);
-      muovi(s, [{ opacity: 0, transform: "translate(-50%,-20%) scale(.6)" }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.25 }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.75 }, { opacity: 0, transform: "translate(-50%,-130%)" }], 1100).then(() => s.remove());
+      muovi(s, [{ opacity: 0, transform: "translate(-50%,-20%) scale(.6)" }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.12 }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.88 }, { opacity: 0, transform: "translate(-50%,-130%)" }], 2000).then(() => s.remove());
       n++;
     }
   }
-  if (n) { suono("gemma", 4); await attesa(ev.some((e) => e.t === "fianco") ? 1200 : 700); }
+  if (n) { suono("gemma", 4); await attesa(1300); }
 }
 
 // ------------------------------------------------------------------ nel mazzo
