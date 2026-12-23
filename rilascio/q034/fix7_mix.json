@@ -1,0 +1,36 @@
+{
+ "id": "fix7",
+ "nota": "Q-034 giro 6, seconda passata (da applicare dopo fix6_mix): M3 Thorn Lupi nella Radura con più corpo e curva più bassa (-2 Goblin di Fossa, -2 Collana di Zanne, -Abbordatore, -Quartiermastro, -Capobanda; +2 Scudiera della Radura, +2 Lanciere della Barriera, +2 Rampicante sul Bastione, +Edera alle Caviglie); M1 una Reazione da 1 in meno (-Remo di Traverso, -Difensore del Gregge; +Sirena Veggente, +Reduce Sfregiato). IA semplice, 80 partite per incrocio sulle 10 liste: M3 da 36.0 a 44.2, M1 da 55.6 a 53.8, L02 da 58.1 a 56.0, L06 da 44.9 a 44.9; tutte fra 44 e 56.",
+ "mazzi": {
+  "mix_M1_maera_bunker": {
+   "-": [
+    "BLU-009",
+    "NEU-009"
+   ],
+   "+": [
+    "BLU-005",
+    "NEU-008"
+   ]
+  },
+  "mix_M3_thorn_lucchetto": {
+   "-": [
+    "VER-004",
+    "VER-004",
+    "BLU-020",
+    "VER-003",
+    "VER-022",
+    "VER-022",
+    "BLU-010"
+   ],
+   "+": [
+    "VER-014",
+    "VER-014",
+    "BLU-001",
+    "BLU-001",
+    "NEW-V05",
+    "NEW-V05",
+    "VER-012"
+   ]
+  }
+ }
+}
