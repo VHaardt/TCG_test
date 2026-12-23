@@ -65,7 +65,13 @@ async function riproduci() {
   if (p.fine && fineVista !== mia) { fineVista = mia; Guida.togli(); mostraFine(p); } else Guida.guarda();
 }
 
-let mosseAvv = 0;
+let mosseAvv = 0, carteLette = new Set();
+// una carta mai vista in questa partita resta il tempo di leggerla, le altre passano in fretta
+function perLeggere(id, conBersaglio) {
+  const k = `${partitaId}/${id}`, nuova = !carteLette.has(k);
+  carteLette.add(k);
+  return nuova ? 900 : conBersaglio ? 600 : 380;
+}
 async function passaggio(prima, f) {
   const ev = f.eventi || [];
   if (!prima) return disegna(f, false);
@@ -80,7 +86,7 @@ async function passaggio(prima, f) {
   for (const e of fila) {
     const io = e.chi === "io", tipo = e.carta && CARTA[e.carta]?.tipo;
     if (e.t === "scontro") await animScontro(prima, e, ev.find((x) => x.t === "ignorata"), ev.filter((x) => x.t === "sconfitta"));
-    else if (e.t === "gioca" && (!io || tipo === "Tattica")) await mostraCarta(e.carta, io ? "Giochi" : `${nomeA} gioca`, e.chi, io ? 420 : 900, !io && f.su ? entita(f.su.lato, f.su.uid) : null);
+    else if (e.t === "gioca" && (!io || tipo === "Tattica")) await mostraCarta(e.carta, io ? "Giochi" : `${nomeA} gioca`, e.chi, io ? 420 : perLeggere(e.carta, !!f.su), !io && f.su ? entita(f.su.lato, f.su.uid) : null);
     else if (e.t === "gioca") suono("carta");
     else if (e.t === "rimargina") { suono("cura"); await mostraCarta(e.carta, io ? "Rimargini: la Cicatrice torna in mano" : `${nomeA} Rimargina`, e.chi, 700); }
     else if (e.t === "paga_cicatrice") { suono("sconfitta"); await mostraCarta(e.carta, io ? "Questa Cicatrice paga 1 gemma" : `${nomeA} paga con una Cicatrice`, e.chi, scontro ? 380 : 650); }
@@ -116,7 +122,7 @@ async function passaggio(prima, f) {
   for (const e of ev) {
     if (e.t === "risveglio") await animRisveglio(e.chi, (e.chi === "io" ? f.io : f.avversario).leader);
     if (e.t === "abilita") { const L = $(`#leader-${e.chi} .ritratto`); suono("gemma"); muovi(L, [{ filter: "brightness(1.8)" }, { filter: "none" }], 500); await attesa(350); }
-    if (e.t === "attacco") { suono("attacco"); await attesa(e.chi === "io" ? 200 : 620); }
+    if (e.t === "attacco") { suono("attacco"); await attesa(e.chi === "io" ? 200 : 450); }
     if (e.t === "oppone") { suono("opposizione"); await attesa(e.chi === "io" ? 200 : 650); }
     if (e.t === "turno") {
       const io = e.chi === "io";
@@ -125,7 +131,7 @@ async function passaggio(prima, f) {
     }
   }
   const g = f.combattimento?.gemme_attacco;
-  if (g && prima.combattimento && prima.combattimento.gemme_attacco == null) { for (let k = 0; k < Math.min(g, 5); k++) setTimeout(() => suono("gemma", k), k * 70); await attesa(f.combattimento.attacca_tu ? 250 : 700); }
+  if (g && prima.combattimento && prima.combattimento.gemme_attacco == null) { for (let k = 0; k < Math.min(g, 5); k++) setTimeout(() => suono("gemma", k), k * 70); await attesa(f.combattimento.attacca_tu ? 250 : 450); }
   if (!ev.length) await attesa(120);
 }
 
@@ -365,7 +371,8 @@ function disegnaFoglio(p, mio) {
   spazioFoglio();
   if (!mio) return;
   const attacco = p.fase === "pugno_att" || p.fase === "impeto";     // senza gemme c'è una sola scelta: il pannello serve solo ad avvisare che fallisce
-  const inutile = p.azioni.length === 1 && !p.guida?.lezioni.length && (!attacco || p.azioni[0].esito?.colpo);
+  // il turno lo chiude sempre chi gioca, anche quando gli resta solo «Fine turno»
+  const inutile = p.fase !== "main" && p.azioni.length === 1 && !p.guida?.lezioni.length && (!attacco || p.azioni[0].esito?.colpo);
   // niente da decidere e niente da imparare: si va avanti senza aprire il pannello
   if (inutile && !(!attacco && PREF.aiuti && detto !== partitaId && p.io.mano.some((id) => CARTA[id].tipo === "Reazione"))) return daSolo(p.guida ? 900 : 300);
   const az = p.azioni, b = (a, dentro, cl = "", con = "", via = false) => `<button class="scelta ${a.bloccata ? "bloccata" : cl} ${via ? "nascosto" : ""}" data-con="${con}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
