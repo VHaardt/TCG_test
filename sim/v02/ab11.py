@@ -97,6 +97,8 @@ def mech_totals(recs):
         "Opposizioni per partita": f("opp"),
         "Brace persa %": 100 * tot["persa"] / max(1, tot["presa"]),
         "Turni senza carte giocate %": 100 * tot["vuoti"] / max(1, tot["turni"]),
+        "Turni senza carte giocate, senza contare l'Attizzare da solo % (Q-035 giro 5)": 100 * tot["vuoti_carta"] / max(1, tot["turni"]),
+        "Attizzare senza giocata per partita (Q-035 giro 5)": f("attizza_sola"),
         "Turni R1–3 senza azioni %": 100 * tot["r13_vuoti"] / max(1, tot["r13"]),
         "Unità ferme (M6) %": 100 * tot["unit_idle"] / max(1, tot["unit_turns"]),
         "Vita pagata come costo per partita": f("vita_costi"),
@@ -183,6 +185,13 @@ def main(argv=None):
                 cells.append("—" if c is None else f"{c['rate']:.0f}% ({c['delta']:+.0f})" if c["delta"] == c["delta"]
                              else f"{c['rate']:.0f}%")
             L.append(f"| {cid} | " + " | ".join(cells) + " |")
+    L += ["", "## Carte che vincono più del 60% quando giocate (almeno 40 partite con la carta giocata)", "",
+          "| Braccio | Carte (vittorie giocata %, Δ giocata − ferma) |", "|---|---|"]
+    for nm in names:                                    # Q-035 giro 5
+        hot = sorted((c for c in res[nm]["cards"].values() if c["gn"] >= 40 and c["vg"] == c["vg"] and c["vg"] > 60),
+                     key=lambda c: -c["vg"])
+        L.append(f"| {nm} | " + (", ".join(f"{c['id']} {c['vg']:.0f}% ({c['delta']:+.0f})" if c["delta"] == c["delta"]
+                                           else f"{c['id']} {c['vg']:.0f}%" for c in hot) or "nessuna") + " |")
     text = "\n".join(L) + "\n"
     with open(os.path.join(a.out, "ab.md"), "w", encoding="utf-8") as f:
         f.write(text)

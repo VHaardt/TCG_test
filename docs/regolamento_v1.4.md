@@ -226,6 +226,8 @@ Ripeti "scegli un'azione legale, risolvila per intero, controlli di stato" finch
 - Un attacco, una volta dichiarato, si risolve per intero (C1–C6). Dopo ogni attacco si torna alla fase principale: puoi giocare carte, usare abilità e attaccare di nuovo con un altro personaggio Pronto.
 - Le carte Reazione non si giocano mai nel tuo turno.
 
+**Attizzare senza giocare** [`attizza_senza_giocata`, Q-035 giro 5, in prova]: una volta per turno, nella tua fase principale, invece di Attizzare giocando una carta puoi mettere negli Scarti **una Reazione** dalla mano senza giocare nulla; si risolve la sua Cenere, se ne ha. Non paga gemme. Conta come l'Attizzare del turno e rispetta il passaggio unico; G1 non lo fa nel round 1. [IA semplice: turni senza carte dal 7,3% al 4,9%, carte per turno da 1,64 a 1,73; le Reazioni giocate in difesa scendono da 1,84 a 1,64, da ricontrollare con l'IA forte (`ab_giro5.md`).]
+
 ### 6.4 Fine
 In quest'ordine:
 - **(a)** Si risolvono gli effetti "a fine turno" (nel nucleo non ce ne sono).
