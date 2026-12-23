@@ -173,7 +173,7 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
 # round 1). La Cicatrice che para resta (A/B Q-035: senza, le Reazioni scendevano da 1.6 a 0.7 a partita e la distanza da
 # 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
 PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True,
-                      passaggio_unico=True, raddrizza_una_volta=True, pesca_turno=2,   # Q-035 giro 2: si pesca 2
+                      passaggio_unico=True, raddrizza_una_volta=True, congedo=True,    # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
                       mazzo_vuoto_per_turno=True)   # Q-035 giro 3
 
 
