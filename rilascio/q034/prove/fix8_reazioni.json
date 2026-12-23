@@ -1,0 +1,56 @@
+{
+ "id": "fix8r",
+ "nota": "prova giro 7 (E1): Reazioni da 2 gemme a 1 gemma, solo l'effetto",
+ "carte": {
+  "BLU-024": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "bounce",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 3
+      }
+     }
+    ]
+   },
+   "text": "**Rimanda.** Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario."
+  },
+  "BLU-025": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila."
+  },
+  "NER-025": {
+   "cost": 1,
+   "react": {
+    "do": [
+     {
+      "op": "defeat",
+      "target": "attacker",
+      "sel": {
+       "cost_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": -1
+       }
+      }
+     }
+    ]
+   },
+   "text": "**Stritola.** Dopo lo scontro, se l'attaccante è un'Unità con costo inferiore alle tue Cicatrici, sconfiggila."
+  }
+ }
+}

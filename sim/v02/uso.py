@@ -111,6 +111,7 @@ def mech_table(recs):
             g["spezza"] += sum(st.get("spezza", [{}, {}])[q].values())
             g["r_scontate"] += st.get("reazioni_scontate", [0, 0])[q]
             g["setacci"] += st.get("setacci", [0, 0])[q]
+            g["congedi"] += st.get("congedi", [0, 0])[q]
             g["unit_pl"] += sum(v for cid, v in st["cards_played"][q].items()
                                 if cid in engine.CARDS and engine.CARDS[cid].type == "unit")
             g["sacr"] += st["sacrifices"][q]
@@ -143,6 +144,9 @@ def render(recs, decks, title, agent):
         names = dict(nomi.get("carte", {}))
     except Exception:
         pass
+    for cid, c in engine.CARDS.items():                # Q-034: il nome scritto nel set caricato vale più del file dei nomi
+        if getattr(c, "name", None) and c.name != cid:
+            names[cid] = c.name
     L = [f"# {title}", "", f"- IA {agent}, {n} partite (incroci), mazzi: {', '.join(D.label(d) for d in decks)}", ""]
     L += ["## Meccaniche, per partita del mazzo", "",
           "| Mazzo | V% | Rimarginare | Reazioni (da Cicatrice) | Guardia formata / impegnata | Gemme impegnate in attacco | "
