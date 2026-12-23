@@ -624,7 +624,7 @@ class GameState:
         self.first_kw = {}                                  # R-031: primi attacchi per parola chiave, per turno
         if self.r.raddrizzo == "ripristino":                # 7d
             self._straighten(a)
-        pl.brace = min(self.round, self.r.brace_max)        # 7e
+        pl.brace = min(self.round + self.r.brace_base, self.r.brace_max)   # 7e (Q-034 giro 12: brace_base)
         if self.ferite[a]:                                  # Q-033: le gemme sulle Cicatrici entrano nella Brace
             pl.brace += self.ferite[a]
             self.ferite[a] = 0

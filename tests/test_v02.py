@@ -1452,7 +1452,10 @@ def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
 def test_q034_v13_is_v11_plus_table_rules():
     v11, v13 = rules_from("V11"), rules_from("V13")
     diff = {k for k in vars(v11) if getattr(v11, k) != getattr(v13, k)}
-    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto", "scia_profondita", "ia_scia"}
+    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto", "scia_profondita", "ia_scia",
+                    "scintilla_extra_rounds"}
+    extra = [r for r in range(1, 16) if r == 1 or r == v13.scintilla_extra_round or r in v13.scintilla_extra_rounds]
+    assert extra == [1, 3, 7, 9, 11, 13, 15]                    # Q-034 giro 12: G2 +1 gemma nei round dispari dal 7
     assert v13.marea_round == 0 and not v13.ferita_brace and not v13.cicatrice_paga
 
 
@@ -1557,3 +1560,10 @@ def test_q034_scia_profondita_reazione_only_for_reactions():
     assert s.cond_ok(0, [{"scia": "reaction"}], {})
     s.p[0].discard = [rel, un, un]
     assert not s.cond_ok(0, [{"scia": "relic"}], {})
+
+
+def test_q034_brace_base_adds_to_round():
+    s = _game(rules=B0.with_(brace_base=1))
+    assert s.round == 1 and s.p[0].brace == 2
+    s.step(("end",))
+    assert s.p[1].brace == 2 + B0.scintilla_g2_gems

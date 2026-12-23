@@ -31,7 +31,7 @@
 > 7. Ultimo respiro diventa +1 Guardia Alle Corde; spariscono finestra e limite di reazioni.
 > 8. Infondere sparisce ("se hai impegnato almeno N gemme"); le abilità di Reazione dei Leader sono statiche.
 > 9. Esponi diventa Stanca, Intercetto diventa opposizione; lo Scudo vince i pareggi [P7 confermata da Q-029].
-> 10. G2 prende 1 gemma in più nei round 1 e 3 [P6 confermata da Q-029; ritarata da Q-022 sull'IA forte].
+> 10. G2 prende 1 gemma in più nei round 1 e 3 e in ogni round dispari dal 7 (7, 9, 11, …) [Q-034 giro 12: il vantaggio di G1 cresceva nelle partite lunghe; tarata sull'IA forte come in Q-022].
 > 11. Crepuscolo di round (Q-019): un solo controllo nel Ripristino di G1, per entrambi i Leader.
 
 ---
@@ -63,7 +63,7 @@ Non servono altri segnalini, contatori o dadi. Gli stati si mostrano ruotando le
 
 **La carta-tracciato del round** ha le caselle da 1 a 15 e riporta stampati:
 - per ogni round, la Brace del round: min(round, 8);
-- "round 1 e 3: G2 +1 gemma" **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte]**;
+- "G2 +1 gemma" nelle caselle 1, 3, 7, 9, 11, 13 e 15 **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; dispari dal 7: Q-034 giro 12]**;
 - "10: Saldo 3";
 - "13: Alle Corde a 1 Vita";
 - "15: Crepuscolo".
@@ -410,13 +410,14 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - **Nessuno attacca nel round 1** (né con Unità, né con il Leader, né con Assalto).
 - **G1 non pesca nel round 1.**
 - Mano iniziale: 5 carte per entrambi [`g2_hand_extra` 0].
-- **G2 prende 1 gemma di Brace in più nei round 1 e 3** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte]**. La regola è stampata sul tracciato: non serve un segnalino Scintilla.
+- **G2 prende 1 gemma di Brace in più nei round 1 e 3 e in ogni round dispari dal 7 (7, 9, 11, …)** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; round dispari dal 7: Q-034 giro 12]**. La regola è stampata sul tracciato: non serve un segnalino Scintilla.
 - A Vite pari allo spareggio del Crepuscolo perde il giocatore attivo (G1): anche questo fa parte del vantaggio di posto, e la compensazione di G2 (P6) lo tiene già nel conto.
 - Obiettivo di taratura: G1 vince il 48–52% delle partite (pilastri).
 - Misurato (2.000 partite, mazzi convertiti, mirror, E-014, prima di Q-019): senza compensazione G1 vince il 55.7%; con la vecchia compensazione (+1 gemma nei soli round 1 e 3) vince il 50.8% [48.7–53.0].
 - Misurato (E-019, set v0.2, IA semplice, 10.080 partite): con il Crepuscolo di round e +1 gemma nei round 1, 3 e 5 G1 vince il **48.9%** [47.0–50.7] nei mirror. La gemma del round 5 vale circa 5.5 punti di G1.
 - Misurato (Q-022, E-022, IA forte, 600 mirror appaiati): con +1 gemma nei round 1 e 3 G1 vince il **49.0%** nei mirror (con 1, 3 e 5: 43.2%). La compensazione si tara sull'IA forte (scelta di Vittorio); con l'IA semplice G1 vince il 56.1% nei mirror, costo accettato. La variante che decide è nel §17.1.
 - **1.3 (Q-034 F11): compensazione invariata.** Con le carte della 1.3 e l'IA semplice G1 vince il 56.8% (una gemma in più a G2 nel round 5 lo porterebbe al 51.5%; una carta in più nella mano di G2 o 1 Guardia alla fine del round 1 non cambiano nulla), ma con l'IA forte G1 vince già il 46% (300 partite). La compensazione si tara sull'IA forte (scelta di Vittorio, Q-022), quindi resta quella della 1.1; la gemma del round 5 è la leva pronta se i playtest mostrano un vantaggio di G1.
+- **1.3, Q-034 giro 12: gemma anche nei round dispari dal 7.** Con le carte del giro 11 G1 vinceva il 57,5% con l'IA semplice e il 53,7% con quella forte, e il vantaggio cresceva con la durata: 18–40% nelle partite chiuse ai round 6–7, 62–65% dal round 10, perché nella corsa finale G1 colpisce per primo in ogni round. Gemma in ogni round dispari: G1 48,2% (semplice) e 43,7% (forte), troppo; nei round dispari dal 7: 53,4% e 48,3%. Si tara sull'IA forte (Q-022), quindi la regola è quella dal 7. Dati: `Q-034_tavolo_combo/ab_g12_forte.md`.
 
 ---
 
@@ -463,7 +464,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 | Esposto, "Unità Esposta" | Ruotata; ma una carta Ruotata non è mai bersaglio, salvo Caccia |
 | Fornace, "Brace pari alla Fornace" | Brace = min(round, 8) dal tracciato |
 | Guardia "accantonata" | gemme di Brace spostate sul Leader nella Fine |
-| Scintilla | +1 gemma a G2 nei round 1 e 3, stampata sul tracciato **[P6 confermata da Q-029]** |
+| Scintilla | +1 gemma a G2 nei round 1 e 3 e nei round dispari dal 7, stampata sul tracciato **[P6 confermata da Q-029; Q-034 giro 12]** |
 
 ### 12.4 Verbi delle Reazioni (1.3, Q-034 C1 e F3)
 Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.** effetto". Il numero della Reazione (+N al bersaglio o −N all'attaccante) vale al più 2 per ogni gemma del costo, quanto la Parata di quelle gemme; il verbo dice la cosa in più che la Parata non fa. Il glossario è **chiuso**: ogni verbo ha un solo significato e una Reazione usa solo questi.
