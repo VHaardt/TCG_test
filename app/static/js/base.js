@@ -117,7 +117,7 @@ function testoCarta(t) {
 function spiegazioni(t) {
   const out = [];
   for (const m of String(t ?? "").matchAll(RX_SPIEGA)) {
-    const f = m[1].slice(taglioFrase(m[1])).trim();
+    const f = m[1].slice(taglioFrase(m[1])).trim().replace(/^•\s*/, "");
     if (!out.some((x) => x[1] === m[3])) out.push([f, m[3]]);
   }
   for (const [parola, x] of Object.entries(REGOLE?.chiavi || {})) if (new RegExp(`(^|[^\\p{L}])${parola}(?=[\\s.:])`, "u").test(String(t ?? "")) && !(parola === "Spezza" && !/Spezza:/.test(t))) out.push([parola, x]);

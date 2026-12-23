@@ -230,7 +230,7 @@ def scrivi_regole_app(corpo, css, meta, p):
     # parole chiave senza spiegazione stampata sulle carte
     dt = {re.sub(r"<[^>]+>", "", a): b for s in sezioni for a, b in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", s["html"], re.S)}
     nudo = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))).strip()
-    chiavi = {"Scia": nudo(dt["Scia Tipo"]), "Spezza in difesa": nudo(dt["Spezza in difesa"]), "Spezza": nudo(dt["Spezza"])}
+    chiavi = {"Scia": nudo(dt["Scia Tipo"]), "Spezza in difesa": nudo(dt["Spezza in difesa"]), "Spezza": nudo(dt["Spezza"]), "Pronta": nudo(dt["Pronta"])}
     with open(TESTI_APP, encoding="utf-8") as fh:
         brevi = json.loads(sostituisci(fh.read(), p, "app.json"))
     piano = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r'<span class="ic-ruota".*?</span>', "ruota", h)))).strip()

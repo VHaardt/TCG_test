@@ -1662,7 +1662,12 @@ def _etichetta(s, q, act):
         extra = f" → Forza d'attacco {fa} contro difesa {db} senza Parata" if fa is not None else ""
         return {"gruppo": "gemme", "testo": f"Impegna {act[1]} gemme{extra}", "n": act[1], "fa": fa, "db": db, "esito": _esito_gemme(s, q, act[1])}
     if k == "no_oppose":
-        return {"gruppo": "opposizione", "testo": "Non opporti"}
+        fa = db = None
+        try:                                    # quanto vale il colpo se nessuno si mette in mezzo
+            fa, db, _ = s.compute(s.combat.a or 0, 0, None, None)
+        except Exception:
+            pass
+        return {"gruppo": "opposizione", "testo": "Non opporti", "fa": fa, "db": db, "esito": _esito(s, q, s.combat.a) if s.combat.a is not None else None}
     if k == "oppose":
         u, forza = s.unit(q, act[1]), None
         try:                                    # quanto difende davvero, senza gemme: Scudo a parte, contano anche i bonus di scontro
