@@ -426,8 +426,8 @@ function disegnaFoglio(p, mio) {
       ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div><p class="nota nota-scia">${sciaPagando(k && xs[0].carta, paga(xs))}</p>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
       ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
-    const xs = az.filter((a) => a.gruppo === "opposizione");
-    h = `<h3>Vuoi opporre un'Unità?</h3><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>${verdetto(a)}`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>${verdetto(a)}`))).join("")}</div>${aiuto("opposizione")}`;
+    const xs = az.filter((a) => a.gruppo === "opposizione"), reazioni = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
+    h = `<h3>Vuoi opporre un'Unità?</h3><p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia${reazioni ? ` · ${plurale(reazioni, "Reazione", "Reazioni")} in mano` : ""}</p><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>${verdetto(a)}`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>${verdetto(a)}`))).join("")}</div>${aiuto("opposizione")}`;
   }
   if (!h) return;
   f.innerHTML = h + (p.puoi_annullare ? '<button class="link" id="ripensaci">Torna indietro</button>' : "");
@@ -679,7 +679,8 @@ function lascia(e) {
 
 // ------------------------------------------------------------------ frecce
 function lineaFreccia([x1, y1], [x2, y2], cl = "") {
-  const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - Math.abs(x2 - x1) * 0.12;
+  // la curva gira dal lato dei Leader, a sinistra: i numeri dello scontro stanno in mezzo
+  const lato = Math.abs(x1 - x2) > 60, mx = lato ? Math.min(x1, x2) * 0.75 + Math.max(x1, x2) * 0.25 : Math.max(12, (x1 + x2) / 2 - Math.abs(y2 - y1) * 0.1), my = lato ? (x1 > x2 ? y1 : y2) * 0.7 + (x1 > x2 ? y2 : y1) * 0.3 : (y1 + y2) / 2;
   const a = Math.atan2(y2 - my, x2 - mx), p = (g, k) => `${x2 - Math.cos(a + g) * k},${y2 - Math.sin(a + g) * k}`;
   $("#frecce").innerHTML = `<path class="asta ${cl}" d="M${x1},${y1}Q${mx},${my} ${x2 - Math.cos(a) * 16},${y2 - Math.sin(a) * 16}"/><path class="punta ${cl}" d="M${x2},${y2}L${p(0.42, 26)}L${p(0, 17)}L${p(-0.42, 26)}Z"/>`;
 }
@@ -781,12 +782,27 @@ function lezioneFinale(p, vinta) {
 // la scala: quali Leader del computer sono stati battuti, e a che livello (resta su questo dispositivo)
 function segnaVittoria(p, vinta) {
   const altro = stato.giocatori[1 - stato.io], id = p.avversario.leader.id, liv = stato.livello || "normale";
-  if (!vinta || !altro?.ia || stato.modalita === "draft") return "";
+  if (altro?.ia && stato.modalita === "draft") {               // l'Arena: vittorie e serie, contate una volta per partita
+    const r = { giocate: 0, vinte: 0, serie: 0, record: 0, ...leggiLocale("cic_arena") };
+    if (r.ultima !== partitaId) {
+      Object.assign(r, { ultima: partitaId, giocate: r.giocate + 1, vinte: r.vinte + !!vinta, serie: vinta ? r.serie + 1 : 0 });
+      r.record = Math.max(r.record, r.serie);
+      localStorage.setItem("cic_arena", JSON.stringify(r));
+    }
+    return `<p class="traguardo">${vinta && r.serie > 1 ? `${r.serie} vittorie di fila in Arena. ` : ""}${arenaTesto(r)}</p>`;
+  }
+  if (!vinta || !altro?.ia) return "";
   const s = leggiLocale("cic_scala"), nuovo = !s[id]?.[liv];
   (s[id] ||= {})[liv] = (s[id][liv] || 0) + 1;
   localStorage.setItem("cic_scala", JSON.stringify(s));
   const n = battuti(s);
   return nuovo ? `<p class="traguardo">${esc(breveL(id))}, livello ${esc(liv)}: battuto per la prima volta. ${n.fatti === n.tutti ? "Hai battuto tutti, a tutti e due i livelli!" : `Sei a ${n.fatti} su ${n.tutti}.`}</p>` : "";
+}
+// dopo una vittoria contro il computer: il prossimo Leader ancora da battere a questo livello
+function prossimo(p) {
+  if (!p.fine.hai_vinto || stato.modalita === "draft" || stato.modalita === "guidata" || !stato.giocatori[1 - stato.io]?.ia) return null;
+  const s = leggiLocale("cic_scala"), liv = stato.livello || "normale";
+  return sfidanti().find((m) => !s[m.leader]?.[liv] && m.leader !== p.avversario.leader.id) || null;
 }
 function mostraFine(p) {
   if ($("dialog.fine")) return;
@@ -795,13 +811,13 @@ function mostraFine(p) {
   suono(v ? "vittoria" : "sconfitta");
   if (v) esplodeOro();
   const riga = (t, k) => (n ? `<tr><td>${n.io[k]}</td><th scope="row">${t}</th><td>${n.avv[k]}</td></tr>` : "");
-  const crepe = (g) => Math.max(0, (g.leader.vite_iniziali || 5) - g.vite);
+  const poi = prossimo(p), crepe = (g) => Math.max(0, (g.leader.vite_iniziali || 5) - g.vite);
   const d = finestra(`<div class="f-esito ${v ? "vinta" : "persa"}"><div class="f-leader">${ritratto(p.io.leader.id, crepe(p.io))}</div>
       <h2>${v ? "Vittoria" : "Caduta con onore"}</h2><p>${v ? "Hai vinto" : `Vince ${esc(p.fine.vincitore || p.nomi.avversario)}`} al round ${p.round}: ${esc(p.fine.motivo)}${p.fine.colpo ? `, ${esc(p.fine.colpo.chi)} ${p.fine.colpo.fa} contro ${p.fine.colpo.db}` : ""}.</p>${lezioneFinale(p, v)}${guidata ? "" : segnaVittoria(p, v)}</div>
     ${n ? `${graficoVite(p, n)}<details class="f-dettagli" ${innerWidth > 860 && innerHeight > 860 ? "open" : ""}><summary>I numeri della partita</summary><table class="f-numeri"><thead><tr><td>${esc(p.nomi.io)}</td><th></th><td>${esc(p.nomi.avversario)}</td></tr></thead><tbody>${riga("carte giocate", "gioca")}${riga("attacchi", "attacco")}${riga("Unità sconfitte dell'altro", "sconfitte")}${riga("Reazioni", "reazioni")}${riga("Cicatrici rimarginate", "rimargina")}${n.io.paga_cicatrice + n.avv.paga_cicatrice ? riga("Cicatrici usate per pagare", "paga_cicatrice") : ""}${n.io.spezza + n.avv.spezza ? riga("Reliquie spezzate", "spezza") : ""}${riga("Vite perse", "vita")}</tbody></table></details>` : ""}
     ${guidata ? `<p class="consiglio">${v ? "Ora conosci le basi." : "Le basi le hai viste tutte: la prossima andrà meglio."} Il resto si impara giocando, e le regole sono sempre a portata di mano col libro in alto.</p>` : ""}
     ${p.fine.questionario && !guidata && !sessionStorage.getItem(`cic_q_${partitaId}`) ? questionarioHTML() : ""}
-    <div class="bottoni">${guidata ? '<button class="btn pieno grande" data-f="vera">Gioca una partita vera</button><button class="btn" data-f="cambia">Ripeti la guida</button>' : '<button class="btn pieno grande" data-f="ancora">Rivincita</button><button class="btn" data-f="cambia">Cambia mazzo</button>'}<button class="btn" data-f="casa">Menu iniziale</button><button class="btn" data-chiudi>Guarda il tavolo</button></div>`, { classe: "fine" });
+    <div class="bottoni">${guidata ? '<button class="btn pieno grande" data-f="vera">Gioca una partita vera</button><button class="btn" data-f="cambia">Ripeti la guida</button>' : `${poi ? `<button class="btn pieno grande largo" data-f="prossimo">Prossimo avversario: ${esc(breveL(poi.leader))}</button>` : ""}<button class="btn ${poi ? "" : "pieno"} grande" data-f="ancora">Rivincita</button><button class="btn" data-f="cambia">Cambia mazzo</button>`}<button class="btn" data-f="casa">Menu iniziale</button><button class="btn" data-chiudi>Guarda il tavolo</button></div>`, { classe: "fine" });
   $("[data-f]", d)?.focus({ preventScroll: true });
   collegaQuestionario(d);
   notaAmico();
@@ -818,6 +834,7 @@ function mostraFine(p) {
     }
     d.close();
     if (f === "casa") return esci();
+    if (f === "prossimo") { const m = ultimoMazzo(); preferisci("mazzo_ia", poi.nome); esci(); return m ? nuovaStanza("costruito", true, m) : vai("gioca"); }
     if (f === "vera") { esci(); return vai("gioca"); }
     const mazzo = f === "ancora" && stato.modalita !== "draft" ? ultimoMazzo() : null;
     await agisci("/api/rivincita", { altro: f === "cambia" });
