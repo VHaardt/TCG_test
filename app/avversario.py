@@ -40,7 +40,7 @@ class Avversario(MCTSAgent2):
                 return False
             if self._null_attack(s, act):
                 return True
-            return inutile and self._senza_effetti(s, act)
+            return (inutile or not s.preview(act[1], None, s.p[s.active].brace, 0)[2][0]) and self._senza_effetti(s, act)
         buone = [a for a in acts if not vana(a)] or acts
         # il Leader non serve a difendere: se colpisce già senza gemme e nessuno può opporsi, il turno non finisce lì
         if ("attack", "L") in buone and not inutile and not any(u.ready for u in s.p[1 - s.active].units):
@@ -89,11 +89,12 @@ class Avversario(MCTSAgent2):
         return acts
 
     def _senza_effetti(self, s, act):
-        """L'attaccante non ha un'abilità che scatta attaccando: senza Vite da togliere non ottiene niente."""
+        """L'attaccante non ha un'abilità che scatta attaccando, o non ha su chi usarla: se il colpo non può
+        togliere Vite non ottiene niente."""
         from sim.v02.engine import CARDS
         a = s.active
         ab = s.leader_abilities(a) if act[1] == "L" else CARDS[s.unit(a, act[1]).cid].abilities
-        return not any(x.get("trigger") == "on_attack" for x in ab)
+        return not any(x.get("trigger") == "on_attack" and s._targets(a, x.get("target")) for x in ab)
 
     def _semplice(self, s, acts):
         c = s.clone()

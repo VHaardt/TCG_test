@@ -101,7 +101,7 @@ def _api(method, path, q, body):
         elif path == "/api/resa":
             st.resa(i)
         elif path == "/api/rivincita":
-            st.rivincita(i)
+            st.rivincita(i, bool(body.get("altro")))
         elif path == "/api/guida/lascia":
             st.lascia_guida()
         elif path == "/api/esci":

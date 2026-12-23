@@ -91,6 +91,16 @@ function sceltaMazzo(cont, tasto, quando) {
 }
 
 // ------------------------------------------------------------------ schermate
+// i Leader del computer da battere: un segno per livello, crepe d'oro sul ritratto di chi è caduto
+const sfidanti = () => CAT.mazzi.filter((m) => m.gruppo !== "sfida");
+const battuti = (s = leggiLocale("cic_scala")) => ({ fatti: sfidanti().reduce((n, m) => n + !!s[m.leader]?.normale + !!s[m.leader]?.difficile, 0), tutti: sfidanti().length * 2 });
+function scalaHTML() {
+  const s = leggiLocale("cic_scala"), n = battuti(s);
+  return `<section class="scala" aria-label="Leader battuti"><h2>Leader battuti <small>${n.fatti} su ${n.tutti}</small></h2><div>${sfidanti().map((m) => {
+    const x = s[m.leader] || {};
+    return `<button data-sfida="${esc(m.nome)}" title="Sfida ${esc(breveL(m.leader))}">${ritratto(m.leader, x.difficile ? 5 : x.normale ? 2 : 0)}<b>${esc(breveL(m.leader))}</b><small class="${x.normale ? "si" : ""}">Normale${x.normale ? " ✓" : ""}</small><small class="${x.difficile ? "si" : ""}">Difficile${x.difficile ? " ✓" : ""}</small></button>`;
+  }).join("")}</div></section>`;
+}
 const SCHERMATE = {
   "": (el) => {
     const m = ultimoMazzo() || CAT.mazzi[0], id = m.leader;
@@ -103,9 +113,12 @@ const SCHERMATE = {
   gioca: (el) => {
     const scelto = (k, v) => (PREF[k] === v ? "selected" : "");
     el.innerHTML = testata("Contro il computer", "Scegli con che mazzo giocare e contro chi.") + `<div class="avversario"><label>Livello<select id="v-livello"><option value="normale">Normale</option><option value="difficile" ${scelto("livello", "difficile")}>Difficile: ragiona di più</option></select></label>
-      <label>Avversario<select id="v-mazzo"><option value="">A caso</option>${CAT.mazzi.map((m) => `<option value="${esc(m.nome)}" ${scelto("mazzo_ia", m.nome)}>${esc(breveL(m.leader))}: ${esc(titoloMazzo(m))}</option>`).join("")}</select></label></div><div id="sm"></div>`;
+      <label>Avversario<select id="v-mazzo"><option value="">A caso</option>${CAT.mazzi.map((m) => `<option value="${esc(m.nome)}" ${scelto("mazzo_ia", m.nome)}>${esc(breveL(m.leader))}: ${esc(titoloMazzo(m))}</option>`).join("")}</select></label></div>${scalaHTML()}<div id="sm"></div>`;
+    const segna = () => $$("[data-sfida]", el).forEach((b) => b.setAttribute("aria-pressed", b.dataset.sfida === $("#v-mazzo").value));
+    $$("[data-sfida]", el).forEach((b) => (b.onclick = () => { suono("clic"); $("#v-mazzo").value = $("#v-mazzo").value === b.dataset.sfida ? "" : b.dataset.sfida; preferisci("mazzo_ia", $("#v-mazzo").value); segna(); }));
+    segna();
     $("#v-livello").onchange = (e) => preferisci("livello", e.target.value);
-    $("#v-mazzo").onchange = (e) => preferisci("mazzo_ia", e.target.value);
+    $("#v-mazzo").onchange = (e) => { preferisci("mazzo_ia", e.target.value); segna(); };
     sceltaMazzo($("#sm"), "Inizia la partita", (m) => nuovaStanza("costruito", true, m));
   },
   amico: (el, modo) => {

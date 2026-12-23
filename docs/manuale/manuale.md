@@ -76,7 +76,7 @@ Un **round** è un turno di G1 seguito da un turno di G2. Il tracciato dice a en
 | **Vita** | **Nessuno, neanche tu** | tante carte coperte sotto il Leader quante la Vita iniziale scritta su di lui ({{life}}; Salgemma 4, Sanguinella 6); si prende sempre quella in cima |
 | **Cicatrici** | Tutti | Le Vite perse, a faccia in su |
 | **Campo** | Tutti | Il Leader, fino a {{max_units}} Unità e fino a {{max_relics}} Reliquie |
-| **Scarti** | Tutti | Unità sconfitte, Tattiche e Reazioni usate, Reliquie spezzate. **In ordine**: l'ultima arrivata sta in cima, e il suo tipo accende le **Scie** |
+| **Scarti** | Tutti | Unità sconfitte, Tattiche e Reazioni usate, Reliquie spezzate. **In ordine**: l'ultima arrivata sta in cima, e i tipi delle prime {{scia_profondita}} accendono le **Scie** |
 
 Le gemme sono sempre visibili. Possono stare in quattro posti: nella **scorta** comune, nella tua **Brace** (davanti a te, nel tuo turno), nella tua **Guardia** (sopra il Leader, nel turno avversario) o nell'**impegno** (al centro, durante un attacco). **Spendere** una gemma vuol dire rimetterla nella scorta. Le gemme non vanno mai sulle Unità.
 
@@ -363,16 +363,17 @@ Al più tardi, un giocatore perde nel Ripristino di G1 di questi round, a second
 
 ## Gli Scarti sono una risorsa
 
-Gli Scarti sono scoperti e **in ordine**: ogni carta nuova va **in cima**. Conta per tre cose.
+Gli Scarti sono scoperti e **in ordine**: ogni carta nuova va **in cima**. Conta per quattro cose.
 
-- **Scia**: molte carte hanno un effetto in più se in cima ai tuoi Scarti c'è una carta di un certo tipo. L'ordine in cui giochi le carte decide quali Scie si accendono.
+- **Scia**: molte carte hanno un effetto in più se una delle prime {{scia_profondita}} carte dei tuoi Scarti è di un certo tipo. L'ordine in cui giochi le carte decide quali Scie si accendono.
 - **Riprendere**: diverse carte riportano in mano, o rimettono in gioco, carte dai tuoi Scarti. Se più carte vanno bene, scegli tu.
-- **Sigillare**: alcune carte tolgono la carta in cima agli Scarti dell'avversario e la mettono in fondo al suo mazzo. Così gli spegni la Scia.
+- **Sigillare**: alcune carte tolgono la carta in cima agli Scarti dell'avversario e la mettono in fondo al suo mazzo. Così puoi spegnergli una Scia: resta accesa se è del tipo giusto anche una delle {{scia_profondita}} carte che ora stanno in cima.
+- **Contare**: certe Unità hanno +1 Forza per ogni carta di un tipo nei tuoi Scarti, fino al massimo scritto. Se quelle carte escono dagli Scarti, la Forza scende subito.
 
 Una carta va negli Scarti **dopo** il suo effetto: non può accendere la propria Scia.
 
 ::: esempio Una Scia
-Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Scarti. Nel tuo turno giochi un'Unità con "**Scia Reazione:** quando entra, pesca 1": la Scia è accesa e peschi. Se prima avessi giocato una Tattica, in cima ci sarebbe lei e la Scia sarebbe spenta.
+Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Scarti. Nel tuo turno giochi un'Unità con "**Scia Reazione:** quando entra, pesca 1": la Scia è accesa e peschi. Se prima giochi una Tattica la Reazione è seconda, e la Scia resta accesa. Con due Tattiche la Reazione scende al terzo posto e la Scia si spegne.
 :::
 
 ## Costruire il mazzo
@@ -400,7 +401,7 @@ Nel turno dell'avversario ti sei difeso con una Reazione: è in cima ai tuoi Sca
 <dt>Scudo</dt>
 <dd>Quando è il bersaglio, vince i pareggi: contro un'Unità a pari è sconfitto solo l'attaccante; contro un Leader è sconfitta solo se l'attacco è superiore. Si ruota quando si oppone, come le altre.</dd>
 <dt>Scia Tipo</dt>
-<dd>L'effetto vale solo se la carta <strong>in cima ai tuoi Scarti</strong> è di quel tipo (Unità, Tattica, Reazione o Reliquia) nel momento in cui si risolve.</dd>
+<dd>L'effetto vale solo se <strong>una delle prime {{scia_profondita}} carte dei tuoi Scarti</strong> è di quel tipo (Unità, Tattica, Reazione o Reliquia) nel momento in cui si risolve.</dd>
 <dt>Spezza</dt>
 <dd>Nel tuo turno, fuori da un attacco: la Reliquia dà l'effetto scritto, poi va negli Scarti. Non costa gemme.</dd>
 <dt>Spezza in difesa</dt>

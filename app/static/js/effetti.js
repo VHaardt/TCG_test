@@ -4,7 +4,8 @@
 
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 let saltando = false;
-const ritmo = () => (saltando || document.hidden ? 0 : { lenta: 1.5, normale: 1, veloce: 0.5, istantanea: 0 }[PREF.velocita] ?? 1);
+let fretta = 1;                                             // meno di 1: turno lungo del computer
+const ritmo = () => fretta * (saltando || document.hidden ? 0 : { lenta: 1.5, normale: 1, veloce: 0.5, istantanea: 0 }[PREF.velocita] ?? 1);
 const attesa = (ms) => (ritmo() ? sleep(ms * ritmo()) : Promise.resolve());
 
 // ------------------------------------------------------------------ suoni
@@ -59,6 +60,7 @@ const suono = (() => {
     turnoAvv: () => nota(147, 0.8, { v: 0.25 }),
     risveglio: () => { [220, 277, 330, 440, 554].forEach((f, k) => nota(f, 1.1, { v: 0.16, tipo: "sawtooth", dopo: k * 0.09, a: 0.05 })); soffio(0.9, { da: 300, a: 4000, v: 0.25, att: 0.5 }); },
     vittoria: () => [392, 494, 587, 784, 988].forEach((f, k) => { nota(f, 1.4, { v: 0.2, dopo: k * 0.13 }); nota(f / 2, 1.2, { v: 0.12, tipo: "triangle", dopo: k * 0.13 }); }),
+    battito: () => { for (const t of [0, 0.22, 0.95, 1.17]) nota(62, 0.22, { v: 0.7, dopo: t, verso: 44 }); },
     sconfitta: () => [294, 277, 220, 147].forEach((f, k) => nota(f, 1.3, { v: 0.22, tipo: "triangle", dopo: k * 0.24 })),
   };
   // i browser fanno partire l'audio solo dopo un gesto dell'utente
