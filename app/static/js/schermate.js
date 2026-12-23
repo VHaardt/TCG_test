@@ -45,7 +45,7 @@ const copieGruppo = (carte, id) => Object.entries(carte).reduce((a, [k, n]) => a
 function problemi(m) {
   const out = [], n = contaCarte(m.carte), tot = CAT.costruzione.carte;
   if (!m.leader || !LEAD[m.leader]) out.push("Scegli un Leader");
-  if (n !== tot) out.push(n < tot ? `Mancano ${tot - n} carte` : `${n - tot} carte di troppo`);
+  if (n !== tot) out.push(n < tot ? (tot - n === 1 ? "Manca 1 carta" : `Mancano ${tot - n} carte`) : n - tot === 1 ? "1 carta di troppo" : `${n - tot} carte di troppo`);
   const visti = new Set();
   for (const id of Object.keys(m.carte)) {
     if (!CARTA[id]) { out.push(`${id} non esiste più nel set`); continue; }
@@ -93,6 +93,7 @@ function sceltaMazzo(cont, tasto, quando) {
 // ------------------------------------------------------------------ schermate
 // i Leader del computer da battere: un segno per livello, crepe d'oro sul ritratto di chi è caduto
 const sfidanti = () => CAT.mazzi.filter((m) => m.gruppo !== "sfida");
+const arenaTesto = (r) => `Contro il computer: ${plurale(r.vinte, "vittoria", "vittorie")} su ${plurale(r.giocate, "partita", "partite")}${r.record > 1 ? `, serie migliore ${r.record}` : ""}.`;
 const battuti = (s = leggiLocale("cic_scala")) => ({ fatti: sfidanti().reduce((n, m) => n + !!s[m.leader]?.normale + !!s[m.leader]?.difficile, 0), tutti: sfidanti().length * 2 });
 function scalaHTML() {
   const s = leggiLocale("cic_scala"), n = battuti(s);
@@ -167,7 +168,7 @@ const SCHERMATE = {
     $("#codice").onkeydown = (e) => { if (e.key === "Enter") entra(); };
   },
   arena: (el) => {
-    el.innerHTML = testata("Arena", "Scegli un Leader su tre, poi una carta su tre finché il mazzo è completo.") + `<div class="due-riquadri arene"><section class="riquadro scuro"><div class="a-ritratti" aria-hidden="true">${CAT.leader.slice(0, 3).map((l, k) => ritratto(l.id, k * 2)).join("")}</div><h2>Contro il computer</h2><p>Anche lui costruisce il suo mazzo al momento.</p><button class="btn pieno grande" id="a-ia">Comincia</button></section>
+    el.innerHTML = testata("Arena", "Scegli un Leader su tre, poi una carta su tre finché il mazzo è completo." + (leggiLocale("cic_arena").giocate ? ` ${arenaTesto(leggiLocale("cic_arena"))}` : "")) + `<div class="due-riquadri arene"><section class="riquadro scuro"><div class="a-ritratti" aria-hidden="true">${CAT.leader.slice(0, 3).map((l, k) => ritratto(l.id, k * 2)).join("")}</div><h2>Contro il computer</h2><p>Anche lui costruisce il suo mazzo al momento.</p><button class="btn pieno grande" id="a-ia">Comincia</button></section>
       <section class="riquadro scuro"><div class="a-ritratti" aria-hidden="true">${CAT.leader.slice(3, 6).map((l, k) => ritratto(l.id, k * 2)).join("")}</div><h2>Contro un amico</h2><p>Ognuno sceglie le sue carte per conto proprio.</p><a class="btn grande" href="#amico/arena">Crea la stanza</a></section></div>`;
     $("#a-ia").onclick = () => nuovaStanza("draft", true);
   },
@@ -256,8 +257,8 @@ function editor(el, id) {
       ${pr.length ? `<ul class="problemi">${pr.slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<p class="ok">Mazzo pronto per giocare.</p><button class="btn pieno grande" id="e-gioca">Gioca con questo mazzo</button>'}`;
     const fuori = Object.keys(m.carte).filter((c) => !CARTA[c] || !legale(m.leader, c));
     if (fuori.length) { $("#e-stato").append(nodo(`<button class="btn">Togli le carte che ${breveL(m.leader)} non può usare</button>`)); $("#e-stato").lastElementChild.onclick = () => { fuori.forEach((c) => delete m.carte[c]); salva(); stato_(); }; }
-    $("#e-barra").innerHTML = `<b>${n}</b> di ${tot}<span>${pr.length ? (n < tot ? `ne mancano ${tot - n}` : "da sistemare") : "pronto"}</span><button class="btn">Vedi il mazzo</button>`;
-    $("#e-barra .btn").onclick = () => $(".e-lato").scrollIntoView({ behavior: "smooth" });
+    $("#e-barra").innerHTML = `<b>${n}</b> di ${tot}<span>${pr.length ? (n < tot ? (tot - n === 1 ? "ne manca 1" : `ne mancano ${tot - n}`) : "da sistemare") : "pronto"}</span><button class="btn">${$(".editor").classList.contains("mazzo-aperto") ? "Torna alle carte" : "Vedi il mazzo"}</button>`;
+    $("#e-barra .btn").onclick = (e) => { e.currentTarget.textContent = $(".editor").classList.toggle("mazzo-aperto") ? "Torna alle carte" : "Vedi il mazzo"; };
     if ($("#e-gioca")) $("#e-gioca").onclick = () => { ricordaMazzo(m); nuovaStanza("costruito", true, m); };
     $("#e-lista").innerHTML = listaMazzo(m.carte, true);
   };
@@ -374,11 +375,12 @@ function disegnaDraft(el, d, sfida, invito) {
     $$("[data-l]", el).forEach((b) => (b.onclick = () => agisci("/api/draft/leader", { leader: b.dataset.l })));
     return;
   }
-  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span></div>`).join("")}</div>
+  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<div class="d-testo"><b>${esc(nomeC(id))}</b><small>${esc(CARTA[id].tipo)}</small><p>${testoCarta(CARTA[id].testo)}</p></div><span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span><button class="btn pieno d-prendi">Prendi</button></div>`).join("")}</div>
     <aside class="e-lato"><div class="e-leader">${leaderHTML(d.leader)}</div>${curva(d.carte)}${listaMazzo(d.carte)}</aside></div>`;
   $$("[data-c]", el).forEach((b, k) => {
     muovi(b, [{ translate: "0 -40px", opacity: 0 }, { translate: "0 0", opacity: 1 }], 300, { delay: 70 * k, fill: "backwards" });
     const prendi = async () => { if (inviando) return; suono("carta"); await muovi(b, [{ translate: "0 0", opacity: 1 }, { translate: "0 80px", scale: 0.7, opacity: 0 }], 200); agisci("/api/draft/scelta", { carta: b.dataset.c }); };
     b.onclick = () => (tattile() ? apriScheda(b, [{ titolo: "Prendi questa carta", gruppo: "gioca", fai: prendi }]) : prendi()); b.onkeydown = (e) => { if (e.key === "Enter") prendi(); };
+    $(".d-prendi", b.closest(".slot")).onclick = prendi;
   });
 }

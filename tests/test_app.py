@@ -1126,3 +1126,13 @@ def test_chi_cambia_app_ha_piu_tempo_prima_dell_abbandono():
     chiedi(b)
     g = chiedi(a)["giocatori"][1]
     assert not g["altrove"] and not g["sparito"]
+
+
+def test_arena_mai_due_reliquie_nella_stessa_scelta():
+    for seme in range(40):
+        d = core.Draft(seme)
+        d.scegli_leader(d.leader_offerta[0])
+        while not d.completo:
+            assert len(set(d.offerta)) == core.DRAFT_OFFERTA
+            assert sum(core.CARDS[c].type == "relic" for c in d.offerta) <= 1
+            d.scegli(d.offerta[seme % core.DRAFT_OFFERTA])

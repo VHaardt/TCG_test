@@ -352,3 +352,13 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 @media (max-width: 860px), (max-height: 520px) { .scala > div { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; } .arene .riquadro { min-height: 0; } }
 @media (max-width: 860px) and (orientation: portrait) { #tavolo:has(#salta:not(.nascosto)) .d-lato small { display: none; } }
 .a-caso { width: 5rem; max-width: 100%; justify-self: center; } .sm-dettaglio { overflow: visible; }
+
+/* ------------------------------------------------------------------ giro 12: Arena ed editor sul telefono */
+.d-testo, .d-prendi { display: none; } .fine .bottoni > .largo { grid-column: 1 / -1; }
+@media (max-width: 860px) and (orientation: portrait) {
+  .d-offerta { flex-direction: column; } .d-offerta .slot { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: .9rem; text-align: left; background: var(--smalto); border-radius: 14px; padding: .6rem; }
+  .d-offerta .carta.grande { --l: 112px; grid-row: 1 / -1; } .d-testo { display: block; } .d-testo { text-align: left; } .d-testo > b { font: 700 1.25rem/1.1 var(--titoli); display: block; } .d-testo small { color: var(--tenue); } .d-testo p { font-size: .95rem; line-height: 1.35; margin-top: .25rem; } .d-prendi { display: block; justify-self: start; min-height: 42px; }
+}
+@media (max-width: 860px) {
+  .editor .e-lato { display: none; } .editor.mazzo-aperto .e-lato { display: grid; position: fixed; inset: 0 0 64px; z-index: 19; border-radius: 0; overflow: auto; align-content: start; } .editor.mazzo-aperto #e-barra { z-index: 20; }
+}

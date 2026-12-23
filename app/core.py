@@ -243,7 +243,15 @@ class Draft:
         rar = self.rng.choices([r for r, _ in pesi], weights=[w for _, w in pesi])[0]
         same = [cid for cid in pool if dati().rarity.get(cid) == rar]
         src = same if len(same) >= DRAFT_OFFERTA else pool
+        # al massimo una Reliquia per scelta: quasi tutte le Epiche lo sono, e tre Reliquie insieme non sono una scelta
         self.offerta = self.rng.sample(src, min(DRAFT_OFFERTA, len(src)))
+        altre = [cid for cid in src if CARDS[cid].type != "relic" and cid not in self.offerta] \
+            or [cid for cid in pool if CARDS[cid].type != "relic" and cid not in self.offerta]
+        for cid in [x for x in self.offerta if CARDS[x].type == "relic"][1:]:
+            if not altre:
+                altre = [x for x in pool if CARDS[x].type != "relic" and x not in self.offerta]
+            if altre:
+                self.offerta[self.offerta.index(cid)] = altre.pop(self.rng.randrange(len(altre)))
 
     def scegli(self, cid):
         if cid not in self.offerta:

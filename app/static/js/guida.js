@@ -94,7 +94,7 @@ const Guida = {
       if ($("#lezione")) scossa($("#lezione"), 6);
       return true;
     }
-    const l = P.guida.libero ? "Così non ti resterebbe abbastanza per il colpo finale: prova un'altra mossa." : REGOLE.promemoria[this.mossa?.gruppo];
+    const l = P.guida.libero ? a.gruppo === "turno" ? "Non finire adesso: in questo turno puoi vincere. Attacca il Leader avversario." : "Così non ti resterebbe abbastanza per il colpo finale: prova un'altra mossa." : REGOLE.promemoria[this.mossa?.gruppo];
     avviso((l && l.replace(/\*\*/g, "")) || "Prima completa la lezione.");
     if ($("#lezione")) scossa($("#lezione"), 6);
     return true;
