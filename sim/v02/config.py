@@ -80,6 +80,8 @@ class Rules2:
     # Q-034: Reazioni giocate poco (spente per default)
     spezza_c4_costo: int = 0           # gemme di Guardia che costa Spezzare una Reliquia in C4
     ia_valore_reliquia: float = 0.0    # IA: valore di una Reliquia sul tavolo nella valutazione (0 = come prima)
+    ia_scia: bool = False              # Q-034: l'IA semplice gioca prima la carta che accende la Scia delle altre (solo IA)
+    scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
     setaccio_round: int = 0            # Q-034 giro 5: fino a questo round, 1 Brace per scartare 1 carta e pescarne 1 (una volta per turno)
     congedo: bool = False              # Q-034 giro 7: a campo pieno, giocando un'Unità ne metti una tua negli Scarti
     no_giocate_a_vuoto: bool = False   # Q-034: una Tattica (o un modo) che non farebbe nulla non si gioca
@@ -153,7 +155,7 @@ PRESETS["V12"] = dict(PRESETS["V11"], ferita_brace="costo", cicatrice_paga=True,
 # paga", niente Cicatrice che paga) + Cicatrice che para, Rimarginare rapido, Spezza in difesa gratis (a 1 gemma non conveniva mai); compensazione di G2
 # come la 1.1 (tarata sull'IA forte, scelta di Vittorio); set tcg/set/v1.3 da rilascio/congela_v13.sh (Spezza, Scia, Esumare, Sigilla, Tattiche modali).
 PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False,
-                      ia_valore_reliquia=0.4, no_giocate_a_vuoto=True)
+                      ia_valore_reliquia=0.4, no_giocate_a_vuoto=True, scia_profondita=2, ia_scia=True)
 
 
 def rules_from(spec, base=B0):

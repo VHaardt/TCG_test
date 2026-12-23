@@ -107,6 +107,8 @@ def mech_totals(recs):
         "Recuperi dagli Scarti per partita (Q-034)": f("recuperi"),
         "Setacci per partita (Q-034)": f("setacci"),
         "Congedi per partita (Q-034)": f("congedi"),
+        "Carte con Scia giocate accese per partita (Q-034)": f("scia_on"),
+        "Carte con Scia giocate spente per partita (Q-034)": f("scia_off"),
         "Reliquie spezzate per partita (Q-034)": f("spezza"),
         "Reazioni pagate anche con una Cicatrice per partita (Q-034)": f("r_scontate"),
         "Unità sulle carte giocate % (Q-034)": 100 * tot["unit_pl"] / max(1, tot["unit_pl"] + tot["reaz"] + tot["relic"] + tot["tactic"]),

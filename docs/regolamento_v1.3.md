@@ -14,7 +14,7 @@
 > 1. **Rimarginare rapido** (§10.2, già nella 1.2): costa 1 Brace e **non ruota il Leader**; una volta per turno. Il Leader può Rimarginare e attaccare nello stesso turno. [`rim_ruota` no]
 > 2. **Cicatrice che para** (§9.9): una volta per scontro, quando giochi una Reazione, puoi mettere negli Scarti una tua Cicatrice **dritta** per pagare 1 gemma del suo costo. [`reazione_paga` cicatrice]
 > 3. **Spezza** e **Spezza in difesa** (§12.2): alcune Reliquie si mettono negli Scarti per un effetto, nella tua fase principale oppure in C4 al posto della Reazione, senza pagare gemme. [`spezza_c4_costo` 0]
-> 4. **Scia [tipo]** (§12.2): l'effetto vale se la carta in cima ai tuoi Scarti è del tipo indicato.
+> 4. **Scia [tipo]** (§12.2): l'effetto vale se una delle **prime 2 carte** dei tuoi Scarti è del tipo indicato. [`scia_profondita` 2]
 > 5. **Regole degli Scarti** (§3.3): quando una carta arriva negli Scarti, chi sceglie l'ordine, e che cosa un recupero non può prendere. [`g2_recupero` sì]
 > 6. **Verbi delle Reazioni** (§12.4): ogni Reazione apre con un verbo in grassetto preso da un glossario chiuso.
 > 7. **Esumare**, **Sigilla**, **Stritola una Reliquia** e Tattiche **"Scegli uno"** (§12.5).
@@ -126,7 +126,7 @@ Ogni gemma in gioco sta in una di queste zone:
 - L'impegno è chiamato anche "pugno", ma le gemme impegnate sono sempre scoperte.
 
 ### 3.3 Regole degli Scarti (1.3, Q-034 F2)
-Gli Scarti sono una pila in ordine di arrivo e la carta in cima conta per la **Scia** (§12.2). Per questo l'ordine è scritto così:
+Gli Scarti sono una pila in ordine di arrivo e le prime 2 carte contano per la **Scia** (§12.2). Per questo l'ordine è scritto così:
 - Una **Tattica** va negli Scarti dopo essersi risolta. Una **Reazione** e una **Reliquia spezzata** (con Spezza o Spezza in difesa) vanno negli Scarti **dopo il loro effetto**. Le parti di una Reazione o di una Reliquia spezzata che si risolvono "dopo lo scontro" (C6 e) si risolvono anche se la carta è già negli Scarti.
 - Se **più carte vanno nei tuoi Scarti insieme**, scegli tu l'ordine in cui ci arrivano.
 - Un effetto che **riprende carte dagli Scarti**, in mano o in gioco, **non può prendere una carta che a sua volta riprende carte dagli Scarti** (per esempio una Reazione con **Richiama**, una Reliquia il cui Spezza riprende una carta, una Tattica che Esuma). [`g2_recupero` sì]
@@ -443,7 +443,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - **Stanca**: ruota un'Unità avversaria Pronta. Si usa solo nel tuo turno e mai sul Leader. Un effetto Stanca che si risolverebbe nel turno avversario non ha effetto (Q-016).
 - **Spezza: effetto** *(1.3, Q-034 K1)*: solo sulle Reliquie. Nella tua fase principale, fuori da uno scontro, metti la Reliquia negli Scarti e risolvi l'effetto; la Reliquia va negli Scarti dopo l'effetto (§3.3) e da quel momento non dà più i suoi effetti. Non costa gemme.
 - **Spezza in difesa: effetto** *(1.3, Q-034 K1 e F1)*: solo sulle Reliquie. In C4, quando difendi, **al posto di una Reazione**, senza pagare gemme [`spezza_c4_costo` 0], la Reliquia lascia il gioco e **da subito smette di dare i suoi effetti**, anche in questo scontro; poi si risolve l'effetto e la Reliquia va negli Scarti. Conta come la Reazione dello scontro (al massimo una per scontro, §8 C4), ma **spezzare non è "giocare una Reazione"**: non si paga con la Cicatrice che para e non attiva gli effetti "quando giochi una Reazione".
-- **Scia [tipo]: effetto** *(1.3, Q-034 K2)*: l'effetto vale solo se la carta **in cima ai tuoi Scarti** è del tipo indicato (Unità, Tattica, Reazione o Reliquia). Si legge nel momento in cui l'effetto si applica; con gli Scarti vuoti non vale. **Nessuna carta ha Scia del suo stesso tipo.** "Scia" sta sempre all'inizio della frase che governa. L'ordine degli Scarti è nel §3.3; **Sigilla** (§12.4) toglie la cima degli Scarti avversari e può spegnere la sua Scia.
+- **Scia [tipo]: effetto** *(1.3, Q-034 K2)*: l'effetto vale solo se una delle **prime 2 carte dei tuoi Scarti** (l'ultima arrivata e quella sotto) è del tipo indicato (Unità, Tattica, Reazione o Reliquia) [`scia_profondita` 2; Q-034 giro 9: guardando solo la cima, le carte con Scia si giocavano accese il 18% delle volte, con le prime 2 il 27%, a bilanciamento invariato]. Si legge nel momento in cui l'effetto si applica; con gli Scarti vuoti non vale. **Nessuna carta ha Scia del suo stesso tipo.** "Scia" sta sempre all'inizio della frase che governa. L'ordine degli Scarti è nel §3.3; **Sigilla** (§12.4) toglie la cima degli Scarti avversari e può spegnere la sua Scia (se la carta sotto non è dello stesso tipo).
 - **⟳** (simbolo di costo): ruota la carta; legale solo se è Pronta. I costi in gemme si pagano con la Brace (§5.2).
 
 ### 12.3 Conversione da v0.1
@@ -577,7 +577,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Confronto** | Passo C5: si confrontano Fa e Db. |
 | **Controlli di stato** | Verifiche automatiche del §7.4. |
 | **Crepuscolo** | Dal round 15, nel Ripristino di G1, per entrambi i Leader: chi è Alle Corde perde (se lo sono entrambi, perde chi ha meno Vite, a parità il giocatore attivo); altrimenti ognuno perde 2 Vite dritte, fuori Saldo. |
-| **Cima degli Scarti** | L'ultima carta arrivata nei tuoi Scarti; la legge la Scia (§3.3). |
+| **Cima degli Scarti** | L'ultima carta arrivata nei tuoi Scarti; la Scia legge lei e quella sotto (§3.3). |
 | **Db** | Valore di difesa del bersaglio nel Confronto. |
 | **Difendi** | Sei il difensore di uno scontro, qualunque sia il bersaglio. |
 | **Difensore** | Il giocatore non attivo. |
@@ -612,7 +612,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Ruotato** | Carta che ha agito. Non può attaccare, opporsi né usare ⟳; non è mai bersaglio per questo. |
 | **Saldo** | Massimo di Cicatrici fresche di un Leader: 2, 3 dal round 10. Le perdite oltre si ignorano. |
 | **Scegli uno** | Tattica con più modi: scegli un modo quando la giochi; non si sceglie un modo che non ha nulla su cui agire (§12.5). |
-| **Scia [tipo]** | L'effetto vale se la carta in cima ai tuoi Scarti è del tipo indicato; nessuna carta ha Scia del suo tipo (§12.2). |
+| **Scia [tipo]** | L'effetto vale se una delle prime 2 carte dei tuoi Scarti è del tipo indicato; nessuna carta ha Scia del suo tipo (§12.2). |
 | **Scontro** | Un attacco da C1 a C6. |
 | **Sconfiggere** | Mandare un'Unità o una Reliquia negli Scarti del suo proprietario per esito di scontro o per effetto. |
 | **Scorta** | Riserva comune delle gemme. Spendere = rimettere nella scorta. |
@@ -712,7 +712,7 @@ La 1.3 parte dalle regole della 1.1 (uguali a quelle della 1.0) e aggiunge le de
 1. **Rimarginare rapido** (§10.2): resta dalla 1.2. 1 Brace, una volta per turno, senza ruotare il Leader (V3, 7/7). [`rim_ruota` no]
 2. **Cicatrice che para** (§9.9): una volta per scontro una Cicatrice dritta paga 1 gemma di una Reazione; facoltativa, scegli tu quale Cicatrice; una Reazione giocata da una Cicatrice non si paga con sé stessa (V2, 7/7). [`reazione_paga` cicatrice]
 3. **Spezza** e **Spezza in difesa** (§12.2): Reliquie che vanno negli Scarti per un effetto; in difesa sono gratis, prendono il posto della Reazione e non contano come "giocare una Reazione" (K1, 6/7; F1 rivista dopo la validazione: gratis). [`spezza_c4_costo` 0]
-4. **Scia [tipo]** (§12.2): l'effetto vale se la cima dei tuoi Scarti è di quel tipo; nessuna carta ha Scia del suo tipo (K2, 6/7).
+4. **Scia [tipo]** (§12.2): l'effetto vale se una delle prime 2 carte dei tuoi Scarti è di quel tipo (giro 9: prima solo la cima); nessuna carta ha Scia del suo tipo (K2, 6/7).
 5. **Regole degli Scarti** (§3.3): Reazioni e Reliquie spezzate negli Scarti dopo il loro effetto; ordine a tua scelta per le carte che arrivano insieme; un recupero non prende carte che recuperano (F2, 7/7). [`g2_recupero` sì]
 6. **Verbi delle Reazioni** (§12.4): Rimanda, Richiama, Attingi, Rialza, Stritola, Para, Sigilla; numero al più 2N (C1, 7/7; F3, 7/7).
 7. **Esumare**, **Stritola una Reliquia**, **Sigilla** e Tattiche **"Scegli uno"**, con il divieto di giocarle a vuoto (§12.5) (F8, 7/7; F9, 6/7; F10, 6/7). [op `reanimate`, `defeat_relic`, `seal`, `play.modes`]

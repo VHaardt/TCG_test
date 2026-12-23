@@ -201,7 +201,8 @@ def new_stats():
         "reazioni_scontate": [0, 0],    # Q-034: Reazioni con 1 gemma pagata da una carta
         "spezza": [{}, {}],             # Q-034: Reliquie spezzate, in fase principale o in C4
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
-        "setacci": [0, 0], "congedi": [0, 0],              # Q-034 giro 5: Setaccio usato
+        "setacci": [0, 0], "congedi": [0, 0],
+        "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
         "zero_round": [None, None],     # round in cui il Leader arriva a 0 Vite la prima volta
@@ -437,8 +438,8 @@ class GameState:
                 if att is None or att == "L" or self.first_kw.get(KW_ALIAS.get(v, v)) != att:
                     return False
             if k == "scia":                                 # Q-034: la carta in cima ai tuoi Scarti è di quel tipo
-                dis = self.p[q].discard
-                if not dis or CARDS[dis[-1]].type != v:
+                dis = self.p[q].discard[-max(1, self.r.scia_profondita):]   # Q-034 giro 9: quante carte in cima guarda
+                if not any(CARDS[c].type == v for c in dis):
                     return False
             if k not in CONDS:
                 raise ValueError(f"condizione sconosciuta in v0.2: {k}")
@@ -1224,6 +1225,10 @@ class GameState:
         pl.hand.remove(cid)
         pl.brace -= c.cost - burn
         self.stat_add("cards_played", a, cid)
+        if self.stats is not None:                          # Q-034: la Scia della carta è accesa quando la giochi?
+            for t in scia_types(cid):
+                dis = pl.discard[-max(1, self.r.scia_profondita):]
+                self.stat_add("scia", a, "accesa" if any(CARDS[x].type == t for x in dis) else "spenta")
         self.say(f"  P{a+1} gioca {c.name}")
         if plan is not None:
             self.pay_plan(a, plan, cid)                     # tutti i costi della carta, nel modo scelto
@@ -1880,6 +1885,30 @@ class GameState:
             self.run_ops(d, late_ops, rctx)                             # es. raddrizza l'Unità che si opponeva
         if paid and not self.over and cb.react[1] != "relic":          # Q-034: Spezzare non è giocare una Reazione
             self.fire_global(d, "on_own_reaction", {})                  # N4: dopo lo scontro
+
+
+_SCIA_T = {}
+
+
+def scia_types(cid):
+    """Q-034: the Scia types a card asks for, read from its data."""
+    if cid not in _SCIA_T:
+        out = set()
+
+        def walk(x):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k == "scia":
+                        out.add(v)
+                    else:
+                        walk(v)
+            elif isinstance(x, (list, tuple)):
+                for y in x:
+                    walk(y)
+        c = CARDS[cid]
+        walk([c.abilities, c.play, c.react, c.spezza])
+        _SCIA_T[cid] = out
+    return _SCIA_T[cid]
 
 
 def split_target(cid, target):

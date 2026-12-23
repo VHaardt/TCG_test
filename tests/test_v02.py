@@ -1452,7 +1452,7 @@ def test_q034_scar_payer_is_on_top_of_scarti_during_compute():
 def test_q034_v13_is_v11_plus_table_rules():
     v11, v13 = rules_from("V11"), rules_from("V13")
     diff = {k for k in vars(v11) if getattr(v11, k) != getattr(v13, k)}
-    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto"}
+    assert diff == {"reazione_paga", "rim_ruota", "ia_valore_reliquia", "no_giocate_a_vuoto", "scia_profondita", "ia_scia"}
     assert v13.marea_round == 0 and not v13.ferita_brace and not v13.cicatrice_paga
 
 
@@ -1531,3 +1531,15 @@ def test_q034_congedo_makes_room_on_a_full_board():
     s.r = s.r.with_(congedo=False)
     pl.hand, pl.brace = [big], 2
     assert not [x for x in s.legal_actions() if x[0] == "play"]
+
+
+def test_q034_scia_profondita_reads_the_top_two():
+    s = _arena()
+    rel = _card("t_sp_rel", type="relic", cost=1, power=None)
+    un = _card("t_sp_u", cost=1, power=1)
+    s.p[0].discard = [rel, un]
+    assert not s.cond_ok(0, [{"scia": "relic"}], {})
+    s.r = s.r.with_(scia_profondita=2)
+    assert s.cond_ok(0, [{"scia": "relic"}], {})
+    s.p[0].discard = [rel, un, un]
+    assert not s.cond_ok(0, [{"scia": "relic"}], {})
