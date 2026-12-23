@@ -477,12 +477,14 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <rect x="322" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="346.0" y="68" class="trk-num">7</text>
 <circle cx="336" cy="85" r="6" class="gemma"/><text x="346" y="90" class="trk-brace">7</text>
+<rect x="324" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="346.0" y="123" class="trk-g2t">G2 +1</text>
 <rect x="374" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="398.0" y="68" class="trk-num">8</text>
 <circle cx="388" cy="85" r="6" class="gemma"/><text x="398" y="90" class="trk-brace">8</text>
 <rect x="426" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="450.0" y="68" class="trk-num">9</text>
 <circle cx="440" cy="85" r="6" class="gemma"/><text x="450" y="90" class="trk-brace">8</text>
+<rect x="428" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="450.0" y="123" class="trk-g2t">G2 +1</text>
 <rect x="478" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
 <text x="502.0" y="68" class="trk-num">10</text>
 <circle cx="492" cy="85" r="6" class="gemma"/><text x="502" y="90" class="trk-brace">8</text>
@@ -490,12 +492,14 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <rect x="530" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="554.0" y="68" class="trk-num">11</text>
 <circle cx="544" cy="85" r="6" class="gemma"/><text x="554" y="90" class="trk-brace">8</text>
+<rect x="532" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="554.0" y="123" class="trk-g2t">G2 +1</text>
 <rect x="582" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="606.0" y="68" class="trk-num">12</text>
 <circle cx="596" cy="85" r="6" class="gemma"/><text x="606" y="90" class="trk-brace">8</text>
 <rect x="634" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
 <text x="658.0" y="68" class="trk-num">13</text>
 <circle cx="648" cy="85" r="6" class="gemma"/><text x="658" y="90" class="trk-brace">8</text>
+<rect x="636" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="658.0" y="123" class="trk-g2t">G2 +1</text>
 <line x1="658.0" y1="134" x2="658.0" y2="148" class="trk-linea"/><text x="682" y="164" class="trk-ev-t" text-anchor="end">Alle Corde a 1 Vita</text>
 <rect x="686" y="44" width="48" height="56" rx="6" class="trk-cella"/>
 <text x="710.0" y="68" class="trk-num">14</text>
@@ -503,6 +507,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <rect x="738" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
 <text x="762.0" y="68" class="trk-num">15</text>
 <circle cx="752" cy="85" r="6" class="gemma"/><text x="762" y="90" class="trk-brace">8</text>
+<rect x="740" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="762.0" y="123" class="trk-g2t">G2 +1</text>
 <line x1="762.0" y1="134" x2="762.0" y2="148" class="trk-linea"/><text x="786" y="164" class="trk-ev-t" text-anchor="end">Crepuscolo</text>
 <text x="10" y="20" class="trk-leg">Il segnalino avanza all'inizio di ogni turno di G1. <tspan class="trk-leg-b">Numero</tspan> = round · gemma = Brace del round</text>
 </svg></div><figcaption>Le soglie stampate sul tracciato valgono per entrambi i giocatori.</figcaption></figure>
@@ -640,7 +645,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </ol>
 <div class="box box-ricorda">
 <p class="box-tit">Vantaggio di chi inizia</p>
-<p>Partire per primi è un vantaggio, quindi: <strong>nessuno attacca nel round 1</strong>, <strong>G1 non pesca nel round 1</strong> e <strong>G2 prende 1 gemma in più nei round 1 e 3</strong> (è stampato sul tracciato).</p>
+<p>Partire per primi è un vantaggio, quindi: <strong>nessuno attacca nel round 1</strong>, <strong>G1 non pesca nel round 1</strong> e <strong>G2 prende 1 gemma in più nei round 1 e 3, e in tutti quelli dispari dal 7</strong> (è stampato sul tracciato).</p>
 </div>
 <h2 id="il-turno">Il turno</h2>
 <p>Ogni turno ha quattro fasi, sempre in quest'ordine. Il <strong>giocatore attivo</strong> è quello di turno; l'altro è il <strong>difensore</strong>.</p>
@@ -687,7 +692,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li><strong>Crepuscolo</strong>: dal round 15, solo nel turno di G1 (vedi <a href="#la-fine-della-partita">La fine della partita</a>).</li>
 <li>Rimetti nella scorta le gemme di <strong>Guardia</strong> rimaste sul tuo Leader.</li>
 <li><strong>Raddrizza</strong> il tuo Leader e le tue Unità.</li>
-<li>Prendi dalla scorta la tua <strong>Brace</strong>: tante gemme quanto il numero del round, fino a un massimo di 8. Se sei G2, nei round 1 e 3 prendine una in più.</li>
+<li>Prendi dalla scorta la tua <strong>Brace</strong>: tante gemme quanto il numero del round, fino a un massimo di 8. Se sei G2, nei round 1 e 3, e in tutti quelli dispari dal 7 prendine una in più.</li>
 </ol>
 <h3 id="2-pesca">2. Pesca</h3>
 <p>Pesca 1 carta. G1 non pesca nel round 1. Se devi pescare e il mazzo è vuoto, perdi invece 1 Vita (vedi <a href="#casi-particolari">Casi particolari</a>).</p>
@@ -1310,7 +1315,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <div>
 <h4 id="numeri">Numeri</h4>
 <p>Vite 5 (scritte sul Leader) · Tempra 4, 3 dal round 10 · Forza Leader 3/4</p>
-<p>Brace = round, max 8 · G2 +1 nei round 1 e 3</p>
+<p>Brace = round, max 8 · G2 +1 nei round 1 e 3, e in tutti quelli dispari dal 7</p>
 <p>Saldo 2 fresche (3 dal round 10)</p>
 <p>Risveglio a 2 Vite · Unità max 5 · Reliquie max 2</p>
 </div>

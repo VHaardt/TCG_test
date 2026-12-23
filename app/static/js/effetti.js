@@ -64,7 +64,7 @@ const suono = (() => {
     sconfitta: () => [294, 277, 220, 147].forEach((f, k) => nota(f, 1.3, { v: 0.22, tipo: "triangle", dopo: k * 0.24 })),
   };
   // i browser fanno partire l'audio solo dopo un gesto dell'utente
-  addEventListener("pointerdown", () => { if (PREF.suoni && apri() && ctx.state === "suspended") ctx.resume(); }, { passive: true });
+  for (const gesto of ["pointerdown", "keydown"]) addEventListener(gesto, () => { if (PREF.suoni && apri() && ctx.state === "suspended") ctx.resume(); }, { passive: true });
   return (nome, ...x) => {
     if (!PREF.suoni || !ctx || ctx.state !== "running" || saltando || document.hidden) return;
     try { VOCI[nome](...x); } catch { /* un suono mancato non ferma la partita */ }

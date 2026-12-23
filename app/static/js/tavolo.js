@@ -169,6 +169,7 @@ function montaTavolo() {
   $("#t-menu").onclick = menuPartita;
   const muto = () => ($("#t-suoni").innerHTML = fig(PREF.suoni ? "sound-on" : "sound-off", "ico"), $("#t-suoni").title = PREF.suoni ? "Togli i suoni" : "Rimetti i suoni");
   $("#t-suoni").onclick = () => { preferisci("suoni", !PREF.suoni); muto(); };
+  t.addEventListener("suoni", muto);
   muto();
   $("#fine-turno").onclick = fineTurno;
   $("#indietro").onclick = () => agisci("/api/annulla");
@@ -433,6 +434,7 @@ function disegnaFoglio(p, mio) {
   f.innerHTML = h + (p.puoi_annullare ? '<button class="link" id="ripensaci">Torna indietro</button>' : "");
   f.className = "foglio";
   spazioFoglio();
+  fuocoSu($$(".scelta:not(.bloccata)", f).find((x) => x.offsetWidth));
   // una sola possibilità non è una scelta: si mostra un momento e si va avanti da soli
   // la prima volta che una Reazione in mano resta bloccata lo si legge con calma: si prosegue con «Avanti»
   if (inutile) { if (attacco) daSolo(2200); else detto = partitaId; }
@@ -524,9 +526,14 @@ function eseguiSub(sub) {
 }
 
 // le cose che si possono toccare si raggiungono anche con Tab, e Invio le sceglie
+// chi gioca da tastiera trova il fuoco già sulla prossima scelta; col mouse o col dito il fuoco resta dov'è
+let coiTasti = false;
+addEventListener("keydown", (e) => { if (["Tab", "Enter", " "].includes(e.key)) coiTasti = true; }, true);
+addEventListener("pointerdown", () => (coiTasti = false), true);
+const fuocoSu = (el) => { if (coiTasti && el && !$("dialog")) el.focus({ preventScroll: true }); };
 function daTastiera() {
   $$("#tavolo [tabindex]").forEach((x) => { x.removeAttribute("tabindex"); x.removeAttribute("role"); x.removeAttribute("aria-label"); });
-  $$("#tavolo :is(.giocabile, .bersagliabile)").forEach((x) => {
+  $$("#tavolo :is(.giocabile, .spezzabile, .bersagliabile)").forEach((x) => {
     x.tabIndex = 0; x.setAttribute("role", "button");
     x.setAttribute("aria-label", `${nomeC(x.dataset.mano || x.dataset.scar || x.dataset.rel || x.dataset.card || x.dataset.leader)}${x.classList.contains("bersagliabile") ? ", bersaglio" : ""}`);
   });
@@ -546,6 +553,7 @@ function iniziaMira(sub) {
   f.innerHTML = `<h3>${esc(sub.titolo.replace(/\.$/, "").replace(/\*\(.*?\)\*\s*/g, ""))}: scegli il bersaglio</h3>${testo}${sub.obbligo ? "" : '<button class="btn" id="lascia">Annulla</button>'}`;
   spazioFoglio();
   if ($("#lascia")) $("#lascia").onclick = annullaMira;
+  fuocoSu($("#tavolo .bersagliabile"));
 }
 function annullaMira() {
   if (!mira || mira.obbligo) return;
@@ -566,6 +574,7 @@ function apriMenu(el, subs) {
   const r = R(el);
   m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left + r.width / 2 - m.offsetWidth / 2)) + "px";
   m.style.top = Math.max(8, r.top - m.offsetHeight - 8) + "px";
+  fuocoSu($("button", m));
 }
 function tastoSub(s, dopo) {
   const b = nodo(`<button class="btn ${s.gruppo === "attacca" || s.gruppo === "gioca" ? "pieno" : ""}"><span>${testoCarta(s.titolo)}</span></button>`);
@@ -586,6 +595,7 @@ function apriScheda(el, subs = attivo() ? Object.values(intenzioni(P.azioni)[chi
 }
 // perché adesso con questa carta non si può fare niente
 function percheNo(el) {
+  if (document.body.classList.contains("staccato")) return "Sei senza connessione: appena torna si continua.";
   const id = el.dataset.mano, c = CARTA[id];
   if (c && P.guida && !P.guida.libero) return "La userai più avanti: adesso segui il bordo illuminato.";
   if (c) {
@@ -626,8 +636,10 @@ async function agisci(path, extra) {
   $("#tavolo")?.classList.remove("in-mira");
   $("#frecce").innerHTML = "";
   let st = null;
+  const lento = setTimeout(() => avviso("Un momento: aspetto la risposta del server."), 2500);
   try { st = await call(path, { ...sess, visto: vistoN ?? "", salvato: impronta(), ...(extra || {}) }); }
   catch (e) { if (!/inesistente/.test(e.message)) avviso(e.message, "errore"); autoMossa = ""; if (P) P = { ...P, piena: false }; }
+  clearTimeout(lento);
   inviando = false;
   $("#tavolo")?.classList.remove("in-attesa");
   if (st) aggiornaStato(st); else poll();
@@ -636,17 +648,17 @@ async function agisci(path, extra) {
 
 // ------------------------------------------------------------------ trascinare: carta sul tavolo, freccia sul bersaglio
 function giu(e) {
-  if (e.button || !attivo() || mira?.obbligo) return;
+  if (!e.isPrimary || e.button || !attivo() || mira?.obbligo) return;
   const el = e.target.closest("[data-mano],[data-ent]");
   if (!el || e.target.closest("button,[data-scar]") || !el.classList.contains("giocabile")) return;
   const subs = Object.values(intenzioni(P.azioni)[chiaveEl(el)] || {});
   if (!subs.length) return;
-  trascina = { el, subs, x: e.clientX, y: e.clientY, mosso: false, mano: !!el.dataset.mano };
+  trascina = { el, subs, dito: e.pointerId, x: e.clientX, y: e.clientY, mosso: false, mano: !!el.dataset.mano };
   addEventListener("pointermove", mossa); addEventListener("pointerup", lascia); addEventListener("pointercancel", lascia);
 }
 function mossa(e) {
   const t = trascina;
-  if (!t) return;
+  if (!t || e.pointerId !== t.dito) return;                    // un secondo dito non sposta e non lascia la carta
   if (!t.mosso) {
     if (Math.hypot(e.clientX - t.x, e.clientY - t.y) < 10) return;
     t.mosso = true; chiudiMenu(); nascondiAnteprima(); if (mira) annullaMira();
@@ -658,6 +670,7 @@ function mossa(e) {
   if (!t.mano || conBersaglio) lineaFreccia(centro(R(t.el)), [e.clientX, e.clientY], "mira");
 }
 function lascia(e) {
+  if (trascina && e.pointerId !== trascina.dito) return;
   removeEventListener("pointermove", mossa); removeEventListener("pointerup", lascia); removeEventListener("pointercancel", lascia);
   const t = trascina;
   if (!t || !t.mosso) { trascina = null; return; }
@@ -749,7 +762,7 @@ function disegnaMulligan(p) {
   const testo = () => (viaMull.size ? `Cambia ${viaMull.size} ${viaMull.size === 1 ? "carta" : "carte"}` : "Tieni questa mano");
   $("#gioco").innerHTML = `<div id="mulligan"><div class="m-sfida">${leaderHTML(m.leader)}<span>contro</span>${leaderHTML(m.leader_avv)}</div>
     ${m.fatto ? `<h2>Mano pronta</h2><p>${m.avversario_fatto ? "Si comincia." : `Aspetto che ${esc(p.nomi.avversario)} scelga la sua mano.`}</p>` : `
-    <h2>La tua mano iniziale</h2><p>${p.sei === "G1" ? "Cominci tu." : `Comincia ${esc(p.nomi.avversario)}: per compensare, tu hai 1 gemma in più nei round 1 e 3.`} Tocca le carte che vuoi cambiare, fino a ${m.max}.${tattile() ? " Tieni premuta una carta per leggerla da vicino." : ""}</p>
+    <h2>La tua mano iniziale</h2><p>${p.sei === "G1" ? "Cominci tu." : `Comincia ${esc(p.nomi.avversario)}: per compensare, tu hai 1 gemma in più subito, e ancora in altri round più avanti.`} Tocca le carte che vuoi cambiare, fino a ${m.max}.${tattile() ? " Tieni premuta una carta per leggerla da vicino." : ""}</p>
     <div class="m-mano">${m.mano.map((id, k) => cartaHTML(id, { cl: viaMull.has(k) ? "scartata" : "", attr: `data-k="${k}" data-spiega="1" role="button" tabindex="0"` })).join("")}</div>
     <button class="btn pieno grande" id="m-ok">${testo()}</button>${aiuto("mulligan")}`}<button class="link" id="m-esci">Esci dalla partita</button></div>`;
   $("#m-esci").onclick = async () => { if (await conferma("Uscire dalla partita? Da qui non potrai rientrare.", "Esci", "Resto")) esci(); };

@@ -173,8 +173,9 @@ def test_trigger_targets_are_asked_and_applied():
                 cid = st.partita["s"].unit(d["side"], alt).cid
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
-                assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]), cid
-                asked += 1
+                if not st.partita["attesa"]:                  # la stessa mossa può chiedere un secondo bersaglio prima di scattare
+                    assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]), cid
+                    asked += 1
                 continue
             _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
         paga = core.dati().rules.cicatrice_paga

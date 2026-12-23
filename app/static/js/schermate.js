@@ -308,7 +308,7 @@ function impostazioniHTML() {
 function collegaImpostazioni(el) {
   $(".c-nome-g", el).onchange = (e) => preferisci("nome", e.target.value.trim());
   $$('[name="velocita"]', el).forEach((x) => (x.onchange = () => preferisci("velocita", x.value)));
-  $("#i-suoni", el).onchange = (e) => { preferisci("suoni", e.target.checked); suono("gemma"); };
+  $("#i-suoni", el).onchange = (e) => { preferisci("suoni", e.target.checked); $("#tavolo")?.dispatchEvent(new Event("suoni")); suono("gemma"); };
   $("#i-volume", el).onchange = (e) => { preferisci("volume", +e.target.value); suono("gemma", 2); };
   $("#i-aiuti", el).onchange = (e) => preferisci("aiuti", e.target.checked);
 }

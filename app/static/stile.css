@@ -156,7 +156,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .l-quadro { position: relative; height: clamp(110px, 20dvh, 190px); border-radius: 10px; transition: rotate .3s, filter .3s; transform-origin: 50% 90%; } .leader .ritratto { height: 100%; border-radius: 10px; } .leader .ritratto .fig { width: 66%; left: 17%; }
 .l-nome { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 700 1.25rem/1.5 var(--titoli); background: var(--i); color: var(--p); border-radius: 0 0 10px 10px; padding: 0 3.2em; }
 .l-forza, .l-tempra { position: absolute; bottom: 0; display: flex; align-items: center; gap: .15em; padding: .1em .4em; font: 700 1.75rem/1 var(--titoli); color: var(--p); background: var(--i); height: 40px; } .l-forza { left: 0; border-radius: 0 10px 0 10px; } .l-tempra { right: 0; border-radius: 10px 0 10px 0; } .l-forza .ico, .l-tempra .ico { width: .6em; height: .6em; opacity: .8; }
-.leader.ruotato .l-quadro { rotate: 2.5deg; scale: .96; } .leader.ruotato .ritratto { filter: saturate(.45) brightness(.72); } .leader.risvegliato .ritratto { box-shadow: 0 0 0 3px var(--oro), 0 0 26px rgba(230,176,76,.55); }
+.leader.ruotato .l-quadro { rotate: 2.5deg; scale: .96; } .leader.ruotato .ritratto { filter: saturate(.45) brightness(.72); } .leader.risvegliato .ritratto { box-shadow: 0 0 22px rgba(230,176,76,.35); }
 .leader.corde .ritratto { animation: corde 1.3s ease-in-out infinite alternate; } @keyframes corde { from { box-shadow: 0 0 0 3px var(--sangue); } to { box-shadow: 0 0 0 3px var(--sangue), 0 0 34px rgba(224,72,79,.9); } } .leader.ferito .ritratto::after { content: ""; position: absolute; inset: 0; background: var(--sangue); animation: lampo .6s ease-out both; } @keyframes lampo { from { opacity: .75; } to { opacity: 0; } }
 .l-dati { display: grid; gap: 6px; } .l-riga1 { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem; min-height: 1.4rem; } .l-giocatore { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vite { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 36px; } .v-num { display: flex; align-items: center; gap: .15em; font: 700 1.5rem/1 var(--titoli); color: #ff8f8a; margin-right: 2px; } .v-num .ico { width: .75em; height: .75em; }
@@ -340,7 +340,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 /* ------------------------------------------------------------------ giro 11: figure al centro, meno rumore */
 .in-prova .scelta em, .in-prova .scelta small { visibility: hidden; }
 .reliquia .u-nome { font-size: 9.5cqw; line-height: 1.05; }
-.unita:is(.scia-si, .scia-spenta)::before { bottom: auto; top: -9px; } .unita.reliquia:is(.scia-si, .scia-spenta)::before { bottom: auto; top: -13px; }
+.unita:is(.scia-si, .scia-spenta)::before { bottom: auto; top: -9px; } .unita.reliquia:is(.scia-si, .scia-spenta)::before { top: auto; bottom: -13px; }
 .fascia p { text-align: center; margin-inline: auto; } .fascia .ritratto { width: min(170px, 34vw); height: min(186px, 37vw); margin: 0 auto .5rem; }
 .fine .bottoni { display: grid; grid-template-columns: 1fr 1fr; } .fine .bottoni > .btn { margin: 0; }
 #sm-ok { position: sticky; bottom: .6rem; z-index: 3; }
@@ -362,3 +362,6 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 @media (max-width: 860px) {
   .editor .e-lato { display: none; } .editor.mazzo-aperto .e-lato { display: grid; position: fixed; inset: 0 0 64px; z-index: 19; border-radius: 0; overflow: auto; align-content: start; } .editor.mazzo-aperto #e-barra { z-index: 20; }
 }
+
+/* ------------------------------------------------------------------ giro 13: senza connessione, una riga sottile che non copre i Leader */
+@media (max-width: 860px), (max-height: 520px) { #staccato { top: auto; bottom: 0; left: 0; translate: none; width: 100%; border-radius: 0; text-align: center; font-size: .85rem; padding: .15rem 1rem; } }
