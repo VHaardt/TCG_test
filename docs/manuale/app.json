@@ -200,7 +200,7 @@
   {
    "id": "reazione",
    "titolo": "Gioca una Reazione",
-   "testo": "Il colpo non passa già da solo, 4 contro 5. Ma la gemma che non usi andrebbe persa: con la Reazione **Attingi**, cioè peschi, e averla in cima agli Scarti ti servirà fra poco. Ogni linguetta è un modo di difenderti.",
+   "testo": "Il colpo non passa già da solo, 4 contro 5. Ma la gemma che non usi andrebbe persa: con la Reazione **Attingi**, cioè peschi, e averla fra le prime carte degli Scarti ti servirà fra poco. Ogni linguetta è un modo di difenderti.",
    "azione": "Tocca la Reazione, poi conferma con 1 gemma.",
    "capitolo": "lattacco"
   },
@@ -214,7 +214,7 @@
   {
    "id": "scia",
    "titolo": "Accendi una Scia",
-   "testo": "In cima ai tuoi Scarti c'è la Reazione appena usata. Questa Unità ha **Scia Reazione**: per questo la vedi segnata, e quando entra ti fa pescare. L'ordine in cui giochi le carte conta.",
+   "testo": "La Reazione appena usata è fra le prime 2 carte dei tuoi Scarti. Questa Unità ha **Scia Reazione**: per questo la vedi segnata, e quando entra ti fa pescare. L'ordine in cui giochi le carte conta.",
    "azione": "Gioca l'Unità illuminata.",
    "capitolo": "gli-scarti-sono-una-risorsa"
   },

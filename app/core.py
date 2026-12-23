@@ -49,7 +49,7 @@ FASI = {
     "oppose_after": "Il difensore può opporre un'Unità",
 }
 FINE = {"colpo_finale": "colpo finale", "crepuscolo": "Crepuscolo", "non_conclusa": "partita non conclusa",
-        "mazzo_vuoto": "mazzo finito", "resa": "resa"}
+        "mazzo_vuoto": "mazzo finito", "resa": "resa", "abbandono": "l'altro giocatore non è più tornato"}
 with open(os.path.join(DATI, "guida.json"), encoding="utf-8") as _f:
     GUIDA = json.load(_f)
 DRAFT_OFFERTA = 3
@@ -372,7 +372,7 @@ class Stanza:
         self.rev = 0                        # cresce a ogni modifica: dice quale di due salvataggi è più recente
         self.attese = set()                 # dopo una ripresa: chi non ha ancora restituito la sua busta
         self.ultimo = time.time()
-        self.livello, self.mazzo_ia = livello or "normale", mazzo_ia
+        self.livello, self.mazzo_ia, self.cambia_ia = livello or "normale", mazzo_ia, False
         if contro_ia:
             ia = Posto("IA", ia=True)
             self.posti.append(ia)
@@ -410,7 +410,8 @@ class Stanza:
         else:
             iniziali = [m for m in dati().riferimento if m.get("gruppo") != "sfida"] or dati().riferimento
             altri = [m for m in iniziali if m["leader"] not in [x.leader for x in self.posti if not x.ia]]   # niente Leader uguali
-            m = next((m for m in dati().riferimento if m["nome"] == self.mazzo_ia), None) or self.rng.choice(altri or iniziali)
+            tiene = self.mazzo_ia or (None if self.cambia_ia else p.mazzo)
+            m = next((m for m in dati().riferimento if m["nome"] == tiene), None) or self.rng.choice(altri or iniziali)
             p.leader, p.carte, p.mazzo = m["leader"], dict(m["carte"]), m["nome"]
         p.nome = LEADERS[p.leader].name.split(",")[0]        # l'avversario del computer si presenta come il suo Leader
         p.pronto = True
@@ -793,19 +794,27 @@ class Stanza:
         altro = next((k for k, p in enumerate(self.posti) if k != i and not p.ia), None)
         if altro is None or time.time() - self.posti[altro].visto < SPARITO:
             raise ValueError("l'altro giocatore è ancora collegato")
-        self.resa(altro)
+        if self.partita and self.partita["s"] is None:      # sparito prima di cominciare: il posto si libera
+            self.partita = None
+            del self.posti[altro]
+            for p in self.posti:
+                p.pronto = False
+            return
+        self.resa(altro, "abbandono")
 
-    def resa(self, i):
+    def resa(self, i, motivo="resa"):
         m = self.partita
         if m and m["s"] is not None and not m["s"].over:
-            m["s"].lose(self.q_di(i), "resa")
-            m["mosse"].append(["resa", self.q_di(i)])
+            m["s"].lose(self.q_di(i), motivo)
+            m["mosse"].append([motivo, self.q_di(i)])
             m["attesa"] = None
             m["versione"] += 1
             self._scatta()
 
-    def rivincita(self, i):
-        """In due serve il sì di entrambi: chi sta ancora guardando la fine non viene portato via."""
+    def rivincita(self, i, altro_avversario=False):
+        """In due serve il sì di entrambi: chi sta ancora guardando la fine non viene portato via.
+        Il computer si ripresenta con lo stesso mazzo, se non se ne chiede un altro."""
+        self.cambia_ia = altro_avversario
         if self.partita is None:                            # l'altro l'ha già chiesta: si sta preparando
             return
         if self.partita and (self.partita["s"] is None or not self.partita["s"].over):
@@ -871,8 +880,8 @@ class Stanza:
             st._forse_parti(gioca_ia=False)
             umani = sum(not p.ia for p in st.posti)
             for k, (act, scelte) in enumerate(g["mosse"]):
-                if act == "resa":
-                    m["s"].lose(scelte, "resa")
+                if act in ("resa", "abbandono"):
+                    m["s"].lose(scelte, act)
                     continue
                 act = _tupla(act)
                 if act not in m["s"].legal_actions():
@@ -910,7 +919,7 @@ class Stanza:
                               "assente": not p.ia and p is not me and self.ultimo - p.visto > ASSENTE,
                               "sparito": not p.ia and p is not me and self.ultimo - p.visto > SPARITO}
                              for p in self.posti],
-               "fase": "partita" if self.partita else "preparazione", "n_partita": self.n_partita}
+               "fase": "partita" if self.partita else "preparazione", "n_partita": self.n_partita, "livello": self.livello}
         if self.partita:
             self.registra_fine()
         if me.token in self.attese:
@@ -964,7 +973,7 @@ def vista_partita(stanza, i, leggera=False):
         "combattimento": vista_scontro(s, q), "azioni": [],
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
                    "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
-                   "parata": s.parata_per_gemma(1 - s.active)},
+                   "parata": s.parata_per_gemma(1 - s.active), "scia": max(1, s.r.scia_profondita)},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -1294,7 +1303,7 @@ def colpo_finale(log):
         return None
     x = EVENTI_RX["scontro"].search(log[n])
     chi = re.sub(r"#\d+", "", m[1]).replace("Leader ", "").split(",")[0].strip()
-    return {"chi": chi, "fa": int(x["fa"]), "db": int(x["db"])}
+    return {"chi": chi, "fa": int(x["fa"]), "db": int(x["db"]), "d": int(x["d"])}
 
 
 CAUSE_VITA = {"attacco_leader": "", "attacco": "", "costo": " come costo", "breccia": " per la Breccia", "crepuscolo": " per il Crepuscolo", "mazzo_vuoto": " perché il mazzo è vuoto"}
@@ -1482,6 +1491,8 @@ def _esito(s, q, a_gems, d_gems=0, react=None):
     if cb.target() is None:
         if hit and avversario.protetto(s, d):
             t = "A segno, ma non perde Vite" if attacco else "Non perdi Vite"
+        elif hit and s.alle_corde(d):
+            t = "Vinci la partita" if attacco else "Perdi la partita"
         else:
             t = ("A segno" if hit else "Fallisce") if attacco else ("Va a segno" if hit else "Fermato")
     elif dif_ko:

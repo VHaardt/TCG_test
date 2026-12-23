@@ -869,7 +869,7 @@ def test_announced_outcomes_match_the_fight():
             if capo and x["esito"]:
                 visti += 1
                 perse = any(r.startswith(f"    P{st.q_di(0) + 1} perde 1 Vita (attacco") or "(colpo_finale)" in r for r in s.log[k:k + 7])
-                assert perse == (x["esito"]["t"] == "Va a segno"), (x, s.log[k:k + 7])
+                assert perse == (x["esito"]["t"] in ("Va a segno", "Perdi la partita")), (x, s.log[k:k + 7])
     assert visti > 40
 
 
@@ -994,6 +994,28 @@ def test_win_by_abandonment_only_when_the_other_is_gone():
     st.abbandono(0)
     s = st.partita["s"]
     assert s.over and s.winner == st.q_di(0)
+
+
+def test_rematch_keeps_the_computer_deck_unless_asked():
+    st = core.Stanza("pronti", "Anna", True)
+    for altro in (False, False, True):
+        st.scegli_pronto(0, core.dati().riferimento[0]["nome"])
+        prima = next(p for p in st.posti if p.ia).mazzo
+        st.mulligan(0, [])
+        st.resa(0)
+        st.rivincita(0, altro)
+        dopo = next(p for p in st.posti if p.ia).mazzo
+        assert altro or dopo == prima
+
+
+def test_scia_lights_with_the_number_of_cards_the_rules_say():
+    st = core.Stanza("pronti", "Anna", True)
+    st.scegli_pronto(0, core.dati().riferimento[0]["nome"])
+    st.mulligan(0, [])
+    n = core.dati().rules.scia_profondita
+    assert st.vista(0)["partita"]["regole"]["scia"] == n
+    with open(os.path.join(os.path.dirname(core.__file__), "static", "regole.json"), encoding="utf-8") as f:
+        assert f"prime {n} carte" in json.load(f)["chiavi"]["Scia"]
 
 
 def test_computer_does_not_waste_attack_gems():
