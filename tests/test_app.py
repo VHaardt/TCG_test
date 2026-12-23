@@ -1146,6 +1146,7 @@ def test_legami_vengono_dai_dati_delle_carte():
 
     def trova(w, c):
         return (w.get("tipo") in (None, c["tipo"]) and (not w.get("parola") or w["parola"] in c["parole"])
+                and w.get("razza") in (None, c.get("razza"))
                 and c["costo"] <= w.get("costo", 99) and (not w.get("offre") or w["offre"] in c["legami"]["offre"]))
     for x in cat["carte"] + cat["leader"]:
         for w in x["legami"]["cerca"]:

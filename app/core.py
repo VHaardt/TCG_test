@@ -48,6 +48,9 @@ FASI = {
     "pugno_att": "L'attaccante impegna le gemme (Brace)",
     "pugno_def": "Il difensore impegna la Guardia (Parata e Reazione)",
     "oppose_after": "Il difensore può opporre un'Unità",
+    "fianco_att": "L'attaccante può chiamare un Fianco",
+    "fianco_def": "Il difensore può chiamare un Fianco",
+    "brucia": "Sceglie la carta da Attizzare",
 }
 FINE = {"colpo_finale": "colpo finale", "crepuscolo": "Crepuscolo", "non_conclusa": "partita non conclusa",
         "mazzo_vuoto": "mazzo finito", "resa": "resa", "abbandono": "l'altro giocatore non è più tornato"}
@@ -130,8 +133,7 @@ class Dati:
                             "multicolore_tutti": self.limiti["multicolor_all"], "rarita": self.limiti["rarity_scale"]},
             "colori": COLORI,
             "leader": [dict(leader_dict(l, r), razza=self.razza.get(l.id)) for l in LEADERS.values()],
-            "carte": [dict(card_dict(c, self.rarity.get(c.id)), gruppo=self.gruppo(c.id), max=self.copie_max(c.id),
-                           razza=self.razza.get(c.id))
+            "carte": [dict(card_dict(c, self.rarity.get(c.id), self.razza.get(c.id)), gruppo=self.gruppo(c.id), max=self.copie_max(c.id))
                       for c in sorted(CARDS.values(), key=sort_key)],
             "mazzi": self.riferimento,
             "valori_leader": {"forza": r.leader_power, "forza_risvegliato": r.leader_power_awakened,
@@ -179,7 +181,7 @@ def tipi_scia(c):
 
 def parte(testo, titolo):
     """Il pezzo del testo di una carta che comincia con **titolo:** (es. "Spezza in difesa")."""
-    m = re.search(r"\*\*" + titolo + r":\*\*\s*(.*?)(?=\s*\*\*Spezza|$)", testo or "", re.S)
+    m = re.search(r"\*\*" + titolo + r":\*\*\s*(.*?)(?=\s*\*\*[^*]+:\*\*|$)", testo or "", re.S)
     return m[1].strip() if m else ""
 
 
@@ -188,11 +190,15 @@ def modi(testo):
     return [x.strip() for x in (testo or "").split("•")[1:]]
 
 
-def card_dict(c, rarity=None):
-    return {"scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
+def card_dict(c, rarity=None, razza=None):
+    risonanza = {TIPI[ab["tipo"]] for ab in c.abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") in TIPI}
+    risonanza |= {TIPI["reaction"] for ab in c.abilities if ab.get("trigger") == "on_own_reaction"}
+    return {"risonanza": sorted(risonanza), "fianco": parte(c.text, "Fianco") if getattr(c, "fianco", None) else "",
+            "cenere": parte(c.text, "Cenere") if getattr(c, "cenere", None) else "",
+            "scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
             "id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
             "colori": list(c.colors), "forza": c.power if c.type == "unit" else None,
-            "parole": sorted(c.keywords), "testo": c.text, "rarita": rarity, "legami": legami_carta(c)}
+            "parole": sorted(c.keywords), "testo": c.text, "rarita": rarity, "legami": legami_carta(c, razza), "razza": razza}
 
 
 def leader_dict(l, r):
@@ -1020,10 +1026,10 @@ def vista_partita(stanza, i, leggera=False):
         "decide": nomi[dec] if dec is not None else None,
         "io": vista_giocatore(s, q, True), "avversario": vista_giocatore(s, 1 - q, False),
         "nomi": {"io": nomi[q], "avversario": nomi[1 - q]},
-        "combattimento": vista_scontro(s, q), "azioni": [],
+        "combattimento": vista_scontro(s, q), "azioni": [], "in_gioco": s.pending[0] if s.phase == "brucia" and s.pending and dec == q else None,
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
                    "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
-                   "parata": s.parata_per_gemma(1 - s.active), "scia": max(1, s.r.scia_profondita)},
+                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "scia": max(1, s.r.scia_profondita)},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -1214,8 +1220,10 @@ def prova(s, act, scelte):
         if len(cands) == 1:
             extra.append(cands[0])
             return cands[0]
-        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza") else act[2][0] if act[0] == "parry" and act[2] else None)
+        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza", "brucia") else c.unit(q, act[1]).cid if act[0] == "fianco" and act[1] is not None and c.unit(q, act[1]) else act[2][0] if act[0] == "parry" and act[2] else None)
         testo = CARDS[fonte].text if fonte in CARDS else ""
+        if act[0] in ("fianco", "brucia") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
+            testo = parte(testo, "Fianco" if act[0] == "fianco" else "Cenere") or testo
         if fonte in LEADERS:
             testo = " ".join(ab.get("text", "") for ab in c.leader_abilities(q))
         need.append({"q": q, "side": side, "cands": list(cands), "default": default, "fonte": fonte,
@@ -1280,6 +1288,9 @@ EVENTI = [
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
+    ("attizza", re.compile(r"^  P(?P<p>[12]) brucia (?P<carta>.+)$")),
+    ("fianco", re.compile(r"^    P(?P<p>[12]): (?P<carta>.+) fa Fianco$")),
+    ("risuona", re.compile(r"^    (?:P(?P<p>[12]): )?(?P<carta>.+) risuona$")),
     ("oppone", re.compile(r"^    P(?P<p>[12]) oppone (?P<carta>.+)$")),
     ("scontro", re.compile(r"pugni: attaccante (?P<a>\d+), difensore (?P<d>\d+)(?: \+ (?P<carta>.+?))? -> (?P<fa>-?\d+) contro (?P<db>-?\d+)")),
     ("conto", re.compile(r"^    conto: (?P<conto>.+)$")),
@@ -1399,6 +1410,8 @@ def cronaca(log, nomi, q, ultime=160):
         t = re.sub(r"( di P[12]): sconfitta\b", r"\1 va negli Scarti", t)
         t = re.sub(r"^(.+?)( di P[12]): in fondo al mazzo", r"\1 lascia gli Scarti\2 e va in fondo al mazzo", t)
         t = re.sub(r"^(.+): Stancata", r"\1: ruotata (Stanca)", t)
+        t = re.sub(r"^(P[12]) brucia ", r"\1 Attizza ", t)
+        t = re.sub(r"^(P[12]): (.+) fa Fianco$", r"\2 di \1 fa Fianco", t)
         t = re.sub(r"fa il mulligan di (\d+) carte", lambda mm: "cambia 1 carta" if mm[1] == "1" else f"cambia {mm[1]} carte", t)
         for l in LEADERS.values():
             for prima, dopo in (("con ", "con il Leader"), ("di ", "del Leader"), ("", l.name.split(",")[0])):
@@ -1419,8 +1432,10 @@ def vista_giocatore(s, q, mio):
         "guardia_max": s.guard_max(q), "mazzo": len(pl.deck), "mano_n": len(pl.hand),
         "cicatrici": [{"id": sc[0], "fresca": bool(sc[1])} for sc in pl.scars],
         "unita": [{"uid": u.uid, "id": u.cid, "pronta": u.ready, "forza": s.unit_power(q, u, outside=True),
-                   "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u)} for u in pl.units],
-        "reliquie": list(pl.relics), "scarti": list(pl.discard),
+                   "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u),
+                   "nuova": getattr(u, "nuova", False), "risonata": ("U", u.uid) in getattr(s, "risonati", ())} for u in pl.units],
+        "reliquie": list(pl.relics), "reliquie_risonate": [x for x in dict.fromkeys(pl.relics) if ("R", x) in getattr(s, "risonati", ()) and s.active == q],
+        "scarti": list(pl.discard),
     }
     if mio:
         out["mano"] = list(pl.hand)
@@ -1685,6 +1700,10 @@ def etichetta(s, q, act):
         out["cicatrice"] = True
         out["pagamento"] = ", ".join(x for x in (out.get("pagamento"), "una Cicatrice al posto di 1 gemma") if x)
         out["testo"] += " · paghi 1 gemma con una Cicatrice"
+    if act[0] == "play" and len(act) > 4 and act[4] == "brucia":
+        out["attizza"] = True
+        out["pagamento"] = ", ".join(x for x in (out.get("pagamento"), "Attizzi una carta al posto di 1 gemma") if x)
+        out["testo"] += " · Attizzi un'altra carta per pagare 1 gemma"
     return out
 
 
@@ -1740,6 +1759,16 @@ def _etichetta(s, q, act):
         fa, db = _forza_su(s, act[1])
         extra = f" → Forza d'attacco {fa} contro difesa {db} senza Parata" if fa is not None else ""
         return {"gruppo": "gemme", "testo": f"Impegna {act[1]} gemme{extra}", "n": act[1], "fa": fa, "db": db, "esito": _esito_gemme(s, q, act[1])}
+    if k == "brucia":
+        c = CARDS[act[1]]
+        effetto = parte(c.text, "Cenere") if getattr(c, "cenere", None) else ""
+        return {"gruppo": "attizza", "testo": f"Attizza {c.name}" + (f": {effetto}" if effetto else ""), "carta": c.id, "effetto": effetto}
+    if k == "fianco":
+        if act[1] is None:
+            return {"gruppo": "fianco", "testo": "Nessun Fianco"}
+        c = CARDS[s.unit(q, act[1]).cid]
+        effetto = parte(c.text, "Fianco")
+        return {"gruppo": "fianco", "testo": f"Fianco di {s.describe(q, act[1])}: {effetto}", "sorgente": act[1], "carta": c.id, "effetto": effetto}
     if k == "no_oppose":
         fa = db = None
         try:                                    # quanto vale il colpo se nessuno si mette in mezzo

@@ -3,7 +3,7 @@ e che cosa offre. Il client incrocia le due liste (`legami` in static/js/legami.
 
 Una ricerca è {"p", "r", "dove", ...filtri}: "p" è il titolo visto dalla carta che cerca, "r" quello visto
 dalla carta trovata; "dove" è "scarti" se l'altra carta serve già lì, "crescita" se
-conta da lì ma ha senso anche averla in mano. Filtri: tipo, parola, costo (massimo), offre.
+conta da lì ma ha senso anche averla in mano. Filtri: tipo, parola, razza, costo (massimo), offre.
 
 Una meccanica nuova nei dati si aggiunge qui in una riga di `_cerca` (o di `_offre`)."""
 
@@ -54,6 +54,8 @@ def _cerca(n):
     if n.get("op") == "raddrizza" and n.get("target") == "chosen":
         yield {"p": "Le fa attaccare due volte", "r": "La fa attaccare due volte", "offre": "attacco"}
     t = n.get("trigger")
+    if t == "on_own_play" and n.get("tipo") in TIPI:
+        yield {"p": "La fanno risuonare", "r": "Fa risuonare", "tipo": TIPI[n["tipo"]]}
     if t == "on_own_reaction":
         yield {"p": "La fanno scattare", "r": "Fa scattare", "tipo": "Reazione"}
     if t in ("on_own_unit_attack_defeats", "on_own_unit_defeats_unit"):
@@ -94,5 +96,9 @@ def legami(*parti):
     return {"cerca": cerca, "offre": sorted({o for n in nodi for o in _offre(n)})}
 
 
-def legami_carta(c):
-    return legami(c.abilities, c.play, c.react, c.spezza, getattr(c, "costs", None))
+def legami_carta(c, razza=None):
+    out = legami(c.abilities, c.play, c.react, c.spezza, getattr(c, "costs", None), getattr(c, "fianco", None),
+                 getattr(c, "cenere", None))
+    if razza and any(n.get("stirpe") for n in _nodi(c.abilities)):
+        out["cerca"].append({"p": "Della sua Stirpe: la accendono", "r": "Accende la Stirpe di", "tipo": "Unità", "razza": razza})
+    return out
