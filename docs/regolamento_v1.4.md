@@ -201,7 +201,7 @@ In quest'ordine:
 - **(f)** Controlli di stato (§7.4).
 
 ### 6.2 Pesca
-Peschi **2 carte** [`pesca_turno` 2]. **G1 non pesca nel round 1.** Se devi pescare e il mazzo è vuoto, vedi §9.6: ogni carta che non puoi pescare conta a sé.
+Peschi **2 carte** [`pesca_turno` 2]. **G1 non pesca nel round 1.** Se devi pescare e il mazzo è vuoto, vedi §9.6: perdi 1 Vita una volta sola per pesca.
 
 [1.4, Q-035 giro 2. Con 1 carta a turno (set del pacchetto base, IA semplice) si giocavano 1,27 carte per turno e il 12,6% dei turni passava senza carte giocate; con 2 carte e il set del giro 2: 1,76 carte per turno e 4,3% dei turni senza carte, durata media 11,5 round, round 13+ 31,8%, Crepuscolo 4,0%, nessuna vittoria entro il round 5, G1 48,4% (`ab_q35_pacchetto.md`, `ab_giro2_pesca2.md`). Le liste dei mazzi di riferimento sono state ritarate per la pesca 2 (`ab_liste_pesca2.md`: tutti i Leader fra 45 e 55, G1 47,8%).]
 
@@ -376,7 +376,7 @@ Vinci se un tuo attacco va a segno sul Leader avversario mentre quel Leader è *
 *Esempio.* Nel round 7 il Leader di G2 ha 1 Vita. G1 lo colpisce: la Vita va tra le Cicatrici, fresca, e il Leader è a 0 Vite, Alle Corde. Un secondo colpo nello stesso turno non vince, perché c'è una Cicatrice fresca, e la perdita si ignora (0 Vite). Nella Fine del turno di G1 la Cicatrice si raddrizza. G2 gioca il suo turno; nella sua Fine può mettere sul Leader 1 gemma di Guardia in più, perché è Alle Corde. Nel round 8 il primo attacco di G1 che va a segno è il colpo finale.
 
 ### 9.6 Mazzo vuoto
-Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita, soggetta al Saldo. Se in quel momento il tuo Leader ha già **0 Vite**, **perdi la partita**. Con la pesca di 2 carte (§6.2) la regola vale **per ogni carta**: con il mazzo vuoto e 1 Vita, la prima carta ti porta a 0 Vite e la seconda ti fa perdere (se il Saldo ha ignorato la prima perdita, la Vita resta 1 e la seconda carta è un'altra perdita ignorata).
+Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita, soggetta al Saldo. Se in quel momento il tuo Leader ha già **0 Vite**, **perdi la partita**. Con la pesca di 2 carte (§6.2) conta **una sola volta per pesca**: se il mazzo finisce a metà, peschi quello che c'è e perdi 1 Vita una volta sola [`mazzo_vuoto_per_turno`, Q-035 giro 3: partite finite a mazzo vuoto dal 5,7% al 2,5% insieme alle carte del giro 3, Leader invariati].
 
 ### 9.7 Condizioni di vittoria
 Si vince **solo** così:

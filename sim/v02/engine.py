@@ -561,14 +561,18 @@ class GameState:
 
     def draw(self, q, n=1):
         pl = self.p[q]
+        vuoto = False
         for _ in range(n):
             if pl.deck:
                 pl.hand.append(pl.deck.pop())
                 self.stat_add("drawn", q, pl.hand[-1])          # E-000: carte viste
+            elif vuoto and self.r.mazzo_vuoto_per_turno:     # Q-035 giro 3: una sola perdita per pesca
+                return
             elif not pl.life:
                 self.lose(q, "mazzo_vuoto")
                 return
             else:
+                vuoto = True
                 self.lose_life(q, "mazzo_vuoto")
 
     def state_checks(self):
@@ -654,7 +658,7 @@ class GameState:
         self.stat_add("brace_presa", a, n=pl.brace)
         self.state_checks()
         if not (a == G1 and self.round == 1):               # 8
-            self.draw(a, self.r.pesca_turno if self.round >= self.r.pesca_turno_dal else 1)   # Q-035 giro 2: leva pesca_turno
+            self.draw(a, self.r.pesca_turno if self.r.pesca_turno_dal <= self.round and (not self.r.pesca_turno_fino or self.round <= self.r.pesca_turno_fino) else 1)   # Q-035 giro 2: leva pesca_turno
         self.state_checks()
         self.phase = "main"
         if self.stats is not None and self.round >= self.r.crepuscolo_round - 1:   # Q-022 (critico): stato a inizio turno
