@@ -106,7 +106,7 @@ function schegge(x, y, n, colore) {
 }
 
 // ------------------------------------------------------------------ scene del tavolo
-const fascia = (html, cl = "", tiene = 700) => appare(effimero(html, `fascia ${cl}`), tiene, { da: "scale(1.25)" });
+const fascia = (html, cl = "", tiene = 700) => ($$(".esito-scontro").forEach((x) => x.remove()), appare(effimero(html, `fascia ${cl}`), tiene, { da: "scale(1.25)" }));
 
 function mostraCarta(id, scritta, lato, tiene = 850, su = null) {
   const el = effimero(`<p>${esc(scritta)}</p>${cartaHTML(id, { cl: "grande" })}`, `carta-in-scena ${lato}`);
@@ -154,7 +154,9 @@ async function animScontro(prima, e, ignorata, cadute = []) {
   if (colpo) scossa($("#tavolo"), Math.min(8, 3 + (+e.fa - +e.db)), 380);
   const el = effimero(`<div class="numeri"><span class="att">${e.fa}</span><i>contro</i><span class="dif">${e.db}</span></div>
     <b class="${colpo ? "colpo" : "parato"}">${esito}</b>${ignorata ? `<p>Nessuna Vita persa: ${esc(ignorata.perche)}.</p>` : ""}`, "esito-scontro", [Math.max(170, Math.min(innerWidth - 170, punto[0])), Math.max(110, Math.min(innerHeight - 130, punto[1]))]);
-  await appare(el, ignorata ? 1900 : 700, { da: "scale(.4)" });
+  // l'esito resta in vista mentre il tavolo va avanti; ci si ferma solo quando c'è una regola da leggere
+  const letto = appare(el, ignorata ? 1700 : 1000, { da: "scale(.4)" });
+  await (ignorata ? letto : attesa(330));
 }
 
 async function animVita(lato, quante) {
@@ -177,7 +179,7 @@ async function animVita(lato, quante) {
   const n = effimero(`−${quante}`, "danno", [x, y]);
   muovi(n, [{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-70%) scale(1.15)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,-150%) scale(1)", opacity: 0 }], 1200,
     { easing: "cubic-bezier(.34,1.56,.64,1)" }).then(() => n.remove());
-  await attesa(760);
+  await attesa(480);
 }
 
 // il colpo finale: tutto si ferma, il ritratto si illumina di crepe e cade in due
