@@ -10,7 +10,7 @@ const INDICA = {
 };
 
 const Guida = {
-  ora: null, letti: "",                                        // letti = passo e numero di lezioni già viste lì
+  ora: null, letti: "", aiutata: "",                                       // letti = passo e numero di lezioni già viste lì
   get attiva() { return !!P && !!P.guida && !!REGOLE; },
   get ferma() { return !!this.ora && !this.ora.fai; },          // durante una spiegazione le mosse aspettano «Avanti»
   chiave: () => `${stato.codice}/${stato.n_partita}/${P.guida.passo}`,
@@ -23,10 +23,12 @@ const Guida = {
     const ids = P.guida.lezioni, viste = this.letti.startsWith(this.chiave() + "#") ? +this.letti.split("#")[1] : 0;
     const k = Math.min(viste, Math.max(0, ids.length - 1));
     const l = REGOLE.lezioni.find((x) => x.id === ids[k]) || { testo: REGOLE.promemoria[this.mossa.gruppo] || "", breve: true };
-    this.mostra({ ...l, fai: k >= ids.length - 1, k, n: P.guida.prima + k + 1 });
+    const aiuto = l.prova && this.aiutata === this.chiave() ? { prova: false, titolo: "Quasi!", testo: l.aiuto, azione: "Tocca la risposta illuminata." } : null;
+    this.mostra({ ...l, ...aiuto, fai: k >= ids.length - 1, k, n: P.guida.prima + k + 1 });
   },
   mostra(l) {
     this.ora = l;
+    document.body.classList.toggle("in-prova", !!(l.prova && l.fai));
     const el = nodo(`<section id="lezione" class="${l.fai ? "fai" : ""} ${l.breve ? "breve" : ""}" role="dialog" aria-label="${esc(l.titolo || "Cosa fare")}">
       ${l.breve ? "" : `<p class="passo">${l.n} di ${P.guida.totale}</p><h3>${esc(l.titolo)}</h3>`}<p>${mdish(l.testo)}</p>${l.fai && l.azione ? `<p class="ordine">${mdish(l.azione)}</p>` : ""}
       <div class="bottoni">${l.fai ? "" : '<button class="btn pieno" id="l-avanti">Avanti</button>'}${l.capitolo ? `<button class="link" data-capitolo="${l.capitolo}">Regola</button>` : ""}${l.breve ? "" : '<button class="link" id="l-esci">Gioca senza guida</button>'}</div></section>`);
@@ -44,6 +46,7 @@ const Guida = {
   punto() {
     const l = this.ora, a = this.mossa;
     if (!l.fai) return $(INDICA[l.indica] || "#tavolo");
+    if (l.prova) return $("#foglio");                             // qui la risposta la trova chi impara
     const quadro = (x) => $(".l-quadro", x || document.body) || x;      // del Leader si illumina il ritratto, non tutto il pannello
     if (mira && a.bersaglio) return a.bersaglio.uid === "L" ? quadro(entita(a.bersaglio.lato, "L")) : entita(a.bersaglio.lato, a.bersaglio.uid);
     if (a.gruppo === "turno") return $("#fine-turno");
@@ -78,10 +81,16 @@ const Guida = {
     const [a, b] = posti.map((p, i) => [p, sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + sopra(numeri, p) + i]).sort((p, q) => p[1] - q[1])[0][0];
     Object.assign(el.style, { left: a + "px", top: b + "px" });
   },
-  togli() { this.ora = null; $("#lezione")?.remove(); $("#faro")?.remove(); },
+  togli() { this.ora = null; document.body.classList.remove("in-prova"); $("#lezione")?.remove(); $("#faro")?.remove(); },
   // prima di mandare un'azione: true se il copione ne chiede un'altra
   blocca(a) {
     if (!a.bloccata) return false;
+    if (this.ora?.prova) {                                        // risposta sbagliata: si dice perché e si illumina quella giusta
+      this.aiutata = this.chiave();
+      this.guarda();
+      if ($("#lezione")) scossa($("#lezione"), 6);
+      return true;
+    }
     const l = REGOLE.promemoria[this.mossa?.gruppo];
     avviso((l && l.replace(/\*\*/g, "")) || "Prima completa la lezione.");
     if ($("#lezione")) scossa($("#lezione"), 6);

@@ -330,3 +330,5 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 @media (max-width: 860px) and (orientation: portrait) { .m-mano .carta { --l: min(27vw, 190px); } }
 .mano { container-type: inline-size; }
 .unita.reliquia:is(.scia-si, .scia-spenta)::before { bottom: -13px; }
+.in-prova .scelta.bloccata { opacity: 1; }
+@media (max-width: 860px), (max-height: 520px) { .contatore { gap: .3rem; } .contatore .tondo { width: 42px; height: 42px; } .m-riga [data-meno], #e-lista [data-meno] { min-width: 42px; min-height: 42px; } }
