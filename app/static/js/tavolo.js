@@ -69,13 +69,18 @@ async function passaggio(prima, f) {
   const ev = f.eventi || [];
   if (!prima) return disegna(f, false);
   const nomeA = f.nomi.avversario;
-  for (const e of ev) {
+  // prima si paga, poi si combatte: la Cicatrice che paga si vede prima dell'impatto
+  const pagata = ev.find((x) => x.t === "paga_cicatrice"), scontro = ev.find((x) => x.t === "scontro");
+  const fila = pagata && scontro ? [pagata, ...ev.filter((x) => x !== pagata)] : ev;
+  const fatale = !!f.fine && !!scontro && +scontro.fa >= +scontro.db && !ev.some((x) => x.t === "vita" || x.t === "sconfitta" || x.t === "ignorata");
+  for (const e of fila) {
     const io = e.chi === "io", tipo = e.carta && CARTA[e.carta]?.tipo;
     if (e.t === "scontro") await animScontro(prima, e, ev.find((x) => x.t === "ignorata"), ev.filter((x) => x.t === "sconfitta"));
     else if (e.t === "gioca" && (!io || tipo === "Tattica")) await mostraCarta(e.carta, io ? "Giochi" : `${nomeA} gioca`, e.chi, io ? 420 : 900, !io && f.su ? entita(f.su.lato, f.su.uid) : null);
     else if (e.t === "gioca") suono("carta");
     else if (e.t === "rimargina") { suono("cura"); await mostraCarta(e.carta, io ? "Rimargini: la Cicatrice torna in mano" : `${nomeA} Rimargina`, e.chi, 700); }
-    else if (e.t === "paga_cicatrice") { suono("sconfitta"); await mostraCarta(e.carta, io ? "Questa Cicatrice paga 1 gemma" : `${nomeA} paga con una Cicatrice`, e.chi, 650); }
+    else if (e.t === "paga_cicatrice") { suono("sconfitta"); await mostraCarta(e.carta, io ? "Questa Cicatrice paga 1 gemma" : `${nomeA} paga con una Cicatrice`, e.chi, scontro ? 380 : 650); }
+    else if (e.t === "scarta") await mostraCarta(e.carta, io ? "Scarti: hai più di 8 carte" : `${nomeA} scarta: ha più di 8 carte`, e.chi, io ? 350 : 700);
     else if (e.t === "rimbalzo") await mostraCarta(e.carta, "Torna in mano", e.chi, 650);
     else if (e.t === "sacrifica" && !io) await mostraCarta(e.carta, `${nomeA} sacrifica`, "avv", 650);
     else if (e.t === "riprende") await mostraCarta(e.carta, io ? "Riprendi dagli Scarti" : `${nomeA} riprende dagli Scarti`, e.chi, 650);
@@ -86,11 +91,13 @@ async function passaggio(prima, f) {
   }
   // fotografia di ciò che sta per sparire o spostarsi
   const unita = {};
-  $$(".unita[data-ent]").forEach((u) => (unita[u.dataset.ent] = { r: R(u), copia: u.cloneNode(true) }));
+  $$(".campo .unita").forEach((u) => (unita[u.dataset.k] = { r: R(u), copia: u.cloneNode(true) }));
   const giocate = ev.filter((e) => e.t === "gioca" && e.chi === "io").map((e) => { const m = $(`#mano [data-mano="${e.carta}"]`); return m && { id: e.carta, r: R(m) }; }).filter(Boolean);
   const vie = { io: prima.io.vite - f.io.vite, avv: prima.avversario.vite - f.avversario.vite };
   disegna(f, false, prima);
-  for (const [k, v] of Object.entries(unita)) if (!$(`.unita[data-ent="${k}"]`) && !ev.some((e) => e.t === "rimbalzo")) animMorte(v.copia, v.r);
+  P = f;                                                       // la freccia e i colpi seguenti leggono il tavolo di adesso
+  if (fatale) await animCaduta(scontro.chi_cade || (prima.attivo_sei_tu ? "avv" : "io"));
+  for (const [k, v] of Object.entries(unita)) if (!$$(".campo .unita").some((u) => u.dataset.k === k) && !ev.some((e) => e.t === "rimbalzo")) animMorte(v.copia, v.r);
   $$(".unita.nata").forEach((u) => {
     u.classList.remove("nata");
     const da = giocate.find((g) => g.id === u.dataset.card), r = R(u), lato = u.dataset.k.startsWith("io") ? 1 : -1;
@@ -101,7 +108,7 @@ async function passaggio(prima, f) {
   if (pescate > 0) suono("pesca");
   for (const lato of ["io", "avv"]) if (vie[lato] > 0) await animVita(lato, vie[lato]);
   for (const e of ev) {
-    if (e.t === "risveglio") await animRisveglio(e.chi, (e.chi === "io" ? f.io : f.avversario).leader.id);
+    if (e.t === "risveglio") await animRisveglio(e.chi, (e.chi === "io" ? f.io : f.avversario).leader);
     if (e.t === "abilita") { const L = $(`#leader-${e.chi} .ritratto`); suono("gemma"); muovi(L, [{ filter: "brightness(1.8)" }, { filter: "none" }], 500); await attesa(350); }
     if (e.t === "attacco") { suono("attacco"); await attesa(e.chi === "io" ? 200 : 620); }
     if (e.t === "oppone") { suono("opposizione"); await attesa(e.chi === "io" ? 200 : 650); }
@@ -139,6 +146,8 @@ function montaTavolo() {
   const t = $("#tavolo");
   t.append($("#frecce"));
   t.addEventListener("click", clicTavolo);
+  t.addEventListener("transitionend", (e) => { if (e.target === t && P?.combattimento && !suonando) freccia(); });
+  t.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[tabindex]")) { e.preventDefault(); e.target.click(); } });
   t.addEventListener("pointerdown", giu);
   t.addEventListener("contextmenu", (e) => { const el = e.target.closest("[data-card],[data-leader]"); if (el) { e.preventDefault(); if (!tattile()) apriScheda(el); } });
   $("#t-regole").onclick = () => apriRegole();
@@ -257,7 +266,7 @@ function disegna(p, scelte, prima = P) {
   pannelloLeader(p.io, p.nomi.io, "io", stesso && stesso.io);
   $("#mano-avv").innerHTML = retroHTML().repeat(p.avversario.mano_n);
   for (const [lato, g] of [["avv", p.avversario], ["io", p.io]]) {
-    const el = $(`#campo-${lato}`), voci = [...g.unita.map((u) => voceUnita(u, lato)), ...g.reliquie.map((id, k) => voceReliquia(id, k, lato))];
+    const el = $(`#campo-${lato}`), voci = [...g.unita.map((u) => voceUnita(u, lato)), ...g.reliquie.map((id, k) => voceReliquia(id, g.reliquie.slice(0, k).filter((x) => x === id).length, lato))];
     el.style.setProperty("--posti", Math.max(4, g.unita.length + g.reliquie.length * 0.75));
     riconcilia(el, voci);
     el.classList.toggle("vuoto", !voci.length);
@@ -280,6 +289,7 @@ function disegna(p, scelte, prima = P) {
     const int = intenzioni(p.azioni);
     $$("[data-ent],[data-mano],[data-scar],[data-rel]").forEach((el) => { if (int[chiaveEl(el)]) el.classList.add("giocabile"); });
   }
+  daTastiera();
   disegnaFoglio(p, mio);
   if (p.bersaglio && mio) {
     if (["recupero", "cicatrice", "scarto"].includes(p.bersaglio.tipo)) sceltaRecupero(p.bersaglio);
@@ -454,11 +464,21 @@ function eseguiSub(sub) {
   iniziaMira(sub);
 }
 
+// le cose che si possono toccare si raggiungono anche con Tab, e Invio le sceglie
+function daTastiera() {
+  $$("#tavolo [tabindex]").forEach((x) => { x.removeAttribute("tabindex"); x.removeAttribute("role"); x.removeAttribute("aria-label"); });
+  $$("#tavolo :is(.giocabile, .bersagliabile)").forEach((x) => {
+    x.tabIndex = 0; x.setAttribute("role", "button");
+    x.setAttribute("aria-label", `${nomeC(x.dataset.mano || x.dataset.scar || x.dataset.rel || x.dataset.card || x.dataset.leader)}${x.classList.contains("bersagliabile") ? ", bersaglio" : ""}`);
+  });
+}
+
 function iniziaMira(sub) {
   mira = sub;
   $$(".bersagliabile").forEach((x) => x.classList.remove("bersagliabile"));
   for (const o of sub.opts) if (o.bersaglio) entita(o.bersaglio.lato, o.bersaglio.uid)?.classList.add("bersagliabile");
   $("#tavolo").classList.add("in-mira");
+  daTastiera();
   Guida.disponi();
   if (sub.muto) return;
   const f = $("#foglio");

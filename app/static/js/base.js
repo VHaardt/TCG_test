@@ -45,7 +45,7 @@ function finestra(html, { classe = "", quandoChiude = null } = {}) {
   const d = nodo(`<dialog class="finestra ${classe}"><div class="f-corpo">${html}</div></dialog>`);
   document.body.append(d);
   d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-chiudi]")) d.close(); });
-  d.addEventListener("close", () => { d.remove(); if (quandoChiude) quandoChiude(d.returnValue); });
+  d.addEventListener("close", () => { const a = $("#anteprima", d); if (a) { a.classList.remove("su"); document.body.append(a); } d.remove(); if (quandoChiude) quandoChiude(d.returnValue); });
   d.showModal();
   nascondiAnteprima();
   return d;
@@ -120,6 +120,7 @@ function spiegazioni(t) {
     const f = m[1].slice(taglioFrase(m[1])).trim();
     if (!out.some((x) => x[1] === m[3])) out.push([f, m[3]]);
   }
+  for (const [parola, x] of Object.entries(REGOLE?.chiavi || {})) if (new RegExp(`(^|[^\\p{L}])${parola}(?=[\\s.:])`, "u").test(String(t ?? "")) && !(parola === "Spezza" && !/Spezza:/.test(t))) out.push([parola, x]);
   return out;
 }
 const spiegaHTML = (t) => { const sp = spiegazioni(t); return sp.length ? `<dl class="spiega">${sp.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v[0].toUpperCase() + v.slice(1))}</dd></div>`).join("")}</dl>` : ""; };
@@ -180,8 +181,9 @@ const spiegaLeader = (id) => spiegaHTML([...LEAD[id].base, ...LEAD[id].risveglia
 const contaCarte = (carte) => Object.values(carte).reduce((a, b) => a + b, 0);
 function listaMazzo(carte, bottoni = false) {
   const ids = Object.keys(carte).filter((id) => carte[id] > 0 && CARTA[id]).sort((a, b) => CARTA[a].costo - CARTA[b].costo || CARTA[a].nome.localeCompare(CARTA[b].nome));
-  if (!ids.length) return '<p class="nota">Ancora nessuna carta.</p>';
-  return `<ul class="lista-mazzo">${ids.map((id) => `<li class="${classeCol(CARTA[id].colori)}" data-card="${id}"><span class="lm-costo">${CARTA[id].costo}</span><span class="lm-nome">${esc(CARTA[id].nome)}</span>
+  if (!ids.length && !contaCarte(carte)) return '<p class="nota">Ancora nessuna carta.</p>';
+  const ignote = Object.keys(carte).filter((id) => carte[id] > 0 && !CARTA[id]);
+  return `<ul class="lista-mazzo">${ignote.map((id) => `<li><span class="lm-costo">?</span><span class="lm-nome">Carta che non c'è più</span><span class="lm-n">${carte[id]}</span>${bottoni ? `<button class="tondo" data-meno="${esc(id)}" aria-label="Togli la carta che non c'è più">−</button>` : ""}</li>`).join("")}${ids.map((id) => `<li class="${classeCol(CARTA[id].colori)}" data-card="${id}"><span class="lm-costo">${CARTA[id].costo}</span><span class="lm-nome">${esc(CARTA[id].nome)}</span>
     <span class="lm-n">${carte[id]}</span>${bottoni ? `<button class="tondo" data-meno="${id}" aria-label="Togli una copia di ${esc(CARTA[id].nome)}">−</button>` : ""}</li>`).join("")}</ul>`;
 }
 function curva(carte) {

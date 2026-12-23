@@ -261,12 +261,25 @@ class Draft:
         return self.scelte >= dati().limiti["deck_size"]
 
     def auto(self):
-        """Draft dell'IA: scelte a caso."""
+        """Draft dell'IA: guarda la curva dei costi, i tipi e il Leader, con un pizzico di caso."""
         rng = random.Random(self.seme + 1)      # a parte: le offerte dipendono solo da seme e scelte
         if not self.leader:
             self.scegli_leader(rng.choice(self.leader_offerta))
         while not self.completo:
-            self.scegli(rng.choice(self.offerta))
+            self.scegli(max(self.offerta, key=lambda c: self._voto(c) + rng.random()))
+
+    CURVA = {0: 2, 1: 9, 2: 11, 3: 8, 4: 5, 5: 3}            # quante carte di ogni costo vuole un mazzo di 40 (6 o più: 2)
+    TIPI = {"unit": 21, "reaction": 9, "tactic": 6, "relic": 4}
+
+    def _voto(self, cid):
+        """Quanto serve la carta al mazzo fatto finora: posti liberi nella curva e nel tipo, Forza per costo, copie."""
+        c, quota = CARDS[cid], max(1, self.scelte) / dati().limiti["deck_size"]
+        n_costo = sum(k for x, k in self.carte.items() if min(6, CARDS[x].cost) == min(6, c.cost))
+        n_tipo = sum(k for x, k in self.carte.items() if CARDS[x].type == c.type)
+        v = 1.5 * (1 - n_costo / (self.CURVA.get(c.cost, 2) * quota + 1)) + 2 * (1 - n_tipo / (self.TIPI.get(c.type, 4) * quota + 1))
+        if c.type == "unit":
+            v += 0.4 * ((c.power or 0) - c.cost) + 0.3 * bool(c.abilities)
+        return v + 0.5 * (cid in self.carte)
 
     def vista(self):
         return {"leader_offerta": self.leader_offerta, "leader": self.leader, "carte": self.carte,
@@ -1581,9 +1594,13 @@ def _etichetta(s, q, act):
     if k == "no_oppose":
         return {"gruppo": "opposizione", "testo": "Non opporti"}
     if k == "oppose":
-        u = s.unit(q, act[1])
-        return {"gruppo": "opposizione",
-                "testo": f"Opponi {s.describe(q, act[1])} (Forza {s.unit_power(q, u, outside=True)})", "sorgente": act[1]}
+        u, forza = s.unit(q, act[1]), None
+        try:                                    # quanto difende davvero, senza gemme: Scudo a parte, contano anche i bonus di scontro
+            forza = s.compute(s.combat.a or 0, 0, None, act[1])[1]
+        except Exception:                       # anteprima: mai bloccare l'azione
+            pass
+        testo = f"difesa {forza}" if forza is not None else f"Forza {s.unit_power(q, u, outside=True)}"
+        return {"gruppo": "opposizione", "testo": f"Opponi {s.describe(q, act[1])} ({testo})", "sorgente": act[1]}
     if k == "parry":
         gems, react = act[1], act[2]
         txt = f"Impegna {gems} gemme di Guardia"

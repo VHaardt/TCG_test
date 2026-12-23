@@ -139,11 +139,15 @@ async function animScontro(prima, e, ignorata, cadute = []) {
     a.classList.add("in-volo");
     const x = (dx - ax) * 0.72, y = (dy - ay) * 0.72;
     suono("attacco");
-    await muovi(a, [{ translate: "0 0", scale: 1 }, { translate: `${-x * 0.1}px ${-y * 0.1}px`, scale: 1.08, offset: 0.35 }, { translate: `${x}px ${y}px`, scale: 1.1 }], 380, { easing: "ease-in" });
+    await muovi(a, [{ translate: "0 0", scale: 1 }, { translate: `${-x * 0.1}px ${-y * 0.1}px`, scale: 1.08, offset: 0.35 }, { translate: `${x}px ${y}px`, scale: 1.1 }], 380, { easing: "ease-in", fill: "forwards" });
+    await attesa(colpo ? 90 : 40);                             // un attimo fermi al contatto: il colpo pesa
+    a.getAnimations().forEach((x) => x.cancel());
     muovi(a, [{ translate: `${x}px ${y}px`, scale: 1.1 }, { translate: "0 0", scale: 1 }], 380).then(() => a.classList.remove("in-volo"));
   }
   suono(colpo ? "colpo" : "parata");
-  schegge(...punto, colpo ? 14 : 7, colpo ? "var(--sangue)" : "var(--oro)");
+  if (d && !unita && innerWidth > 860) punto = [R(d).right + 60, punto[1]];          // l'esito sta accanto al Leader, non sopra Vite e Cicatrici
+  else if (d && !unita) punto = [innerWidth / 2, innerHeight / 2];
+  schegge(...(d ? centro(R($(".ritratto", d) || d)) : punto), colpo ? 14 : 7, colpo ? "var(--sangue)" : "var(--oro)");
   if (d) scossa(d, colpo ? 10 : 4);
   if (colpo) scossa($("#tavolo"), Math.min(8, 3 + (+e.fa - +e.db)), 380);
   const el = effimero(`<div class="numeri"><span class="att">${e.fa}</span><i>contro</i><span class="dif">${e.db}</span></div>
@@ -158,12 +162,37 @@ async function animVita(lato, quante) {
   const [x, y] = centro(R(r));
   schegge(x, y, 10, "var(--oro)");
   scossa(L, 9);
+  // la Vita persa vola fuori dal ritratto e si gira: diventa una Cicatrice
+  $$(".cicatrice", L).slice(-quante).forEach((c, k) => {
+    const [cx, cy] = centro(R(c)), dx = x - cx, dy = y - cy;
+    c.style.zIndex = 12;
+    muovi(c, [{ translate: `${dx}px ${dy}px`, transform: "perspective(500px) rotateY(180deg) scale(2.8)", filter: "brightness(.35) saturate(.4)" },
+      { translate: `${dx * 0.55}px ${dy * 0.55 - 40}px`, transform: "perspective(500px) rotateY(90deg) scale(2.6)", filter: "brightness(.5)", offset: 0.5 },
+      { translate: "0 0", transform: "perspective(500px) rotateY(0) scale(1)", filter: "none" }], 760, { delay: k * 140 * ritmo(), fill: "backwards", easing: "ease-in-out" }).then(() => (c.style.zIndex = ""));
+  });
   L.classList.add("ferito");
   setTimeout(() => L.classList.remove("ferito"), 700);
   const n = effimero(`−${quante}`, "danno", [x, y]);
   muovi(n, [{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-70%) scale(1.15)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,-150%) scale(1)", opacity: 0 }], 1200,
     { easing: "cubic-bezier(.34,1.56,.64,1)" }).then(() => n.remove());
-  await attesa(620);
+  await attesa(760);
+}
+
+// il colpo finale: tutto si ferma, il ritratto si illumina di crepe e cade in due
+async function animCaduta(lato) {
+  const q = $(`#leader-${lato} .l-quadro`);
+  if (!q || !ritmo()) return;
+  await attesa(160);
+  suono("crepa");
+  const r = R(q), [x, y] = centro(r);
+  $(".ritratto", q)?.classList.add("in-pezzi");
+  scossa($("#tavolo"), 12, 520);
+  schegge(x, y, 26, "var(--oro)");
+  await muovi(q, [{ filter: "brightness(1)" }, { filter: "brightness(2.4)" }], 420, { easing: "ease-in" });
+  animMorte(q.cloneNode(true), r);
+  schegge(x, y, 18, "var(--sangue)");
+  $(`#leader-${lato}`).classList.add("caduto");
+  await attesa(900);
 }
 
 // l'Unità sconfitta si spezza in due lungo una crepa
@@ -182,12 +211,15 @@ function animMorte(copia, r) {
   });
 }
 
-async function animRisveglio(lato, id) {
+async function animRisveglio(lato, leader) {
+  const id = leader.id, nuovo = leaderFrase(LEAD[id].risvegliato);
   const L = $(`#leader-${lato}`), r = L && $(".ritratto", L);
   suono("risveglio");
   if (r) muovi(r, [{ transform: "perspective(600px) rotateY(0)" }, { transform: "perspective(600px) rotateY(90deg)", filter: "brightness(2)" }, { transform: "perspective(600px) rotateY(0)" }], 700);
-  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia</span>`, "oro", 900);
+  await fascia(`<b>${esc(breveL(id))}</b><span>si Risveglia: Forza ${leader.forza}</span>${nuovo ? `<p>${testoCarta(nuovo)}</p>` : ""}`, "oro", nuovo ? 1500 : 900);
 }
+
+const leaderFrase = (xs) => { const t = xs.map((x) => String(x).replace(RX_SPIEGA, "$1")).join(" "); return t.length > 150 ? "" : t; };
 
 function esplodeOro() {
   if (calmo()) return;
