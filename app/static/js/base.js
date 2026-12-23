@@ -202,11 +202,12 @@ function anteprima(e) {
   const scontro = el && el.closest("#tavolo") && (mira || P?.combattimento || suonando) && !el.dataset.mano;
   if (!el || scontro || el.closest("#anteprima") || el.closest("[data-senza-zoom]")) return nascondiAnteprima();
   const box = $("#anteprima");
-  if (box._per === el && box.classList.contains("su")) return;
-  box._per = el;
+  if (box._per === el) return;
+  accendiLegami(el);
   // le carte già grandi (mano, mulligan, Arena) mostrano solo le spiegazioni delle parole chiave
-  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? spiegaHTML(CARTA[el.dataset.card].testo) : null;
-  if (solo === "") return nascondiAnteprima();
+  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? legamiOraHTML(el) + spiegaHTML(CARTA[el.dataset.card].testo) : null;
+  if (solo === "") { box.classList.remove("su"); box._per = el; return; }
+  box._per = el;
   box.innerHTML = solo || schedaCorpo(el);
   const host = el.closest("dialog");                       // sopra una finestra modale l'anteprima deve starci dentro
   if (box.parentElement !== (host || document.body)) (host || document.body).append(box);
@@ -217,15 +218,15 @@ function anteprima(e) {
   box.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.top + r.height / 2 - h / 2)) + "px";
   box.classList.add("su");
 }
-function nascondiAnteprima() { const b = $("#anteprima"); if (b) { b.classList.remove("su"); b._per = null; } }
+function nascondiAnteprima() { spegniLegami(); const b = $("#anteprima"); if (b) { b.classList.remove("su"); b._per = null; } }
 
 function schedaCorpo(el) {
   if (el.dataset.leader) {
     const id = el.dataset.leader, risv = el.dataset.risv == null ? null : el.dataset.risv === "1";
-    return `<div class="scheda-leader">${leaderHTML(id)}<h3>${esc(nomeL(id))}</h3>${leaderTesti(id, risv)}</div>${spiegaLeader(id)}`;
+    return `<div class="scheda-leader">${leaderHTML(id)}<h3>${esc(nomeL(id))}</h3>${leaderTesti(id, risv)}</div>${legamiOraHTML(el)}${spiegaLeader(id)}`;
   }
   const c = CARTA[el.dataset.card];
-  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? sciaHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
+  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? sciaHTML(el) + legamiOraHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
 }
 // telefono in piedi o coricato; coricato, le decisioni stanno di fianco al tavolo (stessa misura in stile.css)
 const piccolo = () => innerWidth <= 860 || innerHeight <= 520, coricato = () => innerHeight <= 520 && innerWidth > innerHeight;

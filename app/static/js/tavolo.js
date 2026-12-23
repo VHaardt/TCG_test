@@ -117,6 +117,7 @@ async function passaggio(prima, f) {
     const dx = da ? centro(da.r)[0] - centro(r)[0] : 0, dy = da ? centro(da.r)[1] - centro(r)[1] : lato * 90;
     muovi(u, [{ translate: `${dx}px ${dy}px`, scale: da ? 1.15 : 0.7, opacity: da ? 1 : 0 }, { translate: "0 0", scale: 1.06, opacity: 1, offset: 0.75 }, { translate: "0 0", scale: 1, opacity: 1 }], 420);
   });
+  await animLegami(prima, f);
   const pescate = f.io.mano.length + giocate.length - prima.io.mano.length;
   if (pescate > 0) suono("pesca");
   if (vie.io > 0 || vie.avv > 0) fretta = 1;

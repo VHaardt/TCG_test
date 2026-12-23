@@ -22,6 +22,7 @@ from collections import deque
 
 from sim.v02 import engine, decks
 from app import avversario, diario, salvataggio
+from app.legami import legami, legami_carta
 from sim.v02.config import PRESETS, rules_from
 from sim.v02.engine import CARDS, LEADERS, G1, G2, COMBAT_CONDS
 
@@ -191,7 +192,7 @@ def card_dict(c, rarity=None):
     return {"scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
             "id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
             "colori": list(c.colors), "forza": c.power if c.type == "unit" else None,
-            "parole": sorted(c.keywords), "testo": c.text, "rarita": rarity}
+            "parole": sorted(c.keywords), "testo": c.text, "rarita": rarity, "legami": legami_carta(c)}
 
 
 def leader_dict(l, r):
@@ -200,7 +201,7 @@ def leader_dict(l, r):
         return [ab.get("text", "") for ab in side if ab.get("text")]
     return {"id": l.id, "nome": l.name, "colori": list(l.colors), "base": texts(l.base),
             "risvegliato": texts(l.awakened), "vite": getattr(l, "life", 0) or r.life,
-            "tempra": getattr(l, "tempra", 0) or r.tempra}
+            "tempra": getattr(l, "tempra", 0) or r.tempra, "legami": legami(l.base, l.awakened)}
 
 
 def legale_per(leader, cid):
