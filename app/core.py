@@ -1060,7 +1060,7 @@ def vista_partita(stanza, i, leggera=False):
 
 
 STORIA_MAX = 30
-ASSENTE = 25                 # secondi senza notizie da un giocatore prima di dirlo all'altro
+ASSENTE = 12                 # secondi senza notizie da un giocatore prima di dirlo all'altro
 ALTROVE = 8                  # secondi in secondo piano prima di dirlo all'altro
 SPARITO = 120                # secondi senza notizie dopo i quali l'altro può chiudere la partita vincendo
 SPARITO_ALTROVE = 420        # lo stesso, se prima di tacere ha detto di essere passato a un'altra app
