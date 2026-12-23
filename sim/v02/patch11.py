@@ -54,6 +54,8 @@ def apply(setd, mazzi, nomi, patch):
     for d in mazzi["mazzi"]:
         ch = patch.get("mazzi", {}).get(d["name"])
         if ch:
+            if "note" in ch:                                 # Q-034: descrizione della lista
+                d["note"] = ch["note"]
             for cid in ch.get("-", []):
                 d["cards"].remove(cid)
             d["cards"] += list(ch.get("+", []))
