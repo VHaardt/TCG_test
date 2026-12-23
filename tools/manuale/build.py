@@ -80,7 +80,10 @@ def parametri(preset):
         extra.add(1)
     if r.scintilla_extra_gems:
         extra.add(r.scintilla_extra_round)
-    p["round_g2"] = elenco(sorted(extra)) if extra else "nessun round"
+    # una coda di round dispari fino al Crepuscolo si dice a parole: «1 e 3, e in tutti quelli dispari dal 7»
+    coda = [x for x in sorted(extra) if x > 3]
+    dispari = len(coda) > 2 and coda == list(range(coda[0], coda[-1] + 1, 2)) and coda[-1] >= r.crepuscolo_round
+    p["round_g2"] = (elenco(sorted(extra - set(coda))) + f", e in tutti quelli dispari dal {coda[0]}") if dispari else elenco(sorted(extra)) if extra else "nessun round"
     p["round_g2_lista"] = sorted(extra)
     p["guard_max_corde"] = r.guard_max + r.guard_alle_corde_bonus
     p["guard_max_risv_corde"] = r.guard_max_awakened + r.guard_alle_corde_bonus
