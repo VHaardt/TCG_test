@@ -1466,8 +1466,8 @@ def vista_giocatore(s, q, mio):
         "cicatrici": [{"id": sc[0], "fresca": bool(sc[1])} for sc in pl.scars],
         "unita": [{"uid": u.uid, "id": u.cid, "pronta": u.ready, "forza": s.unit_power(q, u, outside=True),
                    "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u),
-                   "nuova": getattr(u, "nuova", False), "risonata": ("U", u.uid) in getattr(s, "risonati", ()), "stirpe": _stirpe(s, q, u)} for u in pl.units],
-        "reliquie": list(pl.relics), "reliquie_risonate": [x for x in dict.fromkeys(pl.relics) if ("R", x) in getattr(s, "risonati", ()) and s.active == q],
+                   "nuova": getattr(u, "nuova", False), "risonata": (q, "U", u.uid) in getattr(s, "risonati", ()), "stirpe": _stirpe(s, q, u)} for u in pl.units],
+        "reliquie": list(pl.relics), "reliquie_risonate": [x for x in dict.fromkeys(pl.relics) if (q, "R", x) in getattr(s, "risonati", ())],
         "scarti": list(pl.discard),
     }
     if mio:
