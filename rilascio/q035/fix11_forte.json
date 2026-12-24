@@ -1,0 +1,174 @@
+{
+ "id": "Q35-F11-forte",
+ "nota": "Q-035 giro 9, bilanciamento sull'IA forte (forte3:10, 300 partite). Con l'IA forte le partite durano 12-13 round invece di 9: contano di più le Vite e i muri, e i Leader rossi con Vita 4 (Arden, Salgemma) perdono la corsa, mentre Maera (−2 con 1 gemma) e Sanguinella (Vita 6) vincono lo stallo. Strumenti: la Fornace ROS-018 riscritta (ferite → colpi sul Leader a metà partita, Risonanza Reazione che pesca) e il Diavoletto Battistrada Q35-ROS-14 (Demoni: l'attacco che ruota il bloccante) per Arden; Salgemma passa a un motore di Tattiche (Sciabordio, Sirena Veggente, Mantice, Baluardo) con il Capitano della Barriera dei Tritoni. Numeri: Maera −2 solo con 2 gemme di Parata, Sanguinella Vita 5; Arden e Salgemma tornano a Vita 5 (gli strumenti da soli portavano Arden da 39 a 40 e Salgemma da 37 a 34). Provati e scartati: Corno della Mischia (vince il 25% quando giocato), Treant Spaccamuri (Vey 59 con forte3 e 61 con la semplice), Conchiglia ≤2 (Risonanze −0,2 a partita), Maera −1/−2 a scalare (Maera 70 sul sottoinsieme).",
+ "leader": {
+  "LDR-02": {
+   "base": [
+    {
+     "static": "combat",
+     "role": "defense",
+     "if": [
+      {
+       "pugno_ge": 2
+      }
+     ],
+     "att_mod": -2,
+     "text": "Quando difendi, se hai almeno 2 gemme di Parata, l'attaccante ha −2 in questo scontro."
+    }
+   ],
+   "intent": "Blu/Nero: difesa con la Guardia. Q-035 giro 9: il −2 vuole 2 gemme di Parata. Con forte3 Maera vinceva il 62% soprattutto per stallo; ora sceglie fra il −2 (2 gemme in uno scontro) e una Reazione pagata con una gemma."
+  },
+  "LDR-06": {
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 6 → 5 (61% con forte3; con la semplice 46,8 → 42)."
+  },
+  "LDR-05": {
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 4 → 5 (37% con forte3: con le partite lunghe dell'IA forte la Vita 4 perde la corsa)."
+  },
+  "LDR-01": {
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 4 → 5 (la Vita 4 del giro 6 era tarata sulla semplice; con forte3 Arden 39%)."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q35-ROS-14",
+   "name": "Diavoletto Battistrada",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      },
+      {
+       "op": "att_mod",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando attacca, ha +1 in questo scontro e Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 giro 9, Arden (Demoni, Ondata): il Demone che attacca con un altro Demone in campo ruota il bloccante più grosso prima delle opposizioni, così il Leader con 3 gemme o Fuliggine Q35-ROS-02 arrivano sul Leader; la Ruotata è la preda del Cacciatore ROS-016, dello Sgozzaprede VER-008 e dello Stendardo Q35-ROS-01. Con il Rapace ROS-006 o il Fulmineo ROS-010 si raddrizza e attacca di nuovo. Da solo è un F2 da 2. Con forte3 vince il 47% quando giocato (Arden 40%), fra le carte migliori della lista.",
+   "race": "Demoni"
+  }
+ ],
+ "carte": {
+  "ROS-018": {
+   "abilities": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "attacker": true,
+      "kind": "unit"
+     },
+     "if": [
+      {
+       "target_is_unit": false
+      },
+      {
+       "scars_ge": 2
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "spezza": {
+    "target": {
+     "side": "own",
+     "ready": false,
+     "cost_le": 3
+    },
+    "do": [
+     {
+      "op": "raddrizza",
+      "target": "chosen"
+     }
+    ]
+   },
+   "tags": [
+    "ponte"
+   ],
+   "text": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
+   "intent": "Q-035 giro 9, ponte Rosso: le ferite diventano colpi sul Leader a metà partita (R8–R13, dove le partite forti si fermano). Arden e Salgemma la accendono dopo i primi colpi subiti: è la rimonta delle liste a Vita bassa. La Risonanza Reazione fa pescare chi para (Testata, Ghigno, Carica dell'Alce, Canto). Lo Spezza dà un attacco in più nel turno decisivo, una volta sola. Non vale contro le Unità. Il Saldo (2, 3 dal round 10) esclude l'OTK. Con forte3 vince il 47% quando giocata in Arden (lista 40%)."
+  }
+ },
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {
+   "-": [
+    "VER-004",
+    "VER-004",
+    "Q35-ROS-11",
+    "ROS-007"
+   ],
+   "+": [
+    "Q35-ROS-14",
+    "Q35-ROS-14",
+    "ROS-018",
+    "ROS-018"
+   ],
+   "note": "Arden 1.4 (Q-035 giro 9): Demoni e Goblin in branco. Ondata di Demoni: il Battistrada Q35-ROS-14 x2 e l'Aizzafiamme Q35-ROS-15 ruotano il bloccante quando attaccano con un altro Demone; il Rapace ROS-006 e il Fulmineo ROS-010 raddrizzano chi ha attaccato; il Cacciatore ROS-016, lo Sgozzaprede VER-008, lo Stendardo Q35-ROS-01 e ROS-013 finiscono le Ruotate. Fianco che Stanca: ROS-010, Q34-VER-11. La Fornace ROS-018 x2 trasforma le Cicatrici in colpi sul Leader e fa pescare chi para (ROS-007, ROS-024 x2, VER-025 x2). Cenere: ROS-005, ROS-007, ROS-024, VER-005, Q35-ROS-02, Q35-ROS-12, Q35-VER-12, Q35-ROS-11."
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "BLU-009",
+    "BLU-025",
+    "ROS-007",
+    "BLU-023",
+    "ROS-001"
+   ],
+   "+": [
+    "Q35-BLU-11",
+    "Q35-BLU-11",
+    "BLU-005",
+    "Q35-BLU-13",
+    "ROS-018"
+   ],
+   "note": "LDR-05 1.4 (Q-035 giro 9): Scudi armati e motore di Tattiche. Il Mantice Q34-ROS-01 (Risonanza Tattica: raddrizza), BLU-008 x2 (Risonanza Tattica: Stanca) e la Sirena Veggente BLU-005 x2 (Risonanza Tattica: pesca) si accendono con la stessa Tattica: Scintilla Q35-ROS-11 x2, Sciabordio Q35-BLU-11 x2, ROS-013 x2, Q34-ROS-12, Q34-BLU-04, Q34-BLU-12, BLU-017. Muro di Tritoni con il Capitano Q35-BLU-13: ogni scontro vinto rimanda una piccola Ruotata. Nani che vincono e si rialzano (ROS-011, ROS-015, Q35-ROS-16). La Fornace ROS-018 trasforma le Cicatrici della Vita bassa in colpi sul Leader. Reazioni: BLU-021 x2, ROS-007, Conchiglia BLU-018 con Portascudo BLU-012 e Diavoletto Q34-ROS-04."
+  }
+ },
+ "nomi": {
+  "Q35-ROS-14": "Diavoletto Battistrada"
+ },
+ "razza": {
+  "Q35-ROS-14": "Demoni"
+ }
+}
