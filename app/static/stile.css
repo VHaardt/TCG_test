@@ -383,3 +383,17 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 .eco b { font-size: 1rem; } .eco .ico { width: 1em; height: 1em; } .filo b { max-width: 260px; font-size: 1.05rem; border-radius: 14px; width: max-content; }
 .a-vuoto { display: block; color: var(--tenue); font-size: .85rem; } .scelta.vuota { opacity: .7; } .scelte.larghe .cenere.spenta { color: var(--tenue); } .u-segni .accesa { color: var(--oro); }
 @media (hover: hover) { #tavolo:has(.foglio) #mano .in-mano { pointer-events: none; } }
+/* mano iniziale: sul telefono ogni carta è una riga con il testo leggibile */
+.m-voce { cursor: pointer; border-radius: 14px; } .m-voce .carta { pointer-events: auto; } .m-testo { display: none; }
+@media (max-width: 860px) and (orientation: portrait) {
+  .m-mano { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; max-width: 560px; gap: .4rem; }
+  .m-mano .carta { --l: 84px; height: 62px; aspect-ratio: auto; overflow: hidden; } .m-mano .carta :is(.c-testo, .c-piede, .c-nome, .c-forza) { visibility: hidden; }
+  .m-voce { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: .8rem; align-items: center; text-align: left; background: var(--notte); padding: .35rem; border: 2px solid transparent; }
+  .m-mano .m-voce.scartata { border-color: var(--sangue); filter: none; transform: none !important; position: relative; }
+  .m-mano .m-voce.scartata::after { inset: .4rem .5rem auto auto; width: auto; height: auto; padding: .1rem .5rem; border-radius: 6px; background: var(--sangue); color: var(--notte); font-size: .95rem; transform: none; rotate: none; translate: none; }
+  #m-ok { width: 100%; max-width: 560px; } .m-voce.scartata .m-testo { opacity: .55; } .m-voce.scartata .carta { filter: grayscale(1) brightness(.5); }
+  .m-testo { display: block; } .m-testo > b { font: 700 1.15rem/1.1 var(--titoli); } .m-testo small { display: block; color: var(--tenue); } #mulligan .m-testo p { font-size: .88rem; line-height: 1.25; margin: .15rem 0 0; }
+  .m-sfida .carta-leader { width: 19vw; } #mulligan { gap: .6rem; padding-top: .7rem; }
+  /* il tasto per cominciare resta a portata di pollice anche in cima alla pagina */
+  #sm-ok { position: fixed; left: 1rem; right: 1rem; bottom: max(.7rem, env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 6px 24px rgba(3,5,16,.8); } .sm-dettaglio { margin-bottom: 4.5rem; }
+}

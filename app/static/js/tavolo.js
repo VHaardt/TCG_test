@@ -73,7 +73,9 @@ let mosseAvv = 0, carteLette = new Set();
 function perLeggere(id, conBersaglio) {
   const k = `${partitaId}/${id}`, nuova = !carteLette.has(k);
   carteLette.add(k);
-  return nuova ? 900 : conBersaglio ? 600 : 380;
+  // chi ha fretta ha «Salta»; il tempo della prima lettura non si accorcia nei turni lunghi
+  if (nuova) return Math.min(2100, 700 + 12 * CARTA[id].testo.replace(RX_SPIEGA, "$1").length) / fretta;
+  return conBersaglio ? 600 : 380;
 }
 async function passaggio(prima, f) {
   const ev = f.eventi || [];
@@ -425,8 +427,10 @@ function disegnaFoglio(p, mio) {
   const az = p.azioni, b = (a, dentro, cl = "", con = "", via = false) => `<button class="scelta ${a.bloccata ? "bloccata" : cl} ${via ? "nascosto" : ""}" data-con="${con}" data-i="${a.i}" ${a.carta ? `data-card="${a.carta}"` : ""}>${dentro}</button>`;
   let h = "";
   if (p.fase === "pugno_att" || p.fase === "impeto") {
+    // con tante scelte si segna la prima che va a segno, così non si leggono tutte
+    const basta = !p.guida && PREF.aiuti && az.length > 3 ? az.find((a) => a.esito?.colpo) : null;
     const zero = az.find((a) => !a.n), oltre = (a) => (zero && a.fa != null ? a.fa - zero.fa - a.n * p.regole.forza_gemma : 0);
-    h = `<h3>Quante gemme metti nell'attacco?</h3><div class="scelte">${az.map((a) => b(a, `<b>${a.n}</b>${gemme(a.n, 0, "brace")}${verdetto(a)}${oltre(a) ? `<i>abilità ${oltre(a) > 0 ? "+" : "−"}${Math.abs(oltre(a))}</i>` : ""}`)).join("")}</div>
+    h = `<h3>Quante gemme metti nell'attacco?</h3><div class="scelte">${az.map((a) => b(a, `<b>${a.n}</b>${gemme(a.n, 0, "brace")}${verdetto(a)}${oltre(a) ? `<i>abilità ${oltre(a) > 0 ? "+" : "−"}${Math.abs(oltre(a))}</i>` : ""}`, a === basta ? "buona" : "")).join("")}</div>
       <p class="nota">Hai ${plurale(p.io.brace, "gemma", "gemme")}: quelle che tieni servono per altre carte o diventano Guardia. ${p.avversario.guardia ? `Chi difende ha ${p.avversario.guardia} di Guardia: può aggiungere fino a +${p.avversario.guardia * p.regole.parata}` : "Chi difende non ha Guardia"}${p.avversario.guardia ? (p.avversario.mano_n ? ", o giocare una Reazione." : ".") : az.some((a) => / salvo Reazioni/.test(a.esito?.t)) ? (p.avversario.cicatrici.length ? ", ma una sua Cicatrice dritta può pagare una Reazione." : ", ma potrebbe avere una Reazione gratuita.") : "."}</p>`;
   } else if (p.fase === "pugno_def" || p.fase === "risposta") {
     const gruppi = new Map();
@@ -805,7 +809,7 @@ function disegnaMulligan(p) {
   $("#gioco").innerHTML = `<div id="mulligan"><div class="m-sfida">${leaderHTML(m.leader)}<span>contro</span>${leaderHTML(m.leader_avv)}</div>
     ${m.fatto ? `<h2>Mano pronta</h2><p>${m.avversario_fatto ? "Si comincia." : `Aspetto che ${esc(p.nomi.avversario)} scelga la sua mano.`}</p>` : `
     <h2>La tua mano iniziale</h2><p>${p.sei === "G1" ? "Cominci tu." : `Comincia ${esc(p.nomi.avversario)}: per compensare, tu hai 1 gemma in più subito, e ancora in altri round più avanti.`} Tocca le carte che vuoi cambiare, fino a ${m.max}.${tattile() ? " Tieni premuta una carta per leggerla da vicino." : ""}</p>
-    <div class="m-mano">${m.mano.map((id, k) => cartaHTML(id, { cl: viaMull.has(k) ? "scartata" : "", attr: `data-k="${k}" data-spiega="1" role="button" tabindex="0"` })).join("")}</div>
+    <div class="m-mano">${m.mano.map((id, k) => `<div class="m-voce ${viaMull.has(k) ? "scartata" : ""}" data-k="${k}" role="button" tabindex="0">${cartaHTML(id, { attr: 'data-spiega="1"' })}<div class="m-testo"><b>${esc(CARTA[id].nome)}</b><small>${esc(CARTA[id].tipo)}${CARTA[id].razza ? `, ${esc(CARTA[id].razza)}` : ""}${CARTA[id].forza != null ? `, Forza ${CARTA[id].forza}` : ""}</small><p>${testoCarta(CARTA[id].testo.replace(/\s*\*\([^)]*\)\*/g, "")) || "Nessun effetto."}</p></div></div>`).join("")}</div>
     <button class="btn pieno grande" id="m-ok">${testo()}</button>${aiuto("mulligan")}`}<button class="link" id="m-esci">Esci dalla partita</button></div>`;
   $("#m-esci").onclick = async () => { if (await conferma("Uscire dalla partita? Da qui non potrai rientrare.", "Esci", "Resto")) esci(); };
   if (m.fatto) return;

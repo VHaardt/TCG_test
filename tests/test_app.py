@@ -171,10 +171,11 @@ def test_trigger_targets_are_asked_and_applied():
                         assert f" {E.CARDS[alt].name} dagli Scarti" in "\n".join(st.partita["s"].log[n0:]), (st.partita["mosse"][-1], d, st.partita["s"].log[n0:])
                     continue
                 cid = st.partita["s"].unit(d["side"], alt).cid
+                gia = (d["side"], alt) in st.partita["s"].raddrizzate     # una volta per turno: un secondo raddrizza non scrive niente
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
                 if not st.partita["attesa"]:                  # la stessa mossa può chiedere un secondo bersaglio prima di scattare
-                    assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]), cid
+                    assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]) or gia, cid
                     asked += 1
                 continue
             _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
