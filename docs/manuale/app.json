@@ -80,7 +80,8 @@
    "titolo": "Gioca la tua prima Unità",
    "testo": "Le **Unità** restano in campo, attaccano e ti difendono. Si pagano in gemme: a ogni turno ne prendi quante dice il numero del round. In alto a sinistra c'è il costo, in basso a destra la Forza.",
    "azione": "Gioca l'Unità illuminata.",
-   "capitolo": "le-gemme"
+   "capitolo": "le-gemme",
+   "scoperti": ["gemme-io"]
   },
   {
    "id": "fine",
@@ -115,14 +116,16 @@
    "titolo": "Ti attaccano: chi prende il colpo?",
    "testo": "La freccia mostra il bersaglio. Puoi **opporre** una tua Unità dritta, che prende il colpo al suo posto. Ma questa volta hai la Guardia.",
    "azione": "Non opporre nessuno.",
-   "capitolo": "lattacco"
+   "capitolo": "lattacco",
+   "scoperti": ["gemme-io", "gemme-avv"]
   },
   {
    "id": "parata",
    "titolo": "Para il colpo",
    "testo": "Ogni gemma di Guardia dà **+{{parata_per_gemma}}** alla difesa. È la **Parata**: guarda come cambia il risultato.",
    "azione": "Para con 1 gemma.",
-   "capitolo": "le-gemme"
+   "capitolo": "le-gemme",
+   "scoperti": ["gemme-io", "gemme-avv"]
   },
   {
    "id": "tattica",
@@ -151,7 +154,8 @@
    "azione": "Scegli tu.",
    "capitolo": "lattacco",
    "prova": true,
-   "aiuto": "Opponi la tua Unità: è più debole e andrà negli Scarti, ma la Vita è salva."
+   "aiuto": "Opponi la tua Unità: è più debole e andrà negli Scarti, ma la Vita è salva.",
+   "scoperti": ["campo-io"]
   },
   {
    "id": "sotto_colpo",
@@ -164,14 +168,16 @@
    "titolo": "Una Reliquia resta sul tavolo",
    "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Questa **risuona** quando giochi una Tattica: raddrizza una tua Unità, che così può attaccare di nuovo.",
    "azione": "Gioca la Reliquia.",
-   "capitolo": "le-combo"
+   "capitolo": "le-combo",
+   "scoperti": ["campo-io"]
   },
   {
    "id": "risonanza",
    "titolo": "Una carta, due effetti",
    "testo": "Anche il Demone ha **Risonanza Tattica**: ruota un'Unità avversaria. Gioca una Tattica che fa solo pescare e guarda: la carta nuova arriva, e il difensore è fuori gioco.",
    "azione": "Gioca la Tattica illuminata.",
-   "capitolo": "le-combo"
+   "capitolo": "le-combo",
+   "scoperti": ["campo-io", "campo-avv"]
   },
   {
    "id": "prova_gemme",
@@ -198,9 +204,9 @@
   },
   {
    "id": "risveglio",
-   "titolo": "Il tuo Leader si è Risvegliato",
-   "testo": "Succede a {{awaken_at_life}} Vite o meno: +1 di Forza, +1 alla Guardia massima e un'abilità nuova al posto della vecchia. Chi è ferito colpisce più forte.",
-   "indica": "leader-io",
+   "titolo": "Il Leader avversario si è Risvegliato",
+   "testo": "Succede a {{awaken_at_life}} Vite o meno: +1 di Forza, +1 alla Guardia massima e un'abilità nuova al posto della vecchia. Chi è ferito colpisce più forte. Succederà anche al tuo.",
+   "indica": "leader-avv",
    "capitolo": "il-leader"
   },
   {
@@ -213,9 +219,10 @@
   {
    "id": "fianco",
    "titolo": "Chiama un Fianco",
-   "testo": "All'inizio di un attacco un'altra tua Unità dritta può ruotarsi per aiutare chi combatte: è il **Fianco**. Lo può fare anche se è appena entrata, e questa dà +1 Forza.",
+   "testo": "All'inizio di un attacco un'altra tua Unità dritta può ruotarsi per aiutare chi combatte: è il **Fianco**. Può farlo anche se è appena entrata, e questa dà +1 Forza. Anche chi difende può chiamarne uno.",
    "azione": "Chiama il Fianco illuminato.",
-   "capitolo": "lattacco"
+   "capitolo": "lattacco",
+   "scoperti": ["campo-io"]
   },
   {
    "id": "avv_oppone",
@@ -254,6 +261,7 @@
   "parata": "**Scegli** la risposta illuminata.",
   "gemme": "**Scegli** quante gemme mettere: segui il bordo illuminato.",
   "rimargina": "**Tocca** la Cicatrice illuminata.",
+  "libero_scontro": "**Scegli tu:** ti basta un colpo a segno sul Leader per vincere.",
   "libero": "**Il turno è tuo:** gioca altre carte, oppure attacca e vinci.",
   "fianco": "**Scegli** la risposta illuminata.",
   "attizza": "**Attizza** la carta illuminata."

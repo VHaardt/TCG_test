@@ -32,6 +32,8 @@ class Avversario(MCTSAgent2):
         acts = s.legal_actions()
         if s.phase in ("pugno_att", "impeto"):
             return self._impegni(s, acts)
+        if s.phase == "brucia":                             # non butta una copia della carta che sta giocando
+            return [a for a in acts if a[1] != s.pending[0]] or acts
         if s.phase != "main":
             return self._salvezza(s, acts)
         inutile = protetto(s, 1 - s.active)

@@ -458,7 +458,7 @@ function disegnaFoglio(p, mio) {
       <div class="scelte larghe elenco">${az.map((a) => (a.sorgente == null ? b(a, `<b>No</b>${conto(a)}`) : b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${testoCarta(a.effetto)}${a.vuota ? "<i class=\"a-vuoto\">Adesso non farebbe niente</i>" : ""}</span>${conto(a)}`, a.vuota ? "vuota" : ""))).join("")}</div>`;
   } else if (p.fase === "brucia") {
     h = `<h3>Quale carta Attizzi${p.in_gioco ? ` per giocare ${esc(nomeC(p.in_gioco))}` : ""}?</h3><p class="nota">Va negli Scarti e paga 1 gemma. Quelle con Cenere fanno anche qualcosa.</p>
-      <div class="scelte larghe elenco">${[...az].sort((x, y) => (!!y.effetto && !y.vuota) - (!!x.effetto && !x.vuota)).map((a) => b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${a.effetto ? `<em class="cenere ${a.vuota ? "spenta" : ""}">Cenere: ${testoCarta(a.effetto)}${a.vuota ? " Adesso non farebbe niente." : ""}</em>` : ""}</span>`)).join("")}</div>`;
+      <div class="scelte larghe elenco">${[...az].sort((x, y) => (!!y.effetto && !y.vuota) - (!!x.effetto && !x.vuota)).map((a) => b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${a.effetto ? `<em class="cenere ${a.vuota ? "spenta" : ""}">Cenere: ${testoCarta(a.effetto)}${a.vuota ? " Adesso non farebbe niente." : ""}</em>` : ""}</span>`, a.effetto && !a.vuota ? "" : "semplice")).join("")}</div>`;
   }
   if (!h) return;
   f.innerHTML = h + (p.puoi_annullare ? '<button class="link" id="ripensaci">Torna indietro</button>' : "");
@@ -510,6 +510,8 @@ function chiaveAzione(a) {
   if (a.gruppo === "rimargina") return `scar:${a.carta}`;
   return a.sorgente != null ? `io:${a.sorgente}` : null;
 }
+// una voce di una carta con scelta, corta quanto basta per un tasto: le condizioni si leggono sulla carta
+const breve = (t) => t.replace(/\s*\*\([^)]*\)\*/g, "").replace(/\.$/, "").replace(/^Se il tuo mazzo non è vuoto, (.)/, (_, x) => x.toUpperCase());
 function intenzioni(azioni) {
   const out = {};
   for (const a of azioni) {
@@ -518,8 +520,9 @@ function intenzioni(azioni) {
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice || a.attizza ? 1 : 0);
-    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo.replace(/\.$/, "")}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
-      + (a.pagamento ? `, ${pulito(a.pagamento)}` : "");
+    const paga = (a.pagamento || "").replace(/(, )?Attizzi una carta al posto di 1 gemma/, "");      // lo dice già «Gioca Attizzando»
+    const titolo = ({ gioca: `Gioca${a.attizza ? " Attizzando" : ""}${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${breve(a.modo)}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
+      + (paga ? `, ${pulito(paga)}` : "");
     out[k] ||= {};
     (out[k][sub] ||= { titolo, gruppo: a.gruppo, opts: [], da: k, paga: a.paga }).opts.push(a);
   }
@@ -616,7 +619,7 @@ function apriMenu(el, subs) {
   fuocoSu($("button", m));
 }
 function tastoSub(s, dopo) {
-  const b = nodo(`<button class="btn ${s.gruppo === "attacca" || s.gruppo === "gioca" ? "pieno" : ""}"><span>${testoCarta(s.titolo)}</span></button>`);
+  const b = nodo(`<button class="btn ${s.gruppo === "attacca" || (s.gruppo === "gioca" && !s.opts[0].attizza) ? "pieno" : ""}"><span>${testoCarta(s.titolo)}</span></button>`);
   b.onclick = (e) => { e.stopPropagation(); if (dopo) dopo(); if (s.fai) s.fai(); else eseguiSub(s); };
   b.onmouseenter = () => (s.paga || []).forEach((u) => entita(u.lato, u.uid)?.classList.add("pagherebbe"));
   b.onmouseleave = () => $$(".pagherebbe").forEach((x) => x.classList.remove("pagherebbe"));

@@ -6,7 +6,7 @@
 // i punti dello schermo che una lezione può indicare; senza "indica" si illumina la mossa da fare
 const INDICA = {
   "leader-io": "#leader-io .l-quadro", "leader-avv": "#leader-avv .l-quadro", "vite-io": "#leader-io .vite", "vite-avv": "#leader-avv .vite",
-  "gemme-io": "#leader-io .l-gemme", mano: "#mano", "campo-io": "#campo-io", "campo-avv": "#campo-avv", foglio: "#foglio", rotta: "#rotta", centro: "#centro",
+  "gemme-io": "#leader-io .l-gemme", "gemme-avv": "#leader-avv .l-gemme", mano: "#mano", "campo-io": "#campo-io", "campo-avv": "#campo-avv", foglio: "#foglio", rotta: "#rotta", centro: "#centro",
 };
 
 const Guida = {
@@ -23,7 +23,7 @@ const Guida = {
     const ids = P.guida.lezioni, viste = this.letti.startsWith(this.chiave() + "#") ? +this.letti.split("#")[1] : 0;
     const k = Math.min(viste, Math.max(0, ids.length - 1));
     const letto = P.guida.libero && viste >= ids.length;          // turno libero: la lezione si chiude con «Avanti» e il tavolo resta scoperto
-    const l = (!letto && REGOLE.lezioni.find((x) => x.id === ids[k])) || { testo: REGOLE.promemoria[P.guida.libero && !P.combattimento ? "libero" : this.mossa.gruppo] || "", breve: true };
+    const l = (!letto && REGOLE.lezioni.find((x) => x.id === ids[k])) || { testo: REGOLE.promemoria[P.guida.libero ? (P.combattimento ? "libero_scontro" : "libero") : this.mossa.gruppo] || "", breve: true };
     const aiuto = l.prova && this.aiutata === this.chiave() ? { prova: false, titolo: "Quasi!", testo: l.aiuto, azione: "Tocca la risposta illuminata." } : null;
     this.mostra({ ...l, ...aiuto, fai: P.guida.libero ? letto : k >= ids.length - 1, k, n: P.guida.prima + k + 1 });
   },
@@ -78,12 +78,15 @@ const Guida = {
     const x = (v) => Math.max(8, Math.min(innerWidth - w - 8, v)), y = (v) => Math.max(8, Math.min(innerHeight - h - 8, v));
     const o = fr && l.fai ? fr : r, cx = o.left + o.width / 2 - w / 2, cy = o.top + o.height / 2 - h / 2;
     const posti = [[o.right + g, cy], [o.left - w - g, cy], [cx, o.top - h - g], [cx, o.bottom + g], [innerWidth / 2 - w / 2, 8], [innerWidth / 2 - w / 2, innerHeight - h - 8]].map(([a, b]) => [x(a), y(b)]);
+    // se vicino alla mossa si copre qualcosa, si cerca posto anche nel resto dello schermo
+    for (const a of [8, innerWidth / 2 - w / 2, innerWidth - w - 8]) for (let b = 8; b < innerHeight - h; b += 40) posti.push([x(a), y(b)]);
+    const scoperti = (l.scoperti || []).map((k) => $(INDICA[k])).filter((e) => e?.offsetWidth).map(R);
     const sopra = (q, [a, b]) => (q ? Math.max(0, Math.min(q.right, a + w) - Math.max(q.left, a)) * Math.max(0, Math.min(q.bottom, b + h) - Math.max(q.top, b)) : 0);
     // quando si attacca il bersaglio è lontano dall'attaccante: neanche quello va coperto
     const b2 = this.mossa?.bersaglio, br = l.fai && b2 ? entita(b2.lato, b2.uid) : null, bersaglio = br ? R(br) : null;
     const c = $("#centro"), numeri = P.combattimento && c ? R(c) : null;     // i due numeri dello scontro restano in vista, se c'è posto
     if (P.guida.libero && l.fai && !P.combattimento && c) { const q = R(c); return void Object.assign(el.style, { left: x(q.left + q.width / 2 - w / 2) + "px", top: y(q.top + q.height / 2 - h / 2) + "px" }); }
-    const [a, b] = posti.map((p, i) => [p, sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + sopra(numeri, p) + i]).sort((p, q) => p[1] - q[1])[0][0];
+    const [a, b] = posti.map((p, i) => [p, 4 * sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + sopra(numeri, p) + scoperti.reduce((n, q) => n + sopra(q, p), 0) + Math.min(i, 6) * 40]).sort((p, q) => p[1] - q[1])[0][0];
     Object.assign(el.style, { left: a + "px", top: b + "px" });
   },
   togli() { this.ora = null; document.body.classList.remove("in-prova"); $("#lezione")?.remove(); $("#faro")?.remove(); $$(".indicata").forEach((x) => x.classList.remove("indicata")); },

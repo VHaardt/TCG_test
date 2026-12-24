@@ -397,3 +397,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
   /* il tasto per cominciare resta a portata di pollice anche in cima alla pagina */
   #sm-ok { position: fixed; left: 1rem; right: 1rem; bottom: max(.7rem, env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 6px 24px rgba(3,5,16,.8); } .sm-dettaglio { margin-bottom: 4.5rem; }
 }
+.elenco .scelta.semplice { min-height: 40px; padding-block: .25rem; background: transparent; } #foglio .elenco .scelta.semplice b { font-size: 1rem; }
+/* le azioni di una scheda lunga restano in vista: scorre la carta */
+@media (max-width: 860px) and (orientation: portrait) { .scheda-azioni { position: sticky; bottom: 0; background: var(--smalto); padding-top: .5rem; } }
+@media (max-width: 860px) and (orientation: portrait) { .scheda-azioni:has(> :nth-child(4)) { gap: .4rem; } .scheda-azioni:has(> :nth-child(4)) .btn { min-height: 42px; padding-block: .3rem; line-height: 1.15; } .scheda:has(+ .scheda-azioni > :nth-child(4)) .carta.grande, .scheda:has(~ .scheda-azioni > :nth-child(4)) .carta.grande { --l: min(230px, 30dvh); } }
