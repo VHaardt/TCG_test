@@ -237,6 +237,7 @@ class GameState:
         self.risonati = set()       # Q-035: carte la cui Risonanza è già scattata in questo turno
         self.passati = []           # Q-035 passaggio unico: carte Attizzate in questo turno (non tornano nello stesso turno)
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
+        self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
         self.setacciato = False     # Q-034 giro 5: Setaccio già usato in questo turno
@@ -259,6 +260,7 @@ class GameState:
         s.risonati = set(self.risonati)
         s.passati = list(self.passati)
         s.raddrizzate = set(self.raddrizzate)
+        s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
         s.rimmed = self.rimmed
         s.sfregiato = self.sfregiato
@@ -652,6 +654,7 @@ class GameState:
         self.burned = False                                 # R-028: Bruciare, una volta per turno
         self.risonati = set()                               # Q-035: Risonanza, una volta per turno per carta
         self.passati, self.raddrizzate, self.entrate = [], set(), set()
+        self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
         self.rsconto = False                                # Q-034: sconto della Reazione, una volta per turno
@@ -822,7 +825,8 @@ class GameState:
     def opposer_options(self):
         """C2: ready Units of the defender, except the Unit hunted with Caccia."""
         hunted = self.combat.hunted if self.combat else None
-        return [u.uid for u in self.p[1 - self.active].units if u.ready and u.uid != hunted]
+        d = 1 - self.active
+        return [u.uid for u in self.p[d].units if u.ready and u.uid != hunted and (d, u.uid) not in self.fresche]
 
     def reaction_options(self, d):
         pl = self.p[d]
@@ -1321,6 +1325,8 @@ class GameState:
             self.next_uid += 1
             pl.units.append(u)
             self.entrate.add(u.uid)
+            if self.r.fresca:
+                self.fresche.add((a, u.uid))                # Q-035 giro 6, Fresca: non si oppone fino al tuo prossimo turno
             self.fire(a, CARDS[cid].abilities, "on_enter", {"self": u.uid})
         elif c.type == "relic":
             pl.relics.append(cid)
@@ -1441,6 +1447,8 @@ class GameState:
             elif k in ("stanca", "defeat", "raddrizza", "bounce"):
                 if k == "stanca" and q != self.active:      # Q-016: Stanca solo nel tuo turno
                     continue
+                if k == "raddrizza" and self.r.raddrizza_solo_tuo_turno and q != self.active:   # Q-035 giro 6
+                    continue
                 owner, u = self.op_target(q, op, ctx)
                 if u is None:
                     continue
@@ -1487,6 +1495,8 @@ class GameState:
                     self.next_uid += 1
                     pl.units.append(u)
                     self.entrate.add(u.uid)
+                    if self.r.fresca:
+                        self.fresche.add((q, u.uid))
                     self.stat_add("recovers", q)
                     self.stat_add("rianimate", q)
                     self.say(f"    P{q+1} rimette in gioco {CARDS[cid].name} dagli Scarti")

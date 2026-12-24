@@ -210,7 +210,7 @@ Ripeti "scegli un'azione legale, risolvila per intero, controlli di stato" finch
 
 | Azione | Costo | Note |
 |---|---|---|
-| Giocare un'Unità | gemme di Brace | **Entra Pronta** (1.4), ma non attacca in questo turno; con Assalto può attaccare. Massimo 5 Unità: a campo pieno puoi **congedare** una tua Unità (va negli Scarti, non è sconfitta) per far posto, se paghi l'Unità nuova per intero, senza Attizzare né Cicatrice [`congedo`] |
+| Giocare un'Unità | gemme di Brace | **Entra Pronta** (1.4), ma è **Fresca**: non attacca in questo turno e non si oppone fino al tuo prossimo turno (può fare Fianco) [`fresca`]; con Assalto può attaccare. Massimo 5 Unità: a campo pieno puoi **congedare** una tua Unità (va negli Scarti, non è sconfitta) per far posto, se paghi l'Unità nuova per intero, senza Attizzare né Cicatrice [`congedo`] |
 | Giocare una Reliquia | gemme di Brace | Massimo 2 Reliquie |
 | Giocare una Tattica | gemme di Brace | Si risolve e va negli Scarti. Con "Scegli uno" scegli il modo quando la giochi (§12.5) |
 | **Attizzare** (giocando una delle tre carte sopra) | un'altra carta dalla mano negli Scarti, al posto di 1 gemma | Una volta per turno; carta giocata con costo ≥1; G1 non Attizza nel round 1. La Cenere della carta Attizzata si risolve subito (§12.2) |
@@ -225,6 +225,10 @@ Ripeti "scegli un'azione legale, risolvila per intero, controlli di stato" finch
 - **Risonanza** (§12.2): dopo che una carta giocata si è risolta (un'Unità è entrata e i suoi "quando entra" si sono risolti, una Reliquia è in campo, una Tattica è negli Scarti), scattano le Risonanze di quel tipo delle tue **altre** carte in campo.
 - Un attacco, una volta dichiarato, si risolve per intero (C1–C6). Dopo ogni attacco si torna alla fase principale: puoi giocare carte, usare abilità e attaccare di nuovo con un altro personaggio Pronto.
 - Le carte Reazione non si giocano mai nel tuo turno.
+
+**Raddrizzare solo nel tuo turno** [`raddrizza_solo_tuo_turno`, Q-035 giro 6]: come Stancare (Q-016), gli effetti che raddrizzano un'Unità valgono solo nel tuo turno; niente doppi blocchi.
+
+[Q-035 giro 6. Con l'IA forte la 1.4 si bloccava a metà partita: 43% di partite al Crepuscolo contro il 14% della 1.3, opposizioni 7,6 → 12,2 a partita, metà erano blocchi di sacrificio di Unità appena entrate e l'83% dei raddrizza avveniva in difesa (`validazione6_ritmo.md`). Con Fresca e Raddrizzare solo nel tuo turno, più le liste, Arden a Vita 4 e 7 carte riscritte (`ab_giro6_fresca.md`): IA semplice con Leader 45,5–53,8, durata 9,0 round, Crepuscolo 0,3%.]
 
 **Attizzare senza giocare** [`attizza_senza_giocata`, Q-035 giro 5, in prova]: una volta per turno, nella tua fase principale, invece di Attizzare giocando una carta puoi mettere negli Scarti **una Reazione** dalla mano senza giocare nulla; si risolve la sua Cenere, se ne ha. Non paga gemme. Conta come l'Attizzare del turno e rispetta il passaggio unico; G1 non lo fa nel round 1. [IA semplice: turni senza carte dal 7,3% al 4,9%, carte per turno da 1,64 a 1,73; le Reazioni giocate in difesa scendono da 1,84 a 1,64, da ricontrollare con l'IA forte (`ab_giro5.md`).]
 

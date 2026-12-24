@@ -88,6 +88,8 @@ class Rules2:
     passaggio_unico: bool = False      # Q-035: una carta Attizzata non si riprende né si Esuma nello stesso turno
     raddrizza_una_volta: bool = False  # Q-035: un'Unità si raddrizza per effetto di carta al massimo una volta per turno
     attizza_per_turno: int = 1
+    fresca: bool = False               # Q-035 giro 6: un'Unità entrata non si oppone fino al prossimo turno del suo proprietario
+    raddrizza_solo_tuo_turno: bool = False  # Q-035 giro 6: gli effetti raddrizza valgono solo nel tuo turno (come Stanca, Q-016)
     attizza_senza_giocata: bool = False  # Q-035 giro 5: nella fase principale una Reazione dalla mano va negli Scarti senza giocare
                                        # un'altra carta e si risolve la sua Cenere; conta come l'Attizzare del turno (niente gemma)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
@@ -176,6 +178,7 @@ PRESETS["V13"] = dict(PRESETS["V11"], reazione_paga="cicatrice", rim_ruota=False
 # 7 a 18). Risonanza, Cenere e Stirpe stanno nelle carte (set tcg/set/v1.4).
 PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=True, attizzare_no_g1_r1=True,
                       passaggio_unico=True, raddrizza_una_volta=True, congedo=True, attizza_senza_giocata=True,   # Q-035 giro 5 (in prova)
+                      fresca=True, raddrizza_solo_tuo_turno=True,   # Q-035 giro 6: contro lo stallo con il gioco forte
                          # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
                       mazzo_vuoto_per_turno=True)   # Q-035 giro 3
 
