@@ -1452,6 +1452,8 @@ class GameState:
                 owner, u = self.op_target(q, op, ctx)
                 if u is None:
                     continue
+                if k == "raddrizza" and self.r.raddrizza_una_volta and (owner, u.uid) in self.raddrizzate:
+                    continue                                # Q-035: già raddrizzata in questo turno (prima del registro)
                 self.say(f"    {CARDS[u.cid].name} di P{owner+1}: " + {"stanca": "Stancata", "raddrizza": "raddrizzata", "defeat": "sconfitta da un effetto",
                                                                         "bounce": "torna in mano"}[k])
                 if k == "stanca":
