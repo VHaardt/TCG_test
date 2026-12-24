@@ -1158,7 +1158,7 @@ def test_legami_vengono_dai_dati_delle_carte():
     for x in cat["carte"] + cat["leader"]:
         for w in x["legami"]["cerca"]:
             assert any(trova(w, c) for c in carte.values()), (x["id"], w)
-    furia = [w for w in carte["NER-016"]["legami"]["cerca"] if w.get("parola") == "furia"]
+    furia = [w for w in carte["NER-016"]["legami"]["cerca"] if w.get("parola") == "furia" and not w.get("offre")]
     assert len(furia) == 1 and trova(furia[0], carte["ROS-011"]) and not trova(furia[0], carte["VER-008"])
     ripresa = next(w for w in carte["ROS-025"]["legami"]["cerca"] if w.get("dove") == "scarti")
     assert (ripresa["tipo"], ripresa["costo"]) == ("Reliquia", 2)
@@ -1166,3 +1166,78 @@ def test_legami_vengono_dai_dati_delle_carte():
     legate = [c for c in carte.values() if c["legami"]["cerca"] or c["legami"]["offre"]
               or any(trova(w, c) for x in cat["carte"] for w in x["legami"]["cerca"])]
     assert len(legate) > 0.6 * len(carte)
+
+
+def _campo(leader="LDR-01"):
+    """Una partita al turno di chi muove, con tavolo e mani vuote da riempire."""
+    from sim.v02 import engine
+    from app.avversario import Avversario
+    m = [m for m in core.dati().riferimento][0]
+    mazzo = [c for c, k in m["carte"].items() for _ in range(k)]
+    s = engine.new_game(m["leader"], mazzo, m["leader"], mazzo, rules=core.dati().rules, seed=3)
+    ia = Avversario(seed=1)
+    while s.round < 4 or s.phase != "main":
+        s.step(ia.act(s))
+    for p in s.p:
+        p.units[:], p.hand[:], p.relics[:], p.scars[:] = [], [], [], []
+    s.risonati.clear()
+    s.p[s.active].brace = 6
+    return s, s.active
+
+
+def _unita(s, q, cid, pronta=True):
+    from sim.v02 import engine
+    u = engine.Unit(s.next_uid, cid, pronta)
+    s.next_uid += 1
+    s.p[q].units.append(u)
+    return u
+
+
+def test_fa_risuonare_solo_se_cambia_qualcosa():
+    s, q = _campo()
+    s.p[q].hand[:] = ["Q35-ROS-11", "ROS-004"]
+    u = _unita(s, q, "Q34-VER-04")
+    assert core.risuonano(s, q) == []                       # Domaorsi è già dritto: raddrizzarlo non fa niente
+    u.ready = False
+    assert core.risuonano(s, q) == ["Q35-ROS-11"]           # solo la Tattica
+    prima = core._impronta(s)
+    assert core.risuonano(s, q) and core._impronta(s) == prima
+
+
+def test_effetto_d_entrata_sprecato_e_voci_senza_cenere():
+    s, q = _campo()
+    s.p[q].hand[:] = ["Q35-VER-04", "ROS-004"]
+    voce = lambda cid: next(core.etichetta(s, q, a) for a in s.legal_actions() if a[0] == "play" and a[1] == cid)
+    assert voce("Q35-VER-04").get("vuota") and not voce("ROS-004").get("vuota")
+    _unita(s, q, "VER-014", False)                          # un'Elfa ruotata, come l'Arpista: la Stirpe si accende
+    assert not voce("Q35-VER-04").get("vuota")
+    assert [len(core.modi(core.CARDS["Q35-ROS-11"].text)), any("Cenere" in x for x in core.modi(core.CARDS["Q35-ROS-11"].text))] == [2, False]
+
+
+def test_il_computer_non_attizza_e_non_congeda_per_niente():
+    from app.avversario import Avversario
+    s, q = _campo()
+    ia = Avversario(seed=1)
+    s.p[q].hand[:] = ["NER-025", "ROS-004"]
+    assert ("attizza", "NER-025") in [a[:2] for a in s.legal_actions()]
+    assert "attizza" not in [a[0] for a in ia._sensate(s)]  # senza Cicatrici la sua Cenere non pesca
+    forti = [_unita(s, q, "Q34-VER-04") for _ in range(5)]
+    congedi = lambda acts: [a for a in acts if a[0] == "play" and len(a) > 4 and isinstance(a[4], tuple)]
+    assert congedi(s.legal_actions()) and not congedi(ia._sensate(s))
+    forti[0].ready = False
+    assert congedi(ia._sensate(s))
+
+
+def test_l_avversario_a_caso_non_ha_il_tuo_leader():
+    for m in [m for m in core.dati().riferimento if m.get("gruppo") != "sfida"] * 5:
+        st = core.Stanza("pronti", "A", contro_ia=True)
+        p = st.posti[0]
+        p.leader, p.carte, p.mazzo, p.pronto = m["leader"], dict(m["carte"]), m["nome"], True
+        st._forse_inizia()
+        assert next(x for x in st.posti if x.ia).leader != m["leader"]
+
+
+def test_legami_del_leader_solo_da_risvegliato():
+    cat = core.dati().catalogo()
+    assert any(w.get("risv") for x in cat["leader"] for w in x["legami"]["cerca"])
+    assert "riprende" in next(c for c in cat["carte"] if c["id"] == "ROS-025")["legami"]["offre"]

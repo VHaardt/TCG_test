@@ -229,6 +229,11 @@ function sciaInGioco(c, lato) {
   if (!c.scia?.length || /Scia [^*]*\*\*\s*quando entra/.test(c.testo)) return "";
   return sciaAccesa(c.id, lato) ? "scia-si" : "scia-spenta";
 }
+// un'Unità che, giocata adesso, sprecherebbe il suo effetto d'entrata
+function avuotoHTML(el) {
+  const xs = el.dataset.mano && attivo() ? P.azioni.filter((a) => a.gruppo === "gioca" && a.carta === el.dataset.mano) : [];
+  return xs.length && xs.every((a) => a.vuota) ? '<p class="scia-perche"><b>Se la giochi adesso, il suo effetto d\'entrata non fa niente.</b></p>' : "";
+}
 function sciaAccesa(id, lato) {
   const prime = P_scarti[lato].slice(0, P_regole.scia || 1).map((x) => CARTA[x]?.tipo);
   return CARTA[id].scia.some((t) => prime.includes(t));
@@ -300,14 +305,14 @@ function disponiMano(mano, prime) {
   riconcilia($("#mano"), mano.map((id, k) => {
     visti[id] = (visti[id] || 0) + 1;
     const off = k - (n - 1) / 2;
-    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""} ${P_eco.includes(CARTA[id]?.tipo) && CARTA[id].tipo !== "Reazione" ? "fa-eco" : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)) + '<i class="zona"></i>',
+    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""} ${P_eco.includes(id) ? "fa-eco" : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)) + '<i class="zona"></i>',
       stile: `--o:${off};--n:${Math.max(n, 1)};z-index:${k + 1}` };
   }));
   $$("#mano .nata").forEach((el, k) => { el.classList.remove("nata"); muovi(el, [{ translate: "40vw -10vh", rotate: "25deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], 420, { delay: k * 60 * ritmo(), fill: "backwards" }); });
 }
 
 function disegna(p, scelte, prima = P) {
-  P_eco = p.attivo_sei_tu && !p.fine ? [...p.io.unita.filter((u) => !u.risonata).map((u) => u.id), ...new Set(p.io.reliquie.filter((x) => !p.io.reliquie_risonate?.includes(x)))].flatMap((x) => CARTA[x].risonanza) : [];
+  P_eco = p.risuonano || [];
   P_regole = p.regole; P_forze = p.io.forza_mano || {}; P_scarti = { io: [...p.io.scarti].reverse(), avv: [...p.avversario.scarti].reverse() };
   mira = null; chiudiMenu(); nascondiAnteprima();
   const stesso = prima && prima.io ? prima : null;
@@ -358,7 +363,7 @@ const PASSO = { oppose: 1, oppose_after: 1, impeto: 2, pugno_att: 2, risposta: 3
 function centroHTML(p) {
   const cb = p.combattimento;
   if (!cb) return `<div class="stato-turno"><b>${p.fine ? (p.fine.hai_vinto ? "Hai vinto" : "Partita finita") : p.attivo_sei_tu ? "Il tuo turno" : `Turno di ${esc(p.nomi.avversario)}`}</b>
-    <span>${p.fine ? esc(p.fine.motivo) : `<i class="c-round">Round ${p.round}. </i>` + (p.tocca_a_te ? (p.bersaglio ? "Scegli il bersaglio" : !p.azioni.length || p.azioni.some((a) => a.gruppo !== "turno") ? "Gioca carte, attacca o passa" : p.round === 1 && p.sei === "G1" && p.io.unita.some((u) => u.pronta) ? "Nel primo round chi comincia non attacca: passa il turno" : "Nessuna mossa: passa il turno") : "Sta scegliendo")}</span></div>`;
+    <span>${p.fine ? esc(p.fine.motivo) : `<i class="c-round">Round ${p.round}. </i>` + (p.tocca_a_te ? (p.bersaglio ? "Scegli il bersaglio" : !p.azioni.length || p.azioni.some((a) => a.gruppo !== "turno") ? (p.round === 1 ? "Gioca carte o passa: nel round 1 nessuno attacca" : "Gioca carte, attacca o passa") : p.round === 1 ? "Nel round 1 nessuno attacca: passa il turno" : "Nessuna mossa: passa il turno") : "Sta scegliendo")}</span></div>`;
   const una = (t) => t.replace(/\b1 gemme/, "1 gemma").replace(/^(?=\d)/, "da ").replace("Forza stampata", "Forza").replace(/ del Leader$/, "");
   const c = cb.conto, parti = (xs) => xs.map((x) => `${x.v == null ? "" : `${x.v < 0 ? "−" : "+"}${Math.abs(x.v)} `}${esc(una(x.t))}`).join(", ").replace(/^\+/, "");
   const passi = p.regole.fianco ? CON_FIANCO : PASSI, passo = /^fianco/.test(p.fase) ? 1 : PASSO[p.fase] ? PASSO[p.fase] + (p.regole.fianco ? 1 : 0) : 0, me = p.io.leader.id, lui = p.avversario.leader.id;
@@ -430,17 +435,18 @@ function disegnaFoglio(p, mio) {
     const difese = [...gruppi], regge = (a) => a.fa != null && !(a.esito ? a.esito.colpo : a.fa >= a.db);
     const scelta = p.guida ? 0 : Math.max(0, difese.findIndex(([, xs]) => xs.some(regge)));      // si apre sulla prima difesa che regge
     const paganti = (xs) => [...new Set(xs.map((a) => a.paga_cicatrice || ""))].sort();
-    const paga = (xs) => paganti(xs)[0];
-    const dettaglio = (a) => `${a.da === "relic" ? `La spezzi${a.costo ? "" : ", gratis"}: ${testoCarta(a.effetto)}` : testoCarta(CARTA[a.carta].testo.replace(/^Reazione\.\s*/, ""))}`;
+    // se per reggere serve la Cicatrice che paga, si apre già su quella
+    const paga = (xs) => (!p.guida && paganti(xs).find((c) => xs.some((a) => (a.paga_cicatrice || "") === c && regge(a)))) || paganti(xs)[0];
+    const dettaglio = (a) => `${a.da === "relic" ? `La spezzi${a.costo ? "" : ", gratis"}: ${testoCarta(a.effetto)}` : testoCarta(CARTA[a.carta].testo.replace(/^Reazione\.\s*/, "").replace(/\s*\*\*Cenere:\*\*.*$/s, ""))}`;
     const inerme = az.length === 1 && !az[0].n && !az[0].carta;
     const reaz = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
     h = `<h3>${!inerme ? "Come ti difendi?" : reaz ? `Hai ${plurale(reaz, "Reazione", "Reazioni")}, ma ora non puoi giocarl${reaz === 1 ? "a" : "e"}` : "Non hai Guardia né Reazioni da usare"}</h3>
       ${inerme ? (reaz && PREF.aiuti ? '<p class="nota">Le gemme che avanzi a fine turno diventano Guardia: la prossima volta tienine qualcuna.</p>' : "") : `<p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia</p>`}${gruppi.size > 1 ? `<div class="difese" role="tablist">${difese.map(([k, xs], n) => `<button role="tab" data-dif="${n}" aria-selected="${n === scelta}">${ico(k ? TIPO[CARTA[xs[0].carta].tipo] : "tempra")}<span>${k ? esc(nomeC(xs[0].carta)) : "Solo Guardia"}<small>${{ scar: "dalle Cicatrici", relic: "da spezzare", hand: "Reazione" }[xs[0].da] || ""}</small></span>${xs.some(regge) ? '<b title="Può fermare l\'attacco">✓</b>' : ""}</button>`).join("")}</div>` : ""}
-      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div><p class="nota nota-scia">${sciaPagando(k && xs[0].carta, paga(xs))}</p>` : ""}<div class="scelte">${xs.map((a) => b(a, `<b>${a.n}</b>${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
+      ${difese.map(([k, xs], n) => `<div class="difesa ${n === scelta ? "" : "nascosto"}" data-pan="${n}">${k ? `<p class="d-testo" data-card="${xs[0].carta}">${dettaglio(xs[0])}</p>` : ""}${paganti(xs).length > 1 || xs[0].paga_cicatrice ? `<div class="paganti"><span>Una Cicatrice paga 1 gemma?</span>${paganti(xs).map((c) => `<button data-paga="${c}" ${c ? `data-card="${c}"` : ""} aria-pressed="${c === paga(xs)}">${c ? esc(nomeC(c)) : "No"}</button>`).join("")}</div><p class="nota nota-scia">${sciaPagando(k && xs[0].carta, paga(xs))}</p>` : ""}<div class="scelte">${xs.map((a) => b(a, `${a.n || !k ? `<b>${a.n}</b>` : `<b class="parola">${a.da === "relic" ? "Spezza" : "Gioca"}</b>`}${a.n ? gemme(a.n, 0, "guardia") : `<span>${inerme ? "Avanti" : k ? "senza gemme" : "niente"}</span>`}${verdetto(a)}`, regge(a) ? "buona" : "", a.paga_cicatrice || "", (a.paga_cicatrice || "") !== paga(xs))).join("")}</div></div>`).join("")}
       ${az.some((a) => a.gruppo === "opposizione") ? '<p class="nota">Oppure tocca una tua Unità per opporla.</p>' : ""}${gruppi.size > 2 ? "" : aiuto("parata")}`;
   } else if (p.fase === "oppose" || p.fase === "oppose_after") {
     const xs = az.filter((a) => a.gruppo === "opposizione"), reazioni = p.io.mano.filter((id) => CARTA[id].tipo === "Reazione").length;
-    h = `<h3>Vuoi opporre un'Unità?</h3><p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia${reazioni ? ` · ${plurale(reazioni, "Reazione", "Reazioni")} in mano` : ""}</p><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>${verdetto(a)}`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>${verdetto(a)}`))).join("")}</div>${aiuto("opposizione")}`;
+    h = `<h3>Vuoi opporre un'Unità?</h3><p class="f-riepilogo">${ico("vita")}${plurale(p.io.vite, "Vita", "Vite")} ${gemme(1, 0, "guardia")}${p.io.guardia} di Guardia${reazioni ? ` · ${plurale(reazioni, "Reazione", "Reazioni")} in mano` : ""}</p><div class="scelte larghe">${xs.map((a) => (a.sorgente == null ? b(a, `<b>No</b><span>${p.combattimento?.bersaglio_ref != null ? "il colpo va al bersaglio" : p.io.vite || p.io.cicatrici.some((c) => c.fresca) ? "il colpo va al tuo Leader" : "se il colpo passa, perdi la partita"}</span>${verdetto(a)}`) : b(a, `<span>${esc(pulito(a.testo.replace(/^Opponi /, "")))}</span>${verdetto(a)}`))).join("")}</div>${p.fase === "oppose" && p.avversario.brace ? `<p class="nota">Dopo la tua scelta l'attacco può ancora crescere: ${esc(p.nomi.avversario)} ha ${plurale(p.avversario.brace, "gemma", "gemme")}.</p>` : ""}${aiuto("opposizione")}`;
   }
   else if (p.fase === "fianco_att" || p.fase === "fianco_def") {
     const conto = (a) => (a.fa == null ? "" : `<small>${a.fa} contro ${a.db}, prima delle gemme</small>`);
@@ -508,7 +514,7 @@ function intenzioni(azioni) {
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice || a.attizza ? 1 : 0);
-    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
+    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo.replace(/\.$/, "")}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
       + (a.pagamento ? `, ${pulito(a.pagamento)}` : "");
     out[k] ||= {};
     (out[k][sub] ||= { titolo, gruppo: a.gruppo, opts: [], da: k, paga: a.paga }).opts.push(a);
@@ -633,17 +639,20 @@ function percheNo(el) {
     if (c.tipo === "Reazione") return `Si gioca mentre vieni attaccato e si paga con la Guardia (${c.costo}).`;
     if (!P.attivo_sei_tu || P.combattimento) return "Si gioca nel tuo turno, fuori dagli attacchi.";
     if (c.costo > P.io.brace) return `Costa ${plurale(c.costo, "gemma", "gemme")} e ne hai ${P.io.brace}.`;
+    if (c.tipo === "Reliquia" && P.io.reliquie.length >= P.regole.reliquie) return `Hai già ${P.io.reliquie.length} Reliquie, il massimo.`;
+    if (/^Raddrizza (?:una|un'altra) tua Unità/.test(c.testo) && P.io.unita.every((x) => x.pronta)) return "Adesso manca il bersaglio. Serve una tua Unità Ruotata.";
     const serve = c.tipo === "Tattica" && c.testo.replace(/\s*\*\([^)]*\)\*/g, "").match(/(?:^|\. )(?:Stanca |Sconfiggi )?(un'Unità avversaria(?: Pronta| Ruotata)?(?: con costo ≤\d+)?)/i);
     return !P.tocca_a_te ? "" : serve ? `Adesso manca il bersaglio. Serve ${serve[1][0].toLowerCase()}${serve[1].slice(1)}.` : "Adesso non puoi giocarla: manca un bersaglio valido o qualcosa che il suo testo richiede.";
   }
   const rel = CARTA[el.dataset.rel];
   if (rel?.spezza_difesa && !P.combattimento) return `Si spezza mentre vieni attaccato, quando scegli come difenderti.${rel.spezza ? " Nel tuo turno serve un bersaglio valido." : ""}`;
   if (rel) return rel.spezza ? "Si spezza nel tuo turno, fuori dagli attacchi, se c'è un bersaglio valido." : "Il suo effetto vale finché resta in gioco.";
-  if (el.dataset.ent === "io:L" && P.attivo_sei_tu && !P.combattimento) return !P.io.leader.pronto ? "È ruotato: ha già agito in questo turno. Si raddrizza all'inizio del prossimo." : P.round === 1 && P.sei === "G1" ? "Nel primo round chi comincia non attacca." : "";
+  if (el.dataset.ent === "io:L" && P.attivo_sei_tu && !P.combattimento) return !P.io.leader.pronto ? "È ruotato: ha già agito in questo turno. Si raddrizza all'inizio del prossimo." : P.round === 1 ? "Nel round 1 nessuno attacca." : "";
   const u = el.dataset.ent?.startsWith("io:") && P.io.unita.find((x) => `io:${x.uid}` === el.dataset.ent);
-  if (u?.nuova && u.pronta && P.attivo_sei_tu && !P.combattimento) return `È appena entrata: attacca dal tuo prossimo turno.${CARTA[u.id].fianco ? " Può già fare Fianco a chi attacca." : " Può già usare le sue abilità."}`;
+  if (u?.pronta && P.round === 1 && P.attivo_sei_tu) return "Nel round 1 nessuno attacca.";
+  if (u?.nuova && u.pronta && P.attivo_sei_tu && !P.combattimento) return `È appena entrata: attacca dal tuo prossimo turno.${CARTA[u.id].fianco ? " Può già fare Fianco a chi attacca." : ""}`;
   if (u?.fresca && u.pronta && P.combattimento && !P.attivo_sei_tu) return "È Fresca: è entrata nel tuo ultimo turno, quindi non può ancora opporsi. Dal tuo prossimo turno sì.";
-  if (u && !u.pronta) return "È ruotata: ha già agito o è appena arrivata. Si raddrizza all'inizio del tuo prossimo turno.";
+  if (u && !u.pronta) return "È ruotata. Si raddrizza all'inizio del tuo prossimo turno.";
   return "";
 }
 
@@ -760,7 +769,7 @@ function mostraScarti(lato) {
     <div class="griglia-carte">${[...g.scarti].reverse().map((id) => cartaHTML(id)).join("") || '<p class="nota">Ancora vuoti.</p>'}</div>`, { classe: "larga" });
 }
 function sceltaRecupero(b) {
-  const d = finestra(`<header class="f-testa"><h2>${{ cicatrice: "Quale Cicatrice paga?", scarto: "Hai troppe carte: scartane una" }[b.tipo] || "Riprendi una carta dagli Scarti"}</h2></header><p class="nota">${{ cicatrice: "Va negli Scarti e vale 1 gemma.", scarto: "Finisce in cima ai tuoi Scarti: può accendere una Scia." }[b.tipo] || ""}</p><p class="nota ${b.tipo === "recupero" ? "" : "nascosto"}">Effetto di ${esc(nomeC(b.fonte) || "una carta")}. ${testoCarta(b.testo || "")}</p>
+  const d = finestra(`<header class="f-testa"><h2>${{ cicatrice: "Quale Cicatrice paga?", scarto: "Hai troppe carte: scartane una" }[b.tipo] || "Riprendi una carta dagli Scarti"}</h2></header><p class="nota">${{ cicatrice: "Va negli Scarti e vale 1 gemma.", scarto: `Ne puoi tenere ${P.regole.mano}. Va nei tuoi Scarti.` }[b.tipo] || ""}</p><p class="nota ${b.tipo === "recupero" ? "" : "nascosto"}">Effetto di ${esc(nomeC(b.fonte) || "una carta")}. ${testoCarta(b.testo || "")}</p>
     <div class="griglia-carte">${b.carte.map((id) => cartaHTML(id, { attr: `data-riprendi="${esc(id)}" tabindex="0"`, cl: "sceglibile" })).join("")}</div>`, { classe: "larga scelta-obbligata" });
   let scelta = false;
   d.addEventListener("cancel", (e) => e.preventDefault());

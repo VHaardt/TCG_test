@@ -51,8 +51,8 @@ def _cerca(n):
                "tipo": "Unità", **_filtro(n.get("sel") or {})}
     if n.get("hunted_ready") is False:
         yield {"p": "Le preparano la preda, Stancandola", "r": "Stanca una preda per", "offre": "stanca"}
-    if n.get("op") == "raddrizza" and n.get("target") == "chosen":
-        yield {"p": "Le fa attaccare due volte", "r": "La fa attaccare due volte", "offre": "attacco"}
+    if isinstance(n.get("target"), dict) and any(x.get("op") == "raddrizza" and x.get("target") == "chosen" for x in n.get("do") or ()):
+        yield {"p": "Le fa attaccare due volte", "r": "La fa attaccare due volte", "offre": "attacco", **_filtro(n["target"])}
     t = n.get("trigger")
     if t == "on_own_play" and n.get("tipo") in TIPI:
         yield {"p": "La fanno risuonare", "r": "Fa risuonare", "dove": "campo", "tipo": TIPI[n["tipo"]]}
@@ -68,6 +68,8 @@ def _cerca(n):
 def _offre(n):
     if n.get("op") == "stanca" and n.get("target") != "self":
         yield "stanca"
+    if n.get("op") in ("recover", "reanimate"):
+        yield "riprende"
     if n.get("lose_life"):
         yield "cicatrici"
     if n.get("trigger") in ("on_attack", "on_attack_defeats_unit"):
@@ -94,6 +96,15 @@ def legami(*parti):
         elif "costo" in gemella and "costo" in w:
             gemella["costo"] = max(gemella["costo"], w["costo"])
     return {"cerca": cerca, "offre": sorted({o for n in nodi for o in _offre(n)})}
+
+
+def legami_leader(base, risvegliato):
+    """Come `legami`; le ricerche che valgono solo da Risvegliato portano "risv"."""
+    prima, tutto = legami(base), legami(base, risvegliato)
+    for w in tutto["cerca"]:
+        if w not in prima["cerca"]:
+            w["risv"] = True
+    return tutto
 
 
 def legami_carta(c, razza=None):

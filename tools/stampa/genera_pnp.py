@@ -73,7 +73,7 @@ def leader_html(L, lato, p, etichetta, colori_nomi):
   <div class="testa" style="background:{sfondo(L['colori'])}"><div class="nome">{e(L['nome'])}</div></div>
   <div class="tipo">Leader · {e(col)} · lato <b>{'Risvegliato' if risv else 'Base'}</b></div>
   <div class="stat"><span>Forza <b>{forza}</b></span><span>Tempra <b>{tempra}</b> <small>({p['tempra_tarda']} dal round {p['tempra_tardo']})</small></span><span>Guardia max <b>{guardia}</b></span></div>
-  <div class="testo">{abil}<p class="rim"><b>Rimarginare</b>: ⟳ + 1 gemma: riprendi in mano una tua Cicatrice dritta.</p></div>
+  <div class="testo">{abil}<p class="rim"><b>Rimarginare</b>: una volta per turno, con 1 gemma e senza ruotare il Leader, riprendi in mano una tua Cicatrice dritta.</p></div>
   {vite}
   <div class="piede">{e(L['id'])} · {e(etichetta)}</div>
 </div>"""
@@ -145,8 +145,8 @@ def scheda_turno(p):
 <h3>L'attacco</h3>
 <ol>
 <li>Dichiara e ruota l'attaccante: il bersaglio è il Leader</li>
-<li>L'attaccante può ruotare un'altra sua Unità dritta per farne il <b>Fianco</b></li>
-<li>Il difensore può opporre una sua Unità dritta e non Fresca, e può chiamare anche lui un Fianco</li>
+<li><b>Fianco</b>: prima l'attaccante, poi il difensore, può ruotare un'altra sua Unità dritta che ha una riga Fianco</li>
+<li>Il difensore può opporre una sua Unità dritta e non Fresca</li>
 <li>Attaccante: gemme di Brace a vista, <b>+{p['forza_per_gemma']}</b> l'una</li>
 <li>Difensore: gemme di Guardia, <b>+{p['parata_per_gemma']}</b> l'una, e al massimo 1 Reazione (una Cicatrice dritta può pagarne 1 gemma) oppure <b>Spezza</b></li>
 <li>Attacco ≥ difesa: a segno (sul Leader: perde 1 Vita). Unità contro Unità: muore la più bassa, a pari entrambe (Scudo vince i pari in difesa)</li>

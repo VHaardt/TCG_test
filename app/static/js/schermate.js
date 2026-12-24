@@ -214,7 +214,7 @@ function nomeScelto(vicino) {
 }
 
 // ------------------------------------------------------------------ filtri delle carte
-const PAROLE = ["scia", "spezza", "scudo", "assalto", "impeto", "furia", "caccia", "bracconiere", "rinnovo"];
+const PAROLE = ["risonanza", "cenere", "fianco", "stirpe", "spezza", "scudo", "assalto", "impeto", "furia", "caccia", "bracconiere", "rinnovo"];
 function filtri(cont, cambiato, leader = null) {
   const s = { testo: "", colore: "", tipo: "", costo: "" };
   const cols = leader ? [...LEAD[leader].colori, "N"] : [...Object.keys(CAT.colori), "N"], tipi = [...new Set(CAT.carte.map((c) => c.tipo))];
