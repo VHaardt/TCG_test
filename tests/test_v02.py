@@ -1755,3 +1755,22 @@ def test_il_congedo_nell_app_chiede_quale_unita_lascia_il_posto():
     s.log = []
     s.step(next(a for a in s.legal_actions() if a[:2] == ("play", u)))
     assert any(e["t"] == "congeda" for e in core.eventi(s.log, 0, 0))
+
+
+def test_q035_giro6_fresca_e_raddrizza():
+    """Fresca: un'Unità entrata non si oppone fino al prossimo turno del proprietario; raddrizza solo nel tuo turno."""
+    u1 = _card("t36_f", cost=1, power=1)
+    s = _q35(entra_pronta=True, fresca=True, raddrizza_solo_tuo_turno=True)
+    s.p[0].hand.append(u1)
+    s.p[0].brace = 3
+    s.step(next(x for x in s.legal_actions() if x[0] == "play" and x[1] == u1))
+    uid = s.p[0].units[-1].uid
+    assert (0, uid) in s.fresche
+    s.active = 1
+    assert uid not in s.opposer_options()                               # nel turno avversario non si oppone
+    s.p[0].units[-1].ready = False
+    s.run_ops(0, [{"op": "raddrizza", "target": "self"}], {"self": uid})
+    assert not s.p[0].units[-1].ready                                    # raddrizza fuori dal tuo turno: niente
+    s.fresche = {f for f in s.fresche if f[0] != 0}                      # come all'inizio del tuo turno
+    s.p[0].units[-1].ready = True
+    assert uid in s.opposer_options()

@@ -88,6 +88,8 @@ class Rules2:
     passaggio_unico: bool = False      # Q-035: una carta Attizzata non si riprende né si Esuma nello stesso turno
     raddrizza_una_volta: bool = False  # Q-035: un'Unità si raddrizza per effetto di carta al massimo una volta per turno
     attizza_per_turno: int = 1
+    fresca: bool = False               # Q-035 giro 6: un'Unità entrata non si oppone fino al prossimo turno del suo proprietario
+    raddrizza_solo_tuo_turno: bool = False  # Q-035 giro 6: gli effetti raddrizza valgono solo nel tuo turno (come Stanca, Q-016)
     attizza_senza_giocata: bool = False  # Q-035 giro 5: nella fase principale una Reazione dalla mano va negli Scarti senza giocare
                                        # un'altra carta e si risolve la sua Cenere; conta come l'Attizzare del turno (niente gemma)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
