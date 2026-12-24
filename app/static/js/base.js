@@ -206,7 +206,7 @@ function anteprima(e) {
   if (box._per === el) return;
   accendiLegami(el);
   // le carte già grandi (mano, mulligan, Arena) mostrano solo le spiegazioni delle parole chiave
-  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? avuotoHTML(el) + legamiOraHTML(el) + spiegaHTML(CARTA[el.dataset.card].testo) : null;
+  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? stirpeHTML(el) + avuotoHTML(el) + legamiOraHTML(el) + spiegaHTML(CARTA[el.dataset.card].testo) : null;
   if (solo === "") { box.classList.remove("su"); box._per = el; return; }
   box._per = el;
   box.innerHTML = solo || schedaCorpo(el);
@@ -221,13 +221,15 @@ function anteprima(e) {
 }
 function nascondiAnteprima() { spegniLegami(); const b = $("#anteprima"); if (b) { b.classList.remove("su"); b._per = null; } }
 
+// un testo di carta senza le spiegazioni fra parentesi in corsivo
+const senzaPostille = (t) => (t || "").replace(/\s*\*\([^)]*\)\*/g, "");
 function schedaCorpo(el) {
   if (el.dataset.leader) {
     const id = el.dataset.leader, risv = el.dataset.risv == null ? null : el.dataset.risv === "1";
     return `<div class="scheda-leader">${leaderHTML(id)}<h3>${esc(nomeL(id))}</h3>${leaderTesti(id, risv)}</div>${legamiOraHTML(el)}${spiegaLeader(id)}`;
   }
   const c = CARTA[el.dataset.card];
-  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? avuotoHTML(el) + sciaHTML(el) + legamiOraHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
+  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? stirpeHTML(el) + avuotoHTML(el) + sciaHTML(el) + legamiOraHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
 }
 // telefono in piedi o coricato; coricato, le decisioni stanno di fianco al tavolo (stessa misura in stile.css)
 const piccolo = () => innerWidth <= 860 || innerHeight <= 520, coricato = () => innerHeight <= 520 && innerWidth > innerHeight;

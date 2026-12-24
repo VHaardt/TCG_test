@@ -1309,3 +1309,35 @@ def test_the_question_for_the_other_player_does_not_name_the_card():
     st.partita["attesa"] = {"act": None, "scelte": [], "domanda": {"q": q, "side": q, "cands": [uid], "default": uid, "fonte": uid, "testo": "", "tipo": "scarto"}}
     mia, sua = src(st, st.partita["seats"][q])["bersaglio"], src(st, st.partita["seats"][1 - q])["bersaglio"]
     assert mia["fonte"] == uid and "fonte" not in sua and "cands" not in sua
+
+
+def test_the_log_says_when_a_race_bonus_fires():
+    """Quando la Stirpe di una carta cambia qualcosa, il registro lo dice; quando è spenta tace. Le Elfe spiegano la loro Risonanza."""
+    lista = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
+    mz = [m for m in core.dati().riferimento if m["gruppo"] == "iniziale"]
+    for compagno in (True, False):
+        s = E.new_game(mz[0]["leader"], lista(mz[0]), mz[1]["leader"], lista(mz[1]), rules=core.dati().rules, seed=1, log=True)
+        q = s.active
+        for p, cid in [(q, "VER-019")] * compagno + [(1 - q, "BLU-001"), (1 - q, "BLU-007")]:
+            s.p[p].units.append(E.Unit(s.next_uid, cid, ready=True))
+            s.next_uid += 1
+        s.p[q].hand[:], s.p[q].brace = ["VER-005"], 3
+        core.passo(s, next(a for a in s.legal_actions() if a[0] == "play" and a[1] == "VER-005"))
+        assert any("attiva la Stirpe" in x for x in s.log) == compagno == (len(s.p[q].hand) == 1)
+        assert "fire" not in s.__dict__
+    assert core.riga_eco(E.CARDS["Q35-VER-11"].text) and core.riga_eco(E.CARDS["Q35-VER-14"].text)
+
+
+def test_the_computer_on_the_ropes_still_takes_a_sure_hit():
+    from app.avversario import Avversario
+    lista = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
+    mz = [m for m in core.dati().riferimento if m["gruppo"] == "iniziale"]
+    for guardia, attacca in ((0, True), (2, False)):
+        s = E.new_game(mz[0]["leader"], lista(mz[0]), mz[1]["leader"], lista(mz[1]), rules=core.dati().rules, seed=1, log=True)
+        q = s.active
+        s.round, me, op = 6, s.p[q], s.p[1 - q]
+        me.scars, me.life, me.hand[:], me.l_ready = [[c, False, "attacco"] for c in me.life], [], [], False
+        op.units[:], op.guard, op.life, me.brace = [], guardia, op.life[:1], s.guard_max(q)
+        me.units[:] = [E.Unit(900, "VER-019", ready=True)]
+        me.units[0].nuova = False
+        assert any(a[0] == "attack" and a[1] == 900 for a in Avversario("normale", seed=1)._sensate(s)) == attacca

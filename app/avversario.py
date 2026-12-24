@@ -53,9 +53,12 @@ class Avversario(MCTSAgent2):
         inutile = protetto(s, 1 - s.active)
         me = s.p[s.active]
         furia = max((_furia_piu_alta(u.cid) for u in me.units), default=0)
-        # Alle Corde contro chi non lo è: niente attacchi alle Unità, e le carte non mangiano le gemme della Guardia
+        # Alle Corde contro chi non lo è: le carte non mangiano le gemme della Guardia, e le Unità restano dritte a
+        # difendere, salvo un colpo al Leader che va a segno di sicuro con le gemme che avanzano
         in_bilico = s.alle_corde(s.active) and not s.alle_corde(1 - s.active)
         tenere = min(s.guard_max(s.active), me.brace)
+        altro = s.p[1 - s.active]
+        nessuno_si_oppone = not any(u.ready for u in altro.units)
 
         def scopre(act):
             c = s.clone()
@@ -64,10 +67,14 @@ class Avversario(MCTSAgent2):
                 c.step(c.legal_actions()[0])
             return not c.over and c.phase == "main" and c.p[s.active].brace < tenere
 
+        def scopre_attaccando(act):
+            sicuro = len(act) == 2 and nessuno_si_oppone and s.preview(act[1], None, max(0, me.brace - tenere), altro.guard)[2][0]
+            return act[1] != "L" and not sicuro
+
         def vana(act):
             if act[0] == "rim":                             # la Reazione si gioca anche da lì, e la Furia si spegnerebbe
                 return CARDS[act[1]].type == "reaction" or len(me.scars) <= furia
-            if in_bilico and (act[0] == "attack" and act[1] != "L" or act[0] == "play" and scopre(act)):
+            if in_bilico and (act[0] == "attack" and scopre_attaccando(act) or act[0] == "play" and scopre(act)):
                 return True
             if act[0] == "spezza":                          # riprende una carta che negli Scarti non c'è
                 rec = [x.get("sel") or {} for x in CARDS[act[1]].spezza.get("do", ()) if x.get("op") == "recover"]

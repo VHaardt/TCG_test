@@ -187,7 +187,9 @@ function fineTurno() {
   // un doppio clic non deve chiudere anche il turno dopo
   if (!attivo() || performance.now() - turnoDa < 500) return;
   const a = P.azioni.find((x) => x.gruppo === "turno");
-  if (a) manda(a);
+  if (!a) return;
+  manda(a);
+  if (inviando) $("#fine-turno").innerHTML = "Turno avversario";
 }
 
 // aggiorna i figli di un contenitore riusando gli elementi con la stessa chiave, così le transizioni CSS
@@ -231,10 +233,20 @@ function sciaInGioco(c, lato) {
   if (!c.scia?.length || /Scia [^*]*\*\*\s*quando entra/.test(c.testo)) return "";
   return sciaAccesa(c.id, lato) ? "scia-si" : "scia-spenta";
 }
+// se la Stirpe di una carta sul tavolo o in mano è accesa, da chi, o che cosa manca
+function stirpeHTML(el) {
+  const c = CARTA[el.dataset.card || el.dataset.mano], ent = el.dataset.ent, mano = el.dataset.mano || el.closest?.("#mano");
+  if (!c?.razza || !c.stirpe || !P || P.fine || !el.closest("#tavolo") || !(ent || mano)) return "";
+  const entra = /^quando entra/i.test(senzaPostille(c.stirpe)) || /^Quando entra/.test(c.testo);
+  if (ent && entra) return "";                                 // è già entrata: non conta più
+  const g = ent?.startsWith("avv") ? P.avversario : P.io, insieme = /in questo turno è già entrato/.test(c.stirpe);
+  const amici = [...new Set(g.unita.filter((u) => CARTA[u.id].razza === c.razza && `${ent?.split(":")[0]}:${u.uid}` !== ent && (!insieme || u.nuova)).map((u) => nomeC(u.id)))];
+  return `<p class="scia-perche ${amici.length ? "si" : ""}"><b>Stirpe ${amici.length ? "accesa" : "spenta"}.</b> ${amici.length ? `La accende ${esc(amici[0])}.` : insieme ? `Prima deve entrare, in questo turno, un'altra Unità di razza ${esc(c.razza)}.` : `Serve un'altra Unità in campo di razza ${esc(c.razza)}.`}</p>`;
+}
 // un'Unità che, giocata adesso, sprecherebbe il suo effetto d'entrata
 function avuotoHTML(el) {
   const xs = el.dataset.mano && attivo() ? P.azioni.filter((a) => a.gruppo === "gioca" && a.carta === el.dataset.mano) : [];
-  return xs.length && xs.every((a) => a.vuota) ? '<p class="scia-perche"><b>Se la giochi adesso, il suo effetto d\'entrata non fa niente.</b></p>' : "";
+  return xs.length && xs.every((a) => a.vuota) ? '<p class="scia-perche"><b>Se la giochi adesso, il suo effetto d\'entrata non fa niente:</b> manca un bersaglio o una condizione del testo.</p>' : "";
 }
 function sciaAccesa(id, lato) {
   const prime = P_scarti[lato].slice(0, P_regole.scia || 1).map((x) => CARTA[x]?.tipo);
@@ -406,7 +418,9 @@ let detto = "";                                             // la partita in cui
 // l'attacco al Leader è già fermo e chi attacca non può farlo crescere: la risposta che non spende niente va avanti da sola
 function sicura(p) {
   const cb = p.combattimento;
-  if (!cb || cb.attacca_tu || p.guida || cb.bersaglio_ref != null) return null;
+  if (!cb || cb.attacca_tu || p.guida) return null;
+  if (p.fase === "fianco_def" && p.azioni.every((a) => a.sorgente == null || a.vuota)) return p.azioni.find((a) => a.sorgente == null);
+  if (cb.bersaglio_ref != null) return null;
   const niente = p.azioni.find((a) => (p.fase === "fianco_def" ? a.sorgente == null : a.gruppo === "parata" && !a.n && !a.carta));
   if (!niente || niente.fa == null || niente.fa >= niente.db) return null;
   if (p.fase === "fianco_def") return p.avversario.brace ? null : niente;
@@ -466,7 +480,7 @@ function disegnaFoglio(p, mio) {
   else if (p.fase === "fianco_att" || p.fase === "fianco_def") {
     const conto = (a) => (a.fa == null ? "" : `<small>${a.fa} contro ${a.db}, prima delle gemme</small>`);
     h = `<h3>${p.fase === "fianco_att" ? "Chiami un Fianco?" : "Rispondi con un Fianco?"}</h3><p class="nota">Un'altra tua Unità Pronta si ruota e aiuta ${p.fase === "fianco_att" ? "chi attacca" : "chi difende: poi però non può opporsi"}.</p>
-      <div class="scelte larghe elenco">${az.map((a) => (a.sorgente == null ? b(a, `<b>No</b>${conto(a)}`) : b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${testoCarta(a.effetto)}${a.vuota ? "<i class=\"a-vuoto\">Adesso non farebbe niente</i>" : ""}</span>${conto(a)}`, a.vuota ? "vuota" : ""))).join("")}</div>`;
+      <div class="scelte larghe elenco">${az.map((a) => (a.sorgente == null ? b(a, `<b>No</b>${conto(a)}`) : b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${testoCarta(p.fase === "fianco_def" ? a.effetto.replace(/;\s*nel tuo turno,[^;]*$/, ".") : a.effetto)}${a.vuota ? "<i class=\"a-vuoto\">Adesso non farebbe niente</i>" : ""}</span>${conto(a)}`, a.vuota ? "vuota" : ""))).join("")}</div>`;
   } else if (p.fase === "brucia") {
     h = `<h3>Quale carta Attizzi${p.in_gioco ? ` per giocare ${esc(nomeC(p.in_gioco))}` : ""}?</h3><p class="nota">Va negli Scarti e paga 1 gemma. Quelle con Cenere fanno anche qualcosa.</p>
       <div class="scelte larghe elenco">${[...az].sort((x, y) => (!!y.effetto && !y.vuota) - (!!x.effetto && !x.vuota)).map((a) => b({ ...a, carta: null }, `<span><b>${esc(nomeC(a.carta))}</b> ${a.effetto ? `<em class="cenere ${a.vuota ? "spenta" : ""}">Cenere: ${testoCarta(a.effetto)}${a.vuota ? " Adesso non farebbe niente." : ""}</em>` : ""}</span>`, a.effetto && !a.vuota ? "" : "semplice")).join("")}</div>`;
