@@ -31,7 +31,7 @@
       "titolo": "Sangue e Cenere",
       "gruppo": "iniziale",
       "difficolta": "media",
-      "descrizione": "Più sei ferito, più colpisci forte: le tue carte con Furia contano 1 Cicatrice in più. Una Tattica fa risuonare Campanaro, Segugio e Rovo tutti insieme; da Risvegliata Rimargini gratis.",
+      "descrizione": "Più sei ferito, più colpisci forte: le tue carte con Furia contano 1 Cicatrice in più. Una Tattica fa risuonare Campanaro, Segugio e Rovo tutti insieme; la Gabbia ruota le Unità avversarie più deboli delle tue ferite. Da Risvegliata Rimargini gratis.",
       "consiglio": "Tieni una Tattica da 1 per il turno in cui hai in campo più carte che risuonano."
     },
     "rif_LDR04_stanca_e_smonta": {
@@ -53,7 +53,7 @@
       "gruppo": "iniziale",
       "difficolta": "difficile",
       "descrizione": "Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Elfi e Treant risuonano con le Tattiche; da Risvegliata i tuoi cacciatori vincono gli scontri.",
-      "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici."
+      "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici, e alla fine arriva Morsangue."
     },
     "mix_M4_arden_sanguinante": {
       "titolo": "La Fucina dei Cimeli",
