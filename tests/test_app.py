@@ -1350,3 +1350,18 @@ def test_the_computer_on_the_ropes_still_takes_a_sure_hit():
         me.units[:] = [E.Unit(900, "VER-019", ready=True)]
         me.units[0].nuova = False
         assert any(a[0] == "attack" and a[1] == 900 for a in Avversario("normale", seed=1)._sensate(s)) == attacca
+
+
+def test_the_second_player_is_told_when_the_extra_gem_comes():
+    """I round annunciati nella mano iniziale sono quelli in cui il motore dà davvero la gemma in più."""
+    r, m = core.dati().rules, core.dati().riferimento[0]
+    lista = [c for c, k in m["carte"].items() for _ in range(k)]
+    s = E.new_game(m["leader"], lista, m["leader"], lista, rules=r, seed=1)
+    brace, chi, visti = {}, s.active, set()
+    while not s.over and s.round <= 9:
+        if s.phase == "main" and (s.round, s.active) not in visti:
+            visti.add((s.round, s.active))
+            brace[s.round, s.active] = s.p[s.active].brace
+        s.step(next((a for a in s.legal_actions() if a[0] == "end"), s.legal_actions()[0]))
+    in_piu = [n for n in range(1, 10) if brace[n, 1 - chi] > brace[n, chi]]
+    assert in_piu == [n for n in core.gemme_secondo(r) if n < 10]
