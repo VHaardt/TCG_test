@@ -1,0 +1,41 @@
+{
+ "id": "Q35-F12-razze",
+ "nota": "Q-035 giro 10. Thorn (60% con forte3) perde la metà 'e quando si oppongono' del Risvegliato: resta il +1 alle Unità che attaccano un'Unità. Sanguinella (42%) gioca i Non-morti che tornano dagli Scarti: Il Re dei Tumuli Q35-NER-03 e L'Ingordo delle Fosse Q34-NER-21 al posto delle due Ascoltatrici del Canneto Q35-VER-01 (Elfi fuori tema, −15 fra giocata e ferma). Con l'IA semplice: Thorn −3, Sanguinella +5, tutti i Leader fra 45 e 55, Stirpe dei Non-morti accesa 52% → 60%. Provata e scartata: togliere i Bracconieri VER-020 (Sanguinella −4) e la variante con 2 Ingordi al posto anche dello Spettro NER-015 (Sanguinella +13).",
+ "leader": {
+  "LDR-04": {
+   "awakened": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "kind": "unit"
+     },
+     "if": [
+      {
+       "attacking": true
+      },
+      {
+       "target_is_unit": true
+      }
+     ],
+     "value": 1,
+     "text": "Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità.",
+     "_note": "Q-035 giro 10: tolta la metà 'e quando si oppongono' (Thorn 60% con forte3)."
+    }
+   ]
+  }
+ },
+ "mazzi": {
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "Q35-VER-01",
+    "Q35-VER-01"
+   ],
+   "+": [
+    "Q35-NER-03",
+    "Q34-NER-21"
+   ],
+   "note": "Sanguinella 1.4 (Q-035 giro 10): Treant feriti e Non-morti che tornano. Muri con Scudo e Fianco (VER-014, NER-014, NEU-013); Fianco che Stanca (NER-018, Q35-VER-11) per la ⟳ del Leader; Risonanza Reazione dell'Urna Q34-NER-01 con le Reazioni (VER-024, VER-025, NER-025, NER-007); le ferite accendono la Furia dei Treant (Stirpe NER-001/NER-017/NER-020 con NER-006, Q35-NER-01, NER-014, NER-018) col Ceppo NER-016. Non-morti dagli Scarti: lo Scheletro Lesto NER-005 e lo Scheletro Ricomposto Q35-NER-14 riportano i piccoli, Il Re dei Tumuli Q35-NER-03 rimette in gioco un'Unità da 2, L'Ingordo delle Fosse Q34-NER-21 cresce con gli Scarti. Chiudono VER-020, NER-017 (Caccia), NER-022 e Morsangue NEW-B06. Cenere: NER-008, NER-020, Q35-NER-11, Q35-NER-14."
+  }
+ }
+}
