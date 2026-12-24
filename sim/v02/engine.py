@@ -206,6 +206,7 @@ def new_stats():
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
         "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
+        "stirpe": [{}, {}],             # Q-035 giro 8: "<razza>|<carta>|accesa" / "|spenta", ogni volta che una Stirpe conta
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
         "vite_round": [],               # (Vite G1, Vite G2) all'inizio di ogni round
@@ -1353,6 +1354,8 @@ class GameState:
         for key, cid, ctx in srcs:
             if key in self.risonati:
                 continue
+            if key[1] == "U":
+                self._stirpe_stat(a, CARDS[cid].abilities, "on_own_play", ctx, cid, tipo=c.type)
             abs_ = [ab for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") == c.type
                     and self.cond_ok(a, ab.get("if"), ctx) and ("target" not in ab or self._targets(a, ab["target"], ab.get("do")))]
             if not abs_:                                    # senza bersaglio non scatta e non si consuma
@@ -1383,9 +1386,27 @@ class GameState:
             t -= 1
         return t
 
+    def _stirpe_stat(self, q, abilities, event, ctx, src, tipo=None):
+        """Q-035 giro 8 (metrica, solo lettura): una volta per carta e per evento, se uno dei suoi trigger di quell'evento
+        chiede la Stirpe, conta se è accesa (c'è un'altra tua Unità della sua razza) o spenta."""
+        if self.stats is None:
+            return
+        if src is None and ctx.get("self") not in (None, "L"):
+            mu = self.unit(q, ctx["self"])
+            src = mu.cid if mu else None
+        if src not in CARDS or not CARDS[src].race:
+            return
+        abs_ = [ab for ab in abilities if ab.get("trigger") == event and (tipo is None or ab.get("tipo") == tipo)]
+        kinds = {k for ab in abs_ for k in ("stirpe", "stirpe_turno") if f'"{k}"' in json.dumps(ab)}
+        if kinds:
+            on = all(self.cond_ok(q, [{k: True}], ctx) for k in kinds)
+            self.stat_add("stirpe", q, f"{CARDS[src].race}|{src}|{'accesa' if on else 'spenta'}")
+
     def fire(self, q, abilities, event, ctx, src=None, once=None):
         """once: set shared by one fire_global call; a trigger with "stack": false fires once
         per card id there ("Più copie non si sommano", R-007)."""
+        if event != "on_own_play":                          # la Risonanza la conta _risuona
+            self._stirpe_stat(q, abilities, event, ctx, src)
         for i, ab in enumerate(abilities):
             if ab.get("trigger") == event and self.cond_ok(q, ab.get("if"), ctx):
                 if ab.get("stack") is False and once is not None:

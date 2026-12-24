@@ -1,0 +1,646 @@
+{
+ "id": "Q35-F10-razze",
+ "nota": "Q-035 giro 8, sinergie di razza: ogni razza ha un modo di giocare (Stirpe che cambia la giocata, non solo +1 o pesca) e ogni Leader ha una razza dominante nella lista. Demoni: Ondata: i Demoni entrano di corsa e rimettono in piedi chi ha già attaccato, così un turno porta due ondate (ROS-006, ROS-010, Q35-ROS-12, Q35-ROS-15). Nani: Incudine: un Nano che vince lo scontro si rialza, e con un altro Nano accanto rialza anche i compagni che vincono (ROS-011, ROS-015, Q35-ROS-16). Tritoni: Muro di Scudi: i Tritoni si oppongono insieme e ogni scontro vinto dal muro rimanda in mano una piccola Unità avversaria Ruotata (BLU-001, BLU-007, Q35-BLU-13). Sirene: Canto: le Sirene vivono di Reazioni: le riprendono dagli Scarti e ogni Reazione rimanda indietro un attaccante (Q35-BLU-01, Q35-BLU-14, BLU-005). Pirati: Arrembaggio: prima si Stanca, poi si abborda: i Pirati rimandano in mano le Unità avversarie Ruotate (BLU-006, BLU-010, BLU-011). Non-morti: Non restano sepolti: con un altro Non-morto in campo i caduti tornano dagli Scarti in gioco (Q35-NER-14, NER-005, Q35-NER-03, Q35-NER-11). Treant: Radici nel sangue: crescono con le tue Cicatrici e, insieme, Stancano chi non ha Forza per reggerle (NER-001, NER-017, NER-006, NER-018; invariati). Elfi: Canto del bosco: con un'altra Elfa in campo, ogni Tattica che giochi fa scattare anche le Elfe (Q35-VER-11, Q35-VER-14, VER-016). Goblin: Orda: i Goblin attaccano in massa: chi attacca per primo ruota un difensore, chi viene dopo finisce le Unità Ruotate (VER-011, Q35-VER-13, VER-019, Q35-VER-03).",
+ "_identita": {
+  "Demoni": "Ondata: i Demoni entrano di corsa e rimettono in piedi chi ha già attaccato, così un turno porta due ondate (ROS-006, ROS-010, Q35-ROS-12, Q35-ROS-15).",
+  "Nani": "Incudine: un Nano che vince lo scontro si rialza, e con un altro Nano accanto rialza anche i compagni che vincono (ROS-011, ROS-015, Q35-ROS-16).",
+  "Tritoni": "Muro di Scudi: i Tritoni si oppongono insieme e ogni scontro vinto dal muro rimanda in mano una piccola Unità avversaria Ruotata (BLU-001, BLU-007, Q35-BLU-13).",
+  "Sirene": "Canto: le Sirene vivono di Reazioni: le riprendono dagli Scarti e ogni Reazione rimanda indietro un attaccante (Q35-BLU-01, Q35-BLU-14, BLU-005).",
+  "Pirati": "Arrembaggio: prima si Stanca, poi si abborda: i Pirati rimandano in mano le Unità avversarie Ruotate (BLU-006, BLU-010, BLU-011).",
+  "Non-morti": "Non restano sepolti: con un altro Non-morto in campo i caduti tornano dagli Scarti in gioco (Q35-NER-14, NER-005, Q35-NER-03, Q35-NER-11).",
+  "Treant": "Radici nel sangue: crescono con le tue Cicatrici e, insieme, Stancano chi non ha Forza per reggerle (NER-001, NER-017, NER-006, NER-018; invariati).",
+  "Elfi": "Canto del bosco: con un'altra Elfa in campo, ogni Tattica che giochi fa scattare anche le Elfe (Q35-VER-11, Q35-VER-14, VER-016).",
+  "Goblin": "Orda: i Goblin attaccano in massa: chi attacca per primo ruota un difensore, chi viene dopo finisce le Unità Ruotate (VER-011, Q35-VER-13, VER-019, Q35-VER-03)."
+ },
+ "carte": {
+  "ROS-010": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, raddrizza un'altra tua Unità Ruotata con costo ≤2. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 8, Demoni (ondata): entra dopo il primo attacco e rimette in piedi un piccolo che ha già attaccato (Tizzone Q35-ROS-12, Fuliggine Q35-ROS-02, Rapace ROS-006), che attacca di nuovo; il suo Fianco ruota il bloccante dal turno dopo. Una volta per turno per Unità (raddrizzare una volta)."
+  },
+  "ROS-011": {
+   "keywords": [
+    "scudo"
+   ],
+   "power": 2,
+   "abilities": [
+    {
+     "trigger": "on_attack_defeats_unit",
+     "if": [
+      {
+       "stirpe": true
+      },
+      {
+       "survived": true
+      }
+     ],
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando attacca e sconfigge un'Unità, si raddrizza. **Fianco:** +1 Forza.",
+   "intent": "Q-035 giro 8, Nani (incudine): il Nano piccolo con Scudo attacca un'Unità, vince e resta in piedi per opporsi o attaccare di nuovo. Con Salgemma (Scudo +1 in attacco con 1 gemma) regge anche contro F3. Con il Martellatore ROS-015 e il Capomastro Q35-ROS-16.",
+   "vanilla_delta": "Scudo e Rinnovo condizionato, F2 a costo 2",
+   "fianco": {
+    "power": 1,
+    "do": []
+   }
+  },
+  "Q35-BLU-01": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "if": [
+      {
+       "stirpe": false
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 1
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Reazione:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario. **Stirpe:** costo ≤2 invece di ≤1.",
+   "intent": "Q-035 giro 8, Sirene (canto): la prima Reazione del turno avversario, dopo lo scontro, rimanda in mano chi ha attaccato. Con un'altra Sirena (Q35-BLU-14, BLU-005) arriva alle Unità da 2. La Stirpe 'quando si oppone, pesca' (23%) è tolta: la Sirena non deve opporsi per cantare."
+  },
+  "BLU-010": {
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. **Stirpe:** quando attacca, un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 8, Pirati (arrembaggio): prima si Stanca (Rovenna, i Goblin, Laccio), poi l'Abbordatore attacca e rimanda in mano la Stancata; l'avversario deve rigiocarla. Con il Mozzo BLU-006 (Fianco: rimbalzo) e il Tagliagole BLU-011."
+  },
+  "Q35-VER-11": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe — Risonanza Tattica:** se controlli un'altra Elfa e il tuo mazzo non è vuoto, pesca 1. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale ≤1.",
+   "intent": "Q-035 giro 8, Elfi (canto del bosco): con un'altra Elfa, la prima Tattica del turno paga una carta. Insieme all'Elfa del Rovo Q35-VER-14 una Tattica da 1 (Laccio VER-002) Stanca, uccide e pesca. Non pesca più all'ingresso (era una Tattica 'pesca 1' con un corpo)."
+  },
+  "VER-011": {
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 8, Goblin (orda): il primo Goblin che attacca ruota il bloccante da 2; il Goblin Spaccateste Q35-VER-13, che attacca dopo, lo finisce. Costo ≤2 invece di ≤1."
+  },
+  "NER-005": {
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "unit",
+        "cost_le": 2
+       }
+      }
+     ]
+    }
+   ],
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035 giro 8, Non-morti (non restano sepolti): attacca appena entra e riporta in mano un caduto (Zombi NER-008, Ossa Q35-NER-11, Scheletro Ricomposto Q35-NER-14). Non riprende chi riprende carte (G2), quindi niente catene con il Ricomposto: va scelto chi far tornare in gioco e chi in mano."
+  }
+ },
+ "nuove": [
+  {
+   "id": "Q35-ROS-15",
+   "name": "Diavoletto Aizzafiamme",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [
+    "assalto"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 8, Demoni (ondata): entra e attacca subito dietro a un altro Demone, ruotando il bloccante; il Rapace ROS-006 e il Fulmineo ROS-010, che entrano dopo, rimettono in piedi chi ha attaccato per la seconda ondata. Con Arden Risvegliato l'Assalto ha +1. (Iterazione 2: Stirpe semplice; 'entrato in questo turno' scattava il 49%.)",
+   "vanilla_delta": "Assalto e Stanca condizionata: F2 a costo 2",
+   "race": "Demoni",
+   "cenere": {
+    "target": {
+     "side": "opp",
+     "ready": true,
+     "cost_le": 2
+    },
+    "do": [
+     {
+      "op": "stanca",
+      "target": "chosen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q35-ROS-16",
+   "name": "Capomastro dell'Incudine",
+   "type": "unit",
+   "cost": 4,
+   "colors": [
+    "R"
+   ],
+   "rarity": "R",
+   "power": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_own_unit_attack_defeats_unit",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Stirpe:** quando una tua Unità che attacca sconfigge un'Unità, raddrizza una tua Unità Ruotata con costo ≤3. Più copie non si sommano. **Fianco:** +1 Forza.",
+   "intent": "Q-035 giro 8, Nani (incudine): ogni scontro vinto in attacco rimette in piedi un tuo Nano (o chi ha appena vinto): attacchi, vinci, resti in guardia. Va scelto contro chi: un attacco sul Leader non lo accende. Ogni Unità si raddrizza una volta per turno, il Saldo ferma i colpi sul Leader. Con ROS-011, ROS-015, ROS-022, Sfondatore ROS-020.",
+   "vanilla_delta": "F3 a costo 4 (−1 per l'effetto)",
+   "race": "Nani",
+   "fianco": {
+    "power": 1,
+    "do": []
+   }
+  },
+  {
+   "id": "Q35-BLU-13",
+   "name": "Capitano della Barriera",
+   "type": "unit",
+   "cost": 3,
+   "colors": [
+    "B"
+   ],
+   "rarity": "R",
+   "power": 3,
+   "keywords": [
+    "scudo"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_own_unit_defeats_unit",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 1
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando una tua Unità sconfigge un'Unità in uno scontro, un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario. Più copie non si sommano.",
+   "intent": "Q-035 giro 8, Tritoni (muro di scudi): ogni scontro vinto dal muro, in difesa o in attacco, rimanda in mano una piccola Unità avversaria che ha già attaccato o è stata Stancata. Chi attacca nel muro perde due Unità; chi lo lascia stare lascia attaccare i Tritoni con Scudo di Salgemma. Con BLU-001, BLU-007 (Stirpe in opposizione), Q35-BLU-12. (Iterazione 2: prima solo 'quando sconfigge un attaccante', 23 volte in 1200 partite.)",
+   "vanilla_delta": "Scudo e rimbalzo condizionato: F3 a costo 3",
+   "race": "Tritoni"
+  },
+  {
+   "id": "Q35-BLU-14",
+   "name": "Sirena delle Secche",
+   "type": "unit",
+   "cost": 1,
+   "colors": [
+    "B"
+   ],
+   "rarity": "C",
+   "power": 1,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "recover",
+       "sel": {
+        "kind": "reaction",
+        "cost_le": 1
+       }
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 8, Sirene (canto): la Reazione già usata torna in mano e la Cantatrice Q35-BLU-01 e la Conchiglia BLU-018 cantano di nuovo nel turno avversario. Si gioca dopo un'altra Sirena: l'ordine delle giocate conta. Le Reazioni di Maera costano 1.",
+   "vanilla_delta": "F1 a costo 1 con recupero condizionato",
+   "race": "Sirene"
+  },
+  {
+   "id": "Q35-NER-14",
+   "name": "Scheletro Ricomposto",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "K"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "reanimate",
+       "sel": {
+        "cost_le": 1
+       }
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤1 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "intent": "Q-035 giro 8, Non-morti (non restano sepolti): il piccolo caduto torna: un 1-drop sconfitto (Virgulto NER-006, Germoglio NER-004, Ossa Q35-NER-11 con la sua Stirpe Stanca) rientra Ruotato. Vale di più dopo gli scambi: conviene far morire prima i piccoli. Non torna chi riprende carte (niente catene).",
+   "vanilla_delta": "F2 a costo 2 con Esumare ≤1 condizionato",
+   "race": "Non-morti",
+   "cenere": {
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "unit",
+       "cost_le": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q35-VER-14",
+   "name": "Elfa del Rovo Cantore",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "R",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2,
+      "power_le": 2
+     },
+     "do": [
+      {
+       "op": "defeat",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe — Risonanza Tattica:** se controlli un'altra Elfa, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤2. **Fianco:** +1 Forza.",
+   "intent": "Q-035 giro 8, Elfi (canto del bosco): la Tattica che Stanca (Laccio VER-002, Edera VER-012) prepara la preda e l'Elfa la finisce nello stesso gesto. Senza un'altra Elfa o senza un'Unità Ruotata non fa nulla: va giocata nell'ordine giusto. Con Tracciatrice Q35-VER-11, Scudiera VER-014, Ascoltatrice Q35-VER-01.",
+   "vanilla_delta": "F2 a costo 2 con rimozione condizionata",
+   "race": "Elfi",
+   "fianco": {
+    "power": 1,
+    "do": []
+   }
+  },
+  {
+   "id": "Q35-VER-13",
+   "name": "Goblin Spaccateste",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "G"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2,
+      "power_le": 2
+     },
+     "do": [
+      {
+       "op": "defeat",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando attacca, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤2. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 8, Goblin (orda): attacca per secondo. Chi ha Stancato prima (Goblin a Cinghiale VER-011, Sfondaporte VER-019, Rovenna che attacca, o lui stesso con la Risonanza di una Tattica come Laccio VER-002) gli prepara la preda. Attaccare nell'ordine sbagliato lo spreca.",
+   "vanilla_delta": "F2 a costo 2 con rimozione condizionata",
+   "race": "Goblin"
+  }
+ ],
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {
+   "-": [
+    "VER-021",
+    "Q35-VER-12"
+   ],
+   "+": [
+    "Q35-ROS-15",
+    "Q35-ROS-15"
+   ]
+  },
+  "rif_LDR02_muro_di_parata": {
+   "-": [
+    "Q35-NER-11",
+    "Q35-NER-11",
+    "NEU-011",
+    "BLU-024"
+   ],
+   "+": [
+    "Q35-BLU-14",
+    "Q35-BLU-14",
+    "Q35-BLU-13",
+    "BLU-005"
+   ]
+  },
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "ROS-008",
+    "NER-013"
+   ],
+   "+": [
+    "Q35-NER-14",
+    "Q35-NER-14"
+   ]
+  },
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "Q34-VER-04",
+    "Q34-VER-04",
+    "Q35-NEU-01",
+    "VER-007",
+    "VER-004",
+    "VER-004"
+   ],
+   "+": [
+    "Q35-VER-13",
+    "Q35-VER-13",
+    "BLU-006",
+    "BLU-006",
+    "Q35-VER-14",
+    "Q35-VER-14"
+   ]
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "ROS-006",
+    "ROS-002",
+    "ROS-001"
+   ],
+   "+": [
+    "ROS-011",
+    "ROS-011",
+    "Q35-ROS-16"
+   ]
+  },
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "NER-013",
+    "NEU-011",
+    "Q35-VER-11",
+    "Q35-VER-11"
+   ],
+   "+": [
+    "Q35-NER-14",
+    "Q35-NER-14",
+    "NER-005",
+    "NER-005"
+   ]
+  }
+ },
+ "nomi": {
+  "Q35-ROS-15": "Diavoletto Aizzafiamme",
+  "Q35-ROS-16": "Capomastro dell'Incudine",
+  "Q35-BLU-13": "Capitano della Barriera",
+  "Q35-BLU-14": "Sirena delle Secche",
+  "Q35-NER-14": "Scheletro Ricomposto",
+  "Q35-VER-14": "Elfa del Rovo Cantore",
+  "Q35-VER-13": "Goblin Spaccateste"
+ },
+ "razza": {
+  "Q35-ROS-15": "Demoni",
+  "Q35-ROS-16": "Nani",
+  "Q35-BLU-13": "Tritoni",
+  "Q35-BLU-14": "Sirene",
+  "Q35-NER-14": "Non-morti",
+  "Q35-VER-14": "Elfi",
+  "Q35-VER-13": "Goblin"
+ }
+}
