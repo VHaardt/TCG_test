@@ -60,7 +60,7 @@ function apriRegole(capitolo = null, cerca = "") {
   if (!tattile()) $("#r-cerca", d).focus(); else host.focus();
 }
 
-// «La prima partita in 7 idee»: una idea per volta
+// «La prima partita in 8 idee»: una idea per volta
 function apriIdee() {
   const idee = REGOLE ? REGOLE.idee : [];
   if (!idee.length) return;

@@ -4,11 +4,11 @@
 <text x="860" y="24" class="t-tit t-dif" text-anchor="end">Difensore</text>
 <rect x="20" y="40" width="540" height="58" rx="10" class="riq-att"/>
 <text x="36" y="64" class="t-b" style="font-size:17px">1 · Dichiara</text>
-<text x="36" y="86" style="font-size:15px">ruota un tuo personaggio dritto</text>
+<text x="36" y="86" style="font-size:15px">ruota un tuo personaggio dritto · poi un Fianco per parte</text>
 <path d="M440.0,100 L440.0,115" class="freccia" marker-end="url(#punta-sco)"/>
 <rect x="320" y="118" width="540" height="58" rx="10" class="riq-dif"/>
 <text x="336" y="142" class="t-b" style="font-size:17px">2 · Opposizione</text>
-<text x="336" y="164" style="font-size:15px">facoltativa: ruota una tua Unità dritta, diventa lei il bersaglio</text>
+<text x="336" y="164" style="font-size:15px">facoltativa: ruota una tua Unità dritta e non Fresca, diventa lei il bersaglio</text>
 <path d="M440.0,178 L440.0,193" class="freccia" marker-end="url(#punta-sco)"/>
 <rect x="20" y="196" width="540" height="58" rx="10" class="riq-att"/>
 <text x="36" y="220" class="t-b" style="font-size:17px">3 · Impegno</text>

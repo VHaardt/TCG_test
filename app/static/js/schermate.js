@@ -130,7 +130,7 @@ const SCHERMATE = {
     const m = ultimoMazzo() || CAT.mazzi[0], id = m.leader;
     el.innerHTML = `<div class="casa"><div class="casa-testo"><h1 class="logo">Cicatrici</h1><p class="motto">Un duello di carte in cui ogni ferita diventa un'arma.</p>
         <nav class="casa-menu">${PREF.guida_fatta ? '<a href="#gioca" class="primo">Gioca contro il computer</a>' : '<button data-v="guida" class="primo">Impara giocando</button><a href="#gioca">Gioca contro il computer</a>'}<a href="#amico">Sfida un amico</a><a href="#arena">Arena</a><a href="#mazzi">I miei mazzi</a><a href="#collezione">Collezione</a></nav>
-        <nav class="casa-sotto">${PREF.guida_fatta ? '<button data-v="guida">Partita guidata</button>' : ""}<button data-v="idee">Le 7 idee di base</button><button data-v="regole">Regole</button><a href="#impostazioni">Impostazioni</a><a href="#crediti">Crediti</a></nav></div>
+        <nav class="casa-sotto">${PREF.guida_fatta ? '<button data-v="guida">Partita guidata</button>' : ""}<button data-v="idee">Le 8 idee di base</button><button data-v="regole">Regole</button><a href="#impostazioni">Impostazioni</a><a href="#crediti">Crediti</a></nav></div>
       <div class="casa-leader" data-senza-zoom>${ritratto(id, 5, 5)}<p><b>${esc(breveL(id))}</b>${esc(nomeL(id).split(",").slice(1).join(","))}</p></div></div>`;
     el.onclick = (e) => { const v = e.target.closest("[data-v]")?.dataset.v; if (v === "guida") nuovaStanza("guidata", true); if (v === "idee") apriIdee(); if (v === "regole") apriRegole(); };
   },

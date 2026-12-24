@@ -2,7 +2,7 @@
 e il tracciato del round.
 
 Niente è scritto a mano: carte, nomi, mazzi e titoli vengono dagli stessi dati dell'app (app/dati/versione.json,
-quindi oggi il set 1.3), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
+quindi oggi il set 1.4), i numeri delle regole dal preset del simulatore tramite tools/manuale/build.py.
 Quando cambia la versione (per esempio alla 1.1) basta rilanciare lo script.
 
 Uso (dalla radice del repo):
@@ -35,9 +35,10 @@ e = html.escape
 
 
 def testo_carta(t):
-    """Il testo del set, con le spiegazioni *(…)* in corsivo piccolo e ⟳ come simbolo."""
+    """Il testo del set, con le spiegazioni *(…)* in corsivo piccolo, le parole **…** in grassetto e ⟳ come simbolo."""
     t = e(t)
     t = re.sub(r"\*\((.*?)\)\*", r'<span class="spieg">(\1)</span>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     return t.replace("\n", "<br>")
 
 
@@ -52,7 +53,7 @@ def carta_html(c, etichetta, colori_nomi):
     return f"""<div class="carta">
   <div class="testa" style="background:{sfondo(c['colori'])}"><div class="costo" title="costo in gemme">{c['costo']}</div>
     <div class="nome">{e(c['nome'])}</div></div>
-  <div class="tipo">{e(c['tipo'])} · {e(col)} · {e(RARITA.get(c.get('rarita'), c.get('rarita') or ''))}</div>
+  <div class="tipo">{e(c['tipo'])}{f", <b>{e(c['razza'])}</b>" if c.get('razza') else ''} · {e(col)} · {e(RARITA.get(c.get('rarita'), c.get('rarita') or ''))}</div>
   <div class="testo">{testo_carta(c['testo'])}</div>
   {forza}
   <div class="piede">{e(c['id'])} · {e(etichetta)}</div>
@@ -131,15 +132,23 @@ def scheda_turno(p):
 <ol>
 <li><b>Ripristino</b>: (G1) avanza il round · Crepuscolo dal {p['crepuscolo_round']} · Guardia nella scorta · raddrizza · prendi la Brace (= round, max {p['brace_max']})</li>
 <li><b>Pesca</b> 1 (G1 non pesca nel round 1)</li>
-<li><b>Azioni</b>: Unità (max {p['max_units']}), Reliquie (max {p['max_relics']}), Tattiche, abilità ⟳, attacchi, Rimarginare (⟳ Leader + 1 gemma)</li>
+<li><b>Azioni</b>: Unità (max {p['max_units']}), Reliquie (max {p['max_relics']}), Tattiche, abilità ⟳, attacchi, Rimarginare (1 gemma, una volta per turno)</li>
 <li><b>Fine</b>: Brace avanzata → Guardia (max {p['guard_max']}/{p['guard_max_awakened']}, +{p['guard_alle_corde_bonus']} Alle Corde) · Cicatrici fresche dritte · mano max {p['hand_limit']}</li>
 </ol>
+<ul>
+<li>Un'Unità appena giocata è <b>Fresca</b>: non attacca in questo turno (salvo Assalto) e non si oppone fino al tuo prossimo turno, ma può fare Fianco</li>
+<li><b>Attizzare</b>, una volta per turno: una carta dalla mano va negli Scarti e paga 1 gemma di quella che giochi; se ha <b>Cenere</b>, ne hai l'effetto. Una Reazione si può Attizzare anche da sola, senza gemma. G1 non Attizza nel round 1</li>
+<li><b>Risonanza</b>: scatta la prima volta in ogni turno in cui giochi un'altra carta di quel tipo. <b>Stirpe</b>: vale se controlli un'altra Unità della stessa razza</li>
+<li><b>Congedo</b>: a campo pieno puoi mettere una tua Unità negli Scarti per far posto alla nuova, pagata per intero con gemme</li>
+<li>Un'Unità si raddrizza per un effetto solo nel tuo turno e una volta sola. Mazzo vuoto: invece di pescare perdi 1 Vita</li>
+</ul>
 <h3>L'attacco</h3>
 <ol>
 <li>Dichiara e ruota l'attaccante: il bersaglio è il Leader</li>
-<li>Il difensore può opporre una sua Unità dritta</li>
+<li>L'attaccante può ruotare un'altra sua Unità dritta per farne il <b>Fianco</b></li>
+<li>Il difensore può opporre una sua Unità dritta e non Fresca, e può chiamare anche lui un Fianco</li>
 <li>Attaccante: gemme di Brace a vista, <b>+{p['forza_per_gemma']}</b> l'una</li>
-<li>Difensore: gemme di Guardia, <b>+{p['parata_per_gemma']}</b> l'una, e al massimo 1 Reazione</li>
+<li>Difensore: gemme di Guardia, <b>+{p['parata_per_gemma']}</b> l'una, e al massimo 1 Reazione (una Cicatrice dritta può pagarne 1 gemma) oppure <b>Spezza</b></li>
 <li>Attacco ≥ difesa: a segno (sul Leader: perde 1 Vita). Unità contro Unità: muore la più bassa, a pari entrambe (Scudo vince i pari in difesa)</li>
 </ol>
 <h3>Ferite e vittoria</h3>

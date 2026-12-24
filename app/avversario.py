@@ -42,6 +42,8 @@ class Avversario(MCTSAgent2):
                 return bool(rec) and all(s.recover_choice(s.active, {**f, **({"cost_le": s.num(f["cost_le"], s.active)} if "cost_le" in f else {})}) is None for f in rec)
             if act[0] == "attack" and len(act) > 2:        # una Caccia che non abbatte neanche con tutte le gemme
                 return not s.preview(act[1], act[2], s.p[s.active].brace, 0)[2][2] and self._senza_effetti(s, act)
+            if act[0] == "attizza":                         # una Reazione buttata senza che la sua Cenere faccia qualcosa
+                return self._cenere_vuota(s, act[1])
             if act[0] != "attack":
                 return False
             if self._null_attack(s, act):
@@ -56,6 +58,12 @@ class Avversario(MCTSAgent2):
             if c.phase in ("pugno_att", "impeto") and self._riesce(c, max(0, s.p[s.active].brace - s.guard_max(s.active))):
                 buone = [a for a in buone if a[0] != "end"]
         return buone
+
+    @staticmethod
+    def _cenere_vuota(s, cid):
+        ce, do = CARDS[cid].cenere, (CARDS[cid].cenere or {}).get("do", ())
+        return (not ce or "target" in ce and not s._targets(s.active, ce["target"])
+                or all(x.get("op") == "recover" and s.recover_choice(s.active, x.get("sel") or {}) is None for x in do))
 
     @staticmethod
     def _riesce(s, a, k=0):
@@ -123,6 +131,7 @@ class Avversario(MCTSAgent2):
             self.turno, self.speso = turno, 0.0
         inizio = time.monotonic()
         fine = inizio + min(TEMPO_MOSSA, TEMPO_TURNO - self.speso)
+        acts = [mossa] + [a for a in acts if a != mossa]        # come forte3: la mossa semplice si prova per prima
         me, stats, tot = s.decider(), {a: [0, 0.0] for a in acts}, 0
         while time.monotonic() < fine:
             tot += 1
@@ -140,7 +149,7 @@ class Avversario(MCTSAgent2):
         if tot < 2 * len(acts):                 # troppo poco tempo per fidarsi
             return mossa
         media = lambda x: stats[x][1] / stats[x][0]
-        migliore = max(acts, key=lambda x: stats[x][0])
+        migliore = max(acts, key=lambda x: (stats[x][0], media(x)))     # a pari prove, quella che è andata meglio
         if stats[mossa][0] and media(migliore) - media(mossa) < self.margin:
             return mossa
         return migliore
