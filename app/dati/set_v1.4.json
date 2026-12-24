@@ -6555,10 +6555,26 @@
        ]
       }
      ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
     }
    ],
-   "text": "**Stirpe:** quando si oppone, se il tuo mazzo non è vuoto, pesca 1.",
-   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): tolta la Risonanza Reazione, che raddrizzava solo nel turno avversario.",
+   "text": "**Stirpe:** quando si oppone, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Reazione:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "intent": "Q-035 giro 7: la prima Reazione del turno avversario, dopo lo scontro, ferma un altro attaccante piccolo (non attacca più in quel turno) e lo lascia Ruotato per la Conchiglia BLU-018 e l'Urna Q34-NER-01. Funziona anche da Fresca, perché non deve opporsi, e non raddrizza nulla.",
    "race": "Sirene"
   },
   {

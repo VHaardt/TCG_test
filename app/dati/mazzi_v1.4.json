@@ -108,7 +108,6 @@
    "note": "Vey 1.4 (Q-035 giro 2): il bosco che sanguina. Stirpe Treant (NER-001, NER-017 con NER-004, NER-006, Q35-NER-01, NER-018, NER-020); Furia e verbi neri accesi dalle Cicatrici: NER-006 (Fianco), NER-008 (Cenere), NER-011, Rintocco Q35-NER-12, la Mannaia NER-025. Innesco: Rintocco Funebre Q35-NER-12 (Tattica da 1) e Tizzone Q35-ROS-12 (Demone da 1 con ROS-008, o Cenere). Cenere: NER-007, NER-008, NER-019, NER-020, ROS-024, NEU-019, Q35-ROS-12, Q35-NER-12.",
    "cards": [
     "NER-002",
-    "NER-002",
     "NER-003",
     "NER-006",
     "NER-006",
@@ -130,11 +129,9 @@
     "NER-008",
     "NER-016",
     "NER-017",
-    "NER-019",
     "Q34-NER-04",
     "Q35-NER-01",
     "Q35-NER-01",
-    "ROS-019",
     "ROS-024",
     "Q35-ROS-12",
     "Q35-ROS-12",
@@ -146,7 +143,10 @@
     "NER-011",
     "NER-025",
     "NER-008",
-    "NER-013"
+    "NER-013",
+    "Q34-NER-02",
+    "Q34-NER-01",
+    "Q34-NER-04"
    ]
   },
   {
@@ -252,7 +252,6 @@
    "note": "LDR-06 1.4 (Q-035, pesca 2): muro di Scudi che para, poi caccia. Muri con Scudo e Fianco (VER-014, NER-014, NEU-013); Fianco che Stanca (NER-018, Q35-VER-11) per la ⟳ del Leader; motori di Risonanza Reazione: Vedetta Q35-VER-01 (pesca), Urna Q34-NER-01, Gong Q35-NEU-02, con le Reazioni (VER-024, VER-007 e NER-024 Rialza, VER-025, NER-025); le ferite subite accendono la Furia dei Treant (Stirpe NER-001/NER-017/NER-020 con NER-006, Q35-NER-01, NER-014, NER-018) col Ceppo NER-016 e lo Spettro NER-015; la Gabbia Q34-NER-02 Stanca un piccolo a ogni Unità, poi chiudono VER-020, NER-017 (Caccia) e NER-022. Cenere: NER-008, NER-020, NEU-011, VER-007, Q35-NER-11.",
    "cards": [
     "NER-015",
-    "NER-022",
     "VER-020",
     "VER-021",
     "VER-024",
@@ -290,7 +289,8 @@
     "Q35-NER-12",
     "Q35-NER-12",
     "NER-013",
-    "NER-007"
+    "NER-007",
+    "NEW-B06"
    ]
   },
   {
