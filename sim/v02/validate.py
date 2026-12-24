@@ -258,6 +258,9 @@ class _V:
                 self.err(where, f"evento sconosciuto '{ab['trigger']}'")
             if ab["trigger"] in OPP_TURN_EVENTS:
                 self.safe_draws(where + ".do", ab.get("do", []), ab.get("if"))
+            if (ab["trigger"] in OPP_TURN_EVENTS or (ab["trigger"] == "on_own_play" and ab.get("tipo") == "reaction")) \
+                    and any(o.get("op") == "stanca" for o in ab.get("do", [])):
+                self.err(where, "Stanca vale solo nel tuo turno (Q-016): qui scatterebbe nel turno avversario e non farebbe nulla")
             self.conds(where + ".if", ab.get("if"))
             if "target" in ab:
                 self.selector(where + ".target", ab["target"])

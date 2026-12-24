@@ -1790,3 +1790,16 @@ def test_q035_giro7_raddrizza_bersagli():
     s.raddrizzate.add((0, uid))
     assert uid not in s._targets(0, sel, ops)
     assert uid in s._targets(0, sel, [{"op": "defeat"}])               # gli altri effetti non cambiano
+
+
+
+def test_q035_valida_stanca_nel_turno_avversario():
+    """valida rifiuta Stanca nei trigger che scattano nel turno avversario (Risonanza Reazione compresa)."""
+    import copy, json
+    from sim.v02.validate import validate
+    raw = json.load(open(os.path.join(os.path.dirname(__file__), "..", "app", "dati", "set_v1.4.json")))
+    assert not validate(copy.deepcopy(raw))
+    c = next(c for c in raw["cards"] if c["id"] == "Q35-BLU-01")
+    c["abilities"][1]["target"] = {"side": "opp", "ready": True, "cost_le": 2}
+    c["abilities"][1]["do"] = [{"op": "stanca", "target": "chosen"}]
+    assert any("Q-016" in e for e in validate(raw))
