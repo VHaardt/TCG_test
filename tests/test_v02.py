@@ -1720,7 +1720,7 @@ def test_q035_giro8_stirpe_metric():
 def test_q035_v14_preset():
     v13, v14 = rules_from("V13"), rules_from("V14")
     assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == "cicatrice"
-    assert v14.scintilla_extra_rounds == v13.scintilla_extra_rounds
+    assert v14.scintilla_extra_rounds == () and v13.scintilla_extra_rounds   # Q-035 giro 9
 
 
 def test_q035_raddrizza_once_per_turn_and_passaggio_unico():
