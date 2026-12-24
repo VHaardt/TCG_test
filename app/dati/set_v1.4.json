@@ -2265,7 +2265,7 @@
      }
     ]
    },
-   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1; con almeno 3 Cicatrici, pesca 2 invece.",
+   "text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1; con almeno 3 Cicatrici, se il tuo mazzo non è vuoto, pesca 1 in più.",
    "intent": "Q-035 giro 4: più ferito, più carte (al massimo 2).",
    "vanilla_delta": "Tattica 1 = pesca 1; la Vita paga la Cicatrice, non la carta",
    "_note": "Ciclo 04 F2 (M1): costo 'perdi 1 Vita oppure Stanca una tua Unità Pronta'."
@@ -6692,7 +6692,7 @@
      ]
     }
    ],
-   "text": "**Risonanza Tattica:** pesca 1.",
+   "text": "**Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Q-035 Risonanza Tattica: il motore delle Tattiche nere: Q34-NER-11 (1 gemma), NER-002, NER-011, NER-012, NER-019, Q34-NER-12. Non-morto per la Stirpe di NER-005 e Q35-NER-03. Freno: una volta per turno, F2 per 3 gemme.",
    "vanilla_delta": "F2 = vanilla−2 (motore)",
    "race": "Non-morti"
