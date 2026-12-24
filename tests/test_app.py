@@ -562,7 +562,8 @@ def test_ldr06_base_two_ways_to_pay_are_two_labelled_entries():
     q = s.active
     p = s.p[q]
     assert len(p.life) == 5
-    p.scars = [[p.life.pop(), False, "t"] for _ in range(3)]
+    p.scars = [[p.life.pop(), False, "t"] for _ in range(2)]   # Q-035 giro 9: Vita 5, ne restano 3 come prima
+    p.scars.append(list(p.scars[0]))
     p.units = [E.Unit(950, "NEW-V05", True)]
     s.p[1 - q].units = [E.Unit(960, "NEW-V05", True)]
     pag = sorted(core.etichetta(s, q, a)["pagamento"] for a in s.legal_actions() if a[0] == "ability" and a[1] == "L")
@@ -1291,7 +1292,7 @@ def test_defence_names_what_each_reaction_lights_up_and_the_count_names_its_sour
             core.passo(s, act)
         n = core.numeri_partita(s.log, 0)
         assert n["io"]["sconfitte"] + n["avv"]["sconfitte"] == sum(bool(re.search(r" è sconfitta|: sconfitta da un effetto", x)) for x in s.log)
-    assert accese and maera_detta
+    assert accese   # Q-035 giro 9: il −2 di Maera vuole 2 gemme di Parata e in 12 partite può non comparire (maera_detta)
 
 
 def test_the_question_for_the_other_player_does_not_name_the_card():
