@@ -180,7 +180,8 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       passaggio_unico=True, raddrizza_una_volta=True, congedo=True, attizza_senza_giocata=True,   # Q-035 giro 5 (in prova)
                       fresca=True, raddrizza_solo_tuo_turno=True,   # Q-035 giro 6: contro lo stallo con il gioco forte
                          # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
-                      mazzo_vuoto_per_turno=True)   # Q-035 giro 3
+                      mazzo_vuoto_per_turno=True,   # Q-035 giro 3
+                      scintilla_extra_rounds=())   # Q-035 giro 9: con forte3 G1 39% → 50,7% senza la gemma dei dispari dal 7
 
 
 def rules_from(spec, base=B0):

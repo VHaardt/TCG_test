@@ -76,7 +76,7 @@ Non servono altri segnalini, contatori o dadi. Gli stati si mostrano ruotando le
 
 **La carta-tracciato del round** ha le caselle da 1 a 15 e riporta stampati:
 - per ogni round, la Brace del round: min(round, 8);
-- "G2 +1 gemma" nelle caselle 1, 3, 7, 9, 11, 13 e 15 **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; dispari dal 7: Q-034 giro 12]**;
+- "G2 +1 gemma" nelle caselle 1 e 3 **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; dalla 1.4 non più nei dispari dal 7: Q-035 giro 9]**;
 - "10: Saldo 3";
 - "13: Alle Corde a 1 Vita";
 - "15: Crepuscolo".
@@ -93,7 +93,7 @@ Valori standard per i Leader del set base [`leader_power`, `leader_power_awakene
 
 - **Forza**: il valore con cui il Leader attacca.
 - **Tempra**: il valore che un attacco deve eguagliare o superare per andare a segno sul Leader. **Dal round 10** la Tempra di entrambi i Leader scende di 1, su tutti e due i lati: 3 invece di 4 (Q-028, ratificata nel ciclo 05, Q-031) [`tempra_tardo` 10]. Il round 10 è anche quello da cui il Saldo sale a 3 (§9.3): sulla carta-tracciato del round le due regole stanno sulla stessa casella.
-- **Vita iniziale**: è scritta sul Leader. È 5, salvo **Salgemma (LDR-05) 4** e **Sanguinella (LDR-06) 6** (Q-031, ciclo 05) [`life` del Leader; senza valore vale la regola `life` 5].
+- **Vita iniziale**: è scritta sul Leader. Dalla 1.4 è **5 per tutti i Leader** (Q-035 giro 9; prima Salgemma 4 e Sanguinella 6, Q-031) [`life` del Leader; senza valore vale la regola `life` 5].
 - Il Risveglio dà +1 Forza e +1 al massimo di Guardia; la Tempra non cambia (4, poi 3 dal round 10).
 - Un Leader può stampare una Tempra sua o una Tempra fissa, che non scende dal round 10 [`tempra` e `tempra_fissa` del Leader, R-032]. Nel set base nessun Leader le usa.
 
@@ -156,7 +156,7 @@ In quest'ordine:
 2. Ogni giocatore mette il Leader sul Campo, lato **Base**, **Pronto** (dritto).
 3. Ogni giocatore mescola il mazzo e pesca **5 carte** [`hand` 5].
 4. **Mulligan**, una sola volta, prima G1 poi G2: scegli da 0 a 3 carte della mano, mettile in fondo al mazzo nell'ordine che preferisci e pesca altrettante carte dalla cima [`mulligan_max` 3]. Il mazzo non si rimescola.
-5. Ogni giocatore mette le prime carte del mazzo coperte sotto il Leader, senza guardarle, tante quante la **Vita iniziale** scritta sul Leader (5; Salgemma 4, Sanguinella 6, §2.2): è la sua **Vita** [`life`].
+5. Ogni giocatore mette le prime carte del mazzo coperte sotto il Leader, senza guardarle, tante quante la **Vita iniziale** scritta sul Leader (5 per tutti dalla 1.4, §2.2): è la sua **Vita** [`life`].
 6. Il segnalino del round va sulla casella **0** (prima della casella 1). Tutte le gemme sono nella scorta.
 7. Inizia il turno di G1.
 
@@ -171,7 +171,7 @@ In quest'ordine:
 
 ### 5.2 Brace
 - Nel tuo Ripristino prendi dalla scorta **min(round, 8)** gemme: è la tua Brace [`brace_max` 8].
-- Se sei G2, nei **round 1 e 3** e in ogni **round dispari dal 7** (7, 9, 11, …) ne prendi **1 in più** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; dispari dal 7: Q-034 giro 12; `scintilla_g2_gems` 1, `scintilla_extra_gems` 1, `scintilla_extra_round` 3, `scintilla_extra_rounds` (7, 9, 11, 13, 15, 17)]**.
+- Se sei G2, nei **round 1 e 3** ne prendi **1 in più** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; la gemma dei round dispari dal 7 della 1.3 è tolta nella 1.4, Q-035 giro 9; `scintilla_g2_gems` 1, `scintilla_extra_gems` 1, `scintilla_extra_round` 3, `scintilla_extra_rounds` vuoto]**.
 - Nel tuo turno la Brace si usa in due modi:
   1. **spenderla** per pagare carte e abilità (le gemme tornano nella scorta);
   2. **impegnarla** in un tuo attacco (§8, C3): ogni gemma impegnata dà +1 alla Forza dell'attaccante, poi torna nella scorta.
@@ -197,7 +197,7 @@ In quest'ordine:
 - **(b) Crepuscolo** (dal round 15). Dal round 15, nel passo b del Ripristino di G1, il controllo vale per entrambi i Leader nello stesso momento. Se un solo Leader è Alle Corde, il suo giocatore perde la partita. Se lo sono entrambi, perde chi ha meno Vite; a Vite pari perde il giocatore attivo (G1) (§9.7). Se nessuno dei due è Alle Corde, ognuno perde 2 Vite (Cicatrici dritte, fuori dal Saldo, §9.3). Nel Ripristino di G2 il passo b non fa nulla. [`crepuscolo_round` 15, `crepuscolo_loss` 2, `crepuscolo_simultaneo` sì, `crepuscolo_spareggio` vite_attivo]
 - **(c)** Rimetti nella scorta le tue gemme di Guardia.
 - **(d)** **Raddrizzi i tuoi personaggi** (il Leader e le tue Unità).
-- **(e)** Prendi dalla scorta la tua Brace: min(round, 8) gemme; se sei G2, nei round 1 e 3 e nei round dispari dal 7 ne prendi 1 in più **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; Q-034 giro 12]**.
+- **(e)** Prendi dalla scorta la tua Brace: min(round, 8) gemme; se sei G2, nei round 1 e 3 ne prendi 1 in più **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; Q-035 giro 9]**.
 - **(f)** Controlli di stato (§7.4).
 
 ### 6.2 Pesca
@@ -393,7 +393,7 @@ Si vince **solo** così:
 Se due condizioni si verificano nello stesso momento, **perde il giocatore attivo**. Non esistono patte, vittorie ai punti o vittorie alternative.
 
 ### 9.8 Risveglio
-- Quando il tuo Leader ha **Vita ≤ 2** (con Vita iniziale 5 vuol dire almeno 3 Vite perse; Salgemma dopo 2, Sanguinella dopo 4), al controllo di stato successivo si gira sul lato **Risvegliato**: Forza 4, Tempra 4 (3 dal round 10), massimo di Guardia 3, abilità del lato Risvegliato [`awaken_at_life` 2].
+- Quando il tuo Leader ha **Vita ≤ 2** (con Vita iniziale 5 vuol dire almeno 3 Vite perse), al controllo di stato successivo si gira sul lato **Risvegliato**: Forza 4, Tempra 4 (3 dal round 10), massimo di Guardia 3, abilità del lato Risvegliato [`awaken_at_life` 2].
 - Succede una volta per partita ed è permanente, anche a metà del turno avversario. Il numero di Cicatrici è irrilevante.
 - Lo stato (Pronto o Ruotato) si conserva.
 - Le Vite perse col Crepuscolo possono causare il Risveglio.
@@ -413,8 +413,7 @@ Se due condizioni si verificano nello stesso momento, **perde il giocatore attiv
 Dal round 13 un Leader con 1 Vita è Alle Corde. Dal round 15, nel Ripristino di G1, il Crepuscolo toglie 2 Vite a ciascun Leader o fa perdere chi è Alle Corde (§6.1 b). Quindi ogni giocatore, G1 o G2, perde al più tardi nel Ripristino di G1:
 - del round **15** se in quel momento ha ≤ 1 Vita;
 - del round **16** se ne ha 2 o 3;
-- del round **17** se ne ha 4 o 5;
-- del round **18** se ne ha 6 (solo Sanguinella, che parte con 6 Vite).
+- del round **17** se ne ha 4 o 5.
 
 Il simulatore interrompe e registra come "non conclusa" una partita che superi il round 18 [`max_rounds` 18 nel preset `V10`; 17 fino a v0.2.12]: sarebbe un errore di implementazione, non una patta. Misurato (E-019, set v0.2, IA semplice): 4.6% di partite oltre il round 15; 84.4% chiuse dal colpo finale e 15.6% dal Crepuscolo.
 
@@ -454,7 +453,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - **Nessuno attacca nel round 1** (né con Unità, né con il Leader, né con Assalto).
 - **G1 non pesca nel round 1**  e **non Attizza nel round 1** (§6.3) [`attizzare_no_g1_r1`].
 - Mano iniziale: 5 carte per entrambi [`g2_hand_extra` 0].
-- **G2 prende 1 gemma di Brace in più nei round 1 e 3 e in ogni round dispari dal 7 (7, 9, 11, …)** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; round dispari dal 7: Q-034 giro 12]**. La regola è stampata sul tracciato: non serve un segnalino Scintilla.
+- **G2 prende 1 gemma di Brace in più nei round 1 e 3** **[P6 confermata da Q-029; ritarata da Q-022 sull'IA forte; Q-035 giro 9]**. La regola è stampata sul tracciato: non serve un segnalino Scintilla.
 - A Vite pari allo spareggio del Crepuscolo perde il giocatore attivo (G1): anche questo fa parte del vantaggio di posto, e la compensazione di G2 (P6) lo tiene già nel conto.
 - Obiettivo di taratura: G1 vince il 48–52% delle partite (pilastri).
 - Misurato (2.000 partite, mazzi convertiti, mirror, E-014, prima di Q-019): senza compensazione G1 vince il 55.7%; con la vecchia compensazione (+1 gemma nei soli round 1 e 3) vince il 50.8% [48.7–53.0].
@@ -462,6 +461,7 @@ Un'abilità del Leader che inizia con **"Quando il tuo Leader attacca"** è un t
 - Misurato (Q-022, E-022, IA forte, 600 mirror appaiati): con +1 gemma nei round 1 e 3 G1 vince il **49.0%** nei mirror (con 1, 3 e 5: 43.2%). La compensazione si tara sull'IA forte (scelta di Vittorio); con l'IA semplice G1 vince il 56.1% nei mirror, costo accettato. La variante che decide è nel §17.1.
 - **1.3 (Q-034 F11): compensazione invariata.** Con le carte della 1.3 e l'IA semplice G1 vince il 56.8% (una gemma in più a G2 nel round 5 lo porterebbe al 51.5%; una carta in più nella mano di G2 o 1 Guardia alla fine del round 1 non cambiano nulla), ma con l'IA forte G1 vince già il 46% (300 partite). La compensazione si tara sull'IA forte (scelta di Vittorio, Q-022), quindi resta quella della 1.1; la gemma del round 5 è la leva pronta se i playtest mostrano un vantaggio di G1.
 - **1.3, Q-034 giro 12: gemma anche nei round dispari dal 7.** Con le carte del giro 11 G1 vinceva il 57,5% con l'IA semplice e il 53,7% con quella forte, e il vantaggio cresceva con la durata: 18–40% nelle partite chiuse ai round 6–7, 62–65% dal round 10, perché nella corsa finale G1 colpisce per primo in ogni round. Gemma in ogni round dispari: G1 48,2% (semplice) e 43,7% (forte), troppo; nei round dispari dal 7: 53,4% e 48,3%. Si tara sull'IA forte (Q-022), quindi la regola è quella dal 7. Dati: `Q-034_tavolo_combo/ab_g12_forte.md`.
+- **1.4, Q-035 giro 9: niente più gemma nei round dispari dal 7.** Con le carte e le Vite del giro 9 G1 vinceva il 39,0% con l'IA forte (`forte3:10`, 300 partite); senza quella gemma vince il 50,7%, con durata e Crepuscolo quasi uguali (`Q-035_rifondazione_combo/ab_giro9_g2_forte3.md`).
 - **1.4 (Q-035): compensazione invariata, da ritarare sull'IA forte (T6).** Con la pesca 2 e il set della 1.4 G1 vince il 48,4% (set del giro 2) e il 47,8% (liste finali) con l'IA semplice (`ab_giro2_pesca2.md`, `ab_liste_pesca2.md`). Il voto di Q-035 (T6) chiede di ritarare la compensazione sull'IA forte dopo la rifondazione, con G1 fra 45 e 55: misura ancora da fare.
 
 ---
@@ -520,7 +520,7 @@ Dalla 1.4 (Q-035) ogni colore ha Unità con Fianco, motori di Risonanza, carte c
 | Esposto, "Unità Esposta" | Ruotata; ma una carta Ruotata non è mai bersaglio, salvo Caccia |
 | Fornace, "Brace pari alla Fornace" | Brace = min(round, 8) dal tracciato |
 | Guardia "accantonata" | gemme di Brace spostate sul Leader nella Fine |
-| Scintilla | +1 gemma a G2 nei round 1 e 3 e nei round dispari dal 7, stampata sul tracciato **[P6 confermata da Q-029; Q-034 giro 12]** |
+| Scintilla | +1 gemma a G2 nei round 1 e 3, stampata sul tracciato **[P6 confermata da Q-029; Q-035 giro 9]** |
 
 ### 12.4 Verbi delle Reazioni (1.3, Q-034 C1 e F3)
 Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.** effetto". Il numero della Reazione (+N al bersaglio o −N all'attaccante) vale al più 2 per ogni gemma del costo, quanto la Parata di quelle gemme; il verbo dice la cosa in più che la Parata non fa. Il glossario è **chiuso**: ogni verbo ha un solo significato e una Reazione usa solo questi.
@@ -553,8 +553,8 @@ Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.*
 Sono le carte di v0.1 convertite con la tabella del §12.3, così come le usa il simulatore (`sim/v02/cards_v02.json`) per le misure del nucleo. **Non sono il set**: le carte e i Leader del primo set (LDR-01…06, con i testi approvati, es. Thorn = LDR-04 "Quando il tuo Leader attacca, Stanca … costo ≤3", da Q-020) sono in `tcg/set/finale/set_v02.json`. Le conversioni dei Leader sono provvisorie e i valori vanno al thread carte. Formato: **Nome** — costo · tipo · Forza · testo. Il costo è in gemme.
 
 **Leader** (tutti F3 / Tempra 4, 3 dal round 10 / Vita 5; Risvegliati F4 / Tempra 4, 3 dal round 10). Nel set la Vita iniziale è scritta sul Leader: 5, salvo LDR-05 4 e LDR-06 6 (§2.2).
-- **Arden, Fabbro di Guerra** (Rosso/Verde). Base: se un tuo attaccante ha almeno 2 gemme impegnate, ha +1 Forza in questo scontro. Risvegliato: le tue Unità con Assalto hanno +1 Forza.
-- **Maera, Custode del Passo** (Blu/Nero). Base, statica: quando difendi, se nell'impegno hai almeno 1 gemma di Parata, l'attaccante ha −2 in questo scontro. Risvegliato, statica: le tue gemme di Parata valgono +3 invece di +2.
+- **Arden, Fabbro di Guerra** (Rosso/Verde). Base: ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno **3** gemme (1.4, Q-035 giro 6: prima 2). Risvegliato: le tue Unità con Assalto hanno +1 Forza.
+- **Maera, Custode del Passo** (Blu/Nero). Base, statica: quando difendi, se nell'impegno hai almeno **2** gemme di Parata, l'attaccante ha −2 in questo scontro (1.4, Q-035 giro 9: prima bastava 1 gemma). Risvegliato, statica: le tue gemme di Parata valgono +3 invece di +2.
 - **Sorella Vey, la Segnata** (Nero/Rosso). Base: la tua Furia conta 1 Cicatrice in più. Risvegliato: Rimarginare non costa gemme (resta una volta per turno).
 - **Thorn, Voce del Branco** (Verde/Blu). Base: ⟳, 2 gemme: Stanca un'Unità avversaria Pronta con costo ≤ 2. Risvegliato: le tue Unità con Bracconiere hanno +1 Forza.
 
@@ -710,7 +710,7 @@ Nomi dei parametri da `sim/v02/config.py`; preset del simulatore: `V02` (nucleo 
 | Tempra del Leader | **4** (entrambi i lati); **3 dal round 10** | `tempra` 4, `tempra_tardo` 10 | Deciso 8/8; con 5: mediana 11, round 13+ 13.2%. Tempra 3 dal round 10: Q-028 (8/8) ratificata nel ciclo 05 (Q-031, 8/8); E-033 a 200 partite: round 13+ da 51 a 39%, Crepuscolo da 19 a 13% |
 | Risveglio | Vita ≤ 2 | `awaken_at_life` 2 | |
 | Brace | min(round, 8) | `brace_max` 8 | |
-| Compensazione di G2 | +1 gemma nei round 1 e 3 e nei round dispari dal 7 | `scintilla_g2_gems` 1, `scintilla_extra_gems` 1, `scintilla_extra_round` 3, `scintilla_extra_rounds` (7, 9, …, 17), `scintilla_guardia_g2` 0 | **[P6 confermata da Q-029]**; Q-022 (scelta di Vittorio: taratura sull'IA forte); G1 49.0% nei mirror con l'IA forte (E-022) |
+| Compensazione di G2 | +1 gemma nei round 1 e 3 | `scintilla_g2_gems` 1, `scintilla_extra_gems` 1, `scintilla_extra_round` 3, `scintilla_extra_rounds` vuoto (Q-035 giro 9), `scintilla_guardia_g2` 0 | **[P6 confermata da Q-029]**; Q-022 (scelta di Vittorio: taratura sull'IA forte); G1 49.0% nei mirror con l'IA forte (E-022) |
 | Massimo di Guardia | 2 / Risvegliato 3; +1 Alle Corde; + carte (NEU-002) | `guard_max` 2, `guard_max_awakened` 3, `guard_alle_corde_bonus` 1 | |
 | Gemma d'attacco | +1 Forza | `forza_per_gemma` 1, `marea_round` 0 | Q-034 V4: nessun aumento tardo |
 | Vita persa come costo | nessuna gemma in cambio | `ferita_brace` vuoto | Q-034 V1 |
