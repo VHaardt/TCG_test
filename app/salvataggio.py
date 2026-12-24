@@ -6,9 +6,11 @@ mosse già giocate. Il client la conserva e, se la stanza non esiste più, la re
 mosse e la partita continua da lì.
 
 La busta è cifrata e firmata (HMAC-SHA256, solo libreria standard), perché contiene il seme e quindi le carte
-coperte. La chiave è CICATRICI_CHIAVE o, se manca, CICATRICI_DIARIO_CHIAVE. Senza nessuna delle due si usa una
-chiave fissa scritta qui: la partita riprende comunque, ma chi legge questo codice potrebbe aprire la propria
-busta e vedere le carte coperte. Se poi la chiave si imposta, le buste vecchie valgono solo contro il computer."""
+coperte. La chiave è CICATRICI_CHIAVE o, se manca, CICATRICI_DIARIO_CHIAVE. Senza nessuna delle due:
+- contro il computer si usa una chiave fissa scritta qui: la partita riprende, ma chi legge questo codice potrebbe
+  aprire la propria busta e vedere le carte coperte;
+- fra due persone si usa una chiave a caso, diversa a ogni avvio: nessuno può sbirciare la mano dell'altro, ma
+  dopo un riavvio la partita non riprende."""
 import base64
 import hashlib
 import hmac
@@ -18,6 +20,7 @@ import secrets
 import zlib
 
 FISSA = "cicatrici: partite contro il computer"     # non è un segreto (vedi sopra)
+A_CASO = secrets.token_hex(32)                      # vive quanto il processo
 MASSIMO = 200_000          # byte di una busta e dei dati che contiene
 
 
@@ -43,9 +46,13 @@ def impronta(d):
     return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:12]
 
 
+def _col_computer(d):
+    return any(p["ia"] for p in d["posti"])
+
+
 def chiudi(d):
     """La busta per il client."""
-    ks = _chiavi(_chiave() or FISSA)
+    ks = _chiavi(_chiave() or (FISSA if _col_computer(d) else A_CASO))
     testo = zlib.compress(json.dumps(d, separators=(",", ":"), ensure_ascii=False).encode(), 6)
     nonce = secrets.token_bytes(16)
     corpo = b"\1" + nonce + _xor(testo, _flusso(ks[0], nonce, len(testo)))
@@ -64,7 +71,7 @@ def apri(busta):
     corpo, firma = dati[:-32], dati[-32:]
     if len(corpo) < 18 or corpo[:1] != b"\1":
         raise errore
-    for segreto in (_chiave(), FISSA):
+    for segreto in (_chiave(), A_CASO, FISSA):
         ks = segreto and _chiavi(segreto)
         if ks and hmac.compare_digest(firma, hmac.digest(ks[1], corpo, "sha256")):
             break
@@ -76,6 +83,6 @@ def apri(busta):
     if d.unconsumed_tail:
         raise errore
     out = json.loads(testo)
-    if segreto == FISSA and _chiave() and not any(p["ia"] for p in out["posti"]):
-        raise errore                                    # due persone: con la chiave impostata quella fissa non basta
+    if segreto == FISSA and not _col_computer(out):
+        raise errore                                    # fra due persone la chiave scritta qui non vale mai
     return out

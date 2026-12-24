@@ -118,4 +118,13 @@ function contaLegami(id, carte, leader) {
   for (const [x, k] of Object.entries(carte)) if (x !== id && k > 0 && legami(id, x).length) n += k;
   return n;
 }
-const segnoLegami = (n) => `<span class="n-legami">${n ? `si combina con ${n === 1 ? "1 carta" : `${n} carte`}` : ""}</span>`;
+// con quali carte del mazzo si combina: i nomi, prima quelle in più copie
+function nomiLegami(id, carte, leader, max = 3) {
+  const xs = Object.entries(carte).filter(([x, k]) => x !== id && k > 0 && legami(id, x).length).sort((a, b) => b[1] - a[1]).map(([x]) => x);
+  if (leader && legami(id, leader).length) xs.unshift(leader);
+  return xs.length ? `<span class="n-legami">si combina con ${xs.slice(0, max).map((x) => esc(LEAD[x] ? breveL(x) : nomeC(x))).join(", ")}${xs.length > max ? ` e altre ${xs.length - max}` : ""}</span>` : '<span class="n-legami"></span>';
+}
+// le Risonanze che nel mazzo hanno poche carte per scattare: [carta che risuona, quante carte la accendono]
+function risonanzeSpente(carte, minimo = 5) {
+  return Object.keys(carte).filter((x) => carte[x] > 0 && CARTA[x]?.risonanza?.length).map((x) => [x, Object.entries(carte).reduce((n, [y, k]) => n + (CARTA[y] && CARTA[x].legami.cerca.some((w) => w.dove === "campo" && /risuon/.test(w.p) && trova(w, CARTA[y])) ? k : 0), 0)]).filter(([, n]) => n < minimo);
+}

@@ -22,6 +22,20 @@ def protetto(s, d):
     return p.fresh() >= s.saldo_cap() or (not p.life and p.fresh() > 0)
 
 
+def _furia_piu_alta(cid):
+    """La Furia più esigente scritta sulla carta: quante Cicatrici chiede (0 se non ne ha)."""
+    def cerca(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("furia", "scars_ge") and isinstance(v, int):
+                    yield v
+                yield from cerca(v)
+        elif isinstance(x, (list, tuple)):
+            for y in x:
+                yield from cerca(y)
+    return max(cerca(CARDS[cid].abilities), default=0)
+
+
 class Avversario(MCTSAgent2):
     def __init__(self, livello="normale", seed=None):
         super().__init__(seed=seed)
@@ -37,8 +51,24 @@ class Avversario(MCTSAgent2):
         if s.phase != "main":
             return self._salvezza(s, acts)
         inutile = protetto(s, 1 - s.active)
+        me = s.p[s.active]
+        furia = max((_furia_piu_alta(u.cid) for u in me.units), default=0)
+        # Alle Corde contro chi non lo è: niente attacchi alle Unità, e le carte non mangiano le gemme della Guardia
+        in_bilico = s.alle_corde(s.active) and not s.alle_corde(1 - s.active)
+        tenere = min(s.guard_max(s.active), me.brace)
+
+        def scopre(act):
+            c = s.clone()
+            c.step(act)
+            while c.phase == "brucia":
+                c.step(c.legal_actions()[0])
+            return not c.over and c.phase == "main" and c.p[s.active].brace < tenere
 
         def vana(act):
+            if act[0] == "rim":                             # la Reazione si gioca anche da lì, e la Furia si spegnerebbe
+                return CARDS[act[1]].type == "reaction" or len(me.scars) <= furia
+            if in_bilico and (act[0] == "attack" and act[1] != "L" or act[0] == "play" and scopre(act)):
+                return True
             if act[0] == "spezza":                          # riprende una carta che negli Scarti non c'è
                 rec = [x.get("sel") or {} for x in CARDS[act[1]].spezza.get("do", ()) if x.get("op") == "recover"]
                 return bool(rec) and all(s.recover_choice(s.active, {**f, **({"cost_le": s.num(f["cost_le"], s.active)} if "cost_le" in f else {})}) is None for f in rec)

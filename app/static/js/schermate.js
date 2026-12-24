@@ -255,6 +255,8 @@ function editor(el, id) {
     const n = contaCarte(m.carte), tot = CAT.costruzione.carte, pr = problemi(m);
     $("#e-stato").innerHTML = `<div class="e-conta"><b>${n}</b> di ${tot} carte</div><div class="avanzamento"><i style="width:${Math.min(100, (100 * n) / tot)}%"></i></div>${curva(m.carte)}
       ${pr.length ? `<ul class="problemi">${pr.slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<p class="ok">Mazzo pronto per giocare.</p><button class="btn pieno grande" id="e-gioca">Gioca con questo mazzo</button>'}`;
+    const mute = n >= tot / 2 ? risonanzeSpente(m.carte) : [];
+    if (mute.length) $("#e-stato").append(nodo(`<ul class="consigli-mazzo">${mute.slice(0, 3).map(([x, k]) => `<li>${esc(nomeC(x))} risuona con ${CARTA[x].risonanza.map((t) => esc(t)).join(" o ")}: ${k ? `nel mazzo ${k === 1 ? "ce n'è 1" : `ce ne sono ${k}`}` : "nel mazzo non ce n'è"}.</li>`).join("")}</ul>`));
     const fuori = Object.keys(m.carte).filter((c) => !CARTA[c] || !legale(m.leader, c));
     if (fuori.length) { $("#e-stato").append(nodo(`<button class="btn">Togli le carte che ${breveL(m.leader)} non può usare</button>`)); $("#e-stato").lastElementChild.onclick = () => { fuori.forEach((c) => delete m.carte[c]); salva(); stato_(); }; }
     $("#e-barra").innerHTML = `<b>${n}</b> di ${tot}<span>${pr.length ? (n < tot ? (tot - n === 1 ? "ne manca 1" : `ne mancano ${tot - n}`) : "da sistemare") : "pronto"}</span><button class="btn">${$(".editor").classList.contains("mazzo-aperto") ? "Torna alle carte" : "Vedi il mazzo"}</button>`;
@@ -269,10 +271,11 @@ function editor(el, id) {
     if (k) m.carte[cid] = k; else delete m.carte[cid];
     suono(d > 0 ? "carta" : "clic"); salva(); stato_();
     const s = $(`#pool [data-slot="${cid}"]`); if (s) { s.classList.toggle("preso", k > 0); $("b.n", s).textContent = k; }
+    $$("#pool [data-slot]").forEach((x) => $(".n-legami", x)?.replaceWith(nodo(nomiLegami(x.dataset.slot, m.carte, m.leader))));      // il mazzo è cambiato: anche le combo
   };
   const pool = () => {
     $("#pool").innerHTML = perLegami(f.applica(CAT.carte.filter((c) => legale(m.leader, c.id)))).map((c) => `<div class="slot ${m.carte[c.id] ? "preso" : ""}" data-slot="${c.id}">${cartaHTML(c.id, { attr: 'data-spiega="1"' })}
-      ${segnoLegami(contaLegami(c.id, m.carte, m.leader))}<div class="contatore"><button class="tondo" data-d="-1" aria-label="Togli ${esc(c.nome)}">−</button><b class="n">${m.carte[c.id] || 0}</b><button class="tondo" data-d="1" aria-label="Aggiungi ${esc(c.nome)}">+</button></div></div>`).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>';
+      ${nomiLegami(c.id, m.carte, m.leader)}<div class="contatore"><button class="tondo" data-d="-1" aria-label="Togli ${esc(c.nome)}">−</button><b class="n">${m.carte[c.id] || 0}</b><button class="tondo" data-d="1" aria-label="Aggiungi ${esc(c.nome)}">+</button></div></div>`).join("") || '<p class="nota">Nessuna carta con questi filtri.</p>';
   };
   let prima = false;                                           // prima le carte che si combinano di più con il mazzo di adesso
   const perLegami = (l) => { if (!prima) return l; const n = new Map(l.map((c) => [c.id, contaLegami(c.id, m.carte, m.leader)])); return [...l].sort((a, b) => n.get(b.id) - n.get(a.id)); };
@@ -360,6 +363,7 @@ function disegnaPreparazione() {
   document.body.dataset.scena = "stanza";
   const el = $("#schermo");
   el.onclick = null; el.onkeydown = null;
+  scrollTo(0, 0);
   const link = `${location.origin}${location.pathname}?stanza=${stato.codice}`;
   const invito = `<section class="invito"><p>Manda questo collegamento al tuo amico, o digli il codice</p><b class="codice">${stato.codice}</b><div class="bottoni"><button class="btn pieno" id="copia-link">Copia il collegamento</button>${navigator.share ? '<button class="btn" id="condividi">Condividi</button>' : ""}</div></section>`;
   const sfida = `<header class="s-testa"><button class="tondo" id="lascia-stanza" aria-label="Esci dalla stanza">←</button><div><h1>${io.pronto ? "Tutto pronto" : stato.modalita === "draft" ? (d && d.leader ? `Scelta ${d.scelte + 1} di ${d.totale}` : "Scegli il Leader") : "Scegli il mazzo"}</h1>
@@ -380,7 +384,7 @@ function disegnaDraft(el, d, sfida, invito) {
     $$("[data-l]", el).forEach((b) => (b.onclick = () => agisci("/api/draft/leader", { leader: b.dataset.l })));
     return;
   }
-  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<div class="d-testo"><b>${esc(nomeC(id))}</b><small>${esc(CARTA[id].tipo)}</small><p>${testoCarta(CARTA[id].testo)}</p></div>${segnoLegami(contaLegami(id, d.carte, d.leader))}<span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span><button class="btn pieno d-prendi">Prendi</button></div>`).join("")}</div>
+  el.innerHTML = `${sfida}${invito}<div class="avanzamento"><i style="width:${(100 * d.scelte) / d.totale}%"></i></div><div class="draft"><div class="d-offerta">${d.offerta.map((id) => `<div class="slot">${cartaHTML(id, { cl: "grande", attr: `data-c="${id}" data-spiega="1" role="button" tabindex="0"` })}<div class="d-testo"><b>${esc(nomeC(id))}</b><small>${esc(CARTA[id].tipo)}</small><p>${testoCarta(CARTA[id].testo)}</p></div>${nomiLegami(id, d.carte, d.leader)}<span class="nota">${d.carte[id] ? `ne hai già ${d.carte[id]}` : ""}</span><button class="btn pieno d-prendi">Prendi</button></div>`).join("")}</div>
     <aside class="e-lato"><div class="e-leader">${leaderHTML(d.leader)}</div>${curva(d.carte)}${listaMazzo(d.carte)}</aside></div>`;
   $$("[data-c]", el).forEach((b, k) => {
     muovi(b, [{ translate: "0 -40px", opacity: 0 }, { translate: "0 0", opacity: 1 }], 300, { delay: 70 * k, fill: "backwards" });

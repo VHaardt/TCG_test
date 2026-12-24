@@ -19,7 +19,7 @@
   [
    "Le gemme",
    "gemma",
-   "A ogni turno prendi tante gemme quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}**."
+   "A ogni turno prendi tante gemme di **Brace** quanto il numero del round (massimo {{brace_max}}). Pagano le carte, e ogni gemma messa in un attacco dà **+{{forza_per_gemma}}**."
   ],
   [
    "La Guardia",

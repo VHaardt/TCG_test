@@ -199,7 +199,7 @@ def main():
     srv = ThreadingHTTPServer((host, port), Handler)
     print(f"CICATRICI online su http://{host}:{port}  set: {d.set_path}  regole: {d.regole_spec}", file=sys.stderr)
     if not (os.environ.get("CICATRICI_CHIAVE") or os.environ.get("CICATRICI_DIARIO_CHIAVE")):
-        print("Nota: senza CICATRICI_CHIAVE i salvataggi delle partite usano la chiave fissa del codice.", file=sys.stderr)
+        print("Nota: senza CICATRICI_CHIAVE le partite fra due persone non riprendono dopo un riavvio del server.", file=sys.stderr)
     srv.serve_forever()
 
 
