@@ -1,0 +1,8 @@
+{
+ "id": "Q35-F8",
+ "nota": "Q-035: testi allineati ai dati (validazione dell'app sulla 1.4): la pesca con deck_nonempty lo dice nel testo.",
+ "carte": {
+  "Q35-NER-02": {"text": "**Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1."},
+  "NER-002": {"text": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1; con almeno 3 Cicatrici, se il tuo mazzo non è vuoto, pesca 1 in più."}
+ }
+}
