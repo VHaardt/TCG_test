@@ -140,21 +140,8 @@
       }
      ],
      "value": 1,
-     "text": "Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità, e quando si oppongono."
-    },
-    {
-     "static": "power",
-     "applies_to": {
-      "side": "own",
-      "kind": "unit"
-     },
-     "if": [
-      {
-       "opposing": true
-      }
-     ],
-     "value": 1,
-     "_note": "seconda metà del testo; prima leva se Thorn >55%: togliere questa statica"
+     "text": "Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità.",
+     "_note": "Q-035 giro 10: tolta la metà 'e quando si oppongono' (Thorn 60% con forte3)."
     }
    ]
   },
