@@ -1054,7 +1054,7 @@ def vista_partita(stanza, i, leggera=False):
     nomi = _nomi(stanza)
     if s is None:
         return {"versione": m["versione"], "sei": "G1" if q == G1 else "G2", "nomi": {"io": nomi[q], "avversario": nomi[1 - q]},
-                "mulligan": {"mano": m["mani"][q], "max": dati().rules.mulligan_max, "fatto": m["mulligan"][q] is not None,
+                "mulligan": {"gemme_g2": gemme_secondo(dati().rules), "mano": m["mani"][q], "max": dati().rules.mulligan_max, "fatto": m["mulligan"][q] is not None,
                              "avversario_fatto": m["mulligan"][1 - q] is not None,
                              "leader": m["mazzi"][q][0], "leader_avv": m["mazzi"][1 - q][0]}}
     domanda = m["attesa"]["domanda"] if m["attesa"] else None
@@ -1121,6 +1121,12 @@ FOTOGRAMMI_MAX = 120
 def istantanea(s):
     """Copia completa della partita (registro e statistiche compresi); le regole restano condivise."""
     return copy.deepcopy(s, {id(s.r): s.r})
+
+
+def gemme_secondo(r):
+    """I round in cui chi gioca per secondo prende una gemma in più, secondo le regole."""
+    extra = set(r.scintilla_extra_rounds) | ({1} if r.scintilla_g2_gems else set()) | ({r.scintilla_extra_round} if r.scintilla_extra_gems else set())
+    return sorted(extra)
 
 
 def segreti(s, q):
