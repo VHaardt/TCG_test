@@ -1,0 +1,356 @@
+{
+ "id": "Q35-F7",
+ "nota": "Q-035 giro 6 (Fresca + raddrizza solo nel tuo turno): liste riequilibrate con l'IA semplice. Arden senza Demone della Vampata e Fornace; Vey, Thorn e Ferite senza le carte che raddrizzavano in difesa.",
+ "mazzi": {
+  "rif_LDR01_puntata_e_preda": {
+   "-": [
+    "ROS-023",
+    "ROS-018",
+    "ROS-013"
+   ],
+   "+": [
+    "Q35-VER-12",
+    "Q35-ROS-11",
+    "Q34-VER-11"
+   ]
+  },
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "NER-024",
+    "NER-011",
+    "Q34-ROS-03"
+   ],
+   "+": [
+    "NER-025",
+    "NER-008",
+    "NER-013"
+   ]
+  },
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "VER-024",
+    "Q34-VER-11",
+    "VER-008"
+   ],
+   "+": [
+    "VER-025",
+    "VER-009",
+    "VER-010"
+   ]
+  },
+  "rif_LDR06_ferite_e_caccia": {
+   "-": [
+    "Q35-NEU-02",
+    "NER-024"
+   ],
+   "+": [
+    "NER-013",
+    "NER-007"
+   ]
+  }
+ },
+ "leader": {
+  "LDR-01": {
+   "base": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "attacker": true
+     },
+     "if": [
+      {
+       "pugno_ge": 3
+      }
+     ],
+     "value": 1,
+     "text": "Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno 3 gemme."
+    }
+   ],
+   "life": 4
+  }
+ },
+ "carte": {
+  "VER-014": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      },
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza; nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo. **Risonanza Tattica:** raddrizzala; se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): attacca, poi una Tattica la rimette in guardia."
+  },
+  "NER-016": {
+   "abilities": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "opposing": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "keyword": "furia"
+     },
+     "if": [
+      {
+       "attacking": true
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "keyword": "furia"
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano o si oppongono. **Risonanza Tattica:** raddrizza una tua Unità Ruotata con Furia. Più copie non si sommano.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Tattica rimette in piedi un'Unità con Furia dopo l'attacco."
+  },
+  "Q35-NEU-02": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "own",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "chosen"
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "**Risonanza Tattica:** raddrizza una tua Unità Ruotata con costo ≤2. Più copie non si sommano.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la prima Tattica del turno rimette in piedi un piccolo che ha attaccato."
+  },
+  "ROS-005": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Reazione non lo raddrizza più (turno avversario): pesca."
+  },
+  "Q34-ROS-04": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Reazione non lo raddrizza più (turno avversario): pesca."
+  },
+  "BLU-007": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "def_mod",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): niente doppio blocco: tolto il raddrizza, che valeva solo nel turno avversario."
+  },
+  "VER-007": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     },
+     {
+      "op": "draw",
+      "n": 1,
+      "if": [
+       {
+        "deck_nonempty": true
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): non raddrizza più chi si è opposto (niente doppio blocco): para e pesca."
+  },
+  "NER-024": {
+   "react": {
+    "do": [
+     {
+      "op": "def_mod",
+      "n": 2
+     }
+    ],
+    "do_from_scars": [
+     {
+      "op": "def_mod",
+      "n": 3
+     }
+    ]
+   },
+   "text": "Il bersaglio ha +2 in questo scontro; +3 invece se la giochi da una tua Cicatrice. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): non raddrizza più chi si è opposto (niente doppio blocco): dalla Cicatrice para di più."
+  },
+  "BLU-012": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Reazione arriva nel turno avversario, dove non raddrizza più: resta la pesca."
+  },
+  "Q35-BLU-01": {
+   "abilities": [
+    {
+     "trigger": "on_oppose",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando si oppone, se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): tolta la Risonanza Reazione, che raddrizzava solo nel turno avversario."
+  },
+  "Q35-BLU-12": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      },
+      {
+       "units_le_opp": true
+      }
+     ],
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando entra, se l'avversario ha almeno tante Unità quante te e il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): tolta la Risonanza Reazione, che raddrizzava solo nel turno avversario."
+  }
+ }
+}
