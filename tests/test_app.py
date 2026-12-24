@@ -281,7 +281,8 @@ def test_undo_own_choice_until_something_is_revealed():
                       [p.brace for p in s0.p], s0.phase)
             act = rng.choice(v["azioni"])
             v2 = _api("/api/azione", {**a, "versione": v["versione"], "indice": act["i"]})["partita"]
-            if v2.get("puoi_annullare") and rng.random() < .5:
+            # una mossa obbligata non si annulla da sola: si torna alla scelta che la precede
+            if len(v["azioni"]) > 1 and v2.get("puoi_annullare") and rng.random() < .5:
                 v3 = _api("/api/annulla", a)["partita"]
                 s1 = st.partita["s"]
                 assert (list(s1.p[0].hand), list(s1.p[1].hand), [u.uid for p in s1.p for u in p.units],
@@ -806,7 +807,8 @@ def test_rooms_survive_a_server_restart(monkeypatch):
                 assert y["versione"] > x["versione"] and y["n"] > x["n"]
                 for z in ("io", "avversario", "round", "fase", "azioni", "tocca_a_te", "combattimento"):
                     assert x.get(z) == y.get(z), z
-                assert [r["testo"] for r in x["log"] if "torna indietro" not in r["testo"]] == [r["testo"] for r in y["log"]]
+                testi = [r["testo"] for r in x["log"] if "torna indietro" not in r["testo"]]
+                assert testi == [r["testo"] for r in y["log"]][-len(testi):]     # il registro ha un tetto di righe: senza i ripensamenti ne entra qualcuna in più
         # due giocatori: chi aspetta ritrova la stanza, l'amico entra dopo il riavvio
         a = _api("/api/stanza", {"nome": "A", "modalita": "costruito"})
         busta = salvataggio.chiudi(server.REG.get(a["codice"]).salva())
@@ -1272,7 +1274,7 @@ def test_defence_names_what_each_reaction_lights_up_and_the_count_names_its_sour
     mz = [m for m in core.dati().riferimento if m["gruppo"] == "iniziale"]
     lista = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
     maera = next(m for m in mz if m["leader"] == "LDR-02")
-    accese = maera_detta = 0
+    accese = 0
     for g in range(12):
         s = E.new_game(maera["leader"], lista(maera), mz[g % 6]["leader"], lista(mz[g % 6]), rules=core.dati().rules, seed=g, log=True)
         ia = [Avversario("normale", seed=g + i) for i in (0, 1)]
@@ -1288,11 +1290,17 @@ def test_defence_names_what_each_reaction_lights_up_and_the_count_names_its_sour
                 cb.d, cb.react = prima
                 if c:
                     assert sum(x["v"] or 0 for x in c["att"]) == c["fa"] and sum(x["v"] or 0 for x in c["dif"]) == c["db"], c
-                    maera_detta += {"t": "Maera", "v": -2} in c["att"]
             core.passo(s, act)
         n = core.numeri_partita(s.log, 0)
         assert n["io"]["sconfitte"] + n["avv"]["sconfitte"] == sum(bool(re.search(r" è sconfitta|: sconfitta da un effetto", x)) for x in s.log)
-    assert accese   # Q-035 giro 9: il −2 di Maera vuole 2 gemme di Parata e in 12 partite può non comparire (maera_detta)
+    assert accese
+    # il −2 di Maera ha il suo nome, con le gemme di Parata che chiede e non con una di meno
+    s = E.new_game(mz[0]["leader"], lista(mz[0]), maera["leader"], lista(maera), rules=core.dati().rules, seed=1, log=True)
+    if s.p[s.active].leader == "LDR-02":
+        s.active = 1 - s.active
+    s.round, s.phase, s.combat = 4, "pugno_def", E.Combat("L", None, None)
+    detta = lambda n: {"t": "Maera", "v": -2} in core.conto_scontro(s, s.combat, 3, n)["att"]
+    assert detta(2) and not detta(1)
 
 
 def test_the_question_for_the_other_player_does_not_name_the_card():

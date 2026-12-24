@@ -108,7 +108,11 @@ const arte = (figura, razza) => `<svg class="scena"><use href="#s-${scenaDi(razz
 // ------------------------------------------------------------------ testi delle carte
 // "Parola *(spiegazione)*": la parola si sottolinea, la spiegazione va sotto la carta ingrandita.
 const RX_SPIEGA = /([^.;,*]*?)(\s*)\*\(([^*]+)\)\*/g;
-function taglioFrase(f) { const k = f.lastIndexOf(":") + 1; return k && !/^\s*[+\-]?\d/.test(f.slice(k)) ? k : 0; }
+function taglioFrase(f) {
+  const due = f.match(/^.* e (?=Stanca$)/);                    // "ha +1 in questo scontro e Stanca": la parola spiegata è solo l'ultima
+  if (due) return due[0].length;
+  const k = f.lastIndexOf(":") + 1; return k && !/^\s*[+\-]?\d/.test(f.slice(k)) ? k : 0;
+}
 function testoCarta(t) {
   return mdish(String(t ?? "").replace(RX_SPIEGA, (_, frase) => {
     const k = taglioFrase(frase), f = frase.slice(k), lead = f.match(/^\s*/)[0];
