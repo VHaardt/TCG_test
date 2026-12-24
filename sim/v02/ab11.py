@@ -118,6 +118,8 @@ def mech_totals(recs):
         "Risonanze per partita (Q-035)": f("risonanze"),
         "Cenere per partita (Q-035)": f("cenere"),
         "Carte giocate per turno (Q-035)": tot["giocate"] / max(1, tot["turni_g"]),
+        "Stirpe che conta per partita (Q-035 giro 8)": f("stirpe_on") + f("stirpe_off"),
+        "Stirpe accesa % (Q-035 giro 8)": 100 * tot["stirpe_on"] / max(1, tot["stirpe_on"] + tot["stirpe_off"]),
         "Reazioni pagate anche con una Cicatrice per partita (Q-034)": f("r_scontate"),
         "Unità sulle carte giocate % (Q-034)": 100 * tot["unit_pl"] / max(1, tot["unit_pl"] + tot["reaz"] + tot["relic"] + tot["tactic"]),
         "Reliquie giocate per partita": f("relic"),
@@ -174,6 +176,22 @@ def main(argv=None):
     L += ["", "## Meccaniche", "", "| Metrica | " + " | ".join(names) + " |", "|---" * (1 + len(names)) + "|"]
     for key in A["mech"]:
         L.append(f"| {key} | " + " | ".join(f"{res[nm]['mech'][key]:.2f}" for nm in names) + " |")
+    st = {nm: U.stirpe_table(res[nm]["recs"], res[nm]["decks"]) for nm in names}     # Q-035 giro 8
+    L += ["", "## Stirpe per razza (Unità nelle liste; volte che conta per partita; % accesa)", "",
+          "| Razza | " + " | ".join(names) + " |", "|---" * (1 + len(names)) + "|"]
+    for race in sorted(set().union(*(st[nm][0] for nm in names))):
+        cells = []
+        for nm in names:
+            d = st[nm][0].get(race)
+            n = len(res[nm]["recs"])
+            cells.append("—" if d is None else f"{d['unita']} Unità; {(d['accesa'] + d['spenta']) / n:.2f}; "
+                         + ("—" if d["pct"] != d["pct"] else f"{d['pct']:.0f}%"))
+        L.append(f"| {race} | " + " | ".join(cells) + " |")
+    L += ["", "## Stirpe per carta (% accesa, volte)", "", "| Braccio | Carte |", "|---|---|"]
+    for nm in names:
+        cs = sorted(st[nm][1].items(), key=lambda kv: (kv[1]["razza"], kv[0]))
+        L.append(f"| {nm} | " + ", ".join(f"{cid} ({d['razza']}) {d['pct']:.0f}% di {d['accesa'] + d['spenta']}"
+                                          for cid, d in cs) + " |")
     track = [x for x in a.carte_traccia.split(",") if x]
     if track:
         L += ["", "## Carte tracciate (% giocata; Δ vittorie giocata − ferma)", "", "| Carta | " + " | ".join(names) + " |",

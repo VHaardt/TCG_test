@@ -6,9 +6,9 @@ cd "$(dirname "$0")/.."
 SRC=/mnt/project-files/tcg/set/v1.3
 DST=${1:-/mnt/project-files/tcg/set/v1.4}
 TMP=$(mktemp -d)
-P=rilascio/q035
+P=rilascio/q035                     # le fix in ordine di versione (ls -v): fix10 dopo fix9
 python3 -m sim.v02.patch11 --base "$SRC" --patch $P/rosso.json $P/blu.json $P/nero.json $P/verde.json $P/neutre.json \
-    $(ls $P/fix*.json 2>/dev/null) --out "$TMP" > /dev/null
+    $(ls -v $P/fix*.json 2>/dev/null) --out "$TMP" > /dev/null
 mkdir -p "$DST"
 python3 - "$TMP" "$DST" <<'PY'
 import csv, json, sys
