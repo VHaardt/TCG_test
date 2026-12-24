@@ -79,7 +79,7 @@ Un **round** è un turno di G1 seguito da un turno di G2. Il tracciato dice a en
 |---|---|---|
 | **Mazzo** | Nessuno | Si pesca dalla cima |
 | **Mano** | Solo tu | Al massimo {{hand_limit}} carte alla fine del tuo turno |
-| **Vita** | **Nessuno, neanche tu** | tante carte coperte sotto il Leader quante la Vita iniziale scritta su di lui ({{life}}; Arden e Salgemma 4, Sanguinella 6); si prende sempre quella in cima |
+| **Vita** | **Nessuno, neanche tu** | tante carte coperte sotto il Leader quante la Vita iniziale scritta su di lui ({{life}}); si prende sempre quella in cima |
 | **Cicatrici** | Tutti | Le Vite perse, a faccia in su |
 | **Campo** | Tutti | Il Leader, fino a {{max_units}} Unità e fino a {{max_relics}} Reliquie |
 | **Scarti** | Tutti | Unità sconfitte, Tattiche e Reazioni usate, Reliquie spezzate, carte Attizzate. **In ordine**: l'ultima arrivata sta in cima |
@@ -96,7 +96,7 @@ Con {{max_relics}} Reliquie non puoi giocarne una terza. Con {{max_units}} Unit�
 2. Mettete il Leader in campo sul lato **Base**, dritto.
 3. Mescolate il mazzo e pescate **{{hand}} carte**.
 4. **Mulligan**, una volta sola, prima G1 e poi G2: puoi mettere in fondo al mazzo da 0 a {{mulligan_max}} carte della mano, nell'ordine che vuoi, e pescarne altrettante. Il mazzo non si rimescola.
-5. Mettete le prime **{{life}} carte** del mazzo (4 con Arden e Salgemma, 6 con Sanguinella: la Vita iniziale è scritta sul Leader) coperte sotto il Leader, senza guardarle: sono le vostre **Vite**.
+5. Mettete le prime **{{life}} carte** del mazzo (la Vita iniziale è scritta sul Leader) coperte sotto il Leader, senza guardarle: sono le vostre **Vite**.
 6. Il segnalino del round va prima della casella 1. Tutte le gemme sono nella scorta.
 7. Comincia G1.
 
@@ -406,7 +406,7 @@ Al più tardi, un giocatore perde nel Ripristino di G1 di questi round, a second
 
 | | Forza | Tempra | Vite iniziali | Massimo di Guardia |
 |---|---|---|---|---|
-| Lato Base | {{leader_power}} | {{tempra}} ({{tempra_tarda}} dal round {{tempra_tardo}}) | {{life}} (Arden e Salgemma 4, Sanguinella 6) | {{guard_max}} |
+| Lato Base | {{leader_power}} | {{tempra}} ({{tempra_tarda}} dal round {{tempra_tardo}}) | {{life}} | {{guard_max}} |
 | Lato Risvegliato | {{leader_power_awakened}} | {{tempra_risv}} ({{tempra_tarda}} dal round {{tempra_tardo}}) | — | {{guard_max_awakened}} |
 
 - Il Leader è sempre in gioco: non può essere sconfitto, rimosso né Stancato. Non può opporsi.

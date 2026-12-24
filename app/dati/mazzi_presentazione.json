@@ -18,14 +18,14 @@
       "gruppo": "iniziale",
       "difficolta": "facile",
       "descrizione": "Due ondate per turno: i Demoni che entrano raddrizzano chi ha già attaccato, i Goblin colpiscono in massa e finiscono le Unità ruotate. Con almeno 3 gemme in un attacco Arden dà +1 a chi colpisce; da Risvegliato fa più forti le Unità con Assalto.",
-      "consiglio": "Ideale per la prima partita: attacca con un'Unità da poco, poi gioca un Demone che la raddrizza e attacca di nuovo. Arden ha solo 4 Vite."
+      "consiglio": "Ideale per la prima partita: attacca con un'Unità da poco, poi gioca un Demone che la raddrizza e attacca di nuovo."
     },
     "rif_LDR05_scudi_armati": {
       "titolo": "Scudi Corsari",
       "gruppo": "iniziale",
       "difficolta": "facile",
       "descrizione": "I Tritoni con Scudo tengono la linea e, con almeno 1 gemma nell'impegno, attaccano con +1. Con un altro Nano accanto, chi vince uno scontro si rialza, e il Capomastro rialza anche i compagni. Da Risvegliato passi all'assalto con chi ha Impeto.",
-      "consiglio": "Scegli scontri che vinci di sicuro: un Nano che sconfigge un'Unità può attaccare di nuovo. Salgemma ha solo 4 Vite."
+      "consiglio": "Scegli scontri che vinci di sicuro: un Nano che sconfigge un'Unità può attaccare di nuovo."
     },
     "rif_LDR03_sanguinare_per_accendere": {
       "titolo": "Sangue e Cenere",
@@ -45,14 +45,14 @@
       "titolo": "Muro dell'Abisso",
       "gruppo": "iniziale",
       "difficolta": "difficile",
-      "descrizione": "Difesa prima di tutto. Con almeno 1 gemma di Parata l'attaccante ha -2, e ogni Reazione fa risuonare Sirene, Portascudo e Conchiglia, che pescano o rimandano in mano chi ti ha attaccato. I Tritoni si oppongono insieme e vincono i pareggi.",
+      "descrizione": "Difesa prima di tutto. Con almeno 2 gemme di Parata l'attaccante ha -2, e ogni Reazione fa risuonare Sirene, Portascudo e Conchiglia, che pescano o rimandano in mano chi ti ha attaccato. I Tritoni si oppongono insieme e vincono i pareggi.",
       "consiglio": "Decidi bene quante gemme lasciare in Guardia: sono la tua arma. In difesa leggi quali carte farebbe risuonare ogni Reazione."
     },
     "rif_LDR06_ferite_e_caccia": {
       "titolo": "Ferite e Radici",
       "gruppo": "iniziale",
       "difficolta": "difficile",
-      "descrizione": "Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Elfi e Treant risuonano con le Tattiche; da Risvegliata i tuoi cacciatori vincono gli scontri.",
+      "descrizione": "Sanguinella spende le sue Vite: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Elfi e Treant risuonano con le Tattiche; da Risvegliata i tuoi cacciatori vincono gli scontri.",
       "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici, e alla fine arriva Morsangue."
     },
     "mix_M4_arden_sanguinante": {
