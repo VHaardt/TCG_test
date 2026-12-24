@@ -1236,8 +1236,12 @@ def prova(s, act, scelte):
     c = s.clone()
     calls = [0]
     extra, need, fonti = [], [], []
-    # un Fianco che non farebbe niente (Stancare nel turno avversario) non chiede su chi
-    senza_effetto = act[0] == "fianco" and act[1] is not None and dopo_fianco(s, s.decider(), act[1])[0]
+    # la riga di un Fianco che non farebbe niente (Stancare o raddrizzare nel turno avversario) non chiede su chi
+    senza_effetto = False
+    if act[0] == "fianco" and act[1] is not None:
+        q0 = s.decider()
+        mirate = {x.get("op") for x in (CARDS[s.unit(q0, act[1]).cid].fianco or {}).get("do", ()) if x.get("target")}
+        senza_effetto = q0 != s.active and mirate <= {"stanca", "raddrizza"} or dopo_fianco(s, q0, act[1])[0]
     base_fire = c.fire
 
     def fire(q, abilities, event, ctx, src=None, once=None):

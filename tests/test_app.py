@@ -175,7 +175,7 @@ def test_trigger_targets_are_asked_and_applied():
                 n0 = len(st.partita["s"].log)
                 _api("/api/bersaglio", {**a, "versione": v["versione"], "uid": alt})
                 if not st.partita["attesa"]:                  # la stessa mossa può chiedere un secondo bersaglio prima di scattare
-                    assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]) or gia, cid
+                    assert any(ln.strip().startswith(f"{E.CARDS[cid].name} di P{d['side'] + 1}") for ln in st.partita["s"].log[n0:]) or gia, (cid, d, st.partita["mosse"][-1], st.partita["s"].log[max(0, n0 - 6):])
                     asked += 1
                 continue
             _api("/api/azione", {**a, "versione": v["versione"], "indice": rng.choice(v["azioni"])["i"]})
@@ -1242,3 +1242,16 @@ def test_legami_del_leader_solo_da_risvegliato():
     cat = core.dati().catalogo()
     assert any(w.get("risv") for x in cat["leader"] for w in x["legami"]["cerca"])
     assert "riprende" in next(c for c in cat["carte"] if c["id"] == "ROS-025")["legami"]["offre"]
+
+
+def test_il_fianco_in_difesa_non_chiede_un_bersaglio_inutile():
+    s, q = _campo()
+    s.p[q].hand[:] = []
+    att = _unita(s, q, "ROS-004")
+    for _ in range(2):
+        _unita(s, q, "VER-014")                             # due Unità con Scudo: Stancarle sarebbe una scelta
+    aiuto = _unita(s, 1 - q, "VER-014")                     # "+1 Forza; nel tuo turno, Stanca un'Unità con Scudo"
+    s.step(("attack", att.uid))
+    while s.phase != "fianco_def":
+        s.step(("fianco", None))
+    assert core.prova(s, ("fianco", aiuto.uid), [])[1] is None
