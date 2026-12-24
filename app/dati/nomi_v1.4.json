@@ -194,7 +194,8 @@
   "Q35-BLU-14": "Sirena delle Secche",
   "Q35-NER-14": "Scheletro Ricomposto",
   "Q35-VER-14": "Elfa del Rovo Cantore",
-  "Q35-VER-13": "Goblin Spaccateste"
+  "Q35-VER-13": "Goblin Spaccateste",
+  "Q35-ROS-14": "Diavoletto Battistrada"
  },
  "leader": {
   "LDR-01": "Arden, Re delle Forge del Bosco",
@@ -402,7 +403,8 @@
   "Q35-BLU-14": "Sirene",
   "Q35-NER-14": "Non-morti",
   "Q35-VER-14": "Elfi",
-  "Q35-VER-13": "Goblin"
+  "Q35-VER-13": "Goblin",
+  "Q35-ROS-14": "Demoni"
  },
  "rarita": {
   "BLU-001": "R",

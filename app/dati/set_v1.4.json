@@ -40,7 +40,8 @@
      "text": "Le tue Unità con Assalto hanno +1 Forza."
     }
    ],
-   "life": 4
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 4 → 5 (la Vita 4 del giro 6 era tarata sulla semplice; con forte3 Arden 39%)."
   },
   {
    "id": "LDR-02",
@@ -50,18 +51,18 @@
     "B",
     "K"
    ],
-   "intent": "Blu/Nero: difesa con la Guardia; 63.7% negli incroci di E-014, da guardare in E6.",
+   "intent": "Blu/Nero: difesa con la Guardia. Q-035 giro 9: il −2 vuole 2 gemme di Parata. Con forte3 Maera vinceva il 62% soprattutto per stallo; ora sceglie fra il −2 (2 gemme in uno scontro) e una Reazione pagata con una gemma.",
    "base": [
     {
      "static": "combat",
      "role": "defense",
      "if": [
       {
-       "pugno_ge": 1
+       "pugno_ge": 2
       }
      ],
      "att_mod": -2,
-     "text": "Quando difendi, se hai almeno 1 gemma di Parata, l'attaccante ha −2 in questo scontro."
+     "text": "Quando difendi, se hai almeno 2 gemme di Parata, l'attaccante ha −2 in questo scontro."
     }
    ],
    "awakened": [
@@ -195,8 +196,8 @@
      "text": "Le tue Unità con Impeto hanno +1 in questo scontro quando attaccano."
     }
    ],
-   "life": 4,
-   "_note": "Ciclo 05 F1: Vita iniziale 4 (R-032)."
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 4 → 5 (37% con forte3: con le partite lunghe dell'IA forte la Vita 4 perde la corsa)."
   },
   {
    "id": "LDR-06",
@@ -281,8 +282,8 @@
      "text": "Le tue Unità con Caccia hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità."
     }
    ],
-   "life": 6,
-   "_note": "Ciclo 05 F1: Vita iniziale 6 (R-032), Base L6-a."
+   "life": 5,
+   "_note": "Q-035 giro 9: Vita 6 → 5 (61% con forte3; con la semplice 46,8 → 42)."
   }
  ],
  "cards": [
@@ -933,18 +934,53 @@
      },
      "if": [
       {
-       "pugno_ge": 2
+       "target_is_unit": false
+      },
+      {
+       "scars_ge": 2
       }
      ],
      "value": 1,
      "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "reaction",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
     }
    ],
-   "text": "Le tue Unità che attaccano hanno +1 in questo scontro, se nell'impegno hai almeno 2 gemme. Più copie non si sommano.",
+   "text": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
    "rarity": "E",
-   "intent": "Payoff della puntata: ogni attacco con 2 gemme vale +3; spinge a impegnare invece di tenere Guardia.",
+   "intent": "Q-035 giro 9, ponte Rosso: le ferite diventano colpi sul Leader a metà partita (R8–R13, dove le partite forti si fermano). Arden e Salgemma la accendono dopo i primi colpi subiti: è la rimonta delle liste a Vita bassa. La Risonanza Reazione fa pescare chi para (Testata, Ghigno, Carica dell'Alce, Canto). Lo Spezza dà un attacco in più nel turno decisivo, una volta sola. Non vale contro le Unità. Il Saldo (2, 3 dal round 10) esclude l'OTK. Con forte3 vince il 47% quando giocata in Arden (lista 40%).",
    "vanilla_delta": 0,
-   "_note": "Unica aura rossa (regola 6). 'kind: unit' (R-006 E4): non vale per il Leader; 'stack: false' (R-006 N2). Bonus di scontro: non conta nelle 2 fonti (S-7). Sotto-braccio E2 con LDR-05."
+   "_note": "Unica aura rossa (regola 6). 'kind: unit' (R-006 E4): non vale per il Leader; 'stack: false' (R-006 N2). Bonus di scontro: non conta nelle 2 fonti (S-7). Sotto-braccio E2 con LDR-05.",
+   "spezza": {
+    "target": {
+     "side": "own",
+     "ready": false,
+     "cost_le": 3
+    },
+    "do": [
+     {
+      "op": "raddrizza",
+      "target": "chosen"
+     }
+    ]
+   },
+   "tags": [
+    "ponte"
+   ]
   },
   {
    "id": "ROS-019",
@@ -7746,6 +7782,46 @@
    "intent": "Q-035 giro 8, Goblin (orda): attacca per secondo. Chi ha Stancato prima (Goblin a Cinghiale VER-011, Sfondaporte VER-019, Rovenna che attacca, o lui stesso con la Risonanza di una Tattica come Laccio VER-002) gli prepara la preda. Attaccare nell'ordine sbagliato lo spreca.",
    "vanilla_delta": "F2 a costo 2 con rimozione condizionata",
    "race": "Goblin"
+  },
+  {
+   "id": "Q35-ROS-14",
+   "name": "Diavoletto Battistrada",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 3
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      },
+      {
+       "op": "att_mod",
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando attacca, ha +1 in questo scontro e Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "intent": "Q-035 giro 9, Arden (Demoni, Ondata): il Demone che attacca con un altro Demone in campo ruota il bloccante più grosso prima delle opposizioni, così il Leader con 3 gemme o Fuliggine Q35-ROS-02 arrivano sul Leader; la Ruotata è la preda del Cacciatore ROS-016, dello Sgozzaprede VER-008 e dello Stendardo Q35-ROS-01. Con il Rapace ROS-006 o il Fulmineo ROS-010 si raddrizza e attacca di nuovo. Da solo è un F2 da 2. Con forte3 vince il 47% quando giocato (Arden 40%), fra le carte migliori della lista.",
+   "race": "Demoni"
   }
  ]
 }

@@ -554,14 +554,14 @@ def test_ldr06_base_two_ways_to_pay_are_two_labelled_entries():
     Pronta; l'app le mostra come due voci, ognuna con il suo pagamento."""
     d = core.dati()
     L = {l["id"]: l for l in d.catalogo()["leader"]}
-    assert L["LDR-06"]["vite"] == 6 and L["LDR-05"]["vite"] == 4
+    assert L["LDR-06"]["vite"] == 5 and L["LDR-05"]["vite"] == 5   # Q-035 giro 9
     r = next(m for m in d.riferimento if m["leader"] == "LDR-06")
     cards = [c for c, k in r["carte"].items() for _ in range(k)]
     s = E.new_game("LDR-06", cards, "LDR-06", cards, rules=d.rules, seed=2, log=True)
     s.round = 3
     q = s.active
     p = s.p[q]
-    assert len(p.life) == 6
+    assert len(p.life) == 5
     p.scars = [[p.life.pop(), False, "t"] for _ in range(3)]
     p.units = [E.Unit(950, "NEW-V05", True)]
     s.p[1 - q].units = [E.Unit(960, "NEW-V05", True)]
