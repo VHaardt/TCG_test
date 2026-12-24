@@ -187,7 +187,7 @@ def parte(testo, titolo):
 
 def riga_eco(testo):
     """Che cosa fa la Risonanza di una carta, senza ripetere quando scatta e le postille."""
-    t = re.sub(r"\s*\*\([^)]*\)\*|\s*Più copie non si sommano\.", "", parte(testo, r"Risonanza \w+"))
+    t = re.sub(r"\s*\*\([^)]*\)\*|\s*Più copie non si sommano\.", "", parte(testo, r"(?:Stirpe — )?Risonanza \w+"))
     t = re.sub(r"^(quando giochi|dopo uno scontro in cui giochi) un[^,]*, ", "", t)
     return t[:1].upper() + t[1:]
 
@@ -203,7 +203,7 @@ def card_dict(c, rarity=None, razza=None):
     return {"risonanza": sorted(risonanza), "fianco": parte(c.text, "Fianco") if getattr(c, "fianco", None) else "",
             "cenere": parte(c.text, "Cenere") if getattr(c, "cenere", None) else "",
             "eco": riga_eco(c.text) if risonanza else "",
-            "stirpe": parte(c.text, "Stirpe"),
+            "stirpe": parte(c.text, r"Stirpe(?: — Risonanza \w+)?"),
             "scia": tipi_scia(c), "spezza": bool(c.spezza), "spezza_difesa": c.type == "relic" and bool(c.react),
             "id": c.id, "nome": c.name, "tipo": TIPI.get(c.type, c.type), "costo": c.cost,
             "colori": list(c.colors), "forza": c.power if c.type == "unit" else None,
@@ -303,7 +303,11 @@ class Draft:
         v = 1.5 * (1 - n_costo / (self.CURVA.get(c.cost, 2) * quota + 1)) + 2 * (1 - n_tipo / (self.TIPI.get(c.type, 4) * quota + 1))
         if c.type == "unit":
             v += 0.4 * ((c.power or 0) - c.cost) + 0.3 * bool(c.abilities)
-        return v + 0.5 * (cid in self.carte)
+        # le carte già prese che si accendono a vicenda: razza della Stirpe e tipo della Risonanza
+        razza = lambda x: CARDS[x].race and any("stirpe" in json.dumps(y.abilities, default=str) for y in (c, CARDS[x])) and CARDS[x].race == c.race
+        eco = lambda x, y: any(ab.get("trigger") == "on_own_play" and ab.get("tipo") == y.type for ab in x.abilities)
+        legate = sum(k for x, k in self.carte.items() if razza(x) or eco(c, CARDS[x]) or eco(CARDS[x], c))
+        return v + 2 * min(1, legate / max(4, 0.4 * self.scelte)) + 0.5 * (cid in self.carte)
 
     def vista(self):
         return {"leader_offerta": self.leader_offerta, "leader": self.leader, "carte": self.carte,
@@ -1175,7 +1179,24 @@ def passo(s, act):
     conto = _conto_a_parole(s, act) if act[0] == "parry" else None
     for _ in range(carte_di_troppo(s, act)):
         scarta(s, scarto_predefinito(s))
-    s.step(act)
+    base = s.fire
+
+    def fire(q, abilities, event, ctx, src=None, once=None):
+        """Il motore tace la Stirpe: se un suo effetto ha cambiato qualcosa, il registro la nomina prima dell'effetto."""
+        mu = s.unit(q, ctx.get("self")) if isinstance(ctx.get("self"), int) else None
+        cid = src if src in CARDS else mu.cid if mu else None
+        accesa = event != "on_own_play" and cid and any(        # la Risonanza ha già la sua riga
+            ab.get("trigger") == event and any(c.get("stirpe") or c.get("stirpe_turno") for c in ab.get("if") or []) and s.cond_ok(q, ab["if"], ctx)
+            for ab in abilities)
+        prima, n0 = accesa and _impronta(s), len(s.log)
+        base(q, abilities, event, ctx, src, once)
+        if accesa and _impronta(s) != prima:
+            s.log.insert(n0, f"    P{q + 1}: {CARDS[cid].name} attiva la Stirpe")
+    s.fire = fire
+    try:
+        s.step(act)
+    finally:
+        del s.fire
     log = s.log
     if conto:
         n = next((n for n in range(k, len(log)) if EVENTI_RX["scontro"].search(log[n])), None)
@@ -1185,9 +1206,12 @@ def passo(s, act):
         return
     for n in range(len(log) - 1, k - 1, -1):
         m = EVENTI_RX["scontro"].search(log[n])
-        if not m or int(m["fa"]) < int(m["db"]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
+        if not m or int(m["fa"]) < int(m["db"]):
             continue
-        att = next(int(x[3]) - 1 for x in reversed(log[:n]) if " attacca con" in x)
+        inizio = next(x for x in range(n - 1, -1, -1) if " attacca con" in log[x])
+        if any(" oppone " in x or "(Caccia" in x for x in log[inizio:n]):
+            continue
+        att = int(log[inizio][3]) - 1
         d = 1 - att
         dopo = log[n + 1:]
         if any(x.startswith(f"    P{d + 1} perde 1 Vita") for x in dopo):
@@ -1240,7 +1264,7 @@ def prova(s, act, scelte):
     candidato si risolvono da sole; la domanda è la prima con più candidati ancora senza risposta."""
     c = s.clone()
     calls = [0]
-    extra, need, fonti = [], [], []
+    extra, need, fonti, eventi_ = [], [], [], []
     # la riga di un Fianco che non farebbe niente (Stancare o raddrizzare nel turno avversario) non chiede su chi
     senza_effetto = False
     if act[0] == "fianco" and act[1] is not None:
@@ -1251,10 +1275,12 @@ def prova(s, act, scelte):
 
     def fire(q, abilities, event, ctx, src=None, once=None):
         fonti.append(src or (c.unit(q, ctx.get("self")).cid if isinstance(ctx.get("self"), int) and c.unit(q, ctx.get("self")) else None))
+        eventi_.append(event)
         try:
             return base_fire(q, abilities, event, ctx, src, once)
         finally:
             fonti.pop()
+            eventi_.pop()
 
     def chiedi(q, cands, default, tipo, side):
         k = calls[0]
@@ -1270,6 +1296,8 @@ def prova(s, act, scelte):
         testo = CARDS[fonte].text if fonte in CARDS else ""
         if act[0] in ("fianco", "brucia", "attizza") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
             testo = parte(testo, "Fianco" if act[0] == "fianco" else "Cenere") or testo
+        if eventi_ and eventi_[-1] == "on_own_play" and fonte in CARDS:
+            testo = "Risuona: " + (riga_eco(testo)[:1].lower() + riga_eco(testo)[1:]) if riga_eco(testo) else testo
         if fonte in LEADERS:
             testo = " ".join(ab.get("text", "") for ab in c.leader_abilities(q))
         need.append({"q": q, "side": side, "cands": list(cands), "default": default, "fonte": fonte,
@@ -1337,6 +1365,7 @@ EVENTI = [
     ("attizza", re.compile(r"^  P(?P<p>[12]) brucia (?P<carta>.+?)(?P<sola> senza giocare altro)?$")),
     ("congeda", re.compile(r"^  P(?P<p>[12]) congeda (?P<carta>.+) per far posto$")),
     ("fianco", re.compile(r"^    P(?P<p>[12]): (?P<carta>.+) fa Fianco$")),
+    ("stirpe", re.compile(r"^    P(?P<p>[12]): (?P<carta>.+) attiva la Stirpe$")),
     ("risuona", re.compile(r"^    (?:P(?P<p>[12]): )?(?P<carta>.+) risuona$")),
     ("oppone", re.compile(r"^    P(?P<p>[12]) oppone (?P<carta>.+)$")),
     ("scontro", re.compile(r"pugni: attaccante (?P<a>\d+), difensore (?P<d>\d+)(?: \+ (?P<carta>.+?))? -> (?P<fa>-?\d+) contro (?P<db>-?\d+)")),
@@ -1460,8 +1489,8 @@ def cronaca(log, nomi, q, ultime=160):
         elif re.search(r"P[12] perde \(", riga):
             motivo = re.search(r"\((\w+)\)", riga)
             t = f"P{re.search(r'P([12])', riga)[1]} perde: {FINE.get(motivo[1], motivo[1]) if motivo else ''}"
-        elif e["t"] in ("attizza", "fianco", "risuona") and e.get("carta") in CARDS:
-            come = {"attizza": "Cenere", "fianco": "Fianco", "risuona": r"Risonanza \w+"}[e["t"]]
+        elif e["t"] in ("attizza", "fianco", "risuona", "stirpe") and e.get("carta") in CARDS:
+            come = {"attizza": "Cenere", "fianco": "Fianco", "risuona": r"Risonanza \w+", "stirpe": "Stirpe"}[e["t"]]
             testo = CARDS[e["carta"]].text
             riga_carta = re.sub(r"\s*\*\([^)]*\)\*|\*", "", riga_eco(testo) if e["t"] == "risuona" else parte(testo, come)).rstrip(".")
             if riga_carta:
@@ -1472,7 +1501,7 @@ def cronaca(log, nomi, q, ultime=160):
         t = re.sub(r"^(.+): Stancata", r"\1: ruotata (Stanca)", t)
         t = re.sub(r"^(P[12]) congeda (.+) per far posto$", r"\1 congeda \2: va negli Scarti per far posto", t)
         t = re.sub(r"^(P[12]) brucia ", r"\1 Attizza ", t)
-        t = re.sub(r"^(P[12]): (.+) fa Fianco\b", r"\2 di \1 fa Fianco", t)
+        t = re.sub(r"^(P[12]): (.+) (fa Fianco|attiva la Stirpe)\b", r"\2 di \1 \3", t)
         t = re.sub(r"fa il mulligan di (\d+) carte", lambda mm: "cambia 1 carta" if mm[1] == "1" else f"cambia {mm[1]} carte", t)
         for l in LEADERS.values():
             for prima, dopo in (("con ", "con il Leader"), ("di ", "del Leader"), ("", l.name.split(",")[0])):

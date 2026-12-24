@@ -27,7 +27,7 @@ function aggiornaStato(st) {
     if (mazzoRivincita) { const m = mazzoRivincita; mazzoRivincita = null; if (!st.giocatori[st.io].pronto) mandaMazzo(m); }
   }
   // chi non ha mai giocato vede le idee di base: con un amico già nella stanza, così nessuno aspetta a mani in scelta
-  if ((inPartita || !st.giocatori.some((g) => g.ia)) && !PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee();
+  if ((inPartita || st.giocatori.length > 1 && !st.giocatori.some((g) => g.ia)) && !PREF.idee_viste && !PREF.guida_fatta && st.modalita !== "guidata" && REGOLE && !$("dialog")) apriIdee();
 }
 
 // in due: chi entra, chi esce e di chi è la scelta si dicono anche nel titolo della scheda, e col suono se si guarda altrove

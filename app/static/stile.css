@@ -417,3 +417,6 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
   #tavolo:has(#foglio:not(.nascosto)) .unita { --h: max(58px, min(96cqh, calc((100cqw - 4 * 6px) / var(--posti, 4) * 1.32))); }
 }
 body:has(#assente) #tavolo { height: calc(100dvh - 2.1rem); min-height: 0; } @media (max-width: 860px) { #assente { font-size: .8rem; padding-inline: .4rem; } }
+.u-nome { font-size: max(10cqw, 10px); } .cl-nome b { overflow-wrap: anywhere; }
+@container (max-width: 80px) { .u-corpo > .u-nome { display: none; } .u-corpo > .c-forza { min-width: 40cqw; height: 36cqw; } .u-corpo > .c-forza b { font-size: 36cqw; } .u-segni span { width: 27cqw; height: 27cqw; } .u-segni .ico { width: 21cqw; height: 21cqw; } }
+@media (max-width: 860px) and (orientation: portrait) { .m-sfida .cl-nome b, .leader-scelta .cl-nome b { font-size: clamp(.95rem, 4.6vw, 1.4rem); overflow-wrap: normal; } }

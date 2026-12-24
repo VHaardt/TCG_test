@@ -61,6 +61,7 @@ function filo(da, a, scritta, ritardo = 0) {
   setTimeout(() => muovi(s, [{ opacity: 1 }, { opacity: 0 }], 260).then(() => s.remove()), (ritardo + 1400) * ritmo());
 }
 // che cosa si è acceso fra un fotogramma e il successivo: una Forza che sale per merito di un'altra carta o degli Scarti
+const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 function legamiAccesi(prima, f) {
   const out = [], per = (u) => (u?.mod || []).reduce((m, x) => m.set(x.fonte, (m.get(x.fonte) || 0) + x.v), new Map());
   for (const [lato, k] of [["io", "io"], ["avv", "avversario"]]) {
@@ -99,10 +100,17 @@ async function animCombo(prima, f, ev) {
       const g = e.chi === "io" ? "io" : "avversario", cb = f.combattimento, attacca = cb && cb.attacca_tu === (e.chi === "io");
       const u = f[g].unita.find((x) => x.id === e.carta && !x.pronta && prima[g].unita.some((y) => y.uid === x.uid && y.pronta));
       if (u && cb) filo(entita(e.chi, u.uid), entita(e.chi, (attacca ? cb.att_ref : cb.bersaglio_ref) ?? "L"), `Fianco: ${nudo(CARTA[e.carta].fianco)}`, n++ * 90);
-    } else if (e.t === "risuona") {
-      const chi = e.chi || (prima.attivo_sei_tu ? "io" : "avv"), el = $$(`#campo-${chi} [data-card="${e.carta}"]`).pop();
+    } else if (e.t === "risuona" || e.t === "stirpe") {
+      const chi = e.chi || (prima.attivo_sei_tu ? "io" : "avv"), el = $$(`#campo-${chi} [data-card="${e.carta}"]`).pop(), c = CARTA[e.carta];
       if (!el) continue;
-      const [x, y] = centro(R(el)), s = effimero(`<b>${ico("risonanza")} ${esc(nomeC(e.carta))}</b>${CARTA[e.carta].eco ? `<span>${testoCarta(CARTA[e.carta].eco)}</span>` : ""}`, "eco", [Math.max(130, Math.min(innerWidth - 130, x)), y]);
+      const testo = e.t === "stirpe" ? maiuscola(senzaPostille(c.stirpe).replace(/^quando [^,]*, (se .*?, )?/i, "")) : c.eco;      // la condizione si è già avverata: basta l'effetto
+      // chi è appena entrato sta ancora volando dalla mano al campo: si aspetta che arrivi
+      await Promise.race([Promise.all(el.getAnimations().map((x) => x.finished.catch(() => {}))), attesa(450)]);
+      if (e.t === "stirpe") {                                  // il filo parte da chi della stessa razza la accende
+        const amico = f[chi === "io" ? "io" : "avversario"].unita.find((u) => CARTA[u.id].razza === c.razza && entita(chi, u.uid) !== el);
+        if (amico) filo(entita(chi, amico.uid), el, "Stirpe", n * 90);
+      }
+      const [x, y] = centro(R(el)), s = effimero(`<b>${ico(e.t === "stirpe" ? "stirpe" : "risonanza")} ${e.t === "stirpe" ? `Stirpe, ${esc(c.razza)}` : esc(c.nome)}</b>${testo ? `<span>${testoCarta(testo)}</span>` : ""}`, "eco", [Math.max(130, Math.min(innerWidth - 130, x)), y]);
       muovi(el, [{ filter: "none" }, { filter: "drop-shadow(0 0 16px var(--oro)) brightness(1.35)" }, { filter: "none" }], 700);
       muovi(s, [{ opacity: 0, transform: "translate(-50%,-20%) scale(.6)" }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.12 }, { opacity: 1, transform: "translate(-50%,-90%) scale(1)", offset: 0.88 }, { opacity: 0, transform: "translate(-50%,-130%)" }], 2000).then(() => s.remove());
       n++;
@@ -123,6 +131,10 @@ function nomiLegami(id, carte, leader, max = 3) {
   const xs = Object.entries(carte).filter(([x, k]) => x !== id && k > 0 && legami(id, x).length).sort((a, b) => b[1] - a[1]).map(([x]) => x);
   if (leader && legami(id, leader).length) xs.unshift(leader);
   return xs.length ? `<span class="n-legami">si combina con ${xs.slice(0, max).map((x) => esc(LEAD[x] ? breveL(x) : nomeC(x))).join(", ")}${xs.length > max ? ` e altre ${xs.length - max}` : ""}</span>` : '<span class="n-legami"></span>';
+}
+// le Stirpi che nel mazzo hanno pochi compagni di razza: [carta, quanti altri]
+function stirpiSole(carte, minimo = 4) {
+  return Object.keys(carte).filter((x) => carte[x] > 0 && CARTA[x]?.razza && CARTA[x].stirpe).map((x) => [x, Object.entries(carte).reduce((n, [y, k]) => n + (CARTA[y]?.razza === CARTA[x].razza ? k : 0), 0) - 1]).filter(([, n]) => n < minimo);
 }
 // le Risonanze che nel mazzo hanno poche carte per scattare: [carta che risuona, quante carte la accendono]
 function risonanzeSpente(carte, minimo = 5) {
