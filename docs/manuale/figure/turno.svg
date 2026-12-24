@@ -19,7 +19,7 @@
 <rect x="458" y="10" width="200" height="230" rx="12" class="riq-att"/>
 <text x="474" y="42" class="t-tit">3 · Principale</text>
 <line x1="474" y1="56" x2="642" y2="56" class="divisore"/>
-<text x="474" y="86" style="font-size:17px">Gioca carte</text>
+<text x="474" y="86" style="font-size:17px">Gioca carte, Attizza</text>
 <text x="474" y="116" style="font-size:17px">Usa abilità ⟳</text>
 <text x="474" y="146" style="font-size:17px">Rimargina</text>
 <text x="474" y="176" style="font-size:17px">Attacca (sei passi)</text>

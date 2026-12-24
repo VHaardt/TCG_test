@@ -242,7 +242,11 @@ def test_hits_that_take_no_life_say_why():
         log = s.log
         for n, ln in enumerate(log):
             m = rx.search(ln)
-            if not m or int(m[1]) < int(m[2]) or "oppone" in log[n - 1] or "(Caccia" in log[n - 1]:
+            if not m or int(m[1]) < int(m[2]):
+                continue
+            # fra l'attacco e il confronto possono esserci i Fianchi con i loro effetti
+            prima = log[next(k for k in range(n, -1, -1) if "attacca con" in log[k]):n]
+            if any("oppone" in x for x in prima) or "(Caccia" in prima[0]:
                 continue
             # fra lo scontro e la Vita persa possono esserci i pagamenti e gli effetti della Reazione
             dopo = list(itertools.takewhile(lambda x: "attacca con" not in x and not x.startswith("---"), log[n + 1:]))
@@ -443,22 +447,23 @@ def test_any_cost_menu_on_ner002_ner019_and_cycle04_names():
     d = core.dati()
     C = {c["id"]: c for c in d.catalogo()["carte"]}
     assert C["NEW-V05"]["nome"] != "NEW-V05" and C["NEW-B06"]["nome"] != "NEW-B06" and C["NEW-B06"]["max"] == 1
-    assert sum(m["nome"].startswith("rif_") for m in d.riferimento) == 6 and any("NEW-B06" in m["carte"] for m in d.riferimento)
+    assert sum(m["nome"].startswith("rif_") for m in d.riferimento) == 6
     r0, r1 = d.riferimento[0], d.riferimento[1]
     L = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
     s = E.new_game(r0["leader"], L(r0), r1["leader"], L(r1), rules=d.rules, seed=1, log=True)
     s.round = 3
     q = s.active
     s.p[q].hand, s.p[q].brace = ["NER-002", "NER-019"], 6
-    s.p[q].units = [E.Unit(950, "NEW-V05", True), E.Unit(951, "NEW-B06", False)]
+    s.p[q].units = [E.Unit(950 + k, "NEW-V05", True) for k in range(3)] + [E.Unit(953, "NEW-B06", False)]
     s.p[1 - q].units = [E.Unit(960, "NEW-V05", False)]
     for cid in ("NER-002", "NER-019"):
-        pag = sorted(core.etichetta(s, q, a)["pagamento"] for a in s.legal_actions() if a[0] == "play" and a[1] == cid)
-        assert pag == ["Stanca " + s.describe(q, 950), "perdi 1 Vita"], (cid, pag)    # solo le Unità Pronte
+        pag = {core.etichetta(s, q, a)["pagamento"] for a in s.legal_actions() if a[0] == "play" and a[1] == cid and len(a) < 5}
+        quante = next(x["stanca_own"] for x in E.CARDS[cid].play["costs"][0]["any"] if "stanca_own" in x)
+        assert "perdi 1 Vita" in pag and all(x.count("Stanca") == quante and s.describe(q, 953) not in x for x in pag - {"perdi 1 Vita"}) and len(pag) > 1, (cid, pag)    # solo le Unità Pronte
 
 
 def test_q027_new_i04_free_reaction_only_with_no_gems_on_own_unit():
-    """Q-027: NEW-I04 (costo 0) si offre solo quando il bersaglio è una tua Unità e impegni 0 gemme;
+    """NEW-I04 (costo 0) si offre solo quando il bersaglio è una tua Unità, dalla 1.4 anche con gemme di Parata;
     nell'app risulta "costo 0" e il conto dello scontro la conta (gratis)."""
     d = core.dati()
     C = {c["id"]: c for c in d.catalogo()["carte"]}
@@ -482,14 +487,14 @@ def test_q027_new_i04_free_reaction_only_with_no_gems_on_own_unit():
     assert not [x for x in s.legal_actions() if x[0] == "parry" and x[2]]          # bersaglio il Leader
     s, q = scontro("unita")
     con = [x for x in s.legal_actions() if x[0] == "parry" and x[2]]
-    assert [x[1] for x in con] == [0]                                              # solo con 0 gemme
+    assert [x[1] for x in con] == [0, 1, 2]
     lab = core.etichetta(s, q, con[0])
     assert "(costo 0)" in lab["testo"] and lab["carta"] == "NEW-I04"
     s.combat.d, s.combat.react = 0, None
     senza = core.conto_scontro(s, s.combat, 0, 0)
     s.combat.react = con[0][2]
     conto = core.conto_scontro(s, s.combat, 0, 0)
-    assert any(x["t"] == f"Reazione {E.CARDS['NEW-I04'].name} (gratis)" for x in conto["dif"]) and conto["db"] == senza["db"] + 2
+    assert any(x["t"] == f"Reazione {E.CARDS['NEW-I04'].name} (gratis)" for x in conto["dif"]) and conto["db"] == senza["db"] + 1
 
 
 def test_log_events_find_cards_by_their_q029_names():
@@ -664,7 +669,7 @@ def test_client_files_match_the_served_version():
         regole = json.load(f)
     assert regole["preset"] == core.VERSIONE["regole"], "rilancia tools/manuale/build.py col preset di versione.json"
     capitoli = {x["id"] for x in regole["sezioni"]}
-    assert len(regole["idee"]) == 7 and all(a["capitolo"] in capitoli for a in regole["aiuti"].values())
+    assert len(regole["idee"]) == 8 and all(a["capitolo"] in capitoli for a in regole["aiuti"].values())
     with open(os.path.join(static, "arte.json"), encoding="utf-8") as f:
         arte = json.load(f)
     usate = {x for k in ("leader", "carte", "riserva", "interfaccia") for x in arte[k].values()}
@@ -701,7 +706,7 @@ def test_guided_match_follows_its_script_to_victory():
         _api("/api/azione", {**a, "versione": v["versione"], "indice": g["mossa"]})
         passi += 1
     assert v["fine"]["hai_vinto"] and v["round"] <= 8 and len(server.REG.get(a["codice"]).partita["mosse"]) > len(core.GUIDA["copione"])
-    assert gruppi == {"gioca", "attacca", "gemme", "parata", "opposizione", "rimargina", "turno"}
+    assert gruppi == {"gioca", "attacca", "gemme", "parata", "opposizione", "rimargina", "turno", "fianco", "attizza"}
     assert core.GUIDA["copione"][-1]["io"] == "libero"
     tipi = {core.CARDS[x["io"].split()[1]].type for x in core.GUIDA["copione"] if x.get("io", "").startswith("gioca")}
     assert tipi == {"unit", "tactic", "relic"} and any(" con " in x.get("io", "") for x in core.GUIDA["copione"])
@@ -1040,7 +1045,9 @@ def test_scia_lights_with_the_number_of_cards_the_rules_say():
     n = core.dati().rules.scia_profondita
     assert st.vista(0)["partita"]["regole"]["scia"] == n
     with open(os.path.join(os.path.dirname(core.__file__), "static", "regole.json"), encoding="utf-8") as f:
-        assert f"prime {n} carte" in json.load(f)["chiavi"]["Scia"]
+        chiavi = json.load(f)["chiavi"]
+    if any(core.tipi_scia(c) for c in core.CARDS.values() if c.id in {x["id"] for x in core.dati().catalogo()["carte"]}):
+        assert f"prime {n} carte" in chiavi["Scia"]          # dalla 1.4 nessuna carta ha più la Scia
 
 
 def test_computer_does_not_waste_attack_gems():

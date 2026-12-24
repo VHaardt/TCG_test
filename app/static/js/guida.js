@@ -59,7 +59,7 @@ const Guida = {
       if (pan?.classList.contains("nascosto")) return $(`#foglio [data-dif="${pan.dataset.pan}"]`);
       return b?.classList.contains("nascosto") ? $(`[data-paga="${b.dataset.con}"]`, pan) : b;
     }
-    if (["gemme", "opposizione"].includes(a.gruppo)) return $(`#foglio [data-i="${a.i}"]`);
+    if (["gemme", "opposizione", "fianco", "attizza"].includes(a.gruppo)) return $(`#foglio [data-i="${a.i}"]`);
     return a.sorgente === "L" ? quadro(entita("io", "L")) : entita("io", a.sorgente);
   },
   // il riquadro va dove copre meno la cosa di cui parla (e il foglio delle scelte)

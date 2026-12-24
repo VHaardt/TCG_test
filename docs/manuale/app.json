@@ -4,7 +4,7 @@
   [
    "Leader e Vite",
    "vita",
-   "Il tuo **Leader** è sempre in gioco. Ha di solito {{life}} **Vite**, coperte accanto a lui."
+   "Il tuo **Leader** è sempre in gioco. Ha {{life}} **Vite** (4 con Arden e Salgemma, 6 con Sanguinella), coperte accanto a lui."
   ],
   [
    "Le Cicatrici",
@@ -29,17 +29,22 @@
   [
    "Ruotarsi",
    "rinnovo",
-   "Chi attacca si **ruota** e non può difenderti fino al tuo prossimo turno. Le Unità appena giocate entrano ruotate."
+   "Chi attacca si **ruota** e non può difenderti fino al tuo prossimo turno. Le Unità appena giocate sono **Fresche**: attaccano e si oppongono dal tuo prossimo turno."
   ],
   [
    "Lo scontro",
    "forza",
    "Si attacca il Leader avversario, ma il difensore può **opporre** una sua Unità. Attacco **pari o superiore** alla difesa: a segno."
+  ],
+  [
+   "Le combo",
+   "risonanza",
+   "Le carte si aiutano: alcune **risuonano** quando ne giochi altre, alcune fanno **Fianco** a chi combatte, alcune danno il meglio se le **Attizzi**. L'ordine in cui giochi conta."
   ]
  ],
  "aiuti": {
   "main": {
-   "testo": "Gioca le carte illuminate, attacca con le Unità dritte, poi passa il turno. Le gemme che avanzi diventano Guardia.",
+   "testo": "Gioca le carte illuminate, attacca con le Unità dritte, poi passa il turno. Tocca una carta per vedere con che cosa si combina.",
    "capitolo": "il-turno"
   },
   "gemme": {
@@ -79,15 +84,15 @@
   },
   {
    "id": "fine",
-   "titolo": "Appena arrivata, è ruotata",
-   "testo": "Una carta **ruotata** non attacca e non difende: si raddrizza all'inizio del tuo prossimo turno. Solo chi ha **Assalto** entra dritta.",
+   "titolo": "Appena arrivata, è Fresca",
+   "testo": "Un'Unità appena giocata non attacca e non si oppone: potrà farlo dal tuo prossimo turno. Solo chi ha **Assalto** attacca subito.",
    "azione": "Passa il turno.",
    "capitolo": "dritto-e-ruotato"
   },
   {
    "id": "attacca",
    "titolo": "Il primo attacco",
-   "testo": "Può attaccare ogni tuo personaggio dritto, anche il Leader. Il bersaglio è il Leader avversario: le Unità si combattono solo se si mettono in mezzo, o con **Caccia**. La sua è ruotata, quindi non può.",
+   "testo": "Può attaccare ogni tuo personaggio dritto, anche il Leader. Il bersaglio è il Leader avversario: le Unità si combattono solo se si mettono in mezzo, o con **Caccia**. La sua è appena entrata, quindi non può.",
    "azione": "Tocca il tuo Leader e attacca.",
    "capitolo": "lattacco"
   },
@@ -122,20 +127,27 @@
   {
    "id": "tattica",
    "titolo": "Una Tattica apre la strada",
-   "testo": "Fermato! Ma ora l'avversario ha un'Unità dritta, che può opporsi. Le **Tattiche** hanno effetto subito e poi vanno negli Scarti: questa ruota la sua Unità.",
+   "testo": "Fermato! Ma ora la sua Unità può opporsi. Le **Tattiche** hanno effetto subito e poi vanno negli Scarti. Questa offre due effetti fra cui scegliere: ti serve quello che **Stanca**, cioè ruota.",
    "azione": "Gioca la Tattica, poi tocca l'Unità avversaria."
   },
   {
-   "id": "abilita_leader",
-   "titolo": "L'abilità del tuo Leader",
-   "testo": "Nessuno può opporsi, ma l'avversario ha 1 gemma di Guardia: serve più forza. Se metti almeno 2 gemme, i personaggi di questo Leader attaccano con +1.",
-   "azione": "Metti 2 gemme.",
-   "capitolo": "il-leader"
+   "id": "attizza",
+   "titolo": "Una gemma sola, una carta da 2",
+   "testo": "Il Demone costa 2 e ti resta 1 gemma. Una volta per turno puoi **Attizzare**: butti un'altra carta dalla mano, che paga 1 gemma al posto tuo.",
+   "azione": "Gioca il Demone illuminato.",
+   "capitolo": "le-combo"
+  },
+  {
+   "id": "cenere",
+   "titolo": "Buttala bene",
+   "testo": "Scegli che cosa Attizzare. Certe carte hanno una **Cenere**, un effetto che danno solo così: questa ti fa pescare. Non hai perso niente, e hai un'Unità in più.",
+   "azione": "Attizza la carta illuminata.",
+   "capitolo": "le-combo"
   },
   {
    "id": "opponi",
    "titolo": "Prova tu: salva la Vita",
-   "testo": "Non hai più Guardia e il colpo passa di sicuro. Chi può prenderlo al posto del Leader?",
+   "testo": "Non hai Guardia e il Demone è appena entrato: non può opporsi. Il colpo passa di sicuro: chi può prenderlo al posto del Leader?",
    "azione": "Scegli tu.",
    "capitolo": "lattacco",
    "prova": true,
@@ -144,14 +156,22 @@
   {
    "id": "sotto_colpo",
    "titolo": "Questo non lo fermi",
-   "testo": "Non hai né Guardia né Unità dritte. Capita: una Vita persa diventa una **Cicatrice**, e tra poco vedrai a che cosa serve.",
+   "testo": "Questa ha **Assalto**: attacca appena entrata. Non hai né Guardia né Unità che possano opporsi. Capita: la Vita persa diventa una **Cicatrice**, e tra poco vedrai a che cosa serve.",
    "azione": "Prosegui."
   },
   {
    "id": "reliquia",
    "titolo": "Una Reliquia resta sul tavolo",
-   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Alcune si **spezzano**, cioè si buttano per un effetto: nel tuo turno, o in difesa come farai tra poco.",
-   "azione": "Gioca la Reliquia."
+   "testo": "Le **Reliquie** non attaccano: danno un effetto finché restano in gioco. Questa **risuona** quando giochi una Tattica: raddrizza una tua Unità, che così può attaccare di nuovo.",
+   "azione": "Gioca la Reliquia.",
+   "capitolo": "le-combo"
+  },
+  {
+   "id": "risonanza",
+   "titolo": "Una carta, due effetti",
+   "testo": "Anche il Demone ha **Risonanza Tattica**: ruota un'Unità avversaria. Gioca una Tattica che fa solo pescare e guarda: la carta nuova arriva, e il difensore è fuori gioco.",
+   "azione": "Gioca la Tattica illuminata.",
+   "capitolo": "le-combo"
   },
   {
    "id": "prova_gemme",
@@ -163,24 +183,17 @@
    "capitolo": "lattacco"
   },
   {
-   "id": "tieni",
-   "titolo": "Tieni una gemma per la Reazione",
-   "testo": "Hai in mano delle **Reazioni**: si giocano solo mentre ti attaccano e si pagano con la Guardia. La gemma che avanzi serve a quello.",
-   "azione": "Passa il turno con 1 gemma avanzata.",
-   "capitolo": "le-gemme"
+   "id": "cicatrice_paga",
+   "titolo": "Una Cicatrice che para",
+   "testo": "5 contro 4, e non hai Guardia. Però hai una **Reazione**, che si gioca solo mentre ti attaccano, e una Cicatrice dritta: buttandola paga lei la gemma. In più questa Reazione ti fa pescare.",
+   "azione": "Tocca la Reazione e conferma.",
+   "capitolo": "vite-e-cicatrici"
   },
   {
-   "id": "non_basta",
+   "id": "non_opporre",
    "titolo": "Questo lascialo passare",
-   "testo": "La Guardia non basta: 6 contro 6, e in pareggio vince l'attacco. Potresti fermarlo buttando una carta, ma ti serviranno contro colpi peggiori. Stavolta perdi una Vita.",
-   "azione": "Non parare e tieni la gemma.",
-   "capitolo": "lattacco"
-  },
-  {
-   "id": "reazione",
-   "titolo": "Gioca una Reazione",
-   "testo": "Questo colpo è debole: si ferma da solo. Ma la gemma avanzata andrebbe persa, e questa Reazione fa anche **Attingere**, cioè pescare. Ogni linguetta è un modo di difenderti.",
-   "azione": "Tocca la Reazione, poi conferma con 1 gemma.",
+   "testo": "Il Demone potrebbe mettersi in mezzo, ma lo perderesti, e nel prossimo turno ti serve. Hai ancora 3 Vite: stavolta ne vale la pena.",
+   "azione": "Non opporre nessuno.",
    "capitolo": "lattacco"
   },
   {
@@ -191,17 +204,24 @@
    "capitolo": "il-leader"
   },
   {
-   "id": "scia",
-   "titolo": "La Scia",
-   "testo": "La Reazione appena usata è fra le prime {{scia_profondita}} carte dei tuoi Scarti: accende la **Scia Reazione** di questa Unità, che entrando ti fa pescare.",
-   "azione": "Gioca l'Unità illuminata.",
-   "capitolo": "gli-scarti-sono-una-risorsa"
+   "id": "rimargina",
+   "titolo": "Riprendi una Cicatrice",
+   "testo": "Questo si chiama **Rimarginare**: una volta per turno paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì, ed è una Reazione che ti servirà.",
+   "azione": "Tocca la Cicatrice illuminata.",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "fianco",
+   "titolo": "Chiama un Fianco",
+   "testo": "All'inizio di un attacco un'altra tua Unità dritta può ruotarsi per aiutare chi combatte: è il **Fianco**. Lo può fare anche se è appena entrata, e questa dà +1 Forza.",
+   "azione": "Chiama il Fianco illuminato.",
+   "capitolo": "lattacco"
   },
   {
    "id": "avv_oppone",
    "titolo": "L'avversario si oppone",
-   "testo": "La sua Unità si è messa in mezzo: ora combatti contro di lei, e la più debole va negli Scarti. La tua ha **Impeto 1**: se metti almeno 1 gemma prende +2.",
-   "azione": "Metti 1 gemma e sconfiggila.",
+   "testo": "La sua Unità si è messa in mezzo: ora combatti contro di lei. Sei già molto più forte, quindi non sprecare gemme: servono al prossimo attacco.",
+   "azione": "Non mettere gemme.",
    "capitolo": "lattacco"
   },
   {
@@ -212,30 +232,16 @@
    "capitolo": "come-si-vince_1"
   },
   {
-   "id": "spezza",
-   "titolo": "Spezza la Reliquia",
-   "testo": "Con la sola gemma sarebbe 7 contro 6: non basta. Con **Spezza in difesa** la Reliquia va negli Scarti e aggiunge +2, senza costare gemme. La perdi, ma salvi la Vita.",
-   "azione": "Tocca la Reliquia, poi conferma con 1 gemma.",
-   "capitolo": "parole-chiave"
-  },
-  {
-   "id": "cicatrice_paga",
-   "titolo": "Una Cicatrice che para",
-   "testo": "Non hai Guardia, ma hai una Cicatrice dritta: va negli Scarti e paga 1 gemma della Reazione. Se poi la Cicatrice è una Reazione, puoi anche giocarla direttamente da lì.",
-   "azione": "Tocca la Reazione, scegli la Cicatrice illuminata e conferma.",
-   "capitolo": "vite-e-cicatrici"
-  },
-  {
-   "id": "rimargina",
-   "titolo": "Riprendi una Cicatrice",
-   "testo": "Questo si chiama **Rimarginare**: una volta per turno paghi 1 gemma e riprendi in mano una Cicatrice. La Vita non torna, la carta sì. Il Leader può ancora attaccare.",
-   "azione": "Tocca la Cicatrice illuminata.",
-   "capitolo": "vite-e-cicatrici"
+   "id": "reazione",
+   "titolo": "Fermalo con una Reazione",
+   "testo": "La gemma da sola basterebbe a parare. Ma se la usi per la Reazione che hai ripreso ottieni di più: toglie 2 all'attacco e **Stritola** l'attaccante, che va negli Scarti. E il tuo Attizzatore ha **Risonanza Reazione**: peschi una carta.",
+   "azione": "Tocca la Reazione e conferma con 1 gemma.",
+   "capitolo": "lattacco"
   },
   {
    "id": "turno_tuo",
    "titolo": "Il turno è tuo",
-   "testo": "Hai ancora 5 gemme e fai quello che vuoi, nell'ordine che vuoi. Gioca altre carte: chi ha **Assalto** attacca subito. L'avversario è Alle Corde, senza ferite fresche e senza Guardia: **un colpo a segno e hai vinto**.",
+   "testo": "Hai 6 gemme e l'avversario è Alle Corde: **un colpo a segno sul Leader e hai vinto**. Prima, se vuoi, prova le combo: una Tattica fa risuonare il Demone e il Gong, e il Diavoletto, grazie alla **Stirpe** del Demone, raddrizza chi ha già attaccato.",
    "azione": "Gioca, poi dai il colpo finale.",
    "capitolo": "come-si-vince_1"
   }
@@ -248,6 +254,8 @@
   "parata": "**Scegli** la risposta illuminata.",
   "gemme": "**Scegli** quante gemme mettere: segui il bordo illuminato.",
   "rimargina": "**Tocca** la Cicatrice illuminata.",
-  "libero": "**Il turno è tuo:** gioca altre carte, oppure attacca e vinci."
+  "libero": "**Il turno è tuo:** gioca altre carte, oppure attacca e vinci.",
+  "fianco": "**Scegli** la risposta illuminata.",
+  "attizza": "**Attizza** la carta illuminata."
  }
 }

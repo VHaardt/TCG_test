@@ -94,7 +94,7 @@ async function passaggio(prima, f) {
     else if (e.t === "rimargina") { suono("cura"); await mostraCarta(e.carta, io ? "Rimargini: la Cicatrice torna in mano" : `${nomeA} Rimargina`, e.chi, 700); }
     else if (e.t === "paga_cicatrice") { suono("sconfitta"); await mostraCarta(e.carta, io ? "Questa Cicatrice paga 1 gemma" : `${nomeA} paga con una Cicatrice`, e.chi, scontro ? 380 : 650); }
     else if (e.t === "congeda") { suono("sconfitta"); await mostraCarta(e.carta, `${io ? "Congedi" : `${nomeA} congeda`}: lascia il posto`, e.chi, io ? 450 : 800); }
-    else if (e.t === "attizza") { suono("cura"); await mostraCarta(e.carta, `${io ? "Attizzi" : `${nomeA} Attizza`}: paga 1 gemma`, e.chi, io ? 450 : 800); }
+    else if (e.t === "attizza") { suono("cura"); await mostraCarta(e.carta, `${io ? "Attizzi" : `${nomeA} Attizza`}${e.sola ? "" : ": paga 1 gemma"}`, e.chi, io ? 450 : 800); }
     else if (e.t === "scarta") await mostraCarta(e.carta, io ? "Scarti: hai più di 8 carte" : `${nomeA} scarta: ha più di 8 carte`, e.chi, io ? 350 : 700);
     else if (e.t === "rimbalzo") await mostraCarta(e.carta, "Torna in mano", e.chi, 650);
     else if (e.t === "sacrifica" && !io) await mostraCarta(e.carta, `${nomeA} sacrifica`, "avv", 650);
@@ -217,7 +217,7 @@ const SEGNI = { scudo: "Scudo", assalto: "Assalto", impeto: "Impeto", furia: "Fu
 function voceUnita(u, lato) {
   const c = CARTA[u.id], mod = u.mod || [], cond = mod.filter((m) => m.scontro).reduce((a, m) => a + m.v, 0);
   const d = u.forza > u.forza_stampata ? "su" : u.forza < u.forza_stampata ? "giu" : "";
-  return { k: `${lato}:${u.uid}`, cl: `unita ${classeCol(c.colori)} ${u.pronta ? "" : "ruotata"} ${u.nuova ? "nuova" : ""} ${sciaInGioco(c, lato)}`,
+  return { k: `${lato}:${u.uid}`, cl: `unita ${classeCol(c.colori)} ${u.pronta ? "" : "ruotata"} ${u.nuova || u.fresca ? "nuova" : ""} ${sciaInGioco(c, lato)}`,
     dati: { ent: `${lato}:${u.uid}`, card: u.id, ...(mod.length ? { mod: JSON.stringify(mod) } : {}) },
     html: `<div class="u-corpo"><div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
       <div class="u-segni">${c.parole.filter((k) => SEGNI[k]).map((k) => (k === "furia" && u.furia ? `<span class="${u.furia[0] < u.furia[1] ? "spenta" : ""}" title="Furia: ${u.furia[0] < u.furia[1] ? "spenta" : "accesa"}, hai ${u.furia[0]} Cicatrici su ${u.furia[1]}">${ico(k)}<small>${Math.min(u.furia[0], u.furia[1])}/${u.furia[1]}</small></span>` : `<span title="${SEGNI[k]}">${ico(k)}</span>`)).join("")}${segniCombo(c, u.risonata, u.stirpe)}</div>
@@ -339,7 +339,7 @@ function disegna(p, scelte, prima = P) {
   if (cb) { entita(cb.attacca_tu ? "io" : "avv", cb.att_ref)?.classList.add("attacca"); entita(cb.attacca_tu ? "avv" : "io", cb.bersaglio_ref ?? "L")?.classList.add("bersaglio"); }
   if (mio) {
     const int = intenzioni(p.azioni);
-    $$("[data-ent],[data-mano],[data-scar],[data-rel]").forEach((el) => { const x = int[chiaveEl(el)]; if (x) el.classList.add(Object.values(x).every((s) => s.gruppo === "spezza") ? "spezzabile" : "giocabile"); });
+    $$("[data-ent],[data-mano],[data-scar],[data-rel]").forEach((el) => { const x = int[chiaveEl(el)]; if (x) el.classList.add(Object.values(x).every((s) => s.gruppo === "spezza" || s.opts[0].sola) ? "spezzabile" : "giocabile"); });
   }
   daTastiera();
   disegnaFoglio(p, mio);
@@ -508,7 +508,7 @@ function intenzioni(azioni) {
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
     const m = CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice || a.attizza ? 1 : 0);
-    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
+    const titolo = ({ gioca: `Gioca${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${a.modo}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
       + (a.pagamento ? `, ${pulito(a.pagamento)}` : "");
     out[k] ||= {};
     (out[k][sub] ||= { titolo, gruppo: a.gruppo, opts: [], da: k, paga: a.paga }).opts.push(a);
@@ -543,7 +543,7 @@ function clicTavolo(e) {
   const subs = gesti(el);
   if (tattile()) return apriScheda(el, subs);
   if (!subs.length) { const m = attivo() && percheNo(el); return m ? avviso(m) : undefined; }
-  if (subs.length === 1 && subs[0].gruppo !== "spezza" && !(Guida.attiva && subs[0].opts[0].cicatrice)) return eseguiSub(subs[0]);
+  if (subs.length === 1 && subs[0].gruppo !== "spezza" && !subs[0].opts[0].sola && !(Guida.attiva && subs[0].opts[0].cicatrice)) return eseguiSub(subs[0]);
   apriMenu(el, subs);
 }
 
@@ -620,7 +620,7 @@ function apriScheda(el, subs = attivo() ? Object.values(intenzioni(P.azioni)[chi
   subs.forEach((s) => z.append(tastoSub(s, () => d.close())));
   const no = !subs.length && P && el.closest("#tavolo") && percheNo(el);
   const id = el.dataset.mano;
-  if (id && CARTA[id]?.cenere && attivo() && P.azioni.some((a) => a.attizza && a.carta !== id)) z.before(nodo("<p class=\"nota\">Per usare la sua Cenere gioca un'altra carta e scegli di Attizzare questa.</p>"));
+  if (id && CARTA[id]?.cenere && attivo() && P.azioni.some((a) => a.attizza && a.carta !== id) && !subs.some((s) => s.opts[0].sola)) z.before(nodo("<p class=\"nota\">Per usare la sua Cenere gioca un'altra carta e scegli di Attizzare questa.</p>"));
   if (no) z.before(nodo(`<p class="nota perche-no">${esc(no)}</p>`));
   z.append(nodo('<button class="btn" data-chiudi>Chiudi</button>'));
 }
@@ -641,7 +641,8 @@ function percheNo(el) {
   if (rel) return rel.spezza ? "Si spezza nel tuo turno, fuori dagli attacchi, se c'è un bersaglio valido." : "Il suo effetto vale finché resta in gioco.";
   if (el.dataset.ent === "io:L" && P.attivo_sei_tu && !P.combattimento) return !P.io.leader.pronto ? "È ruotato: ha già agito in questo turno. Si raddrizza all'inizio del prossimo." : P.round === 1 && P.sei === "G1" ? "Nel primo round chi comincia non attacca." : "";
   const u = el.dataset.ent?.startsWith("io:") && P.io.unita.find((x) => `io:${x.uid}` === el.dataset.ent);
-  if (u?.nuova && u.pronta && P.attivo_sei_tu && !P.combattimento) return `È appena entrata: attacca dal tuo prossimo turno.${CARTA[u.id].fianco ? " Può già fare Fianco a chi attacca." : " Nel turno avversario può già opporsi."}`;
+  if (u?.nuova && u.pronta && P.attivo_sei_tu && !P.combattimento) return `È appena entrata: attacca dal tuo prossimo turno.${CARTA[u.id].fianco ? " Può già fare Fianco a chi attacca." : " Può già usare le sue abilità."}`;
+  if (u?.fresca && u.pronta && P.combattimento && !P.attivo_sei_tu) return "È Fresca: è entrata nel tuo ultimo turno, quindi non può ancora opporsi. Dal tuo prossimo turno sì.";
   if (u && !u.pronta) return "È ruotata: ha già agito o è appena arrivata. Si raddrizza all'inizio del tuo prossimo turno.";
   return "";
 }
@@ -769,7 +770,7 @@ function sceltaRecupero(b) {
 function menuPartita() {
   const d = finestra(`<header class="f-testa"><h2>Menu</h2><button class="tondo" data-chiudi aria-label="Chiudi">✕</button></header>
     <p class="nota">Stanza ${stato.codice}, round ${P?.round || 1}</p>
-    <div class="menu-lista"><button data-v="regole">${ico("regole")}Regole</button><button data-v="idee">${ico("vittoria")}Le 7 idee di base</button><button data-v="racconto">${ico("cronaca")}Cosa è successo</button>
+    <div class="menu-lista"><button data-v="regole">${ico("regole")}Regole</button><button data-v="idee">${ico("vittoria")}Le 8 idee di base</button><button data-v="racconto">${ico("cronaca")}Cosa è successo</button>
       <button data-v="impostazioni">${ico("impostazioni")}Impostazioni</button><button data-v="resa">${ico("resa")}Mi arrendo</button><button data-v="esci">${ico("uscita")}Esci dalla partita</button></div>`, { classe: "piccola" });
   d.addEventListener("click", async (e) => {
     const v = e.target.closest("[data-v]")?.dataset.v;

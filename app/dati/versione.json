@@ -1,8 +1,8 @@
 {
   "nota": "Fonte unica dei dati dell'app: la versione del gioco che l'app serve. I file *_v<versione>.json di questa cartella sono copie byte per byte della cartella congelata (impronte in SHA256SUMS, controllate da tests/test_app.py). Per cambiare versione: aggiorna questo file e lancia app/aggiorna_dati.sh, mai correggere i file a mano.",
-  "versione": "1.3",
-  "etichetta": "anteprima playtest 1.3",
-  "regole": "V13",
-  "cartella": "/mnt/project-files/tcg/set/v1.3",
-  "file": {"set": "set_v1.3.json", "mazzi": "mazzi_v1.3.json", "nomi": "nomi_v1.3.json", "regole": "regole_v1.3.json"}
+  "versione": "1.4",
+  "etichetta": "anteprima playtest 1.4",
+  "regole": "V14",
+  "cartella": "/mnt/project-files/tcg/set/v1.4",
+  "file": {"set": "set_v1.4.json", "mazzi": "mazzi_v1.4.json", "nomi": "nomi_v1.4.json", "regole": "regole_v1.4.json"}
 }

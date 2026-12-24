@@ -100,7 +100,7 @@ button:disabled { cursor: default; }
 .lati { display: grid; gap: .6rem; font-size: 1rem; line-height: 1.35; } .lati h4 { margin: 0; font-size: .95rem; color: var(--oro-chiaro); } .lati small { color: var(--tenue); font-weight: 400; } .lati .spento { opacity: .5; }
 .modificatori { display: grid; font-size: .95rem; } .su { color: var(--ok); } .giu { color: #ff9a9a; }
 #anteprima { position: fixed; z-index: 60; pointer-events: none; opacity: 0; width: 266px; padding: 8px; border-radius: 16px; display: grid; gap: .6rem; background: rgba(14,18,36,.95); border: 1px solid var(--linea); left: -999px; transition: opacity .12s; color: var(--osso); }
-#anteprima.su { opacity: 1; } #anteprima .carta.grande { --l: 248px; } #anteprima .spiega, #anteprima .modificatori { padding: 0 6px 4px; }
+#anteprima.su { opacity: 1; } body:has(#lezione) #anteprima { z-index: 42; } #anteprima .carta.grande { --l: 248px; } #anteprima .spiega, #anteprima .modificatori { padding: 0 6px 4px; }
 #anteprima .carta-leader { width: 100%; } #anteprima .carta-leader .ritratto { aspect-ratio: 5 / 3; } .scheda-leader { display: grid; gap: .6rem; } .scheda-leader > h3 { display: none; }
 
 /* ------------------------------------------------------------------ schermate */

@@ -1,6 +1,6 @@
 # Regolamento illustrato (manuale per giocatori)
 
-Presentazione per giocatori del regolamento di CICATRICI: testo semplice, esempi, schemi del tavolo, del turno, dell'attacco, delle gemme e delle Cicatrici, riepilogo rapido e glossario. **Non è una fonte di regole**: il testo di riferimento resta `docs/regolamento_v1.0.md`; se i due differiscono, vale il regolamento.
+Presentazione per giocatori del regolamento di CICATRICI: testo semplice, esempi, schemi del tavolo, del turno, dell'attacco, delle gemme e delle Cicatrici, riepilogo rapido e glossario. **Non è una fonte di regole**: il testo di riferimento resta `docs/regolamento_v1.4.md`; se i due differiscono, vale il regolamento.
 
 ## File
 
@@ -8,7 +8,7 @@ Presentazione per giocatori del regolamento di CICATRICI: testo semplice, esempi
 |---|---|
 | `manuale.md` | Il testo. Front matter: `versione` del manuale, `basato_su` (versione del regolamento), `preset` del simulatore |
 | `figure/*.svg` | Gli schemi, SVG a mano con colori presi dal CSS (classi `riq-att`, `gemma`, `t-tenue`…) |
-| `app.json` | Le 7 idee, i suggerimenti e le lezioni della partita guidata che l'app mostra in partita, con gli stessi `{{numeri}}`; finiscono in `app/static/regole.json` insieme ai capitoli |
+| `app.json` | Le 8 idee, i suggerimenti e le lezioni della partita guidata che l'app mostra in partita, con gli stessi `{{numeri}}`; finiscono in `app/static/regole.json` insieme ai capitoli |
 | `stile.css`, `modello.html` | Grafica e impaginazione (tema chiaro/scuro, stampa A4) |
 | `build/` | Uscite generate: `regolamento_illustrato.html` (pagina completa), `.artifact.html` (per l'artifact su claude.ai), `.pdf` |
 | `../../tools/manuale/build.py` | Lo script di generazione |
@@ -31,6 +31,6 @@ python3 tools/manuale/build.py --pdf --copia /mnt/project-files/tcg/regolamento_
 ## Quando cambiano le regole
 
 1. **Cambia solo un numero** (per esempio Tempra, Saldo, round del Crepuscolo): aggiorna il preset in `sim/v02/config.py` (o metti il nuovo preset nel front matter) e rigenera. Testo, tabelle, schemi e tracciato si aggiornano da soli.
-2. **Cambia una regola o arriva una nuova versione del regolamento**: lo script avvisa quando `basato_su` non coincide con la versione in testa a `docs/regolamento_v1.0.md` (con `--rigido` si ferma). Leggi il registro modifiche del regolamento, correggi le sezioni toccate di `manuale.md` (e le figure, se serve), aggiorna `basato_su`, alza `versione` e rigenera.
+2. **Cambia una regola o arriva una nuova versione del regolamento**: lo script avvisa quando `basato_su` non coincide con la versione in testa a `docs/regolamento_v1.4.md` (con `--rigido` si ferma). Leggi il registro modifiche del regolamento, correggi le sezioni toccate di `manuale.md` (e le figure, se serve), aggiorna `basato_su`, alza `versione` e rigenera.
 3. **Regole "in prova"**: quando un default aperto viene deciso, togli il riquadro `::: prova` relativo.
 4. Ripubblica l'artifact con `build/regolamento_illustrato.artifact.html` e fai il commit di sorgente e uscite insieme.

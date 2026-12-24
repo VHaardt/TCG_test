@@ -31,7 +31,7 @@ from sim.v02.config import rules_from  # noqa: E402
 
 SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
-REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.3.md")
+REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.4.md")
 NOME = "regolamento_illustrato"
 TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
 REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")
@@ -233,7 +233,7 @@ def scrivi_regole_app(corpo, css, meta, p):
     # parole chiave senza spiegazione stampata sulle carte
     dt = {re.sub(r"<[^>]+>", "", a): b for s in sezioni for a, b in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", s["html"], re.S)}
     nudo = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))).strip()
-    chiavi = {"Scia": nudo(dt["Scia Tipo"]), "Spezza in difesa": nudo(dt["Spezza in difesa"]), "Spezza": nudo(dt["Spezza"]), "Pronta": nudo(dt["Pronta"])}
+    chiavi = {"Risonanza": nudo(dt["Risonanza Tipo"]), **{k: nudo(dt[k]) for k in ("Cenere", "Stirpe", "Fianco")}, "Spezza in difesa": nudo(dt["Spezza in difesa"]), "Spezza": nudo(dt["Spezza"]), "Pronta": nudo(dt["Pronta"])}
     with open(TESTI_APP, encoding="utf-8") as fh:
         brevi = json.loads(sostituisci(fh.read(), p, "app.json"))
     piano = lambda h: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r'<span class="ic-ruota".*?</span>', "ruota", h)))).strip()
@@ -262,7 +262,7 @@ def costruisci(args):
     reg = versione_regolamento()
     if meta.get("basato_su") != reg:
         msg = (f"ATTENZIONE: manuale.md dice basato_su {meta.get('basato_su')}, "
-               f"ma docs/regolamento_v1.0.md è {reg}. Rileggi il registro modifiche del regolamento "
+               f"ma docs/regolamento_v1.4.md è {reg}. Rileggi il registro modifiche del regolamento "
                f"e aggiorna il testo (LEGGIMI.md, passo 2).")
         if args.rigido:
             raise SystemExit(msg)

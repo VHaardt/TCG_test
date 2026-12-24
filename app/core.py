@@ -359,8 +359,14 @@ def mossa_guida(s, testo):
         ok = lambda a: a[0] == "end"
     elif p[0] == "gioca":
         su = dopo("su")
-        ok = lambda a: (a[0] == "play" and a[1] == p[1] and (len(a) > 4 and a[4] == "cicatrice") == ("cicatrice" in p)
-                        and (su is None or a[2] in (pers(1 - chi, su), pers(chi, su)) and a[2] is not None))
+        paga = next((k for k in ("cicatrice", "attizzando") if k in p), None)
+        ok = lambda a: (a[0] == "play" and a[1] == p[1] and (a[4] if len(a) > 4 else None) == {"attizzando": "brucia"}.get(paga, paga)
+                        and ("modo" not in p or a[2][1] == int(dopo("modo")) - 1)
+                        and (su is None or (b := engine.split_target(a[1], a[2])[1]) is not None and b in (pers(1 - chi, su), pers(chi, su))))
+    elif p[0] == "attizza":                                 # per pagare la carta giocata, o una Reazione da sola
+        ok = lambda a: a[0] in ("brucia", "attizza") and a[1] == p[1]
+    elif p[0] == "fianco":
+        ok = lambda a: a == ("fianco", None if p[1] == "no" else pers(chi, p[1]))
     elif p[0] == "attacca":
         ok = lambda a: a[0] == "attack" and a[1] == pers(chi, p[1])
     elif p[0] == "gemme":
@@ -1227,6 +1233,8 @@ def prova(s, act, scelte):
     c = s.clone()
     calls = [0]
     extra, need, fonti = [], [], []
+    # un Fianco che non farebbe niente (Stancare nel turno avversario) non chiede su chi
+    senza_effetto = act[0] == "fianco" and act[1] is not None and dopo_fianco(s, s.decider(), act[1])[0]
     base_fire = c.fire
 
     def fire(q, abilities, event, ctx, src=None, once=None):
@@ -1243,12 +1251,12 @@ def prova(s, act, scelte):
             return scelte[k] if scelte[k] in cands else default
         if need:
             return default
-        if len(cands) == 1:
+        if len(cands) == 1 or senza_effetto and not fonti:
             extra.append(cands[0])
             return cands[0]
-        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza", "brucia") else c.unit(q, act[1]).cid if act[0] == "fianco" and act[1] is not None and c.unit(q, act[1]) else act[2][0] if act[0] == "parry" and act[2] else None)
+        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza", "brucia", "attizza") else c.unit(q, act[1]).cid if act[0] == "fianco" and act[1] is not None and c.unit(q, act[1]) else act[2][0] if act[0] == "parry" and act[2] else None)
         testo = CARDS[fonte].text if fonte in CARDS else ""
-        if act[0] in ("fianco", "brucia") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
+        if act[0] in ("fianco", "brucia", "attizza") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
             testo = parte(testo, "Fianco" if act[0] == "fianco" else "Cenere") or testo
         if fonte in LEADERS:
             testo = " ".join(ab.get("text", "") for ab in c.leader_abilities(q))
@@ -1314,7 +1322,7 @@ EVENTI = [
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
     ("abilita", re.compile(r"^  P(?P<p>[12]) usa ⟳")),
     ("attacco", re.compile(r"^  P(?P<p>[12]) attacca con")),
-    ("attizza", re.compile(r"^  P(?P<p>[12]) brucia (?P<carta>.+)$")),
+    ("attizza", re.compile(r"^  P(?P<p>[12]) brucia (?P<carta>.+?)(?P<sola> senza giocare altro)?$")),
     ("congeda", re.compile(r"^  P(?P<p>[12]) congeda (?P<carta>.+) per far posto$")),
     ("fianco", re.compile(r"^    P(?P<p>[12]): (?P<carta>.+) fa Fianco$")),
     ("risuona", re.compile(r"^    (?:P(?P<p>[12]): )?(?P<carta>.+) risuona$")),
@@ -1468,7 +1476,7 @@ def vista_giocatore(s, q, mio):
         "cicatrici": [{"id": sc[0], "fresca": bool(sc[1])} for sc in pl.scars],
         "unita": [{"uid": u.uid, "id": u.cid, "pronta": u.ready, "forza": s.unit_power(q, u, outside=True),
                    "forza_stampata": CARDS[u.cid].power, "mod": modificatori(s, q, u), "furia": _furia(s, q, u),
-                   "nuova": getattr(u, "nuova", False), "risonata": (q, "U", u.uid) in getattr(s, "risonati", ()), "stirpe": _stirpe(s, q, u)} for u in pl.units],
+                   "nuova": getattr(u, "nuova", False), "fresca": (q, u.uid) in getattr(s, "fresche", ()), "risonata": (q, "U", u.uid) in getattr(s, "risonati", ()), "stirpe": _stirpe(s, q, u)} for u in pl.units],
         "reliquie": list(pl.relics), "reliquie_risonate": [x for x in dict.fromkeys(pl.relics) if (q, "R", x) in getattr(s, "risonati", ())],
         "scarti": list(pl.discard),
     }
@@ -1851,11 +1859,11 @@ def _etichetta(s, q, act):
         fa, db = _forza_su(s, act[1])
         extra = f" → Forza d'attacco {fa} contro difesa {db} senza Parata" if fa is not None else ""
         return {"gruppo": "gemme", "testo": f"Impegna {act[1]} gemme{extra}", "n": act[1], "fa": fa, "db": db, "esito": _esito_gemme(s, q, act[1])}
-    if k == "brucia":
+    if k in ("brucia", "attizza"):                          # "attizza": una Reazione da sola, senza giocare altro
         c = CARDS[act[1]]
         effetto = parte(c.text, "Cenere") if getattr(c, "cenere", None) else ""
         return {"gruppo": "attizza", "testo": f"Attizza {c.name}" + (f": {effetto}" if effetto else ""), "carta": c.id, "effetto": effetto,
-                "vuota": bool(effetto) and cenere_a_vuoto(s, c.id)}
+                "vuota": bool(effetto) and cenere_a_vuoto(s, c.id), "sola": k == "attizza"}
     if k == "fianco":
         vuota, fa, db = dopo_fianco(s, q, act[1])
         if act[1] is None:
