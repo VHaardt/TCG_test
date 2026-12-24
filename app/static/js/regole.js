@@ -69,8 +69,8 @@ function apriIdee() {
   const disegna = () => {
     const [t, i, x] = idee[k];
     $("#idea", d).innerHTML = `<div class="idea-fig">${ico(i)}</div><p class="passo">${k + 1} di ${idee.length}</p><h2>${esc(t)}</h2><p class="idea-testo">${mdish(x)}</p>
-      <div class="bottoni"><button class="btn" id="i-ind">${k ? "Indietro" : "Salta"}</button><button class="btn pieno" id="i-av">${k === idee.length - 1 ? "Giochiamo" : "Avanti"}</button></div>`;
-    $("#i-ind", d).onclick = () => (k ? (k--, disegna()) : d.close());
+      <div class="bottoni">${k < idee.length - 1 ? '<button class="link" data-chiudi>Salta</button>' : ""}${k ? '<button class="btn" id="i-ind">Indietro</button>' : ""}<button class="btn pieno" id="i-av">${k === idee.length - 1 ? "Giochiamo" : "Avanti"}</button></div>`;
+    if (k) $("#i-ind", d).onclick = () => (k--, disegna());
     $("#i-av", d).onclick = () => (k < idee.length - 1 ? (k++, disegna()) : d.close());
     $("#i-av", d).focus({ preventScroll: true });
   };

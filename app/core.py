@@ -710,14 +710,15 @@ class Stanza:
         m["potevi"] = difesa_mancata(s, q, acts, acts[indice])
         # si torna indietro solo sulle proprie scelte fatte dopo l'ultima scelta dell'avversario
         m["storia"] = [h for h in m["storia"] if h["i"] == i][-STORIA_MAX + 1:]
-        m["storia"].append({"i": i, "s": istantanea(s), "segreti": segreti(s, q), "mosse": len(m["mosse"])})
+        if len(acts) > 1:                       # una mossa obbligata non è una scelta su cui ripensarci
+            m["storia"].append({"i": i, "s": istantanea(s), "segreti": segreti(s, q), "mosse": len(m["mosse"])})
         m["attesa"] = {"act": acts[indice], "scelte": [], "domanda": None}
         if self._esegui():
             self._turni_ia()
 
     def annullabile(self, i):
-        """Si può tornare a prima dell'ultima scelta di i finché l'avversario, umano o computer, non ha scelto
-        nulla e non si è scoperta nessuna carta nascosta (pescate, Vite girate, carte dalla mano
+        """Si può tornare a prima dell'ultima scelta di i finché tocca ancora a lui decidere, l'avversario, umano o
+        computer, non ha scelto nulla e non si è scoperta nessuna carta nascosta (pescate, Vite girate, carte dalla mano
         dell'avversario): tornare indietro non deve far vedere niente di nuovo."""
         m = self.partita
         if self.passo_guida():
@@ -725,8 +726,8 @@ class Stanza:
         if not m or m["s"] is None or m["s"].over or not m["storia"] or m["storia"][-1]["i"] != i:
             return False
         att = m["attesa"]
-        if att and att["domanda"] and self.q_di(i) != att["domanda"]["q"]:
-            return False
+        if (att["domanda"]["q"] if att and att["domanda"] else m["s"].decider()) != self.q_di(i):
+            return False                        # sta già decidendo l'altro: il tavolo non gli cambia sotto gli occhi
         return segreti(m["s"], self.q_di(i)) == m["storia"][-1]["segreti"]
 
     def annulla(self, i):
@@ -968,14 +969,15 @@ class Stanza:
                 if act in ("resa", "abbandono"):
                     m["s"].lose(scelte, act)
                     continue
-                act = _tupla(act)
-                if act not in m["s"].legal_actions():
+                act, legali = _tupla(act), m["s"].legal_actions()
+                if act not in legali:
                     raise aggiornato
                 q = m["s"].decider()
                 if not st._seat_ia(q) and k >= len(g["mosse"]) - 60:     # per poter ancora tornare indietro
                     i = g["seats"][q]
                     m["storia"] = [h for h in m["storia"] if h["i"] == i][-STORIA_MAX + 1:]
-                    m["storia"].append({"i": i, "s": istantanea(m["s"]), "segreti": segreti(m["s"], q), "mosse": k})
+                    if len(legali) > 1:
+                        m["storia"].append({"i": i, "s": istantanea(m["s"]), "segreti": segreti(m["s"], q), "mosse": k})
                 esegui_con_scelte(m["s"], act, scelte)
                 if scelte and umani > 1:                    # forse ha risposto anche l'altro: non si torna indietro
                     m["storia"] = []
@@ -1069,7 +1071,8 @@ def vista_partita(stanza, i, leggera=False):
         out["log"] = cronaca(s.log, nomi, q)
     if s.over:
         out["fine"] = {"vincitore": None if s.winner is None else nomi[s.winner],
-                       "hai_vinto": s.winner == q, "motivo": FINE.get(s.end_reason, s.end_reason), "causa": s.end_reason}
+                       "hai_vinto": s.winner == q, "motivo": f"resa di {nomi[1 - s.winner]}" if s.end_reason == "resa" and s.winner is not None else FINE.get(s.end_reason, s.end_reason),
+                       "causa": s.end_reason}
         if not leggera:
             out["fine"]["numeri"] = numeri_partita(s.log, q)
             if s.end_reason == "colpo_finale":
@@ -1078,9 +1081,9 @@ def vista_partita(stanza, i, leggera=False):
                     out["fine"]["potevi"] = m["potevi"]
     elif domanda:
         side = domanda["side"]
-        out["bersaglio"] = {"tuo": dec == q, "fonte": domanda["fonte"], "tipo": domanda.get("tipo", "bersaglio")}
+        out["bersaglio"] = {"tuo": dec == q, "tipo": domanda.get("tipo", "bersaglio")}
         if dec == q:                            # le scelte possibili possono essere carte in mano: all'altro non si mandano
-            out["bersaglio"] |= {"testo": domanda["testo"],
+            out["bersaglio"] |= {"testo": domanda["testo"], "fonte": domanda["fonte"],
                                  "cands": [{"lato": "io" if side == q else "avv", "uid": u} for u in domanda["cands"]]}
             if domanda.get("tipo") in ("recupero", "cicatrice", "scarto"):
                 out["bersaglio"]["carte"] = list(domanda["cands"])
@@ -1088,6 +1091,8 @@ def vista_partita(stanza, i, leggera=False):
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
         if s.phase == "main":
             out["risuonano"] = risuonano(s, q)
+        elif any(a[0] == "parry" and a[2] and a[2][1] != "relic" for a in s.legal_actions()):
+            out["accendono"] = accendono(s, q)
         g = stanza.passo_guida()
         if g:                                   # partita guidata: le altre mosse si vedono ma non si possono fare
             giusta = s.legal_actions().index(mossa_guida(s, g["io"]))
@@ -1349,6 +1354,7 @@ EVENTI = [
     ("riprende", re.compile(r"^    P(?P<p>[12]) riprende (?P<carta>.+?) dagli Scarti")),
 ]
 EVENTI_RX = dict(EVENTI)
+SCONFITTA_EFFETTO = re.compile(r"^    .+? di P([12]): sconfitta da un effetto")
 ANELLO = re.compile(r"^  P[12] gioca |^    P[12]: .+ risuona$")
 
 
@@ -1383,7 +1389,8 @@ def eventi(log, q, start):
 def numeri_partita(log, q):
     """I numeri della partita per la schermata finale, contati dal registro: per "io" e "avv", quante volte
     ha fatto ogni cosa, più i round in cui ha perso Vite ("quando")."""
-    out = {k: {"gioca": 0, "attacco": 0, "reazioni": 0, "rimargina": 0, "paga_cicatrice": 0, "spezza": 0, "vita": 0, "sconfitte": 0, "quando": []} for k in ("io", "avv")}
+    conta = ("gioca", "attacco", "rimargina", "paga_cicatrice", "spezza", "vita", "fianco", "risuona", "attizza")
+    out = {k: {**dict.fromkeys((*conta, "reazioni", "sconfitte"), 0), "quando": []} for k in ("io", "avv")}
     altro = {"io": "avv", "avv": "io"}
     giro, attacca = 1, "io"
     for e in eventi(log, q, 0):
@@ -1395,12 +1402,16 @@ def numeri_partita(log, q):
             out[altro[attacca]]["reazioni"] += bool(e.get("carta") and not (c and c.type == "relic"))
         elif t == "sconfitta":
             out[altro[chi]]["sconfitte"] += 1
-        elif t in ("gioca", "attacco", "rimargina", "paga_cicatrice", "spezza", "vita"):
+        elif t in conta and chi:
             out[chi][t] += 1
             if t == "attacco":
                 attacca = chi
             elif t == "vita":
                 out[chi]["quando"].append(giro)
+    for riga in log:                                        # anche le Unità sconfitte fuori dagli scontri
+        m = SCONFITTA_EFFETTO.search(riga)
+        if m:
+            out["avv" if int(m[1]) - 1 == q else "io"]["sconfitte"] += 1
     return out
 
 
@@ -1547,6 +1558,31 @@ def risuonano(s, q):
     return out
 
 
+def accendono(s, q):
+    """In difesa: per ogni Reazione che si può giocare, le tue carte in campo che risuonerebbero cambiando
+    davvero il tavolo. {reazione: [carte]}"""
+    out, prime = {}, {}
+    for act in s.legal_actions():
+        if act[0] == "parry" and act[2] and act[2][1] != "relic":
+            prime.setdefault(act[2][0], act)
+    fonti = {(q, "U", u.uid): u.cid for u in s.p[q].units} | {(q, "R", x): x for x in s.p[q].relics}
+
+    def dopo(act, zitte):
+        c = s.clone()
+        c.risonati |= zitte
+        c.step(act)
+        return _impronta(c)
+    for cid, act in prime.items():
+        try:
+            tutte = dopo(act, set())
+            chi = [n for f, n in fonti.items() if f not in s.risonati and dopo(act, {f}) != tutte]
+        except Exception:                                   # anteprima: mai bloccare l'azione
+            continue
+        if chi:
+            out[cid] = list(dict.fromkeys(chi))
+    return out
+
+
 def entra_a_vuoto(s, act):
     """Giocata adesso, l'Unità perderebbe il suo effetto "quando entra"."""
     ab = [x for x in CARDS[act[1]].abilities if x.get("trigger") == "on_enter"] if CARDS[act[1]].type == "unit" else []
@@ -1677,16 +1713,33 @@ def conto_scontro(s, cb, a_gems, d_gems):
         if vd or not va:
             dif.append({"t": nome, "v": vd or None})
     ra, rd = fa - base_a - gem_a - va, db - base_d - parata - vd
+    detti = set()
+    for sid in dict.fromkeys(x for x, ab in s.sources(d) if ab.get("static") == "combat" and ab.get("role") == "defense"):
+        senza = s.clone()                       # la carta di chi difende che ritocca i due numeri: quanto, si vede togliendola
+        base = senza.sources
+        senza.sources = lambda q, units=None, sid=sid: [x for x in base(q, units) if q != d or x[0] != sid]
+        try:
+            fa1, db1, _ = senza.compute(a_gems, d_gems, react, cb.opposer)
+        except Exception:
+            continue
+        detti.add(sid)
+        for lista, piu in ((att, fa - fa1), (dif, db - db1)):
+            if piu:
+                lista.append({"t": _nome(sid), "v": piu})
+        ra, rd = ra - (fa - fa1), rd - (db - db1)
     for lato, uid in ((a, getattr(cb, "fianco_a", None)), (d, getattr(cb, "fianco_d", None))):
         u = s.unit(lato, uid) if uid is not None else None
         piu = ((CARDS[u.cid].fianco or {}).get("power") or 0) if u else 0
         if piu:
             (att if lato == a else dif).append({"t": f"Fianco di {_nome(u.cid)}", "v": piu})
             ra, rd = (ra - piu, rd) if lato == a else (ra, rd - piu)
+
+    def altro(xs):
+        return _nome(xs[0]) if len(xs) == 1 else "abilità ed effetti" + (": " + ", ".join(map(_nome, xs)) if xs else "")
     if ra:
-        att.append({"t": "abilità ed effetti" + (": " + ", ".join(_nome(x) for x in fonti(a)) if fonti(a) else ""), "v": ra})
+        att.append({"t": altro(fonti(a)), "v": ra})
     if rd:
-        dif.append({"t": "abilità ed effetti" + (": " + ", ".join(_nome(x) for x in fonti(d)) if fonti(d) else ""), "v": rd})
+        dif.append({"t": altro([x for x in fonti(d) if x not in detti]), "v": rd})
     return {"fa": fa, "db": db, "att": [x for x in att if x["v"] != 0], "dif": [x for x in dif if x["v"] != 0]}
 
 

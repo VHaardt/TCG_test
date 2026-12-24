@@ -17,36 +17,36 @@
       "titolo": "Forgia e Caccia",
       "gruppo": "iniziale",
       "difficolta": "facile",
-      "descrizione": "Tante Unità da poco, Demoni e Goblin, che si raddrizzano a vicenda e aprono la strada con la Risonanza. Con almeno 3 gemme in un attacco Arden dà +1 a chi colpisce; da Risvegliato fa più forti le Unità con Assalto.",
-      "consiglio": "Ideale per la prima partita: gioca le Unità prima di attaccare, così lo Stendardo e il Totem risuonano. Arden ha solo 4 Vite."
+      "descrizione": "Due ondate per turno: i Demoni che entrano raddrizzano chi ha già attaccato, i Goblin colpiscono in massa e finiscono le Unità ruotate. Con almeno 3 gemme in un attacco Arden dà +1 a chi colpisce; da Risvegliato fa più forti le Unità con Assalto.",
+      "consiglio": "Ideale per la prima partita: attacca con un'Unità da poco, poi gioca un Demone che la raddrizza e attacca di nuovo. Arden ha solo 4 Vite."
     },
     "rif_LDR05_scudi_armati": {
       "titolo": "Scudi Corsari",
       "gruppo": "iniziale",
       "difficolta": "facile",
-      "descrizione": "Le Unità con Scudo, che di solito difendono, qui attaccano: con almeno 1 gemma nell'impegno prendono +1. Le Tattiche da poco fanno risuonare Baluardo e Sirena; da Risvegliato passi all'assalto con chi ha Impeto.",
-      "consiglio": "Salgemma ha solo 4 Vite: non lasciarlo scoperto nei primi round."
+      "descrizione": "I Tritoni con Scudo tengono la linea e, con almeno 1 gemma nell'impegno, attaccano con +1. Con un altro Nano accanto, chi vince uno scontro si rialza, e il Capomastro rialza anche i compagni. Da Risvegliato passi all'assalto con chi ha Impeto.",
+      "consiglio": "Scegli scontri che vinci di sicuro: un Nano che sconfigge un'Unità può attaccare di nuovo. Salgemma ha solo 4 Vite."
     },
     "rif_LDR03_sanguinare_per_accendere": {
       "titolo": "Sangue e Cenere",
       "gruppo": "iniziale",
       "difficolta": "media",
-      "descrizione": "Più sei ferito, più colpisci forte: le tue carte con Furia contano 1 Cicatrice in più. Una Tattica fa risuonare Campanaro, Segugio e Rovo tutti insieme; la Gabbia ruota le Unità avversarie più deboli delle tue ferite. Da Risvegliata Rimargini gratis.",
+      "descrizione": "Più sei ferito, più colpisci forte: le tue carte con Furia contano 1 Cicatrice in più. I Treant crescono con le Cicatrici, i Non-morti tornano dagli Scarti, e una Tattica fa risuonare Campanaro, Segugio e Rovo tutti insieme. Da Risvegliata Rimargini gratis.",
       "consiglio": "Tieni una Tattica da 1 per il turno in cui hai in campo più carte che risuonano."
     },
     "rif_LDR04_stanca_e_smonta": {
       "titolo": "Rovi e Branco",
       "gruppo": "iniziale",
       "difficolta": "media",
-      "descrizione": "Quando Rovenna attacca Stanca un'Unità avversaria, così le togli un difensore. I Goblin si aiutano con la Stirpe, le Tattiche raddrizzano Domaorsi e Scudiera e il Saccheggio smonta chi è ruotato.",
-      "consiglio": "Attacca, poi gioca una Tattica: chi risuona si raddrizza e attacca ancora."
+      "descrizione": "Quando Rovenna attacca Stanca un'Unità avversaria, così le togli un difensore. Chi è ruotato lo finiscono i Goblin o lo rimandano in mano i Pirati, e con due Elfe in campo ogni Tattica fa scattare anche loro.",
+      "consiglio": "L'ordine conta: prima ruota i difensori, poi attacca con chi colpisce le Unità Ruotate."
     },
     "rif_LDR02_muro_di_parata": {
       "titolo": "Muro dell'Abisso",
       "gruppo": "iniziale",
       "difficolta": "difficile",
-      "descrizione": "Difesa prima di tutto. Con almeno 1 gemma di Parata l'attaccante ha -2, e ogni Reazione fa risuonare la Conchiglia e l'Urna, che rimandano in mano o sconfiggono chi ti ha attaccato. Logori l'avversario e chiudi con calma.",
-      "consiglio": "Decidi bene quante gemme lasciare in Guardia: sono la tua arma."
+      "descrizione": "Difesa prima di tutto. Con almeno 1 gemma di Parata l'attaccante ha -2, e ogni Reazione fa risuonare Sirene, Portascudo e Conchiglia, che pescano o rimandano in mano chi ti ha attaccato. I Tritoni si oppongono insieme e vincono i pareggi.",
+      "consiglio": "Decidi bene quante gemme lasciare in Guardia: sono la tua arma. In difesa leggi quali carte farebbe risuonare ogni Reazione."
     },
     "rif_LDR06_ferite_e_caccia": {
       "titolo": "Ferite e Radici",

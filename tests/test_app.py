@@ -10,6 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import tempfile
 os.environ.setdefault("CICATRICI_DIARIO", os.path.join(tempfile.mkdtemp(), "partite.jsonl"))   # il diario dei test non va in app/
+import pytest
+
 from app import core, server
 from sim.v02 import decks, engine as E
 
@@ -295,22 +297,26 @@ def test_undo_own_choice_until_something_is_revealed():
     _api("/api/mulligan", {**a, "carte": []})
     _api("/api/mulligan", {**b, "carte": []})
     st = server.REG.get(a["codice"])
+    ripensa = obbligate = 0
     for _ in range(200):
         va, vb = (_api("/api/stato", t, "GET")["partita"] for t in (a, b))
-        me, other, v = (a, b, va) if va["tocca_a_te"] else (b, a, vb)
-        if st.annullabile(st.posti.index(next(p for p in st.posti if p.token == other["token"]))):
+        if "fine" in va:
             break
+        me, other, v = (a, b, va) if va["tocca_a_te"] else (b, a, vb)
+        posto = {x["token"]: k for k, x in enumerate((a, b))}
+        assert not st.annullabile(posto[other["token"]])        # tocca all'altro: il tavolo non gli cambia sotto
+        ripensa += v["puoi_annullare"]
         if v.get("bersaglio"):
             _api("/api/bersaglio", {**me, "versione": v["versione"], "uid": v["bersaglio"]["cands"][0]["uid"]})
         else:
+            if len(v["azioni"]) == 1:
+                obbligate += 1
             pick = next((x for x in v["azioni"] if x["gruppo"] != "turno"), v["azioni"][0])
+            prima = len(st.partita["storia"])
             _api("/api/azione", {**me, "versione": v["versione"], "indice": pick["i"]})
-    i_other = next(k for k, p in enumerate(st.posti) if p.token == other["token"])
-    assert st.annullabile(i_other)
-    v = _api("/api/stato", me, "GET")["partita"]
-    if v["tocca_a_te"] and not v.get("bersaglio"):
-        _api("/api/azione", {**me, "versione": v["versione"], "indice": v["azioni"][0]["i"]})
-        assert not st.annullabile(i_other)
+            if len(v["azioni"]) == 1:                           # una mossa obbligata non è un ripensamento in più
+                assert len(st.partita["storia"]) <= prima
+    assert ripensa and obbligate
 
 
 def test_live_modifiers_add_up():
@@ -755,7 +761,7 @@ def test_guided_lessons_are_all_used_and_complete():
         assert "{{" not in l["testo"] and "[[" not in l["testo"], l["id"]
 
 
-def test_rooms_survive_a_server_restart():
+def test_rooms_survive_a_server_restart(monkeypatch):
     """La busta consegnata al client rifà la stanza identica: partita, mulligan, attesa dell'amico e draft."""
     import random
     from app import salvataggio
@@ -842,19 +848,21 @@ def test_rooms_survive_a_server_restart():
         _api("/api/rivincita", b)
         _api("/api/mazzo/pronto", {**a, "nome": core.dati().riferimento[0]["nome"]})
         assert _api("/api/rivincita", b)["giocatori"][0]["pronto"]
-        # chiave impostata dopo: valgono ancora le buste contro il computer, non quelle fra due persone
+        # senza chiave: contro il computer si riprende sempre; fra due persone solo finché vive il processo,
+        # e la chiave scritta nel codice non apre mai le buste con le carte dell'altro
         del os.environ["CICATRICI_CHIAVE"]
-        due, una = ({"posti": [{"ia": False}, {"ia": x}]} for x in (False, True))
-        chiuse = [salvataggio.chiudi(x) for x in (due, una)]
-        assert [salvataggio.apri(x) for x in chiuse] == [due, una] or os.environ.get("CICATRICI_DIARIO_CHIAVE")
         if not os.environ.get("CICATRICI_DIARIO_CHIAVE"):
-            os.environ["CICATRICI_CHIAVE"] = "arrivata dopo"
+            due, una = ({"posti": [{"ia": False}, {"ia": x}]} for x in (False, True))
+            chiuse = [salvataggio.chiudi(x) for x in (due, una)]
+            assert [salvataggio.apri(x) for x in chiuse] == [due, una]
+            monkeypatch.setattr(salvataggio, "A_CASO", "un altro avvio")
             assert salvataggio.apri(chiuse[1]) == una
-            try:
-                salvataggio.apri(chiuse[0])
-                assert False
-            except ValueError:
-                pass
+            monkeypatch.setattr(salvataggio, "A_CASO", salvataggio.FISSA)
+            con_fissa = salvataggio.chiudi(due)
+            monkeypatch.setattr(salvataggio, "A_CASO", "un altro avvio")
+            for busta in (chiuse[0], con_fissa):
+                with pytest.raises(ValueError):
+                    salvataggio.apri(busta)
     finally:
         os.environ.pop("CICATRICI_CHIAVE", None)
 
@@ -1255,3 +1263,49 @@ def test_il_fianco_in_difesa_non_chiede_un_bersaglio_inutile():
     while s.phase != "fianco_def":
         s.step(("fianco", None))
     assert core.prova(s, ("fianco", aiuto.uid), [])[1] is None
+
+
+def test_defence_names_what_each_reaction_lights_up_and_the_count_names_its_sources():
+    """In difesa si sa quali carte risuonerebbero; nel conto ogni ritocco di chi difende ha il suo nome e i totali tornano."""
+    from app.avversario import Avversario
+    mz = [m for m in core.dati().riferimento if m["gruppo"] == "iniziale"]
+    lista = lambda m: [c for c, k in m["carte"].items() for _ in range(k)]
+    maera = next(m for m in mz if m["leader"] == "LDR-02")
+    accese = maera_detta = 0
+    for g in range(12):
+        s = E.new_game(maera["leader"], lista(maera), mz[g % 6]["leader"], lista(mz[g % 6]), rules=core.dati().rules, seed=g, log=True)
+        ia = [Avversario("normale", seed=g + i) for i in (0, 1)]
+        while not s.over:
+            act = ia[s.decider()].act(s)
+            if act[0] == "parry":
+                for reazione, chi in core.accendono(s, s.decider()).items():
+                    assert E.CARDS[reazione].type == "reaction" and chi
+                    accese += 1
+                cb = s.combat
+                prima, (cb.d, cb.react) = (cb.d, cb.react), act[1:]
+                c = core.conto_scontro(s, cb, cb.a, act[1])
+                cb.d, cb.react = prima
+                if c:
+                    assert sum(x["v"] or 0 for x in c["att"]) == c["fa"] and sum(x["v"] or 0 for x in c["dif"]) == c["db"], c
+                    maera_detta += {"t": "Maera", "v": -2} in c["att"]
+            core.passo(s, act)
+        n = core.numeri_partita(s.log, 0)
+        assert n["io"]["sconfitte"] + n["avv"]["sconfitte"] == sum(bool(re.search(r" è sconfitta|: sconfitta da un effetto", x)) for x in s.log)
+    assert accese and maera_detta
+
+
+def test_the_question_for_the_other_player_does_not_name_the_card():
+    """Finché l'altro sceglie un bersaglio, a chi aspetta non si manda la carta che lo chiede: può venire dalla sua mano."""
+    src = core.vista_partita
+    a = _api("/api/stanza", {"nome": "A", "modalita": "pronti"})
+    b = _api("/api/entra", {"nome": "B", "codice": a["codice"]})
+    for x, m in zip((a, b), core.dati().riferimento):
+        _api("/api/mazzo/pronto", {**x, "nome": m["nome"]})
+    for x in (a, b):
+        _api("/api/mulligan", {**x, "carte": []})
+    st = server.REG.get(a["codice"])
+    q = st.partita["s"].decider()
+    uid = st.partita["s"].p[q].hand[0]
+    st.partita["attesa"] = {"act": None, "scelte": [], "domanda": {"q": q, "side": q, "cands": [uid], "default": uid, "fonte": uid, "testo": "", "tipo": "scarto"}}
+    mia, sua = src(st, st.partita["seats"][q])["bersaglio"], src(st, st.partita["seats"][1 - q])["bersaglio"]
+    assert mia["fonte"] == uid and "fonte" not in sua and "cands" not in sua

@@ -34,6 +34,7 @@ function preferisci(k, v) { PREF[k] = v; localStorage.setItem("cic_pref", JSON.s
 // ------------------------------------------------------------------ avvisi e dialoghi
 function avviso(msg, tipo = "") {
   if (!msg) return;
+  if ($$("#avvisi .avviso:not(.via)").some((x) => x.textContent === msg)) return;      // lo stesso avviso non si impila
   const el = nodo(`<div class="avviso ${tipo}" role="status">${esc(msg)}</div>`);
   $("#avvisi").append(el);
   setTimeout(() => el.classList.add("via"), 4200);
