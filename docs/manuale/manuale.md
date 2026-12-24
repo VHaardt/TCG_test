@@ -242,7 +242,7 @@ Un attacco è un'azione della fase principale e si risolve in **sei passi**. Il 
 ### I passi
 
 1. **Dichiarazione.** Scegli un tuo personaggio dritto e **ruotalo**. Si risolvono gli effetti "quando attacca".
-    Poi c'è il **Fianco**: prima l'attaccante, poi il difensore, ognuno può ruotare **un'altra** sua Unità dritta con una riga "**Fianco**" (anche una Fresca). Chi combatte per quel lato prende il +1 Forza, se c'è scritto; il resto della riga si risolve subito. Chi ha fatto Fianco non può più opporsi. Un Fianco che non farebbe niente non si può chiamare.
+    Poi c'è il **Fianco**: prima l'attaccante, poi il difensore, ognuno può ruotare **un'altra** sua Unità dritta con una riga "**Fianco**" (anche una Fresca). Chi combatte per quel lato prende il +1 Forza, se c'è scritto; il resto della riga si risolve subito. Chi ha fatto Fianco non può più opporsi.
 2. **Opposizione (difensore).** Il difensore può ruotare **una** sua Unità dritta e non Fresca: diventa lei il bersaglio al posto del Leader. Il Leader non può opporsi.
 3. **Impegno dell'attaccante.** Metti al centro da 0 a tutte le tue gemme di Brace, **scoperte**. Ognuna vale +{{forza_per_gemma}}.
 4. **Risposta del difensore.** Dopo aver visto le tue gemme, il difensore mette al centro da 0 a tutte le sue gemme di Guardia e può usare **al massimo una carta**: una Reazione, dalla mano o da una sua Cicatrice dritta, oppure una sua Reliquia con **Spezza in difesa**. Le sue gemme pagano prima il costo della Reazione (che si gioca solo se lo pagano e se vale la condizione che stampa, quando ne ha una); ognuna delle restanti vale +{{parata_per_gemma}} (**Parata**).

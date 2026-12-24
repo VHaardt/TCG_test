@@ -99,7 +99,7 @@
   {
    "id": "rinforza",
    "titolo": "Rinforza il colpo",
-   "testo": "Ogni gemma dà **+{{forza_per_gemma}}** all'attacco. Sotto ogni scelta leggi attacco contro difesa: **in pareggio vince l'attacco**.",
+   "testo": "Ogni gemma dà **+{{forza_per_gemma}}** all'attacco. Sotto ogni scelta leggi attacco contro difesa: contro il Leader, **in pareggio vince l'attacco**.",
    "azione": "Metti 1 gemma: 4 contro 4, a segno.",
    "capitolo": "lattacco"
   },
@@ -241,7 +241,7 @@
   {
    "id": "turno_tuo",
    "titolo": "Il turno è tuo",
-   "testo": "Hai 6 gemme e l'avversario è Alle Corde: **un colpo a segno sul Leader e hai vinto**. Prima, se vuoi, prova le combo: una Tattica fa risuonare il Demone e il Gong, e il Diavoletto, grazie alla **Stirpe** del Demone, raddrizza chi ha già attaccato.",
+   "testo": "Hai 6 gemme e l'avversario è Alle Corde: **un colpo a segno sul Leader e hai vinto**. Prima, se vuoi, prova le combo: una Tattica fa risuonare il Demone e il Gong, e il **Diavoletto Rapace**, grazie alla **Stirpe** del Demone, raddrizza chi ha già attaccato. Quindi attacca col Demone **prima** di giocarlo.",
    "azione": "Gioca, poi dai il colpo finale.",
    "capitolo": "come-si-vince_1"
   }

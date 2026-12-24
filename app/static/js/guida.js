@@ -68,6 +68,8 @@ const Guida = {
     if (!l || !el || !P) return;
     let m = this.punto();
     if (!m || !m.offsetWidth || m.classList.contains("nascosto")) m = $("#tavolo");
+    $$(".indicata").forEach((x) => x !== m && x.classList.remove("indicata"));
+    if (m.dataset.mano) m.classList.add("indicata");             // la carta da giocare sta davanti alle vicine
     const r = R(m), w = el.offsetWidth, h = el.offsetHeight, g = 14, f = $("#foglio"), fr = f && !f.classList.contains("nascosto") ? R(f) : null;
     const dentro = r.width < innerWidth * 0.95 || r.height < innerHeight * 0.9;
     faro.className = l.fai ? "solo-bordo" : "";
@@ -84,7 +86,7 @@ const Guida = {
     const [a, b] = posti.map((p, i) => [p, sopra(r, p) + 2 * sopra(fr, p) + sopra(bersaglio, p) + sopra(numeri, p) + i]).sort((p, q) => p[1] - q[1])[0][0];
     Object.assign(el.style, { left: a + "px", top: b + "px" });
   },
-  togli() { this.ora = null; document.body.classList.remove("in-prova"); $("#lezione")?.remove(); $("#faro")?.remove(); },
+  togli() { this.ora = null; document.body.classList.remove("in-prova"); $("#lezione")?.remove(); $("#faro")?.remove(); $$(".indicata").forEach((x) => x.classList.remove("indicata")); },
   // prima di mandare un'azione: true se il copione ne chiede un'altra
   blocca(a) {
     if (!a.bloccata) return false;

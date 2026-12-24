@@ -205,7 +205,7 @@ function anteprima(e) {
   if (box._per === el) return;
   accendiLegami(el);
   // le carte già grandi (mano, mulligan, Arena) mostrano solo le spiegazioni delle parole chiave
-  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? legamiOraHTML(el) + spiegaHTML(CARTA[el.dataset.card].testo) : null;
+  const solo = el.dataset.spiega && CARTA[el.dataset.card] ? avuotoHTML(el) + legamiOraHTML(el) + spiegaHTML(CARTA[el.dataset.card].testo) : null;
   if (solo === "") { box.classList.remove("su"); box._per = el; return; }
   box._per = el;
   box.innerHTML = solo || schedaCorpo(el);
@@ -226,7 +226,7 @@ function schedaCorpo(el) {
     return `<div class="scheda-leader">${leaderHTML(id)}<h3>${esc(nomeL(id))}</h3>${leaderTesti(id, risv)}</div>${legamiOraHTML(el)}${spiegaLeader(id)}`;
   }
   const c = CARTA[el.dataset.card];
-  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? sciaHTML(el) + legamiOraHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
+  return cartaHTML(el.dataset.card, { cl: "grande" }) + modHTML(el) + (c && el.closest ? avuotoHTML(el) + sciaHTML(el) + legamiOraHTML(el) : "") + (c ? spiegaHTML(c.testo) : "");
 }
 // telefono in piedi o coricato; coricato, le decisioni stanno di fianco al tavolo (stessa misura in stile.css)
 const piccolo = () => innerWidth <= 860 || innerHeight <= 520, coricato = () => innerHeight <= 520 && innerWidth > innerHeight;

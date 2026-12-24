@@ -44,6 +44,9 @@ class Avversario(MCTSAgent2):
                 return not s.preview(act[1], act[2], s.p[s.active].brace, 0)[2][2] and self._senza_effetti(s, act)
             if act[0] == "attizza":                         # una Reazione buttata senza che la sua Cenere faccia qualcosa
                 return self._cenere_vuota(s, act[1])
+            if act[0] == "play" and len(act) > 4 and isinstance(act[4], tuple) and act[4][0] == "congedo":
+                u = s.unit(s.active, act[4][1])             # manda via un'Unità dritta più forte di quella che entra
+                return u.ready and s.unit_power(s.active, u, outside=True) > (CARDS[act[1]].power or 0)
             if act[0] != "attack":
                 return False
             if self._null_attack(s, act):
@@ -61,9 +64,8 @@ class Avversario(MCTSAgent2):
 
     @staticmethod
     def _cenere_vuota(s, cid):
-        ce, do = CARDS[cid].cenere, (CARDS[cid].cenere or {}).get("do", ())
-        return (not ce or "target" in ce and not s._targets(s.active, ce["target"])
-                or all(x.get("op") == "recover" and s.recover_choice(s.active, x.get("sel") or {}) is None for x in do))
+        from .core import cenere_a_vuoto
+        return not CARDS[cid].cenere or cenere_a_vuoto(s, cid)
 
     @staticmethod
     def _riesce(s, a, k=0):

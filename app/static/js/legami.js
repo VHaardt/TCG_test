@@ -2,7 +2,7 @@
 // Combo e sinergie: quali carte si aiutano e perché. Il server ricava dai dati che cosa cerca e che cosa offre ogni
 // carta (app/legami.py); qui le due liste si incrociano e si fanno vedere sul tavolo, nelle schede e nel mazzo.
 
-const trova = (w, c) => (!w.tipo || c.tipo === w.tipo) && (!w.parola || (c.parole || []).includes(w.parola)) && (!w.razza || c.razza === w.razza) && (w.costo == null || c.costo <= w.costo) && (!w.offre || c.legami.offre.includes(w.offre));
+const trova = (w, c) => (!w.tipo || c.tipo === w.tipo) && (!w.parola || (c.parole || []).includes(w.parola)) && (!w.razza || c.razza === w.razza) && (w.costo == null || c.costo <= w.costo) && (!w.offre || c.legami.offre.includes(w.offre)) && !(w.dove === "scarti" && c.legami.offre.includes("riprende"));     // chi riprende dagli Scarti non si riprende (§3.3)
 const _legami = new Map();
 // i legami fra a e b (carte o Leader) visti da a: [{ t: titolo, dove, da }]; "da" è chi dei due ha l'effetto
 function legami(a, b) {
@@ -10,8 +10,8 @@ function legami(a, b) {
   if (_legami.has(k)) return _legami.get(k);
   const A = CARTA[a] || LEAD[a], B = CARTA[b] || LEAD[b], out = [];
   if (A?.legami && B?.legami) {
-    if (CARTA[b]) for (const w of A.legami.cerca) if (trova(w, B)) out.push({ t: w.p, dove: w.dove, da: a });
-    if (CARTA[a] && a !== b) for (const w of B.legami.cerca) if (trova(w, A)) out.push({ t: w.r, dove: w.dove, da: b });
+    if (CARTA[b]) for (const w of A.legami.cerca) if (trova(w, B)) out.push({ t: w.p, dove: w.dove, da: a, risv: w.risv });
+    if (CARTA[a] && a !== b) for (const w of B.legami.cerca) if (trova(w, A)) out.push({ t: w.r, dove: w.dove, da: b, risv: w.risv });
   }
   _legami.set(k, out);
   return out;
@@ -34,7 +34,7 @@ function legateOra(id) {
   const g = P.io, qui = [...(g.mano || []), ...g.unita.map((u) => u.id), ...g.reliquie, g.leader.id].filter((x) => x !== id), out = [];
   const campo = new Set([...g.unita.map((u) => u.id), ...g.reliquie]), mano = new Set(g.mano || []);
   // una Risonanza scatta solo dal campo, quando giochi dalla mano; le Reazioni si giocano nel turno avversario
-  const adesso = (x, l) => l.dove !== "campo" || (campo.has(l.da) && mano.has(l.da === id ? x : id) && (CARTA[l.da === id ? x : id].tipo !== "Reazione" || !P.attivo_sei_tu));
+  const adesso = (x, l) => (!l.risv || g.leader.risvegliato) && (l.dove !== "campo" || !P.risuonano || P.risuonano.includes(l.da === id ? x : id)) && (l.dove !== "campo" || (campo.has(l.da) && mano.has(l.da === id ? x : id) && (CARTA[l.da === id ? x : id].tipo !== "Reazione" || !P.attivo_sei_tu)));
   for (const x of new Set(qui)) for (const l of legami(id, x)) if (l.dove !== "scarti" && adesso(x, l)) out.push([x, l.t]);
   for (const x of new Set(g.scarti)) for (const l of legami(id, x)) if (["scarti", "crescita"].includes(l.dove) && l.da === id) out.push([x, l.t, true]);
   return out;

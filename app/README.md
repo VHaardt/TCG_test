@@ -38,12 +38,12 @@ python tests/test_app.py                 # controlli
 
 ## Da dove prende regole e carte
 
-L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica**: `app/dati/versione.json` dice quale versione del gioco serve (oggi la 1.3, etichetta «anteprima playtest 1.3», preset `V13`) e da quale cartella congelata viene (`tcg/set/v1.3`).
+L'app non contiene regole: usa il motore `sim/v02` come libreria. **Fonte unica**: `app/dati/versione.json` dice quale versione del gioco serve (oggi la 1.4, etichetta «anteprima playtest 1.4», preset `V14`) e da quale cartella viene (`tcg/set/v1.4`).
 
 | Cosa | Da dove |
 |---|---|
 | Carte, Leader, mazzi del set, nomi | i file nominati in `versione.json` (`app/dati/*_v1.4.json`), copie byte per byte della cartella congelata. `tests/test_app.py` controlla le impronte (`app/dati/SHA256SUMS`) e, se la cartella condivisa è raggiungibile, che coincidano con quelle del freeze |
-| Regole | il preset di `versione.json` (`V13`) |
+| Regole | il preset di `versione.json` (`V14`) |
 | Titoli e descrizioni dei mazzi | `app/dati/mazzi_presentazione.json`: solo testo per i giocatori (titolo, difficoltà, due righe, consiglio; mazzi iniziali e mazzi sfida), le liste non cambiano |
 | Costruzione | `sim/v02/decks.problems` con `decks.limits(regole)`: 40 carte, max 2 copie per nome, 1 per le Leggendarie, colori del Leader o Neutrali |
 

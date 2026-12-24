@@ -22,7 +22,7 @@ from collections import deque
 
 from sim.v02 import engine, decks
 from app import avversario, diario, salvataggio
-from app.legami import legami, legami_carta
+from app.legami import legami, legami_carta, legami_leader
 from sim.v02.config import PRESETS, rules_from
 from sim.v02.engine import CARDS, LEADERS, G1, G2, COMBAT_CONDS
 
@@ -193,8 +193,8 @@ def riga_eco(testo):
 
 
 def modi(testo):
-    """Le voci "• ..." di una carta con scelta."""
-    return [x.strip() for x in (testo or "").split("•")[1:]]
+    """Le voci "• ..." di una carta con scelta, senza la riga (Cenere) che può seguire l'ultima."""
+    return [re.sub(r"\s*\*\*[^*]+:\*\*.*$", "", x, flags=re.S).strip() for x in (testo or "").split("•")[1:]]
 
 
 def card_dict(c, rarity=None, razza=None):
@@ -216,7 +216,7 @@ def leader_dict(l, r):
         return [ab.get("text", "") for ab in side if ab.get("text")]
     return {"id": l.id, "nome": l.name, "colori": list(l.colors), "base": texts(l.base),
             "risvegliato": texts(l.awakened), "vite": getattr(l, "life", 0) or r.life,
-            "tempra": getattr(l, "tempra", 0) or r.tempra, "legami": legami(l.base, l.awakened)}
+            "tempra": getattr(l, "tempra", 0) or r.tempra, "legami": legami_leader(l.base, l.awakened)}
 
 
 def legale_per(leader, cid):
@@ -472,8 +472,9 @@ class Stanza:
             p.leader, p.carte = p.draft.leader, dict(p.draft.carte)
         else:
             iniziali = [m for m in dati().riferimento if m.get("gruppo") != "sfida"] or dati().riferimento
-            altri = [m for m in iniziali if m["leader"] not in [x.leader for x in self.posti if not x.ia]]   # niente Leader uguali
-            tiene = self.mazzo_ia or (None if self.cambia_ia else p.mazzo)
+            umani = [x.leader for x in self.posti if not x.ia]
+            altri = [m for m in iniziali if m["leader"] not in umani]   # niente Leader uguali
+            tiene = self.mazzo_ia or (None if self.cambia_ia or not self.n_partita and any(m["nome"] == p.mazzo and m["leader"] in umani for m in iniziali) else p.mazzo)
             m = next((m for m in dati().riferimento if m["nome"] == tiene), None) or self.rng.choice(altri or iniziali)
             p.leader, p.carte, p.mazzo = m["leader"], dict(m["carte"]), m["nome"]
         p.nome = LEADERS[p.leader].name.split(",")[0]        # l'avversario del computer si presenta come il suo Leader
@@ -1061,7 +1062,7 @@ def vista_partita(stanza, i, leggera=False):
         "combattimento": vista_scontro(s, q), "azioni": [], "in_gioco": s.pending[0] if s.phase == "brucia" and s.pending and dec == q else None,
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
                    "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
-                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "scia": max(1, s.r.scia_profondita)},
+                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "reliquie": s.r.max_relics, "mano": s.r.hand_limit, "scia": max(1, s.r.scia_profondita)},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -1085,6 +1086,8 @@ def vista_partita(stanza, i, leggera=False):
                 out["bersaglio"]["carte"] = list(domanda["cands"])
     elif dec == q and not leggera:
         out["azioni"] = [{"i": k, **etichetta(s, q, a)} for k, a in enumerate(s.legal_actions())]
+        if s.phase == "main":
+            out["risuonano"] = risuonano(s, q)
         g = stanza.passo_guida()
         if g:                                   # partita guidata: le altre mosse si vedono ma non si possono fare
             giusta = s.legal_actions().index(mossa_guida(s, g["io"]))
@@ -1512,6 +1515,52 @@ def _impronta(s):
               [(u.uid, u.ready) for u in p.units]) for p in s.p], cb and (cb.att_mod, cb.def_mod))
 
 
+def risuonano(s, q):
+    """Le carte in mano che, giocate adesso, farebbero risuonare qualcosa che cambia davvero il tavolo:
+    ogni carta si prova con e senza le Risonanze."""
+    fonti = {(q, "U", u.uid) for u in s.p[q].units} | {(q, "R", x) for x in s.p[q].relics}
+    if not fonti - s.risonati:
+        return []
+
+    def dopo(act, zitte):
+        c = s.clone()
+        if zitte:
+            c.risonati |= fonti
+        c.step(act)
+        if c.phase == "brucia":                             # Attizza la stessa carta nelle due prove
+            c.step(c.legal_actions()[0])
+        return _impronta(c)
+    out, mosse = [], {}
+    for act in s.legal_actions():
+        if act[0] == "play":
+            mosse.setdefault(act[1], []).append(act)
+    for cid, acts in mosse.items():
+        try:
+            if any(dopo(a, False) != dopo(a, True) for a in acts[:8]):
+                out.append(cid)
+        except Exception:                                   # anteprima: mai bloccare l'azione
+            pass
+    return out
+
+
+def entra_a_vuoto(s, act):
+    """Giocata adesso, l'Unità perderebbe il suo effetto "quando entra"."""
+    ab = [x for x in CARDS[act[1]].abilities if x.get("trigger") == "on_enter"] if CARDS[act[1]].type == "unit" else []
+    if not ab:
+        return False
+    try:
+        con, senza = s.clone(), s.clone()
+        fire = senza.fire
+        senza.fire = lambda q, abilities, event, *a, **k: None if event == "on_enter" else fire(q, abilities, event, *a, **k)
+        for c in (con, senza):
+            c.step(act)
+            if c.phase == "brucia":
+                c.step(c.legal_actions()[0])
+        return _impronta(con) == _impronta(senza)
+    except Exception:                                       # anteprima: mai bloccare l'azione
+        return False
+
+
 def cenere_a_vuoto(s, cid):
     """La Cenere di cid, Attizzata adesso, non farebbe niente."""
     try:
@@ -1820,6 +1869,8 @@ def _etichetta(s, q, act):
             t = _verso(s, q, spec, bers)
         out = {"gruppo": "gioca", "testo": f"Gioca {c.name} ({c.cost} Brace){t}", "carta": c.id,
                "bersaglio": _ref(q, spec, bers)}
+        if entra_a_vuoto(s, act):
+            out["vuota"] = True
         if (c.play or {}).get("modes"):                     # carta con scelta: ogni voce è un'azione a parte
             voci, i = modi(c.text), act[2][1]
             out["modo"] = voci[i] if i < len(voci) else f"Effetto {i + 1}"

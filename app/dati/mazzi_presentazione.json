@@ -52,32 +52,32 @@
       "titolo": "Ferite e Radici",
       "gruppo": "iniziale",
       "difficolta": "difficile",
-      "descrizione": "Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Elfi, Treant e Non-morti risuonano con le Tattiche; da Risvegliata i tuoi cacciatori vincono gli scontri.",
+      "descrizione": "Sanguinella parte con 6 Vite e le spende: paga Vita (o Stanca una tua Unità) per Stancare le Unità avversarie più deboli delle tue Cicatrici. Elfi e Treant risuonano con le Tattiche; da Risvegliata i tuoi cacciatori vincono gli scontri.",
       "consiglio": "Partite lunghe: la tua forza cresce con le Cicatrici."
     },
     "mix_M4_arden_sanguinante": {
       "titolo": "La Fucina dei Cimeli",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti, Arden. Reliquie da poco che spezzi e riprendi: ogni Reliquia giocata fa risuonare Fabbro e Raccoglitrice, che pescano, mentre il Maglio distrugge quelle avversarie."
+      "descrizione": "Mazzo da esperti, Arden. Reliquie da poco che spezzi e riprendi: la prima Reliquia di ogni turno fa risuonare Fabbro e Raccoglitrice, che pescano, mentre il Maglio distrugge quelle avversarie."
     },
     "mix_M2_vey_blitz": {
       "titolo": "La Forca e il Sudario",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti, Vey. Ti ferisci da sola per accendere la Furia, il Ceppo la rinforza e raddrizza a ogni Tattica, e il Sudario richiama i caduti dagli Scarti."
+      "descrizione": "Mazzo da esperti, Vey. Ti ferisci da sola per accendere la Furia, il Ceppo la rinforza e raddrizza una volta per turno con una Tattica, e il Sudario richiama i caduti dagli Scarti."
     },
     "mix_M3_thorn_lucchetto": {
       "titolo": "Lupi nella Radura",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti, Rovenna. Ogni Tattica Stanca o rimanda un difensore e in più raddrizza Domaorsi e Scudiera, pronti ad attaccare di nuovo."
+      "descrizione": "Mazzo da esperti, Rovenna. Le Tattiche Stancano i difensori o rimandano in mano chi è ruotato; la prima di ogni turno raddrizza Domaorsi e Scudiera, pronti ad attaccare di nuovo."
     },
     "mix_M1_maera_bunker": {
       "titolo": "La Diga di Cocci",
       "gruppo": "sfida",
       "difficolta": "sfida",
-      "descrizione": "Mazzo da esperti, Maera. Reliquie che si spezzano in difesa e il Palombaro che le riprende, mentre svuoti gli Scarti avversari delle carte migliori."
+      "descrizione": "Mazzo da esperti, Maera. Reliquie che si spezzano in difesa e il Palombaro che le riprende, mentre togli carte dagli Scarti avversari."
     }
   }
 }

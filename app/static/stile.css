@@ -302,7 +302,7 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 
 /* ------------------------------------------------------------------ giro 9: Scie in gioco, telefono coricato */
 .unita:is(.scia-si, .scia-spenta)::before { z-index: 4; top: auto; bottom: -7px; left: 50%; translate: -50% 0; } .scia-spenta::before { content: "Scia"; position: absolute; padding: 1px 7px 2px; border-radius: 99px; background: #2a3158; color: #9aa3cf; font-weight: 700; font-size: 11px; line-height: 1.3; }
-.scia-perche { max-width: 20rem; line-height: 1.3; color: var(--tenue); } .scia-perche.si b { color: var(--oro-chiaro); } .nota-scia:empty { display: none; } .nota-scia { color: var(--oro-chiaro) !important; }
+.in-mano.indicata { z-index: 30 !important; } .in-mano.indicata .zona { width: auto; right: 0; } .scelta b.parola { font-size: 1.15rem; } .scia-perche { max-width: 20rem; line-height: 1.3; color: var(--tenue); } .scia-perche.si b { color: var(--oro-chiaro); } .nota-scia:empty { display: none; } .nota-scia { color: var(--oro-chiaro) !important; }
 @media (orientation: landscape) and (max-height: 520px) {
   #tavolo { gap: 3px 10px; padding-block: 5px 0; grid-template: "la ca ba" minmax(0, 1fr) "la ce ba" auto "li ci ba" minmax(0, 1fr) "li ma ba" 66px / clamp(150px, 21vw, 190px) minmax(0, 1fr) 104px; }
   #tavolo.di-lato { grid-template-columns: clamp(150px, 21vw, 190px) minmax(0, 1fr) 40vw; } .di-lato .barra { visibility: hidden; } .di-lato .barra-tasti { visibility: visible; position: fixed; top: 4px; right: calc(40vw + 14px); gap: 4px; } .di-lato .barra-tasti .tondo { width: 38px; height: 38px; }
