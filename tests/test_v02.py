@@ -1774,3 +1774,19 @@ def test_q035_giro6_fresca_e_raddrizza():
     s.fresche = {f for f in s.fresche if f[0] != 0}                      # come all'inizio del tuo turno
     s.p[0].units[-1].ready = True
     assert uid in s.opposer_options()
+
+
+def test_q035_giro7_raddrizza_bersagli():
+    """Con raddrizza_una_volta un'Unità già raddrizzata nel turno non è più bersaglio di raddrizza."""
+    s = _q35(raddrizza_una_volta=True)
+    u = _card("t37_r", cost=1, power=1)
+    s.p[0].hand.append(u)
+    s.p[0].brace = 3
+    s.step(next(x for x in s.legal_actions() if x[0] == "play" and x[1] == u))
+    uid = s.p[0].units[-1].uid
+    s.p[0].units[-1].ready = False
+    sel, ops = {"side": "own", "ready": False}, [{"op": "raddrizza"}]
+    assert uid in s._targets(0, sel, ops)
+    s.raddrizzate.add((0, uid))
+    assert uid not in s._targets(0, sel, ops)
+    assert uid in s._targets(0, sel, [{"op": "defeat"}])               # gli altri effetti non cambiano

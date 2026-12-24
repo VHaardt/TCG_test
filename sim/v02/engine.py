@@ -956,7 +956,7 @@ class GameState:
                 for i, sp in enumerate(modes or [spec]):    # Q-034 F10: una giocata per modo
                     if not self._mode_does_something(a, sp):
                         continue
-                    for t in self._targets(a, sp.get("target")):
+                    for t in self._targets(a, sp.get("target"), sp.get("do")):
                         tt = ("modo", i, t) if modes else t
                         plays += [("play", cid, tt) + _plan(pp) for pp in plans
                                   if t is None or pp is None or ("sacrifica", t) not in pp]
@@ -971,7 +971,7 @@ class GameState:
         for rid in sorted(set(pl.relics)):                 # Q-034: Spezza nella tua fase principale
             sp = CARDS[rid].spezza
             if sp:
-                for t in self._targets(a, sp.get("target")):
+                for t in self._targets(a, sp.get("target"), sp.get("do")):
                     acts.append(("spezza", rid, t))
         if self.round <= self.r.setaccio_round and not self.setacciato and pl.brace >= 1 and pl.deck:
             for cid in sorted(set(pl.hand)):               # Q-034 giro 5, Setaccio: 1 Brace, scarta 1, pesca 1
@@ -984,14 +984,14 @@ class GameState:
             for i, ab in enumerate(self.leader_abilities(a)):
                 if ab.get("activated") and pl.brace >= ab.get("cost", 0):
                     plans = self.cost_plans(a, ab.get("costs"))
-                    for t in self._targets(a, ab.get("target")) if plans else ():
+                    for t in self._targets(a, ab.get("target"), ab.get("do")) if plans else ():
                         acts += [("ability", "L", i, t) + _plan(pp) for pp in plans]
         for u in pl.units:
             if u.ready:
                 for i, ab in enumerate(CARDS[u.cid].abilities):
                     if ab.get("activated") and pl.brace >= ab.get("cost", 0):
                         plans = self.cost_plans(a, ab.get("costs"), exclude=u.uid)
-                        for t in self._targets(a, ab.get("target")) if plans else ():
+                        for t in self._targets(a, ab.get("target"), ab.get("do")) if plans else ():
                             acts += [("ability", u.uid, i, t) + _plan(pp) for pp in plans]
         if self.can_attack(a):
             if pl.l_ready:
@@ -1029,11 +1029,15 @@ class GameState:
         dritte = [sc for sc in self.p[a].scars if not sc[1]]
         return min(dritte, key=lambda sc: (CARDS[sc[0]].type == "reaction", CARDS[sc[0]].cost, sc[0]))
 
-    def _targets(self, a, sel):
+    def _targets(self, a, sel, ops=None):
         if sel is None:
             return [None]
         side = a if sel.get("side", "own") == "own" else 1 - a
-        return [u.uid for u in self.p[side].units if self.matches(side, u, sel, chooser=a)]
+        out = [u.uid for u in self.p[side].units if self.matches(side, u, sel, chooser=a)]
+        if self.r.raddrizza_una_volta and ops and any(o.get("op") == "raddrizza" and o.get("target", "chosen") == "chosen"
+                                                      for o in ops):
+            out = [uid for uid in out if (side, uid) not in self.raddrizzate]   # Q-035 giro 7: niente bersagli già raddrizzati
+        return out
 
     def pay_costs(self, q, costs, check_only=False):
         for c in costs or ():
@@ -1294,7 +1298,7 @@ class GameState:
         ce = CARDS[cid].cenere                              # Q-035 Cenere: effetto della carta Attizzata
         if ce:
             ctx = {}
-            cands = self._targets(a, ce.get("target")) if "target" in ce else [None]
+            cands = self._targets(a, ce.get("target"), ce.get("do")) if "target" in ce else [None]
             if cands:
                 if "target" in ce:
                     ctx = self._chosen(a, ce["target"], self.trigger_target(a, ce["target"], cands))
@@ -1350,7 +1354,7 @@ class GameState:
             if key in self.risonati:
                 continue
             abs_ = [ab for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play" and ab.get("tipo") == c.type
-                    and self.cond_ok(a, ab.get("if"), ctx) and ("target" not in ab or self._targets(a, ab["target"]))]
+                    and self.cond_ok(a, ab.get("if"), ctx) and ("target" not in ab or self._targets(a, ab["target"], ab.get("do")))]
             if not abs_:                                    # senza bersaglio non scatta e non si consuma
                 continue
             if key[1] == "U" and self.unit(a, key[2]) is None:
@@ -1391,7 +1395,7 @@ class GameState:
                 ops = [o for o in ab["do"] if o["op"] not in ("att_mod", "def_mod")]
                 c = ctx
                 if "target" in ab:                          # N1: bersaglio scelto dal motore
-                    cands = self._targets(q, ab["target"])
+                    cands = self._targets(q, ab["target"], ab.get("do"))
                     if not cands:
                         continue
                     c = dict(ctx, **self._chosen(q, ab["target"], self.trigger_target(q, ab["target"], cands)))
@@ -1630,7 +1634,7 @@ class GameState:
         """Q-035: un Fianco senza Forza e senza bersaglio non si offre."""
         if f.get("power", 0):
             return True
-        return "target" not in f or bool(self._targets(q, f["target"]))
+        return "target" not in f or bool(self._targets(q, f["target"], f.get("do")))
 
     def _fianco(self, q, uid):
         """Q-035: l'Unità si ruota e presta la sua riga Fianco a chi combatte per il lato q."""
@@ -1652,7 +1656,7 @@ class GameState:
             ctx = dict(self.combat_ctx(cb), self=cb.att if q == a else None)
             ok = True
             if "target" in f:
-                cands = self._targets(q, f["target"])
+                cands = self._targets(q, f["target"], f.get("do"))
                 ok = bool(cands)
                 if ok:
                     ctx.update(self._chosen(q, f["target"], self.trigger_target(q, f["target"], cands)))
