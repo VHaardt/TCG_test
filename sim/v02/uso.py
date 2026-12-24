@@ -81,6 +81,31 @@ def card_table(recs, decks):
     return out
 
 
+def stirpe_table(recs, decks=()):
+    """Q-035 giro 8: per razza, copie di Unità nelle liste, volte in cui una Stirpe ha contato, % accesa; e per carta.
+    Restituisce (razze, carte): razze[r] = {"unita", "accesa", "spenta", "pct"}, carte[cid] = {"razza", "accesa", "spenta", "pct"}."""
+    races = defaultdict(lambda: {"unita": 0, "accesa": 0, "spenta": 0})
+    cards = defaultdict(lambda: {"razza": "", "accesa": 0, "spenta": 0})
+    for ref in decks:
+        path, _, name = ref.partition("#")
+        for d in json.load(open(path, encoding="utf-8"))["mazzi"]:
+            if d["name"] == name:
+                for cid in d["cards"]:
+                    c = engine.CARDS.get(cid)
+                    if c is not None and c.type == "unit" and c.race:
+                        races[c.race]["unita"] += 1
+    for r in recs:
+        for q in (0, 1):
+            for key, v in r["stats"].get("stirpe", [{}, {}])[q].items():
+                race, cid, state = key.split("|")
+                races[race][state] += v
+                cards[cid]["razza"] = race
+                cards[cid][state] += v
+    for d in list(races.values()) + list(cards.values()):
+        d["pct"] = pct(d["accesa"], d["accesa"] + d["spenta"])
+    return dict(races), dict(cards)
+
+
 def mech_table(recs):
     """Per deck, per game: how much each core mechanic is used."""
     per = defaultdict(lambda: defaultdict(float))
@@ -117,6 +142,8 @@ def mech_table(recs):
             g["fianco"] += sum(st.get("fianco", [{}, {}])[q].values())          # Q-035
             g["risonanze"] += sum(st.get("risonanze", [{}, {}])[q].values())
             g["cenere"] += sum(st.get("cenere", [{}, {}])[q].values())
+            for k, v in st.get("stirpe", [{}, {}])[q].items():      # Q-035 giro 8
+                g["stirpe_on" if k.endswith("|accesa") else "stirpe_off"] += v
             g["giocate"] += sum(st["cards_played"][q].values())
             g["turni_g"] += st["turns"][q]
             for k, v in st.get("scia", [{}, {}])[q].items():    # Q-034 giro 11: per tipo ("unit:accesa", ...)

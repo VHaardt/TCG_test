@@ -187,7 +187,14 @@
   "Q35-NER-11": "Ossa Inquiete",
   "Q35-NER-12": "Rintocco Funebre",
   "Q35-VER-11": "Elfa Tracciatrice",
-  "Q35-VER-12": "Tarli nel Legno"
+  "Q35-VER-12": "Tarli nel Legno",
+  "Q35-ROS-15": "Diavoletto Aizzafiamme",
+  "Q35-ROS-16": "Capomastro dell'Incudine",
+  "Q35-BLU-13": "Capitano della Barriera",
+  "Q35-BLU-14": "Sirena delle Secche",
+  "Q35-NER-14": "Scheletro Ricomposto",
+  "Q35-VER-14": "Elfa del Rovo Cantore",
+  "Q35-VER-13": "Goblin Spaccateste"
  },
  "leader": {
   "LDR-01": "Arden, Re delle Forge del Bosco",
@@ -388,7 +395,14 @@
   "Q35-NER-11": "Non-morti",
   "Q35-NER-12": "—",
   "Q35-VER-11": "Elfi",
-  "Q35-VER-12": "—"
+  "Q35-VER-12": "—",
+  "Q35-ROS-15": "Demoni",
+  "Q35-ROS-16": "Nani",
+  "Q35-BLU-13": "Tritoni",
+  "Q35-BLU-14": "Sirene",
+  "Q35-NER-14": "Non-morti",
+  "Q35-VER-14": "Elfi",
+  "Q35-VER-13": "Goblin"
  },
  "rarita": {
   "BLU-001": "R",

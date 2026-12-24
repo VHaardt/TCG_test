@@ -1701,6 +1701,22 @@ def test_q035_stirpe_condition():
     assert s.cond_ok(0, [{"stirpe": True}], {"self": 94})
 
 
+def test_q035_giro8_stirpe_metric():
+    """Metrica Stirpe (solo lettura): ogni trigger con Stirpe che scatta conta una volta per carta, accesa o spenta;
+    uso.stirpe_table la somma per razza e per carta."""
+    from sim.v02 import uso
+    s = _q35()
+    e = _card("t35_e8", cost=0, power=1, race="Elfi",
+              abilities=({"trigger": "on_enter", "if": [{"stirpe": True}], "do": [{"op": "draw", "n": 1}]},
+                         {"trigger": "on_enter", "if": [{"stirpe": False}], "do": []}))
+    s.p[0].hand += [e, e]
+    s._play(0, e, None)                                      # da solo: spenta
+    s._play(0, e, None)                                      # con un altro Elfo: accesa
+    assert s.stats["stirpe"][0] == {"Elfi|t35_e8|spenta": 1, "Elfi|t35_e8|accesa": 1}
+    races, cards = uso.stirpe_table([{"stats": s.stats}])
+    assert races["Elfi"]["pct"] == 50.0 and cards["t35_e8"]["accesa"] == 1
+
+
 def test_q035_v14_preset():
     v13, v14 = rules_from("V13"), rules_from("V14")
     assert v14.fianco and v14.entra_pronta and v14.bruciare and v14.attizzare_no_g1_r1 and v14.reazione_paga == "cicatrice"

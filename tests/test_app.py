@@ -1160,7 +1160,7 @@ def test_legami_vengono_dai_dati_delle_carte():
         for w in x["legami"]["cerca"]:
             assert any(trova(w, c) for c in carte.values()), (x["id"], w)
     furia = [w for w in carte["NER-016"]["legami"]["cerca"] if w.get("parola") == "furia" and not w.get("offre")]
-    assert len(furia) == 1 and trova(furia[0], carte["ROS-011"]) and not trova(furia[0], carte["VER-008"])
+    assert len(furia) == 1 and trova(furia[0], carte["ROS-019"]) and not trova(furia[0], carte["VER-008"])
     ripresa = next(w for w in carte["ROS-025"]["legami"]["cerca"] if w.get("dove") == "scarti")
     assert (ripresa["tipo"], ripresa["costo"]) == ("Reliquia", 2)
     assert "cicatrici" in carte["NER-012"]["legami"]["offre"]
