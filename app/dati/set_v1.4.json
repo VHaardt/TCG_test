@@ -2961,7 +2961,7 @@
    "tags": [
     "ponte"
    ],
-   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
    "intent": "Q-035 Fianco (era pesca quando si oppone): il vecchio muro resta indietro e spinge chi combatte, anche in difesa (dopo aver visto il Fianco avversario). Con NER-001 (Stirpe Treant) e le Reazioni nere la carta pescata è la Reazione del turno dopo; Q34-NER-01 la ripaga. Giro 3 Q-035: Fianco di difesa (era 'pesca 1 con 3 Cicatrici'): il vecchio muro stritola l'attaccante quando sei ferito. Treant con NER-001, NER-006, Q35-NER-01.",
    "vanilla_delta": "3 = 4−1 Scudo −1 frase +1 NC; pesca 3b",
    "fianco": {
@@ -3000,13 +3000,11 @@
      {
       "do": [
        {
-        "op": "draw",
-        "n": 1,
-        "if": [
-         {
-          "deck_nonempty": true
-         }
-        ]
+        "op": "recover",
+        "sel": {
+         "kind": "unit",
+         "cost_le": 1
+        }
        }
       ]
      }
@@ -6730,8 +6728,38 @@
      }
     ]
    },
-   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
-   "intent": "Q-035: la scelta Demone: giocarlo (attacca subito, accende Stirpe di ROS-006/ROS-014 e le Risonanze Unità di ROS-021 e Q35-ROS-01) o Attizzarlo per pagare un'altra carta e riprendere ROS-006, ROS-008, ROS-001 o ROS-005. Una carta finita negli Scarti in questo turno non torna nello stesso turno."
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Raddrizza un'altra tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "intent": "Q-035: la scelta Demone: giocarlo (attacca subito, accende Stirpe di ROS-006/ROS-014 e le Risonanze Unità di ROS-021 e Q35-ROS-01) o Attizzarlo per pagare un'altra carta e riprendere ROS-006, ROS-008, ROS-001 o ROS-005. Una carta finita negli Scarti in questo turno non torna nello stesso turno.",
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "own",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "Q35-BLU-01",
