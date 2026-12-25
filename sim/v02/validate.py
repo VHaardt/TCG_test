@@ -10,7 +10,7 @@ CARD_KEYS = {"id", "type", "cost", "colors", "power", "keywords", "kw_params", "
              "spezza", "fianco", "cenere", "race"}               # Q-035: Fianco, Cenere, razza (Stirpe)                                   # Q-034: Spezza, la Reliquia va negli Scarti per un effetto
 LEADER_KEYS = {"id", "colors", "base", "awakened", "life", "tempra", "tempra_fissa"}   # life, tempra, tempra_fissa: R-032
 TYPES = {"unit", "tactic", "reaction", "relic"}
-KEYWORDS = {"assalto", "scudo", "bracconiere", "caccia", "impeto", "infuso", "furia", "rinnovo", "breccia"}
+KEYWORDS = {"assalto", "scudo", "bracconiere", "caccia", "impeto", "infuso", "furia", "rinnovo", "breccia", "eco"}
 KW_PARAMS = {"bracconiere"}
 EVENTS = {"on_enter", "on_attack", "on_oppose", "on_defeats_attacker", "on_own_unit_defeats_unit",
           "on_attack_defeats_unit", "on_own_unit_attack_defeats_unit", "on_own_reaction", "on_rim",
