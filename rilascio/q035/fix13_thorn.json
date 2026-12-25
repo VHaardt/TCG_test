@@ -1,0 +1,17 @@
+{
+ "id": "Q35-F13-thorn",
+ "nota": "Q-035 giro 11. Con l'IA forte Thorn (60%) vinceva con i due Bracconieri Sfregiati VER-020 (Caccia + Bracconiere + il +1 del Risvegliato: 1,2 Unità uccise a partita) e negli stalli al Crepuscolo. Nella sua lista lasciano il posto a due Elfi: la Cacciatrice Elfica VER-001 e il Druida del Vischio VER-016. forte3 (300 partite): Thorn 60 → 50, Leader 44–57, Stirpe degli Elfi accesa 44 → 58%. Con l'IA semplice nessun Leader cambia più di 2. Provati e scartati con la semplice (nessun effetto): Base di Thorn che Stanca fino a costo 2, Edera alle Caviglie VER-012 fino a costo 4.",
+ "mazzi": {
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "VER-020",
+    "VER-020"
+   ],
+   "+": [
+    "VER-001",
+    "VER-016"
+   ],
+   "note": "Thorn 1.4 (Q-035 giro 11): Goblin, Elfi e Pirati che smontano. Risonanza Tattica di BLU-008 (Stanca), Q34-VER-04 e Ceppi Q35-NEU-01, accese dalle Tattiche da 1 (Sciabordio Q35-BLU-11, VER-002). Innesco: Sciabordio e l'Elfa Tracciatrice Q35-VER-11. Fianco che Stanca o finisce (Q34-VER-11, VER-008, VER-014 sugli Scudi, Q35-VER-11); Stirpe Goblin (VER-011, VER-019, Q35-VER-03). Elfi che si coprono: la Cacciatrice Elfica VER-001 e il Druida del Vischio VER-016 (riprende Laccio, Edera o Sciabordio) tengono accese le Elfe del Rovo Q35-VER-14 e la Tracciatrice. Cenere: VER-005, VER-012, Q35-BLU-11."
+  }
+ }
+}
