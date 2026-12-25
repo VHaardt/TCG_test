@@ -206,7 +206,8 @@ def new_stats():
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
         "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
-        "modi": [{}, {}],               # Q-035 giro 16: "<carta>|<modo>" scelto (Tattiche modali e Ingresso a scelta)
+        "modi": [{}, {}],
+        "eco": [{}, {}],                # Q-035 giro 19: carte rigiocate con Eco               # Q-035 giro 16: "<carta>|<modo>" scelto (Tattiche modali e Ingresso a scelta)
         "stirpe": [{}, {}],             # Q-035 giro 8: "<razza>|<carta>|accesa" / "|spenta", ogni volta che una Stirpe conta
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
@@ -240,6 +241,7 @@ class GameState:
         self.passati = []           # Q-035 passaggio unico: carte Attizzate in questo turno (non tornano nello stesso turno)
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
         self.reliquie_usate = set()  # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
+        self.eco_usato = False       # Q-035 giro 19: Eco già usato in questo turno
         self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
@@ -264,6 +266,7 @@ class GameState:
         s.passati = list(self.passati)
         s.raddrizzate = set(self.raddrizzate)
         s.reliquie_usate = set(self.reliquie_usate)
+        s.eco_usato = self.eco_usato
         s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
         s.rimmed = self.rimmed
@@ -659,6 +662,7 @@ class GameState:
         self.risonati = set()                               # Q-035: Risonanza, una volta per turno per carta
         self.passati, self.raddrizzate, self.entrate = [], set(), set()
         self.reliquie_usate = set()                         # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
+        self.eco_usato = False                              # Q-035 giro 19: Eco, una volta per turno
         self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
@@ -985,6 +989,7 @@ class GameState:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
             if sfregio:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("cicatrice",) for x in plays]
+        acts += self._eco_actions(a)                        # Q-035 giro 19: Eco
         if self.r.attizza_senza_giocata and self.can_attizzare(a):   # Q-035 giro 5: Attizzare una Reazione da sola
             acts += [("attizza", cid) for cid in sorted({x for x in pl.hand if CARDS[x].type == "reaction"})]
         for rid in sorted(set(pl.relics)):                 # Q-034: Spezza nella tua fase principale
@@ -1029,6 +1034,39 @@ class GameState:
                     if CARDS[u.cid].has("caccia"):          # Caccia: bersaglio un'Unità, Pronta o Ruotata
                         acts += [("attack", u.uid, t) for t in foes]
         return acts
+
+    def _eco_actions(self, a):
+        """Q-035 giro 19, Eco: una volta per turno la Tattica o la Reliquia in cima ai tuoi Scarti si gioca
+        come dalla mano, pagando eco_costo gemme in più (niente Attizzare né Cicatrice su questa giocata)."""
+        pl = self.p[a]
+        if not self.r.eco_costo or self.eco_usato or not pl.discard:
+            return []
+        d = self.r.eco_profondita
+        out = []
+        for cid in sorted(set(pl.discard[-d:] if d else pl.discard)):
+            c = CARDS[cid]
+            if c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.r.eco_costo > pl.brace:
+                continue
+            if c.type == "unit":
+                if len(pl.units) < self.r.max_units:
+                    out += [("eco", cid, None) + _plan(pp) for pp in self.cost_plans(a, tuple(c.costs or ()))]
+                continue
+            spec = (c.play or {}) if c.type == "tactic" else {}
+            plans = self.cost_plans(a, tuple(c.costs or ()) + tuple(spec.get("costs") or ()))
+            if not plans:
+                continue
+            if c.type == "relic":
+                if len(pl.relics) < self.r.max_relics:
+                    out += [("eco", cid, None) + _plan(pp) for pp in plans]
+                continue
+            modes = spec.get("modes")
+            for i, sp in enumerate(modes or [spec]):
+                if not self._mode_does_something(a, sp):
+                    continue
+                for t in self._targets(a, sp.get("target"), sp.get("do")):
+                    tt = ("modo", i, t) if modes else t
+                    out += [("eco", cid, tt) + _plan(pp) for pp in plans if t is None or pp is None or ("sacrifica", t) not in pp]
+        return out
 
     def can_burn(self, a, c):
         """R-028 V1, Bruciare: una volta per turno, una carta con costo ≥1 si gioca con 1 gemma in meno
@@ -1208,6 +1246,18 @@ class GameState:
                 self.phase = "brucia"
             else:
                 self._play(a, act[1], act[2], act[3] if len(act) > 3 else None)
+        elif k == "eco":                                    # Q-035 giro 19: dagli Scarti, poi la Tattica in fondo al mazzo
+            cid = act[1]
+            del pl.discard[len(pl.discard) - 1 - pl.discard[::-1].index(cid)]   # la copia più in alto
+            pl.hand.append(cid)
+            pl.brace -= self.r.eco_costo
+            self.eco_usato = True
+            self.stat_add("eco", a, cid)
+            self.say(f"  P{a+1} fa Eco: {CARDS[cid].name} dagli Scarti")
+            self._play(a, cid, act[2], act[3] if len(act) > 3 else None)
+            if CARDS[cid].type == "tactic" and pl.discard and pl.discard[-1] == cid:
+                pl.discard.pop()
+                pl.deck.insert(0, cid)
         elif k == "spezza":                                 # Q-034: la Reliquia va negli Scarti per il suo effetto
             pl.relics.remove(act[1])
             self.stat_add("spezza", a, "main")
@@ -1313,7 +1363,9 @@ class GameState:
         if act[0] == "play" and not t[3]:                   # ... e a parte i turni con una carta giocata davvero
             t[3] = True
             R["giocata_carta"] = R.get("giocata_carta", 0) + 1
-        uso = ("play:" + CARDS[act[1]].type if act[0] == "play" else act[0]) if act[0] in ("play", "attizza", "ability", "spezza") else None
+        if act[0] == "end":                                 # Q-035 giro 19: Brace rimasta a fine fase principale
+            R["brace_fine"] = R.get("brace_fine", 0) + self.p[a].brace
+        uso = ("play:" + CARDS[act[1]].type if act[0] == "play" else act[0]) if act[0] in ("play", "attizza", "ability", "spezza", "eco") else None
         if uso:                                             # Q-035 giro 16: usi diversi della mano nello stesso turno
             us = (uso,) + (("modo",) if act[0] == "play" and isinstance(act[2], tuple) and act[2] and act[2][0] == "modo" else ()) \
                 + (("attizza",) if "brucia" in act[3:] else ())

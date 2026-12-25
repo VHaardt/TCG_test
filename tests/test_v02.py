@@ -1890,3 +1890,26 @@ def test_q035_giro16_ingresso_a_scelta():
     s.step([x for x in plays if x[2][1] == 1][0])
     assert len(s.p[a].hand) == hand          # giocata la carta (-1), pescata una (+1)
     assert any(x.cid == u for x in s.p[a].units)
+
+
+def test_q035_giro19_eco_rigioca_la_tattica_in_cima_agli_scarti():
+    """Eco (giro 19, spenta di default): una volta per turno la Tattica in cima agli Scarti si rigioca pagando
+    eco_costo in più; poi va in fondo al mazzo."""
+    t = _card("t35g19_t", type="tactic", cost=1, power=None, play={"do": [{"op": "draw", "n": 1}]})
+    s = _q35()
+    a = s.active
+    s.p[a].discard.append(t)
+    s.p[a].brace = 5
+    assert not any(x[0] == "eco" for x in s.legal_actions())
+    s = _q35(eco_costo=2)
+    a = s.active
+    s.p[a].discard.append(t)
+    s.p[a].brace = 5
+    eco = [x for x in s.legal_actions() if x[0] == "eco"]
+    assert eco and eco[0][1] == t
+    hand = len(s.p[a].hand)
+    s.step(eco[0])
+    assert s.p[a].brace == 2 and s.p[a].deck[0] == t and t not in s.p[a].discard
+    assert len(s.p[a].hand) == hand + 1
+    assert not any(x[0] == "eco" for x in s.legal_actions())
+    assert s.clone().eco_usato
