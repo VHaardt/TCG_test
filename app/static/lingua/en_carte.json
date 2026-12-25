@@ -40,8 +40,8 @@
   "BLU-007": {
    "nome_it": "Tritone Scudato",
    "nome": "Shielded Triton",
-   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro.",
-   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it blocks, +1 in this fight."
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro. **Ingresso a scelta:** quando la giochi, scegli uno: • Riporta in mano al proprietario un'Unità avversaria Ruotata con costo ≤2. • Riprendi in mano dai tuoi Scarti una Reazione con costo ≤1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it blocks, +1 in this fight. **Choice on entry:** when you play it, choose one: • An Exhausted enemy Unit with cost ≤2 returns to its owner's hand. • Return a Reaction with cost ≤1 from your discard pile to your hand."
   },
   "BLU-008": {
    "nome_it": "Baluardo delle Perle",
@@ -232,8 +232,8 @@
   "NER-014": {
    "nome_it": "Vecchio Scorzadura",
    "nome": "Old Hardbark",
-   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila.",
-   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤3 attacks you, defeat it."
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤3 attacks you, defeat it. **Choice on entry:** when you play it, choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars and cost ≤3. • If your deck isn't empty, draw 1."
   },
   "NER-015": {
    "nome_it": "Spettro che Agghiaccia",
@@ -508,8 +508,8 @@
   "Q34-NER-04": {
    "nome_it": "Corvo della Forca",
    "nome": "Gallows Crow",
-   "it": "**Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
-   "testo": "**Flank:** +1 Power; put the top card of the opponent's discard pile on the bottom of their deck."
+   "it": "**Ingresso a scelta:** quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "**Choice on entry:** when you play it, choose one: • Return a Unit with cost ≤2 from your discard pile to your hand. • If your deck isn't empty, draw 1. **Flank:** +1 Power; put the top card of the opponent's discard pile on the bottom of their deck."
   },
   "Q34-NER-11": {
    "nome_it": "Palata di Terra",
@@ -934,8 +934,8 @@
   "ROS-016": {
    "nome_it": "Cacciatore Infernale",
    "nome": "Infernal Hunter",
-   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*.",
-   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 1 *(when it attacks and its target is a Unit, even one that blocks, +1 in this fight)*."
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 1 *(when it attacks and its target is a Unit, even one that blocks, +1 in this fight)*. **Choice on entry:** when you play it, choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤2. • If your deck isn't empty, draw 1."
   },
   "ROS-017": {
    "nome_it": "Demone del Tributo",
@@ -994,8 +994,8 @@
   "VER-001": {
    "nome_it": "Cacciatrice Elfica",
    "nome": "Elven Huntress",
-   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*.",
-   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*."
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Riprendi in mano dai tuoi Scarti una Tattica con costo ≤1.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. **Choice on entry:** when you play it, choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤2. • Return a Tactic with cost ≤1 from your discard pile to your hand."
   },
   "VER-002": {
    "nome_it": "Laccio di Rovo",

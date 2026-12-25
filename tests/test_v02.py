@@ -1873,3 +1873,20 @@ def test_q035_giro15_ricarica_a_mano_corta():
         s.p[a].hand = s.p[a].hand[:2]
         s.begin_turn()
         assert len(s.p[a].hand) == 3
+
+
+def test_q035_giro16_ingresso_a_scelta():
+    """Unità con play.modes (giro 16): entra con uno dei modi, scelto da chi la gioca; senza modi utili entra senza effetto."""
+    u = _card("t35g16_u", cost=0, power=2,
+              play={"modes": [{"target": {"side": "opp", "ready": True, "cost_le": 5}, "do": [{"op": "stanca", "target": "chosen"}]},
+                              {"do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": True}]}]}]})
+    s = _q35()
+    a = s.active
+    s.p[a].hand.append(u)
+    plays = [x for x in s.legal_actions() if x[0] == "play" and x[1] == u]
+    assert plays and all(isinstance(x[2], tuple) and x[2][0] == "modo" for x in plays)
+    assert {x[2][1] for x in plays} == ({0, 1} if s.p[1 - a].units else {1})
+    hand = len(s.p[a].hand)
+    s.step([x for x in plays if x[2][1] == 1][0])
+    assert len(s.p[a].hand) == hand          # giocata la carta (-1), pescata una (+1)
+    assert any(x.cid == u for x in s.p[a].units)

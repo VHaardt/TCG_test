@@ -206,6 +206,7 @@ def new_stats():
         "rianimate": [0, 0], "sigilli": [0, 0],   # Q-034 F8/F9
         "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
+        "modi": [{}, {}],               # Q-035 giro 16: "<carta>|<modo>" scelto (Tattiche modali e Ingresso a scelta)
         "stirpe": [{}, {}],             # Q-035 giro 8: "<razza>|<carta>|accesa" / "|spenta", ogni volta che una Stirpe conta
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
         "ritmo": [{}, {}],              # per turno del giocatore attivo: turni, blocc, piena, piena_blocc, giocata, r13, r13_attivo, bruciate
@@ -857,6 +858,16 @@ class GameState:
                         acts.append(("parry", k, r))
         return acts
 
+    def _unit_modes(self, a, c):
+        """Q-035 giro 16, Ingresso a scelta: un'Unità con play.modes entra con uno dei modi, a scelta.
+        Se nessun modo ha effetto entra senza (None)."""
+        modes = (c.play or {}).get("modes")
+        if not modes:
+            return [None]
+        out = [("modo", i, t) for i, sp in enumerate(modes) if self._mode_does_something(a, sp)
+               for t in self._targets(a, sp.get("target"), sp.get("do"))]
+        return out or [None]
+
     def _mode_does_something(self, a, sp):
         """Q-034: a Tactic (or a mode) can't be played to no effect. Always for Esumare / Stritola una Reliquia / Sigilla;
         with no_giocate_a_vuoto (1.3) also for Riprendi, pescate and ops whose condition (e.g. Scia) is off."""
@@ -950,7 +961,8 @@ class GameState:
                 continue
             plays = []
             if c.type == "unit" and len(pl.units) < self.r.max_units:
-                plays = [("play", cid, None) + _plan(pp) for pp in plans]
+                plays = [("play", cid, tt) + _plan(pp) for tt in self._unit_modes(a, c) for pp in plans
+                         if tt is None or tt[2] is None or pp is None or ("sacrifica", tt[2]) not in pp]
             elif c.type == "unit" and self.r.congedo and normal:   # Q-034 giro 7, Congedo: a campo pieno una tua Unità
                 plays = [("play", cid, None, pp, ("congedo", u.uid))   # va negli Scarti per far posto
                          for pp in plans for u in pl.units
@@ -1294,13 +1306,21 @@ class GameState:
                           ("r13", self.round <= 3)):
                 if ok:
                     R[k] = R.get(k, 0) + 1
-            t = self._turn = [key, False, False, False]
+            t = self._turn = [key, False, False, False, set()]
         if act[0] in ("play", "attizza") and not t[1]:    # Q-035 giro 5: anche una Reazione Attizzata da sola
             t[1] = True
             R["giocata"] = R.get("giocata", 0) + 1
         if act[0] == "play" and not t[3]:                   # ... e a parte i turni con una carta giocata davvero
             t[3] = True
             R["giocata_carta"] = R.get("giocata_carta", 0) + 1
+        uso = ("play:" + CARDS[act[1]].type if act[0] == "play" else act[0]) if act[0] in ("play", "attizza", "ability", "spezza") else None
+        if uso:                                             # Q-035 giro 16: usi diversi della mano nello stesso turno
+            us = (uso,) + (("modo",) if act[0] == "play" and isinstance(act[2], tuple) and act[2] and act[2][0] == "modo" else ()) \
+                + (("attizza",) if "brucia" in act[3:] else ())
+            for u_ in us:
+                if u_ not in t[4]:
+                    t[4].add(u_)
+                    R["usi"] = R.get("usi", 0) + 1
         if act[0] in ("play", "attack", "rim", "ability", "attizza") and not t[2]:
             t[2] = True
             if self.round <= 3:
@@ -1360,6 +1380,10 @@ class GameState:
             if self.r.fresca:
                 self.fresche.add((a, u.uid))                # Q-035 giro 6, Fresca: non si oppone fino al tuo prossimo turno
             self.fire(a, CARDS[cid].abilities, "on_enter", {"self": u.uid})
+            if c.play and isinstance(target, tuple):        # Q-035 giro 16: Ingresso a scelta
+                sp, t = split_target(cid, target)
+                self.stat_add("modi", a, f"{cid}|{target[1]}")
+                self.run_ops(a, sp.get("do", []), dict(self._chosen(a, sp.get("target"), t), self=u.uid))
         elif c.type == "relic":
             pl.relics.append(cid)
         else:
@@ -1367,6 +1391,8 @@ class GameState:
             if plan is None:
                 self.pay_costs(a, spec.get("costs"))
             sp, t = split_target(cid, target)
+            if isinstance(target, tuple) and target and target[0] == "modo":
+                self.stat_add("modi", a, f"{cid}|{target[1]}")
             self.run_ops(a, sp.get("do", []), self._chosen(a, sp.get("target"), t))
             pl.discard.append(cid)
         self._risuona(a, c, u.uid if c.type == "unit" else None)

@@ -38,6 +38,7 @@ prima di usarla. Il nome del gioco resta **Cicatrici**.
 | Assalto, Impeto, Furia, Scudo | Assault, Momentum, Fury, Shield | |
 | Caccia, Bracconiere, Rinnovo | Hunt, Poacher, Renewal | |
 | Scegli uno | Choose one | |
+| Ingresso a scelta | Choice on entry | Unità che, quando la giochi, entra con uno dei modi stampati (1.4, giro 16) |
 | Attingi, Richiama, Rimanda, Stritola, Sigilla, Para | Replenish, Recall, Repel, Crush, Seal, Parry | verbi delle Reazioni |
 | Unità, Tattica, Reazione, Reliquia | Unit, Tactic, Reaction, Relic | tipi di carta |
 | Comune, Non comune, Rara, Epica, Leggendaria | Common, Uncommon, Rare, Epic, Legendary | |

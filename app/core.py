@@ -1963,7 +1963,7 @@ def _etichetta(s, q, act):
                "bersaglio": _ref(q, spec, bers)}
         if entra_a_vuoto(s, act):
             out["vuota"] = True
-        if (c.play or {}).get("modes"):                     # carta con scelta: ogni voce è un'azione a parte
+        if (c.play or {}).get("modes") and isinstance(act[2], tuple):   # carta con scelta: ogni voce è un'azione a parte
             voci, i = modi(c.text), act[2][1]
             out["modo"] = voci[i] if i < len(voci) else f"Effetto {i + 1}"
             out["testo"] += ": " + out["modo"]

@@ -1,0 +1,188 @@
+{
+ "id": "Q35-F17-modali",
+ "nota": "Q-035 giro 16: Ingresso a scelta (play.modes sulle Unità). Un'Unità per lista entra con uno di due effetti, a scelta: uno di tavolo e uno di carte (pesca o Riprendi). Così la stessa carta si gioca in due modi e la pesca è ripartita fra le liste.",
+ "carte": {
+  "ROS-016": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1."
+  },
+  "BLU-007": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "recover",
+        "sel": {
+         "kind": "reaction",
+         "cost_le": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro. **Ingresso a scelta:** quando la giochi, scegli uno: • Riporta in mano al proprietario un'Unità avversaria Ruotata con costo ≤2. • Riprendi in mano dai tuoi Scarti una Reazione con costo ≤1."
+  },
+  "Q34-NER-04": {
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "recover",
+        "sel": {
+         "kind": "unit",
+         "cost_le": 2
+        }
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "**Ingresso a scelta:** quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti."
+  },
+  "VER-001": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "recover",
+        "sel": {
+         "kind": "tactic",
+         "cost_le": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Riprendi in mano dai tuoi Scarti una Tattica con costo ≤1."
+  },
+  "NER-014": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "scars": "own"
+       }
+      },
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1."
+  }
+ },
+ "mazzi": {
+  "rif_LDR04_stanca_e_smonta": {
+   "-": [
+    "VER-008"
+   ],
+   "+": [
+    "VER-001"
+   ],
+   "note": "giro 16: seconda Cacciatrice Elfica (Ingresso a scelta) al posto del Goblin Sgozzaprede"
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "BLU-007"
+   ],
+   "+": [
+    "BLU-006"
+   ],
+   "note": "giro 16: un solo Tritone Scudato a scelta; torna il secondo Mozzo Arpionatore (Pirati)"
+  }
+ }
+}
