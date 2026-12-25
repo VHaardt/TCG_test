@@ -68,6 +68,8 @@ button:disabled { cursor: default; }
 .c-nome.stretto { font-size: 7.4cqw; }
 .c-testo { left: 6.5cqw; right: 6.5cqw; top: 87cqw; bottom: 14cqw; font-size: 7.4cqw; line-height: 1.16; font-weight: 500; display: flex; align-items: center; overflow: hidden; }
 .c-testo { display: block; padding-top: 1cqw; } .c-testo.medio { font-size: 6.5cqw; } .c-testo.fitto { font-size: 5.7cqw; line-height: 1.12; } .c-testo.fittissimo { font-size: 4.95cqw; line-height: 1.08; } .c-testo em { opacity: .75; }
+/* testo molto lungo: la figura gli cede un po' di posto */
+.carta:has(> .colmo) .c-arte { height: 54.6cqw; } .carta:has(> .colmo) .c-nome { top: 58cqw; height: 13cqw; } .c-testo.colmo { top: 72.5cqw; } .c-testo.zeppo { font-size: 4.6cqw; line-height: 1.06; }
 .kw { font-weight: 800; }
 .c-piede { left: 6.5cqw; bottom: 4cqw; right: 27cqw; display: flex; align-items: center; gap: 3cqw; font-size: 5.6cqw; font-weight: 700; line-height: 1; white-space: nowrap; }
 .c-tacche { display: inline-flex; gap: 1.3cqw; } .c-tacche i { width: 1.9cqw; height: 6.4cqw; background: currentColor; transform: skewX(-20deg); border-radius: 1cqw; }
@@ -399,7 +401,8 @@ body.in-partita { overflow: hidden; position: fixed; inset: 0; overscroll-behavi
 }
 .elenco .scelta.semplice { min-height: 40px; padding-block: .25rem; background: transparent; } #foglio .elenco .scelta.semplice b { font-size: 1rem; }
 /* le azioni di una scheda lunga restano in vista: scorre la carta */
-@media (max-width: 860px) and (orientation: portrait) { .scheda-azioni { position: sticky; bottom: 0; background: var(--smalto); padding-top: .5rem; } }
+@media (max-width: 860px) and (orientation: portrait) { .scheda-azioni { position: sticky; bottom: 0; background: var(--smalto); padding-top: .5rem; box-shadow: 0 1.4rem 0 var(--smalto); } }
+@media (max-width: 860px) and (max-height: 720px) and (orientation: portrait) { .scheda .carta.grande { --l: min(230px, 36dvh); } }
 @media (max-width: 860px) and (orientation: portrait) { .scheda-azioni:has(> :nth-child(4)) { gap: .4rem; } .scheda-azioni:has(> :nth-child(4)) .btn { min-height: 42px; padding-block: .3rem; line-height: 1.15; } .scheda:has(+ .scheda-azioni > :nth-child(4)) .carta.grande, .scheda:has(~ .scheda-azioni > :nth-child(4)) .carta.grande { --l: min(230px, 30dvh); } }
 
 /* ------------------------------------------------------------------ giro 16: difetti dei validatori sulla 1.4 */

@@ -463,6 +463,8 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 <dd>L'effetto vale solo se controlli un'altra Unità della stessa razza.</dd>
 <dt>Fianco</dt>
 <dd>All'inizio di un attacco ruoti questa Unità dritta, che non sia chi attacca: chi combatte dalla tua parte prende il +1 Forza, se c'è scritto, e il resto della riga si risolve subito. Un Fianco per parte in ogni attacco. Chi lo fa non può più opporsi.</dd>
+<dt>Ingresso a scelta</dt>
+<dd>Quando giochi l'Unità scegli una delle voci con il pallino, che si risolve appena entra. Non puoi scegliere una voce che non farebbe niente; se non ne resta nessuna, l'Unità entra e basta.</dd>
 <dt>Congedo</dt>
 <dd>Con {{max_units}} Unità in campo ne puoi giocare un'altra mettendo negli Scarti una delle tue. Il costo si paga tutto in gemme.</dd>
 <dt>Spezza</dt>
@@ -509,7 +511,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 
 **Reazione dalle Cicatrici.** Una Reazione tra le tue Cicatrici dritte si gioca come se fosse in mano. Dopo l'uso va negli Scarti. Puoi pagarla anche con un'altra Cicatrice.
 
-**Carte con scelta.** Se una carta dice "Scegli uno", scegli una sola voce quando la giochi.
+**Carte con scelta.** Se una carta dice "Scegli uno", scegli una sola voce quando la giochi. Vale anche per le Unità con "**Ingresso a scelta**": la voce si risolve appena entrano, dopo i loro effetti "quando entra".
 
 **Rimettere in gioco.** Un'Unità che torna in gioco dagli Scarti entra ruotata, e il suo "quando entra" scatta. Non è "giocata", quindi non fa risuonare niente, e non attacca in questo turno anche se la raddrizzi. Non si può se hai già {{max_units}} Unità.
 
@@ -581,6 +583,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 | **Fresca** | Unità appena entrata: non attacca in questo turno e non si oppone fino al tuo prossimo turno |
 | **Guardia** | Gemme sul Leader, formate nella tua Fine e usate nel turno avversario |
 | **Impegno** | Gemme messe scoperte in un attacco, da attaccante e difensore |
+| **Ingresso a scelta** | Un'Unità con due voci: ne scegli una quando la giochi e si risolve appena entra |
 | **Opposizione** | Il difensore ruota una sua Unità dritta, che diventa il bersaglio |
 | **Parata** | Ogni gemma di Guardia impegnata che non paga una Reazione: +{{parata_per_gemma}} alla difesa |
 | **Personaggio** | Un'Unità o un Leader |

@@ -2,7 +2,7 @@
 versione: 4.0
 basato_su: v1.4
 preset: V14
-tradotto_da: 072529939dc6 da707dfe6451
+tradotto_da: 7ed88c034b40 da707dfe6451
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
@@ -464,6 +464,8 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 <dd>The effect works only if you control another Unit of the same race.</dd>
 <dt>Flank</dt>
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
+<dt>Choice on entry</dt>
+<dd>When you play the Unit, choose one of the bulleted options: it resolves as soon as the Unit enters. You can't choose an option that would do nothing; if none is left, the Unit simply enters.</dd>
 <dt>Dismiss</dt>
 <dd>With {{max_units}} Units on the field you can play another by putting one of yours in the discard pile. The cost is paid entirely in gems.</dd>
 <dt>Break</dt>
@@ -510,7 +512,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 
 **Reaction from the Scars.** A Reaction among your upright Scars is played as if it were in your hand. After use it goes to the discard pile. You can also pay for it with another Scar.
 
-**Cards with a choice.** If a card says "Choose one", choose a single option when you play it.
+**Cards with a choice.** If a card says "Choose one", choose a single option when you play it. The same goes for Units with "**Choice on entry**": the option resolves as soon as they enter, after their "when it enters" effects.
 
 **Returning to play.** A Unit that returns to play from the discard pile enters rotated, and its "when it enters" triggers. It isn't "played", so it doesn't make anything resonate, and it doesn't attack this turn even if you ready it. You can't do it if you already have {{max_units}} Units.
 
@@ -582,6 +584,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 | **Fresh** | A Unit that just entered: it doesn't attack this turn and doesn't block until your next turn |
 | **Guard** | Gems on the Leader, formed in your End and used on the opponent's turn |
 | **Commitment** | Gems put face up into an attack, by attacker and defender |
+| **Choice on entry** | A Unit with two options: you choose one when you play it and it resolves as soon as it enters |
 | **Block** | The defender rotates one of their upright Units, which becomes the target |
 | **Parry** | Each committed Guard gem that doesn't pay for a Reaction: +{{parata_per_gemma}} to defense |
 | **Character** | A Unit or a Leader |

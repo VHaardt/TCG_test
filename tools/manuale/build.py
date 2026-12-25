@@ -276,9 +276,9 @@ def slug(valore, separatore):
 
 
 CHIAVI = {  # parole chiave senza spiegazione stampata sulle carte: parola sulla carta -> voce <dt> del manuale
-    "it": {"Risonanza": "Risonanza Tipo", "Cenere": "Cenere", "Stirpe": "Stirpe", "Fianco": "Fianco",
+    "it": {"Risonanza": "Risonanza Tipo", "Cenere": "Cenere", "Stirpe": "Stirpe", "Fianco": "Fianco", "Ingresso a scelta": "Ingresso a scelta",
            "Spezza in difesa": "Spezza in difesa", "Spezza": "Spezza", "Pronta": "Pronta"},
-    "en": {"Resonance": "Type Resonance", "Ash": "Ash", "Kinship": "Kinship", "Flank": "Flank",
+    "en": {"Resonance": "Type Resonance", "Ash": "Ash", "Kinship": "Kinship", "Flank": "Flank", "Choice on entry": "Choice on entry",
            "Break on defense": "Break on defense", "Break": "Break", "Ready": "Ready"},
 }
 
