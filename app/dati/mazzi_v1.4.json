@@ -153,7 +153,7 @@
    "name": "rif_LDR04_stanca_e_smonta",
    "leader": "LDR-04",
    "tipo": "riferimento",
-   "note": "Thorn 1.4 (Q-035 giro 2): Goblin, Elfi e Pirati che smontano. Risonanza Tattica di BLU-008 (Stanca), Q34-VER-04 (si raddrizza) e Ceppi Q35-NEU-01, accese dalle Tattiche da 1 (Sciabordio Q35-BLU-11, VER-002). Innesco: Sciabordio e l'Elfa Tracciatrice Q35-VER-11 (entra e fa Fianco). Fianco che Stanca o finisce (Q34-VER-11, VER-008, VER-014 sugli Scudi, Q35-VER-11); Stirpe Goblin (VER-011, VER-019, Q35-VER-03). Cenere: VER-005, VER-007, VER-012, Q35-BLU-11.",
+   "note": "Thorn 1.4 (Q-035 giro 11): Goblin, Elfi e Pirati che smontano. Risonanza Tattica di BLU-008 (Stanca), Q34-VER-04 e Ceppi Q35-NEU-01, accese dalle Tattiche da 1 (Sciabordio Q35-BLU-11, VER-002). Innesco: Sciabordio e l'Elfa Tracciatrice Q35-VER-11. Fianco che Stanca o finisce (Q34-VER-11, VER-008, VER-014 sugli Scudi, Q35-VER-11); Stirpe Goblin (VER-011, VER-019, Q35-VER-03). Elfi che si coprono: la Cacciatrice Elfica VER-001 e il Druida del Vischio VER-016 (riprende Laccio, Edera o Sciabordio) tengono accese le Elfe del Rovo Q35-VER-14 e la Tracciatrice. Cenere: VER-005, VER-012, Q35-BLU-11.",
    "cards": [
     "VER-002",
     "VER-008",
@@ -177,8 +177,6 @@
     "VER-011",
     "VER-011",
     "VER-019",
-    "VER-020",
-    "VER-020",
     "Q35-BLU-11",
     "Q35-BLU-11",
     "VER-005",
@@ -194,7 +192,9 @@
     "BLU-006",
     "BLU-006",
     "Q35-VER-14",
-    "Q35-VER-14"
+    "Q35-VER-14",
+    "VER-001",
+    "VER-016"
    ]
   },
   {
