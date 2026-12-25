@@ -463,7 +463,7 @@ class GameState:
                 if not any(CARDS[c].type == v for c in dis):
                     return False
             if k == "stirpe":                               # Q-035: controlli un'altra Unità della stessa razza
-                me = ctx.get("self")
+                me = ctx.get("fianco", ctx.get("self"))     # Q-035 giro 13: nel Fianco conta chi fa Fianco
                 mu = self.unit(q, me) if me not in (None, "L") else None
                 race = CARDS[mu.cid].race if mu else ctx.get("race", "")
                 has = bool(race) and any(CARDS[u.cid].race == race for u in self.p[q].units if mu is None or u.uid != mu.uid)
@@ -1674,7 +1674,7 @@ class GameState:
             self.stat_add("fianco", q, "att" if q == a else "def")
             self.stat_add("activations", q, u.cid)
             self.say(f"    P{q+1}: {CARDS[u.cid].name} fa Fianco")
-            ctx = dict(self.combat_ctx(cb), self=cb.att if q == a else None)
+            ctx = dict(self.combat_ctx(cb), self=cb.att if q == a else None, fianco=uid)   # Q-035 giro 13: la Stirpe del Fianco guarda chi fa Fianco
             ok = True
             if "target" in f:
                 cands = self._targets(q, f["target"], f.get("do"))
