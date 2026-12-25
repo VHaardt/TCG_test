@@ -677,7 +677,10 @@ class GameState:
         self.stat_add("brace_presa", a, n=pl.brace)
         self.state_checks()
         if not (a == G1 and self.round == 1):               # 8
-            self.draw(a, self.r.pesca_turno if self.r.pesca_turno_dal <= self.round and (not self.r.pesca_turno_fino or self.round <= self.r.pesca_turno_fino) else 1)   # Q-035 giro 2: leva pesca_turno
+            n = self.r.pesca_turno if self.r.pesca_turno_dal <= self.round and (not self.r.pesca_turno_fino or self.round <= self.r.pesca_turno_fino) else 1   # Q-035 giro 2: leva pesca_turno
+            if self.r.ricarica_mano and len(self.p[a].hand) <= self.r.ricarica_soglia:   # Q-035 giro 15: ricarica a mano corta
+                n += self.r.ricarica_mano
+            self.draw(a, n)
         self.state_checks()
         self.phase = "main"
         if self.stats is not None and self.round >= self.r.crepuscolo_round - 1:   # Q-022 (critico): stato a inizio turno
