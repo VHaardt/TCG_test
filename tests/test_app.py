@@ -1365,3 +1365,14 @@ def test_the_second_player_is_told_when_the_extra_gem_comes():
         s.step(next((a for a in s.legal_actions() if a[0] == "end"), s.legal_actions()[0]))
     in_piu = [n for n in range(1, 10) if brace[n, 1 - chi] > brace[n, chi]]
     assert in_piu == [n for n in core.gemme_secondo(r) if n < 10]
+
+
+def test_unita_con_ingresso_a_scelta_un_azione_per_voce_e_domanda_corta():
+    s, q = _campo()
+    s.p[q].hand[:] = ["Q34-NER-04"]
+    s.p[q].discard[:] = ["VER-005", "Q35-VER-14"]
+    acts = [a for a in s.legal_actions() if a[0] == "play" and len(a) < 5]
+    voci = [core.etichetta(s, q, a)["modo"] for a in acts]
+    assert len(voci) == 2 and voci[0].startswith("Riprendi") and "pesca" in voci[1] and not any("Fianco" in v for v in voci)
+    _, need = core.prova(s, acts[0], [])
+    assert need["tipo"] == "recupero" and need["testo"] == voci[0]      # chiede quale carta con la sola voce scelta

@@ -113,12 +113,15 @@ function taglioFrase(f) {
   if (due) return due[0].length;
   const k = f.lastIndexOf(":") + 1; return k && !/^\s*[+\-]?\d/.test(f.slice(k)) ? k : 0;
 }
-function testoCarta(t) {
-  return mdish(String(trTesto(t) ?? "").replace(RX_SPIEGA, (_, frase) => {
+function testoCarta(t, aCapo = true) {
+  const tutto = String(trTesto(t) ?? "").replace(/(•[^•]*?)\s+(?=\*\*[^*]+:\*\*)/g, aCapo ? "$1\u0003" : "$1 ");      // dopo le voci, la riga seguente (Fianco, Cenere) va a capo
+  return mdish(tutto.replace(RX_SPIEGA, (_, frase) => {
     const k = taglioFrase(frase), f = frase.slice(k), lead = f.match(/^\s*/)[0];
     return `${frase.slice(0, k)}${lead}\u0001${f.trim()}\u0002`;
-  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>').replace(/\s*•\s*/g, "<br>• ");
+  })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>').replace(/\s*•\s*/g, "<br>• ").replace(/\u0003/g, "<br>");
 }
+// sulla carta la formula della scelta si accorcia: quella intera è nella spiegazione
+const testoStampato = (c) => String(trTesto(c.testo) ?? "").replace(/(?:quando la giochi, (?=scegli uno:)|when you play it, (?=choose one:))/, "");
 function spiegazioni(t) {
   const out = [];
   for (const m of String(t ?? "").matchAll(RX_SPIEGA)) {
@@ -142,12 +145,12 @@ const classeCol = (cs) => `t-${(cs && cs[0]) || "N"} u-${(cs && (cs[1] || cs[0])
 function cartaHTML(id, { cl = "", attr = "" } = {}) {
   const c = CARTA[id];
   if (!c) return `<div class="carta t-N u-N ${cl}" ${attr}><div class="c-nome">${esc(id)}</div></div>`;
-  const lungo = c.testo.replace(RX_SPIEGA, "$1").length;
+  const testo = testoStampato(c), voci = testo.split("•").length - 1, lungo = testo.replace(RX_SPIEGA, "$1").length + 12 * voci;
   return `<div class="carta tp-${TIPO[c.tipo]} ${classeCol(c.colori)} ${cl}" data-card="${id}" ${attr}>
     <div class="c-arte">${arte(figuraDi(c), c.razza)}</div>
     <div class="c-costo" title="Costo"><b>${c.costo}</b></div><div class="c-segno" title="${esc(c.tipo)}">${ico(TIPO[c.tipo])}</div>
     <div class="c-nome ${c.nome.length > 21 ? "stretto" : ""}">${esc(c.nome)}</div>
-    <div class="c-testo ${lungo > (c.tipo === "Reliquia" ? 165 : 185) ? "fitto fittissimo" : lungo > (c.tipo === "Reliquia" ? 100 : 118) ? "fitto" : lungo > 90 ? "medio" : ""}">${testoCarta(c.testo) || "<em>Nessun effetto.</em>"}</div>
+    <div class="c-testo ${c.tipo === "Unità" && lungo > (voci ? 160 : 235) ? `colmo ${lungo > 285 ? "fitto fittissimo" : "fitto"}` : lungo > (c.tipo === "Unità" ? 999 : 240) ? "fitto zeppo" : lungo > (c.tipo === "Reliquia" ? 165 : 185) ? "fitto fittissimo" : lungo > (c.tipo === "Reliquia" ? 100 : 118) ? "fitto" : lungo > 90 ? "medio" : ""}">${testoCarta(testo, c.tipo === "Unità") || "<em>Nessun effetto.</em>"}</div>
     <div class="c-piede"><span class="c-tacche r-${c.rarita || "C"}" title="${RARITA[c.rarita] || ""}">${"<i></i>".repeat(TACCHE[c.rarita] || 1)}</span>
       <span class="c-tipo">${esc(c.tipo)}${c.razza ? `, ${esc(c.razza)}` : ""}</span></div>
     ${c.forza != null ? `<div class="c-forza" title="Forza"><b>${c.forza}</b></div>` : ""}</div>`;

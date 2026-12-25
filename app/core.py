@@ -1302,6 +1302,8 @@ def prova(s, act, scelte):
         testo = CARDS[fonte].text if fonte in CARDS else ""
         if act[0] in ("fianco", "brucia", "attizza") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
             testo = parte(testo, "Fianco" if act[0] == "fianco" else "Cenere") or testo
+        if act[0] == "play" and not fonti and isinstance(act[2], tuple) and act[2][1] < len(modi(testo)):
+            testo = modi(testo)[act[2][1]]                  # di una carta con scelta conta solo la voce scelta
         if eventi_ and eventi_[-1] == "on_own_play" and fonte in CARDS:
             testo = "Risuona: " + (riga_eco(testo)[:1].lower() + riga_eco(testo)[1:]) if riga_eco(testo) else testo
         if fonte in LEADERS:
