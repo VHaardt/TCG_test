@@ -238,6 +238,7 @@ class GameState:
         self.risonati = set()       # Q-035: carte la cui Risonanza è già scattata in questo turno
         self.passati = []           # Q-035 passaggio unico: carte Attizzate in questo turno (non tornano nello stesso turno)
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
+        self.reliquie_usate = set()  # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
@@ -261,6 +262,7 @@ class GameState:
         s.risonati = set(self.risonati)
         s.passati = list(self.passati)
         s.raddrizzate = set(self.raddrizzate)
+        s.reliquie_usate = set(self.reliquie_usate)
         s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
         s.rimmed = self.rimmed
@@ -655,6 +657,7 @@ class GameState:
         self.burned = False                                 # R-028: Bruciare, una volta per turno
         self.risonati = set()                               # Q-035: Risonanza, una volta per turno per carta
         self.passati, self.raddrizzate, self.entrate = [], set(), set()
+        self.reliquie_usate = set()                         # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
@@ -987,6 +990,13 @@ class GameState:
                     plans = self.cost_plans(a, ab.get("costs"))
                     for t in self._targets(a, ab.get("target"), ab.get("do")) if plans else ():
                         acts += [("ability", "L", i, t) + _plan(pp) for pp in plans]
+        if self.r.reliquia_azione:                         # Q-035 giro 15: ⟳ delle Reliquie, una volta per turno per carta
+            for rid in sorted(set(pl.relics) - self.reliquie_usate):
+                for i, ab in enumerate(CARDS[rid].abilities):
+                    if ab.get("activated") and pl.brace >= ab.get("cost", 0):
+                        plans = self.cost_plans(a, ab.get("costs"))
+                        for t in self._targets(a, ab.get("target"), ab.get("do")) if plans else ():
+                            acts += [("ability", "R:" + rid, i, t) + _plan(pp) for pp in plans]
         for u in pl.units:
             if u.ready:
                 for i, ab in enumerate(CARDS[u.cid].abilities):
@@ -1227,20 +1237,23 @@ class GameState:
                 ab = self.leader_abilities(a)[i]
                 pl.l_ready = False
                 self._lrot(a, "abil")
+            elif isinstance(src, str) and src.startswith("R:"):    # Q-035 giro 15: Reliquia
+                ab = CARDS[src[2:]].abilities[i]
+                self.reliquie_usate.add(src[2:])
             else:
                 u = self.unit(a, src)
                 ab = CARDS[u.cid].abilities[i]
                 u.ready = False
             pl.brace -= ab.get("cost", 0)
             if len(act) > 4:
-                self.pay_plan(a, act[4], LEADERS[pl.leader].id if src == "L" else u.cid)
+                self.pay_plan(a, act[4], self.ability_cid(a, src))
             else:
                 self.pay_costs(a, ab.get("costs"))          # Cicatrici contate prima (bersaglio già scelto)
-            self.stat_add("activations", a, LEADERS[pl.leader].id if src == "L" else u.cid)
+            self.stat_add("activations", a, self.ability_cid(a, src))
             if src == "L" and self.track is not None:
                 self.track.setdefault("lead_act", []).append(LEADERS[pl.leader].id)
             if self.log is not None:
-                who = "del Leader" if src == "L" else f"di {CARDS[u.cid].name}"
+                who = "del Leader" if src == "L" else f"di {CARDS[self.ability_cid(a, src)].name}"
                 tgt = f" su {self.describe(self._chosen(a, ab.get('target'), t)['chosen_owner'], t)}" if t is not None else ""
                 self.say(f"  P{a+1} usa ⟳ {who}{tgt}")
             self.run_ops(a, ab["do"], dict(self._chosen(a, ab.get("target"), t), self=src))
@@ -1248,6 +1261,17 @@ class GameState:
             self._declare(a, act[1], act[2] if len(act) > 2 else None)
         else:
             raise ValueError(f"azione sconosciuta: {act}")
+
+    def ability_cid(self, a, src):
+        """Q-035 giro 15: la carta di un'abilità ⟳: Leader ("L"), Reliquia ("R:<id>") o Unità (uid)."""
+        if src == "L":
+            return LEADERS[self.p[a].leader].id
+        if isinstance(src, str) and src.startswith("R:"):
+            return src[2:]
+        return self.unit(a, src).cid
+
+    def ability_of(self, a, src, i):
+        return self.leader_abilities(a)[i] if src == "L" else CARDS[self.ability_cid(a, src)].abilities[i]
 
     def _chosen(self, a, sel, t):
         owner = a if (sel or {}).get("side", "own") == "own" else 1 - a

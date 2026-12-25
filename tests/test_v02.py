@@ -1839,3 +1839,22 @@ def test_q035_giro13_fianco_con_stirpe_sulla_singola_op():
         assert acts
         s.step(acts[0] if len(acts) == 1 else [a for a in acts if 95 in a][0])
         assert (s.unit(1, 95) is None) == con_elfa
+
+
+def test_q035_giro15_reliquia_azione_una_volta_per_turno():
+    """Reliquie con ⟳ (giro 15, spenta di default): si usano una volta per turno pagando Brace."""
+    rel = _card("t35g15_rel", type="relic", cost=0, power=None,
+                abilities=({"activated": True, "cost": 1, "do": [{"op": "draw", "n": 1}]},))
+    s = _q35()
+    s.p[0].relics.append(rel)
+    s.p[0].brace = 3
+    assert not any(a[0] == "ability" and a[1] == "R:" + rel for a in s.legal_actions())
+    s = _q35(reliquia_azione=True)
+    s.p[0].relics.append(rel)
+    s.p[0].brace = 3
+    hand = len(s.p[0].hand)
+    act = [a for a in s.legal_actions() if a[0] == "ability" and a[1] == "R:" + rel][0]
+    s.step(act)
+    assert len(s.p[0].hand) == hand + 1 and s.p[0].brace == 2
+    assert not any(a[0] == "ability" and a[1] == "R:" + rel for a in s.legal_actions())
+    assert s.clone().reliquie_usate == {rel}

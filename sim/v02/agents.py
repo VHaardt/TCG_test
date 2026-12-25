@@ -343,7 +343,8 @@ class RuleAgent2:
         reserve = 0 if s.round <= 2 else 1
         # 1. leader / unit abilities with a target (a cost in Vita only with a margin, or always with pay_life)
         for act in by_kind.get("ability", []):
-            if act[3] is not None and (self.pay_life or not self._ability_life_cost(s, act) or len(pl.life) >= 4):
+            if act[3] is not None and not str(act[1]).startswith("R:") \
+                    and (self.pay_life or not self._ability_life_cost(s, act) or len(pl.life) >= 4):
                 return act
         # 2. cards: most expensive first, keeping a small reserve for the pugno
         plays = []
@@ -414,9 +415,10 @@ class RuleAgent2:
             return hunt
         # ⟳ without a target (e.g. draw) on Units that did not attack, keeping the reserve
         for act in by_kind.get("ability", []):
-            if act[3] is None and act[1] != "L":
-                ab = CARDS[s.unit(a, act[1]).cid].abilities[act[2]]
-                if pl.brace - ab.get("cost", 0) >= reserve and (self.pay_life or not self._ability_life_cost(s, act)):
+            if (act[3] is None or str(act[1]).startswith("R:")) and act[1] != "L":   # Q-035 giro 15: ⟳ delle Reliquie dopo gli attacchi
+                ab = s.ability_of(a, act[1], act[2])
+                keep = max(reserve, s.r.guard_max if str(act[1]).startswith("R:") else 0)   # la Reliquia non toglie la Guardia
+                if pl.brace - ab.get("cost", 0) >= keep and (self.pay_life or not self._ability_life_cost(s, act)):
                     return act
         rim = by_kind.get("rim", [])
         lead = [act for act in attacks if act[1] == "L"]
@@ -489,7 +491,7 @@ class RuleAgent2:
         if len(act) > 4:
             return self._plan_life(act[4]) > 0
         src, i = act[1], act[2]
-        ab = s.leader_abilities(s.active)[i] if src == "L" else CARDS[s.unit(s.active, src).cid].abilities[i]
+        ab = s.ability_of(s.active, src, i)
         return any("lose_life" in x for x in ab.get("costs", ()) or ())
 
     def _hunt(self, s, hunts):
