@@ -1858,3 +1858,18 @@ def test_q035_giro15_reliquia_azione_una_volta_per_turno():
     assert len(s.p[0].hand) == hand + 1 and s.p[0].brace == 2
     assert not any(a[0] == "ability" and a[1] == "R:" + rel for a in s.legal_actions())
     assert s.clone().reliquie_usate == {rel}
+
+
+def test_q035_giro15_ricarica_a_mano_corta():
+    """Ricarica a mano corta (giro 15, spenta di default): con mano ≤ soglia si pesca 1 in più a inizio turno."""
+    for ric, extra in ((0, 0), (1, 1)):
+        s = _q35(ricarica_mano=ric)
+        a = s.active
+        s.p[a].hand = s.p[a].hand[:1]
+        s.begin_turn()
+        assert len(s.p[a].hand) == 2 + extra
+        s = _q35(ricarica_mano=ric)
+        a = s.active
+        s.p[a].hand = s.p[a].hand[:2]
+        s.begin_turn()
+        assert len(s.p[a].hand) == 3
