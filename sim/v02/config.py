@@ -98,6 +98,8 @@ class Rules2:
     eco_costo: int = 0                 # Q-035 giro 19, Eco: >0 = una volta per turno rigiochi la Tattica o Reliquia in cima ai tuoi Scarti
                                        # pagando questo in più; la Tattica poi va in fondo al mazzo (0 = spenta)
     eco_profondita: int = 1            # Q-035 giro 19: Eco guarda le prime N carte degli Scarti (0 = tutti)
+    eco_tipi: tuple = ("tactic", "relic")   # Q-035 giro 19: tipi di carta che Eco può rigiocare
+    eco_costo_min: int = 0             # Q-035 giro 19: Eco solo su carte con costo stampato ≥ questo
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta

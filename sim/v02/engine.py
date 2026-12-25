@@ -1045,7 +1045,11 @@ class GameState:
         out = []
         for cid in sorted(set(pl.discard[-d:] if d else pl.discard)):
             c = CARDS[cid]
-            if c.type not in ("tactic", "relic") or c.cost + self.r.eco_costo > pl.brace:
+            if c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.r.eco_costo > pl.brace:
+                continue
+            if c.type == "unit":
+                if len(pl.units) < self.r.max_units:
+                    out += [("eco", cid, None) + _plan(pp) for pp in self.cost_plans(a, tuple(c.costs or ()))]
                 continue
             spec = (c.play or {}) if c.type == "tactic" else {}
             plans = self.cost_plans(a, tuple(c.costs or ()) + tuple(spec.get("costs") or ()))
