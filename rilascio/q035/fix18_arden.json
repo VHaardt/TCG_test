@@ -1,0 +1,73 @@
+{
+ "id": "Q35-F18-arden",
+ "nota": "Q-035 giro 17: dopo l'Ingresso a scelta Arden scende a 41 con forte3 (contro Vey e Thorn). Seconda Unità a scelta per Arden; Sanguinella (59) riprende invece di pescare.",
+ "carte": {
+  "Q35-ROS-02": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "own",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Raddrizza un'altra tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1."
+  },
+  "NER-014": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "scars": "own"
+       }
+      },
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "recover",
+        "sel": {
+         "kind": "unit",
+         "cost_le": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1."
+  }
+ }
+}

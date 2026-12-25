@@ -232,8 +232,8 @@
   "NER-014": {
    "nome_it": "Vecchio Scorzadura",
    "nome": "Old Hardbark",
-   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1.",
-   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤3 attacks you, defeat it. **Choice on entry:** when you play it, choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars and cost ≤3. • If your deck isn't empty, draw 1."
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤3 attacks you, defeat it. **Choice on entry:** when you play it, choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars and cost ≤3. • Return a Unit with cost ≤1 from your discard pile to your hand."
   },
   "NER-015": {
    "nome_it": "Spettro che Agghiaccia",
@@ -748,8 +748,8 @@
   "Q35-ROS-02": {
    "nome_it": "Diavoletto di Fuliggine",
    "nome": "Soot Imp",
-   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
-   "testo": "Assault *(it can attack the turn it enters)*. **Ash:** return a Unit with cost ≤1 from your discard pile to your hand."
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Raddrizza un'altra tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Choice on entry:** when you play it, choose one: • Ready another of your Exhausted Units with cost ≤2. • If your deck isn't empty, draw 1. **Ash:** return a Unit with cost ≤1 from your discard pile to your hand."
   },
   "Q35-ROS-11": {
    "nome_it": "Scintilla di Forgia",
