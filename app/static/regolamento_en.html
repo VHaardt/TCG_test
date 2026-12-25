@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regolamento di CICATRICI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: manuale da tavolo. Colonna di lettura stretta, indice fisso a sinistra su schermo largo,
+   riquadri per tipo (esempio, ricorda, attenzione, in prova), figure SVG a tutta colonna.
+   Colori di ruolo: brace = attaccante e gemme, guardia = difensore, cicatrice = Vite e ferite. */
+:root {
+  --carta: #f3f4f6;
+  --superficie: #ffffff;
+  --inchiostro: #1a1d29;
+  --tenue: #565d70;
+  --linea: #d6d9e1;
+  --brace: #d9701a;
+  --brace-chiaro: #fbe7d3;
+  --guardia: #2b66a8;
+  --guardia-chiaro: #dde8f5;
+  --cicatrice: #ad2338;
+  --cicatrice-chiaro: #f6dde1;
+  --verde-ok: #2f7d4f;
+  --verde-ok-chiaro: #dcefe3;
+  --c-rosso: #c0392b;
+  --c-blu: #2b66a8;
+  --c-nero: #3a3a46;
+  --c-verde: #2f7d4f;
+  --ombra: 0 1px 2px rgba(26, 29, 41, .06), 0 4px 16px rgba(26, 29, 41, .06);
+  --f-titolo: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --f-testo: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --misura: 68ch;
+  --testata: #1a1d29;
+  --testata-testo: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --carta: #13151d; --superficie: #1b1e29; --inchiostro: #e8eaf1; --tenue: #a3a9ba; --linea: #2e3242;
+    --brace: #f0913a; --brace-chiaro: #3a2614; --guardia: #72a6e2; --guardia-chiaro: #18263a;
+    --cicatrice: #e65c71; --cicatrice-chiaro: #3a1a20; --verde-ok: #5cbf86; --verde-ok-chiaro: #15291e;
+    --c-rosso: #e2604f; --c-blu: #72a6e2; --c-nero: #b9bccb; --c-verde: #5cbf86;
+    --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+    --testata: #0a0b10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --carta: #13151d; --superficie: #1b1e29; --inchiostro: #e8eaf1; --tenue: #a3a9ba; --linea: #2e3242;
+  --brace: #f0913a; --brace-chiaro: #3a2614; --guardia: #72a6e2; --guardia-chiaro: #18263a;
+  --cicatrice: #e65c71; --cicatrice-chiaro: #3a1a20; --verde-ok: #5cbf86; --verde-ok-chiaro: #15291e;
+  --c-rosso: #e2604f; --c-blu: #72a6e2; --c-nero: #b9bccb; --c-verde: #5cbf86;
+  --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+  --testata: #0a0b10;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--carta); color: var(--inchiostro);
+  font: 400 1.0625rem/1.6 var(--f-testo);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--guardia); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--brace); outline-offset: 2px; border-radius: 3px; }
+code { font: .9em ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: var(--superficie); border: 1px solid var(--linea); border-radius: 4px; padding: 0 .25em; }
+strong { font-weight: 700; }
+
+/* testata */
+.testata { background: var(--testata); color: var(--testata-testo); }
+.testata-in {
+  max-width: 1180px; margin: 0 auto;
+  padding-block: 3.2rem 2.4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.occhiello { margin: 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.marchio {
+  position: relative; display: inline-block; margin: .2rem 0 .3rem;
+  font: 900 clamp(3.2rem, 12vw, 7.5rem)/.9 var(--f-titolo); letter-spacing: .02em;
+}
+.cucitura {
+  position: absolute; left: 4%; right: 6%; top: 52%; height: 0;
+  border-top: 3px solid var(--cicatrice); transform: rotate(-4deg);
+}
+.cucitura::before {
+  content: ""; position: absolute; inset: -9px 0 auto; height: 18px;
+  background: repeating-linear-gradient(90deg, transparent 0 18px, var(--cicatrice) 18px 21px);
+}
+.sottotitolo { margin: .4rem 0 0; font-size: 1.25rem; }
+.meta { margin: 1rem 0 0; font-size: .85rem; opacity: .75; font-variant-numeric: tabular-nums; }
+
+/* corpo */
+.corpo {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 1.5rem 4rem;
+}
+@media (min-width: 1040px) { .corpo { grid-template-columns: 230px minmax(0, 1fr); } }
+.testo { min-width: 0; max-width: 820px; }
+.testo > p, .testo > ul, .testo > ol, .testo > h3, .testo > h4 { max-width: var(--misura); }
+
+.indice { font-size: .92rem; }
+.indice details { border-bottom: 1px solid var(--linea); padding-bottom: .5rem; }
+.indice summary { cursor: pointer; font: 800 1.1rem var(--f-titolo); letter-spacing: .06em; text-transform: uppercase; padding: .4rem 0; }
+.indice ol { margin: .3rem 0 0; padding-left: 1.6rem; display: grid; gap: .15rem; }
+.indice li::marker { color: var(--tenue); font-variant-numeric: tabular-nums; }
+.indice a { color: var(--inchiostro); text-decoration: none; }
+.indice a:hover { color: var(--brace); }
+@media (min-width: 1040px) {
+  .indice { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); align-self: start; max-height: calc(100vh - 2rem); overflow: auto; padding-top: 1rem; }
+  .indice details { border: 0; }
+}
+
+/* titoli */
+h2, h3, h4 { text-wrap: balance; }
+h2 {
+  counter-increment: cap;
+  margin: 3.2rem 0 1rem; padding-top: 1.2rem; border-top: 2px solid var(--inchiostro);
+  font: 800 clamp(2rem, 5vw, 2.7rem)/1 var(--f-titolo); letter-spacing: .01em; text-transform: uppercase;
+  display: flex; gap: .6rem; align-items: baseline;
+}
+.testo { counter-reset: cap; }
+h2::before { content: counter(cap); font-weight: 600; color: var(--brace); font-variant-numeric: tabular-nums; }
+h3 { margin: 2rem 0 .5rem; font: 800 1.45rem/1.15 var(--f-titolo); letter-spacing: .02em; }
+h4 { margin: 1.4rem 0 .3rem; font-size: 1.05rem; font-weight: 700; }
+p { margin: .6rem 0; }
+ul, ol { padding-left: 1.4rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--tenue); }
+.testo > p:first-of-type { font-size: 1.15rem; }
+
+/* tabelle */
+.testo table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .97rem; font-variant-numeric: tabular-nums; background: var(--superficie); }
+.testo th, .testo td { text-align: left; vertical-align: top; padding: .5rem .7rem; border-bottom: 1px solid var(--linea); }
+.testo th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); font-weight: 700; border-bottom: 2px solid var(--inchiostro); background: transparent; }
+.tab-scroll { overflow-x: auto; }
+
+/* riquadri */
+.box { margin: 1.3rem 0; padding: .9rem 1.1rem; border-radius: 10px; background: var(--superficie); border: 1px solid var(--linea); max-width: var(--misura); }
+.box > :first-child { margin-top: 0; }
+.box > :last-child { margin-bottom: 0; }
+.box-tit { margin: 0 0 .35rem; font: 800 .82rem var(--f-testo); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: .45rem; }
+.box-tit::before { font: 900 .95rem var(--f-titolo); padding: .05rem .45rem; border-radius: 4px; color: var(--superficie); }
+.box-esempio { border-left: 5px solid var(--guardia); }
+.box-esempio .box-tit { color: var(--guardia); }
+.box-esempio .box-tit::before { content: "ESEMPIO"; background: var(--guardia); }
+.box-ricorda { background: var(--brace-chiaro); border-color: transparent; }
+.box-ricorda .box-tit { color: var(--brace); }
+.box-ricorda .box-tit::before { content: "!"; background: var(--brace); }
+.box-attenzione { background: var(--cicatrice-chiaro); border-color: transparent; }
+.box-attenzione .box-tit { color: var(--cicatrice); }
+.box-attenzione .box-tit::before { content: "×"; background: var(--cicatrice); }
+.box-prova { border-style: dashed; }
+.box-prova .box-tit { color: var(--tenue); }
+.box-prova .box-tit::before { content: "IN PROVA"; background: var(--tenue); }
+.box-riepilogo { background: var(--testata); color: var(--testata-testo); border: 0; }
+.box-riepilogo .box-tit { color: var(--brace); }
+.box-riepilogo code { background: transparent; color: inherit; }
+
+/* griglie */
+.griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: .9rem; margin: 1.2rem 0; }
+.griglia > div { min-width: 0; background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; padding: .9rem 1rem; }
+.griglia h4 { margin: 0 0 .3rem; font: 800 1.25rem var(--f-titolo); letter-spacing: .03em; text-transform: uppercase; color: var(--brace); }
+.griglia p { margin: .2rem 0; font-size: .97rem; }
+
+/* riepilogo rapido */
+.rapido { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin: 1.2rem 0; }
+.rapido > div { min-width: 0; border: 2px solid var(--inchiostro); border-radius: 10px; padding: .8rem 1rem; background: var(--superficie); }
+.rapido h4 { margin: 0 0 .4rem; font: 800 1.2rem var(--f-titolo); text-transform: uppercase; letter-spacing: .04em; }
+.rapido ol, .rapido ul { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+.rapido p { font-size: .95rem; margin: .2rem 0; }
+
+@media (min-width: 640px) { .rapido { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+blockquote { margin: 1rem 0; padding: .7rem 1rem; border: 2px solid var(--inchiostro); border-radius: 10px; background: var(--superficie); font-weight: 600; max-width: var(--misura); }
+blockquote p { margin: 0; }
+
+/* parole chiave */
+dl.chiavi { margin: 1rem 0; display: grid; gap: .1rem; max-width: var(--misura); }
+dl.chiavi dt { font: 800 1.15rem var(--f-titolo); letter-spacing: .03em; margin-top: .7rem; }
+dl.chiavi dd { margin: 0; }
+.colore { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -.05em; margin-right: .3em; }
+.colore.rosso { background: var(--c-rosso); } .colore.blu { background: var(--c-blu); }
+.colore.nero { background: var(--c-nero); } .colore.verde { background: var(--c-verde); }
+.colore.neutro { background: transparent; border: 2px solid var(--tenue); }
+
+/* icone */
+.ic-gemma { display: inline-block; width: .78em; height: .78em; border-radius: 50%; background: var(--brace); box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); vertical-align: -.06em; }
+.ic-ruota { font-weight: 700; color: var(--brace); }
+.att { color: var(--brace); font-weight: 700; }
+.dif { color: var(--guardia); font-weight: 700; }
+.cic { color: var(--cicatrice); font-weight: 700; }
+
+/* figure */
+.fig { margin: 1.6rem 0; }
+.fig-scroll { overflow-x: auto; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 1rem; box-shadow: var(--ombra); }
+.fig-svg { display: block; width: 100%; height: auto; min-width: 520px; font-family: var(--f-testo); }
+.fig-svg.stretta { min-width: 0; max-width: 560px; margin: 0 auto; }
+figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-width: var(--misura); }
+
+/* elementi SVG condivisi */
+.fig-svg text { fill: var(--inchiostro); font-size: 13px; }
+.fig-svg .t-tenue { fill: var(--tenue); font-size: 12px; }
+.fig-svg .t-tit { font: 800 17px var(--f-titolo); letter-spacing: .04em; text-transform: uppercase; }
+.fig-svg .t-gr { font: 900 30px var(--f-titolo); }
+.fig-svg .t-b { font-weight: 700; }
+.fig-svg .t-chiaro { fill: var(--superficie); }
+.fig-svg .t-att { fill: var(--brace); font-weight: 700; }
+.fig-svg .t-dif { fill: var(--guardia); font-weight: 700; }
+.fig-svg .t-cic { fill: var(--cicatrice); font-weight: 700; }
+.fig-svg .zona { fill: var(--carta); stroke: var(--linea); stroke-width: 1.5; }
+.fig-svg .zona-tratt { fill: none; stroke: var(--tenue); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fig-svg .carta-f { fill: var(--superficie); stroke: var(--inchiostro); stroke-width: 2; }
+.fig-svg .carta-dorso { fill: var(--inchiostro); stroke: var(--inchiostro); stroke-width: 2; }
+.fig-svg .carta-cic { fill: var(--cicatrice-chiaro); stroke: var(--cicatrice); stroke-width: 2; }
+.fig-svg .gemma { fill: var(--brace); stroke: var(--inchiostro); stroke-width: 1; }
+.fig-svg .gemma-g { fill: var(--guardia); stroke: var(--inchiostro); stroke-width: 1; }
+.fig-svg .riq-att { fill: var(--brace-chiaro); stroke: var(--brace); stroke-width: 1.5; }
+.fig-svg .riq-dif { fill: var(--guardia-chiaro); stroke: var(--guardia); stroke-width: 1.5; }
+.fig-svg .riq-cic { fill: var(--cicatrice-chiaro); stroke: var(--cicatrice); stroke-width: 1.5; }
+.fig-svg .riq-ok { fill: var(--verde-ok-chiaro); stroke: var(--verde-ok); stroke-width: 1.5; }
+.fig-svg .riq-neutro { fill: var(--superficie); stroke: var(--inchiostro); stroke-width: 1.5; }
+.fig-svg .riq-scuro { fill: var(--inchiostro); }
+.fig-svg .freccia { fill: none; stroke: var(--tenue); stroke-width: 2; }
+.fig-svg .freccia-att { fill: none; stroke: var(--brace); stroke-width: 2.2; }
+.fig-svg .freccia-dif { fill: none; stroke: var(--guardia); stroke-width: 2.2; }
+.fig-svg .punta { fill: var(--tenue); }
+.fig-svg .divisore { stroke: var(--inchiostro); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+/* tracciato */
+.fig-svg .trk-cella { fill: var(--carta); stroke: var(--inchiostro); stroke-width: 1.5; }
+.fig-svg .trk-ev { fill: var(--cicatrice-chiaro); stroke: var(--cicatrice); }
+.fig-svg .trk-num { font: 900 22px var(--f-titolo); text-anchor: middle; }
+.fig-svg .trk-brace { font-size: 13px; font-weight: 700; }
+.fig-svg .trk-g2 { fill: var(--guardia-chiaro); stroke: var(--guardia); }
+.fig-svg .trk-g2t { fill: var(--guardia); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.fig-svg .trk-nota { fill: var(--tenue); font-size: 11px; text-anchor: middle; }
+.fig-svg .trk-linea { stroke: var(--cicatrice); stroke-width: 2; }
+.fig-svg .trk-ev-t { fill: var(--cicatrice); font-size: 12px; font-weight: 700; }
+.fig-svg .trk-leg { fill: var(--tenue); font-size: 12px; }
+.fig-svg .trk-leg-b { font-weight: 700; fill: var(--inchiostro); }
+
+.piede { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--linea); color: var(--tenue); font-size: .88rem; max-width: var(--misura); }
+
+/* stampa (PDF): sempre chiaro, niente indice laterale */
+@page { size: A4; margin: 14mm 14mm 16mm; }
+@media print {
+  :root, :root[data-theme="dark"] {
+    --carta: #ffffff; --superficie: #ffffff; --inchiostro: #1a1d29; --tenue: #565d70; --linea: #d6d9e1;
+    --brace: #d9701a; --brace-chiaro: #fbe7d3; --guardia: #2b66a8; --guardia-chiaro: #dde8f5;
+    --cicatrice: #ad2338; --cicatrice-chiaro: #f6dde1; --verde-ok: #2f7d4f; --verde-ok-chiaro: #dcefe3;
+    --c-rosso: #c0392b; --c-blu: #2b66a8; --c-nero: #3a3a46; --c-verde: #2f7d4f; --ombra: none;
+    color-scheme: light;
+  }
+  body { font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .indice { display: none; }
+  .corpo { display: block; padding: 0; }
+  .testo { max-width: none; }
+  .testata { background: #1a1d29; }
+  .testata-in { padding-block: 2rem 1.6rem; }
+  h2 { break-after: avoid; margin-top: 1.6rem; }
+  #riepilogo-rapido, #glossario { break-before: page; }
+  .griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  h3, h4, .box-tit { break-after: avoid; }
+  .box, .fig, .griglia > div, .rapido > div, tr { break-inside: avoid; }
+  .fig-scroll { box-shadow: none; overflow: visible; }
+  .fig-svg { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header class="testata">
+    <div class="testata-in">
+      <p class="occhiello">1 vs 1 card game · rules for players</p>
+      <h1 class="marchio">CICATRICI<span class="cucitura" aria-hidden="true"></span></h1>
+      <p class="sottotitolo">Every wound stays on the table. Use it.</p>
+      <p class="meta">Manual 4.0 · rules <strong>v1.4</strong> · numbers from preset V14 · generated on 2026-12-25</p>
+    </div>
+  </header>
+  <div class="corpo">
+    <nav class="indice" aria-label="Contents">
+      <details open>
+        <summary>Contents</summary>
+        <ol>
+<li><a href="#la-partita-in-un-minuto">The game in a minute</a></li>
+<li><a href="#cosa-serve">What you need</a></li>
+<li><a href="#il-tavolo">The table</a></li>
+<li><a href="#preparazione">Setup</a></li>
+<li><a href="#il-turno">The turn</a></li>
+<li><a href="#le-combo">Combos</a></li>
+<li><a href="#le-gemme">Gems</a></li>
+<li><a href="#dritto-e-ruotato">Upright and rotated</a></li>
+<li><a href="#lattacco">The attack</a></li>
+<li><a href="#vite-e-cicatrici">Lives and Scars</a></li>
+<li><a href="#come-si-vince_1">How you win</a></li>
+<li><a href="#la-fine-della-partita">The end of the game</a></li>
+<li><a href="#il-leader">The Leader</a></li>
+<li><a href="#gli-scarti-sono-una-risorsa">The discard pile is a resource</a></li>
+<li><a href="#costruire-il-mazzo">Building your deck</a></li>
+<li><a href="#parole-chiave">Keywords</a></li>
+<li><a href="#casi-particolari">Special cases</a></li>
+<li><a href="#riepilogo-rapido">Quick reference</a></li>
+<li><a href="#glossario">Glossary</a></li>
+        </ol>
+      </details>
+    </nav>
+    <main class="testo">
+<h2 id="la-partita-in-un-minuto">The game in a minute</h2>
+<p>Two players, one <strong>Leader</strong> each and a deck of 40 cards. The Leader always stays in play: it's the one you have to bring down. Every time you hit it, one of its Lives turns face up and becomes a <strong>Scar</strong>. Scars don't go away: they stay on the table and the wounded player can use them to defend or take them back into hand.</p>
+<div class="griglia">
+<div>
+<h4 id="how-you-win">How you win</h4>
+<p>Take away all the opponent's Lives (usually 5; the number is printed on their Leader): their Leader is <strong>On the Ropes</strong>. Then hit it again when it has no fresh wounds (taken this turn): that's the <strong>final blow</strong>.</p>
+</div>
+<div>
+<h4 id="the-resource">The resource</h4>
+<p><strong>Gems</strong> <span class="ic-gemma" aria-label="gemma"></span>, all identical. Each turn you take from the supply as many as the round says (up to 8). You spend them to play cards or put them into an attack.</p>
+</div>
+<div>
+<h4 id="defense">Defense</h4>
+<p>The gems you don't use go onto your Leader at the end of your turn as <strong>Guard</strong>: on the opponent's turn you use them to parry blows (+2 each).</p>
+</div>
+<div>
+<h4 id="acting-has-a-cost">Acting has a cost</h4>
+<p>Whoever attacks or uses a <span class="ic-ruota" aria-label="ruota">⟳</span> ability <strong>rotates</strong> and stays rotated until your next turn. A rotated character can't defend you.</p>
+</div>
+<div>
+<h4 id="cards-help-each-other">Cards help each other</h4>
+<p>Some <strong>resonate</strong> when you play others, some count on their <strong>Kinship</strong>, some <strong>Flank</strong> the fighters, some are at their best when you <strong>Stoke</strong> them.</p>
+</div>
+</div>
+<div class="box box-ricorda">
+<p class="box-tit">The rhythm</p>
+<p>Turns are <strong>closed</strong>: only the active player plays. The opponent steps in at three fixed moments of each attack: they can call a <strong>Flank</strong>, they can <strong>block</strong> with one of their Units and they can <strong>answer</strong> with Guard and one card (a Reaction, or a Relic to break). There is no stack of effects to resolve backwards.</p>
+</div>
+<h2 id="cosa-serve">What you need</h2>
+<ul>
+<li><strong>1 Leader</strong> each, outside the deck. It's a two-sided card: <strong>Base</strong> side and <strong>Awakened</strong> side.</li>
+<li><strong>1 deck of 40 cards</strong> each.</li>
+<li>Identical <strong>gems</strong> in a <strong>common supply</strong> in the middle of the table: about 12 per player, so about 24 in all.</li>
+<li><strong>1 round track card</strong> with <strong>1 marker</strong>, shared.</li>
+</ul>
+<p>No dice, counters or other tokens. Every state is shown by <strong>rotating cards</strong>.</p>
+<figure class="fig fig-carta_leader"><div class="fig-scroll"><svg viewBox="0 0 660 300" role="img" aria-label="Leader card, Base side and Awakened side" class="fig-svg">
+  <defs><marker id="punta-ldr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+  <!-- lato Base -->
+  <g transform="translate(30,14)">
+    <rect width="230" height="272" rx="14" class="carta-f"/>
+    <rect x="0" y="0" width="230" height="44" rx="14" class="riq-scuro"/>
+    <rect x="0" y="30" width="230" height="14" class="riq-scuro"/>
+    <text x="16" y="28" class="t-tit t-chiaro">Leader · Base</text>
+    <circle cx="190" cy="22" r="7" style="fill:var(--c-rosso)"/><circle cx="208" cy="22" r="7" style="fill:var(--c-verde)"/>
+    <text x="16" y="66" class="t-tenue">LDR-01</text>
+    <g transform="translate(16,82)">
+      <rect width="62" height="62" rx="8" class="riq-att"/><text x="31" y="38" text-anchor="middle" class="t-gr">3</text><text x="31" y="56" text-anchor="middle" class="t-tenue">Power</text>
+      <rect x="68" width="62" height="62" rx="8" class="riq-dif"/><text x="99" y="38" text-anchor="middle" class="t-gr">4</text><text x="99" y="56" text-anchor="middle" class="t-tenue">Toughness</text>
+      <rect x="136" width="62" height="62" rx="8" class="riq-cic"/><text x="167" y="38" text-anchor="middle" class="t-gr">5</text><text x="167" y="56" text-anchor="middle" class="t-tenue">Lives</text>
+    </g>
+    <text x="16" y="170" class="t-b">Maximum Guard 2</text>
+    <circle cx="190" cy="165" r="7" class="gemma"/><circle cx="208" cy="165" r="7" class="gemma"/>
+    <line x1="16" y1="186" x2="214" y2="186" class="divisore"/>
+    <text x="16" y="208" class="t-tenue">Base side ability</text>
+    <text x="16" y="230">+ Heal (every Leader)</text>
+    <text x="16" y="252" class="t-tenue">You always attack the Leader</text>
+  </g>
+  <!-- freccia -->
+  <path d="M276,150 C300,130 340,130 364,150" class="freccia" marker-end="url(#punta-ldr)"/>
+  <text x="320" y="112" text-anchor="middle" class="t-cic">turns over</text>
+  <text x="320" y="178" text-anchor="middle" class="t-tenue">at 2 Lives</text>
+  <text x="320" y="194" text-anchor="middle" class="t-tenue">or fewer</text>
+  <!-- lato Risvegliato -->
+  <g transform="translate(380,14)">
+    <rect width="230" height="272" rx="14" class="carta-f"/>
+    <rect x="0" y="0" width="230" height="44" rx="14" style="fill:var(--cicatrice)"/>
+    <rect x="0" y="30" width="230" height="14" style="fill:var(--cicatrice)"/>
+    <text x="16" y="28" class="t-tit t-chiaro">Leader · Awakened</text>
+    <text x="16" y="66" class="t-tenue">LDR-01</text>
+    <g transform="translate(16,82)">
+      <rect width="62" height="62" rx="8" class="riq-att"/><text x="31" y="38" text-anchor="middle" class="t-gr">4</text><text x="31" y="56" text-anchor="middle" class="t-tenue">Power</text>
+      <rect x="68" width="62" height="62" rx="8" class="riq-dif"/><text x="99" y="38" text-anchor="middle" class="t-gr">4</text><text x="99" y="56" text-anchor="middle" class="t-tenue">Toughness</text>
+      <rect x="136" width="62" height="62" rx="8" class="riq-neutro"/><text x="167" y="38" text-anchor="middle" class="t-gr">—</text><text x="167" y="56" text-anchor="middle" class="t-tenue">Lives</text>
+    </g>
+    <text x="16" y="170" class="t-b">Maximum Guard 3</text>
+    <circle cx="172" cy="165" r="7" class="gemma"/><circle cx="190" cy="165" r="7" class="gemma"/><circle cx="208" cy="165" r="7" class="gemma"/>
+    <line x1="16" y1="186" x2="214" y2="186" class="divisore"/>
+    <text x="16" y="208" class="t-tenue">Awakened side ability</text>
+    <text x="16" y="230">+ Heal</text>
+    <text x="16" y="252" class="t-tenue">Only once, forever</text>
+  </g>
+</svg></div><figcaption>The Leader on both sides. The Awakened side is used when the Leader drops to 2 Lives or fewer.</figcaption></figure>
+
+<h3 id="how-to-read-a-card">How to read a card</h3>
+<p>The card's color says which Leaders can use it: Red, Blue, Black, Green; Neutral cards go in any deck. Every card also has a <strong>rarity</strong>: Common, Rare, Epic or Legendary.</p>
+<figure class="fig fig-anatomia_carta"><div class="fig-scroll"><svg viewBox="0 0 660 350" role="img" aria-label="How to read a Unit card" class="fig-svg">
+  <defs><marker id="punta-ana" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+  <g transform="translate(215,14)">
+    <rect width="230" height="320" rx="14" class="carta-f"/>
+    <circle cx="30" cy="30" r="20" class="gemma"/><text x="30" y="37" text-anchor="middle" class="t-tit" style="font-size:20px">1</text>
+    <text x="60" y="26" class="t-b">ROS-001</text>
+    <text x="60" y="44" class="t-tenue">Unit · Red</text>
+    <circle cx="206" cy="30" r="8" style="fill:var(--c-rosso)"/>
+    <rect x="16" y="64" width="198" height="110" rx="8" class="zona"/>
+    <text x="115" y="124" text-anchor="middle" class="t-tenue">no illustration</text>
+    <text x="16" y="200" class="t-b">Assault.</text>
+    <text x="16" y="220" class="t-b">Momentum 1: +2</text>
+    <text x="16" y="240" class="t-tenue">with at least 1 gem committed,</text>
+    <text x="16" y="256" class="t-tenue">+2 in this fight</text>
+    <rect x="160" y="268" width="56" height="40" rx="8" class="riq-att"/>
+    <text x="188" y="298" text-anchor="middle" class="t-gr" style="font-size:26px">1</text>
+  </g>
+  <!-- richiami -->
+  <text x="20" y="40" class="t-b">Cost</text><text x="20" y="58" class="t-tenue">in Ember gems</text>
+  <path d="M120,44 L222,44" class="freccia" marker-end="url(#punta-ana)"/>
+  <text x="470" y="34" class="t-b">ID, type and color</text><text x="470" y="52" class="t-tenue">at most 2 copies per name</text>
+  <path d="M466,40 L388,40" class="freccia" marker-end="url(#punta-ana)"/>
+  <text x="20" y="206" class="t-b">Keywords and text</text><text x="20" y="224" class="t-tenue">italics recall the rule</text>
+  <path d="M168,212 L224,212" class="freccia" marker-end="url(#punta-ana)"/>
+  <text x="470" y="282" class="t-b">Power</text><text x="470" y="300" class="t-tenue">attack and defense</text>
+  <path d="M466,288 L436,288" class="freccia" marker-end="url(#punta-ana)"/>
+</svg></div><figcaption>A Unit from the set. The cost is paid in gems; Power is used to attack and to defend.</figcaption></figure>
+
+<p>Colored Units also have a <strong>race</strong>, written next to the type: Dwarves and Demons (Red), Tritons and Sirens (Blue), Pirates (Blue and Red), Undead and Treants (Black), Elves and Goblins (Green). It matters for <strong>Kinship</strong>, whatever the color.</p>
+<p>There are four card types in the deck:</p>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>When you play it</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit</strong></td>
+<td>On your turn, paying its cost</td>
+<td>Stays on the field, attacks and defends. It enters upright but <strong>Fresh</strong>: it attacks and blocks from your next turn. At most 5</td>
+</tr>
+<tr>
+<td><strong>Tactic</strong></td>
+<td>On your turn, outside an attack</td>
+<td>Takes effect immediately, then goes to the discard pile</td>
+</tr>
+<tr>
+<td><strong>Relic</strong></td>
+<td>On your turn, paying its cost</td>
+<td>Stays on the field with a permanent effect. Some can be <strong>broken</strong> for a one-time effect. It has no Power and can't be attacked. At most 2</td>
+</tr>
+<tr>
+<td><strong>Reaction</strong></td>
+<td>Only on the opponent's turn, when you defend</td>
+<td>Modifies the attack in progress, then goes to the discard pile. On your turn you can only <strong>Stoke</strong> it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Units and Leaders together are called <strong>characters</strong>.</p>
+<h3 id="the-round-track">The round track</h3>
+<p>A <strong>round</strong> is one turn of P1 followed by one turn of P2. The track tells both players how many gems to take and when the game speeds up.</p>
+<figure class="fig fig-tracciato"><div class="fig-scroll"><svg viewBox="0 0 800 176" role="img" aria-label="Round track" class="fig-svg">
+<rect x="10" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="34.0" y="68" class="trk-num">1</text>
+<circle cx="24" cy="85" r="6" class="gemma"/><text x="34" y="90" class="trk-brace">1</text>
+<text x="10" y="164" class="trk-nota" style="text-anchor:start">no attacks</text>
+<rect x="12" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="34.0" y="123" class="trk-g2t">P2 +1</text>
+<rect x="62" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="86.0" y="68" class="trk-num">2</text>
+<circle cx="76" cy="85" r="6" class="gemma"/><text x="86" y="90" class="trk-brace">2</text>
+<rect x="114" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="138.0" y="68" class="trk-num">3</text>
+<circle cx="128" cy="85" r="6" class="gemma"/><text x="138" y="90" class="trk-brace">3</text>
+<rect x="116" y="108" width="44" height="22" rx="11" class="trk-g2"/><text x="138.0" y="123" class="trk-g2t">P2 +1</text>
+<rect x="166" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="190.0" y="68" class="trk-num">4</text>
+<circle cx="180" cy="85" r="6" class="gemma"/><text x="190" y="90" class="trk-brace">4</text>
+<rect x="218" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="242.0" y="68" class="trk-num">5</text>
+<circle cx="232" cy="85" r="6" class="gemma"/><text x="242" y="90" class="trk-brace">5</text>
+<rect x="270" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="294.0" y="68" class="trk-num">6</text>
+<circle cx="284" cy="85" r="6" class="gemma"/><text x="294" y="90" class="trk-brace">6</text>
+<rect x="322" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="346.0" y="68" class="trk-num">7</text>
+<circle cx="336" cy="85" r="6" class="gemma"/><text x="346" y="90" class="trk-brace">7</text>
+<rect x="374" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="398.0" y="68" class="trk-num">8</text>
+<circle cx="388" cy="85" r="6" class="gemma"/><text x="398" y="90" class="trk-brace">8</text>
+<rect x="426" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="450.0" y="68" class="trk-num">9</text>
+<circle cx="440" cy="85" r="6" class="gemma"/><text x="450" y="90" class="trk-brace">8</text>
+<rect x="478" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
+<text x="502.0" y="68" class="trk-num">10</text>
+<circle cx="492" cy="85" r="6" class="gemma"/><text x="502" y="90" class="trk-brace">8</text>
+<line x1="502.0" y1="134" x2="502.0" y2="148" class="trk-linea"/><text x="526" y="164" class="trk-ev-t" text-anchor="end">Cap 3</text>
+<rect x="530" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="554.0" y="68" class="trk-num">11</text>
+<circle cx="544" cy="85" r="6" class="gemma"/><text x="554" y="90" class="trk-brace">8</text>
+<rect x="582" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="606.0" y="68" class="trk-num">12</text>
+<circle cx="596" cy="85" r="6" class="gemma"/><text x="606" y="90" class="trk-brace">8</text>
+<rect x="634" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
+<text x="658.0" y="68" class="trk-num">13</text>
+<circle cx="648" cy="85" r="6" class="gemma"/><text x="658" y="90" class="trk-brace">8</text>
+<line x1="658.0" y1="134" x2="658.0" y2="148" class="trk-linea"/><text x="682" y="164" class="trk-ev-t" text-anchor="end">On the Ropes at 1 Life</text>
+<rect x="686" y="44" width="48" height="56" rx="6" class="trk-cella"/>
+<text x="710.0" y="68" class="trk-num">14</text>
+<circle cx="700" cy="85" r="6" class="gemma"/><text x="710" y="90" class="trk-brace">8</text>
+<rect x="738" y="44" width="48" height="56" rx="6" class="trk-cella trk-ev"/>
+<text x="762.0" y="68" class="trk-num">15</text>
+<circle cx="752" cy="85" r="6" class="gemma"/><text x="762" y="90" class="trk-brace">8</text>
+<line x1="762.0" y1="134" x2="762.0" y2="148" class="trk-linea"/><text x="786" y="164" class="trk-ev-t" text-anchor="end">Twilight</text>
+<text x="10" y="20" class="trk-leg">The marker advances at the start of each P1 turn. <tspan class="trk-leg-b">Number</tspan> = round · gem = Embers of the round</text>
+</svg></div><figcaption>The thresholds printed on the track apply to both players.</figcaption></figure>
+
+<h2 id="il-tavolo">The table</h2>
+<figure class="fig fig-tavolo"><div class="fig-scroll"><svg viewBox="0 0 780 470" role="img" aria-label="Layout of one player's table" class="fig-svg">
+  <!-- centro del tavolo -->
+  <rect x="10" y="10" width="760" height="64" rx="10" class="zona-tratt"/>
+  <text x="26" y="34" class="t-tit">Middle of the table · shared</text>
+  <text x="26" y="56" class="t-tenue">gem supply · round track · commitment during attacks</text>
+  <g transform="translate(470,26)">
+    <circle cx="10" cy="16" r="8" class="gemma"/><circle cx="28" cy="16" r="8" class="gemma"/><circle cx="46" cy="16" r="8" class="gemma"/><circle cx="19" cy="2" r="8" class="gemma"/><circle cx="37" cy="2" r="8" class="gemma"/>
+    <text x="64" y="22" class="t-tenue">supply</text>
+    <rect x="120" y="-6" width="160" height="30" rx="5" class="riq-neutro"/>
+    <text x="134" y="15" class="t-b">1 2 3 4 … 15</text><circle cx="234" cy="9" r="6" class="gemma-g"/>
+    <text x="246" y="15" class="t-tenue">round</text>
+  </g>
+  <!-- Campo -->
+  <text x="20" y="104" class="t-tit">Field</text>
+  <text x="90" y="104" class="t-tenue">Units, at most 5</text>
+  <g transform="translate(20,114)">
+    <rect x="0" y="0" width="70" height="96" rx="7" class="carta-f"/><text x="35" y="44" text-anchor="middle" class="t-b">Unit</text><text x="35" y="62" text-anchor="middle" class="t-tenue">upright</text>
+    <g transform="translate(80,13)"><rect width="96" height="70" rx="7" class="carta-f"/><text x="48" y="32" text-anchor="middle" class="t-b">Unit</text><text x="48" y="50" text-anchor="middle" class="t-tenue">rotated</text></g>
+    <rect x="186" y="0" width="70" height="96" rx="7" class="zona-tratt"/>
+    <rect x="266" y="0" width="70" height="96" rx="7" class="zona-tratt"/>
+    <rect x="346" y="0" width="70" height="96" rx="7" class="zona-tratt"/>
+  </g>
+  <text x="560" y="104" class="t-tenue">Relics, at most 2</text>
+  <g transform="translate(560,114)">
+    <rect x="0" y="0" width="70" height="96" rx="7" class="carta-f"/><text x="35" y="52" text-anchor="middle" class="t-b">Relic</text>
+    <rect x="80" y="0" width="70" height="96" rx="7" class="zona-tratt"/>
+  </g>
+  <!-- Cicatrici -->
+  <text x="20" y="252" class="t-tit t-cic">Scars</text>
+  <text x="20" y="270" class="t-tenue">public, face up</text>
+  <g transform="translate(20,282)">
+    <rect x="0" y="0" width="62" height="86" rx="6" class="carta-cic"/><text x="31" y="48" text-anchor="middle" class="t-tenue">upright</text>
+    <rect x="70" y="0" width="62" height="86" rx="6" class="carta-cic"/><text x="101" y="48" text-anchor="middle" class="t-tenue">upright</text>
+    <g transform="translate(142,12)"><rect width="86" height="62" rx="6" class="carta-cic"/><text x="43" y="36" text-anchor="middle" class="t-cic">fresh</text></g>
+  </g>
+  <!-- Leader + Vita -->
+  <g transform="translate(300,236)">
+    <rect x="10" y="22" width="110" height="150" rx="9" class="carta-dorso"/>
+    <rect x="6" y="16" width="110" height="150" rx="9" class="carta-dorso"/>
+    <rect x="2" y="10" width="110" height="150" rx="9" class="carta-dorso"/>
+    <rect x="0" y="0" width="110" height="150" rx="9" class="carta-f"/>
+    <text x="55" y="34" text-anchor="middle" class="t-tit">Leader</text>
+    <text x="55" y="54" text-anchor="middle" class="t-tenue">always in play</text>
+    <circle cx="38" cy="92" r="10" class="gemma"/><circle cx="72" cy="92" r="10" class="gemma"/>
+    <text x="55" y="124" text-anchor="middle" class="t-dif">Guard</text>
+    <text x="55" y="140" text-anchor="middle" class="t-tenue">on the Leader</text>
+  </g>
+  <text x="434" y="388" class="t-tenue">Life: 5 face-down cards</text>
+  <text x="434" y="404" class="t-tenue">under the Leader</text>
+  <!-- Mazzo e Scarti -->
+  <g transform="translate(560,250)">
+    <rect x="6" y="6" width="70" height="96" rx="7" class="carta-dorso"/><rect x="3" y="3" width="70" height="96" rx="7" class="carta-dorso"/><rect width="70" height="96" rx="7" class="carta-dorso"/>
+    <text x="35" y="122" text-anchor="middle" class="t-b">Deck</text>
+    <rect x="96" y="0" width="70" height="96" rx="7" class="carta-f"/>
+    <text x="131" y="122" text-anchor="middle" class="t-b">Discard</text>
+  </g>
+  <!-- Brace -->
+  <g transform="translate(560,396)">
+    <circle cx="12" cy="12" r="10" class="gemma"/><circle cx="36" cy="12" r="10" class="gemma"/><circle cx="60" cy="12" r="10" class="gemma"/>
+    <text x="80" y="10" class="t-att">Embers</text>
+    <text x="80" y="26" class="t-tenue">in front of you, on your turn</text>
+  </g>
+  <!-- Mano -->
+  <g transform="translate(150,404)">
+    <rect x="0" y="0" width="40" height="56" rx="5" class="carta-dorso" transform="rotate(-12 20 56)"/>
+    <rect x="24" y="0" width="40" height="56" rx="5" class="carta-dorso" transform="rotate(-4 44 56)"/>
+    <rect x="48" y="0" width="40" height="56" rx="5" class="carta-dorso" transform="rotate(4 68 56)"/>
+    <rect x="72" y="0" width="40" height="56" rx="5" class="carta-dorso" transform="rotate(12 92 56)"/>
+  </g>
+  <text x="20" y="430" class="t-b">Hand</text>
+  <text x="20" y="448" class="t-tenue">only you see it</text>
+  <text x="300" y="455" class="t-tenue">↓ your side of the table</text>
+</svg></div><figcaption>One player&#x27;s table. The opponent has the same layout, mirrored, on the other side.</figcaption></figure>
+
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Who sees it</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deck</strong></td>
+<td>Nobody</td>
+<td>You draw from the top</td>
+</tr>
+<tr>
+<td><strong>Hand</strong></td>
+<td>Only you</td>
+<td>At most 8 cards at the end of your turn</td>
+</tr>
+<tr>
+<td><strong>Life</strong></td>
+<td><strong>Nobody, not even you</strong></td>
+<td>as many face-down cards under the Leader as the starting Life printed on it (5); you always take the top one</td>
+</tr>
+<tr>
+<td><strong>Scars</strong></td>
+<td>Everyone</td>
+<td>Lost Lives, face up</td>
+</tr>
+<tr>
+<td><strong>Field</strong></td>
+<td>Everyone</td>
+<td>The Leader, up to 5 Units and up to 2 Relics</td>
+</tr>
+<tr>
+<td><strong>Discard pile</strong></td>
+<td>Everyone</td>
+<td>Defeated Units, used Tactics and Reactions, broken Relics, Stoked cards. <strong>In order</strong>: the latest arrival is on top</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gems are always visible. They can be in four places: in the common <strong>supply</strong>, in your <strong>Embers</strong> (in front of you, on your turn), in your <strong>Guard</strong> (on top of the Leader, on the opponent's turn) or in the <strong>commitment</strong> (in the middle, during an attack). <strong>Spending</strong> a gem means putting it back in the supply. Gems never go on Units.</p>
+<div class="box box-attenzione">
+<p class="box-tit">Full field</p>
+<p>With 2 Relics you can't play a third. With 5 Units you can play another one only by <strong>Dismissing</strong>: choose one of your Units and put it in the discard pile to make room. You must pay the whole cost in gems, without Stoking. The dismissed Unit is not "defeated".</p>
+</div>
+<h2 id="preparazione">Setup</h2>
+<ol>
+<li>Choose <strong>at random</strong> who starts: that's <strong>P1</strong>. The other is <strong>P2</strong>.</li>
+<li>Put the Leader on the field, <strong>Base</strong> side up, upright.</li>
+<li>Shuffle your deck and draw <strong>5 cards</strong>.</li>
+<li><strong>Mulligan</strong>, only once, first P1 then P2: you may put from 0 to 3 cards from your hand on the bottom of your deck, in any order, and draw as many. The deck is not reshuffled.</li>
+<li>Put the top <strong>5 cards</strong> of your deck (starting Life is printed on the Leader) face down under the Leader, without looking: these are your <strong>Lives</strong>.</li>
+<li>The round marker goes before box 1. All gems are in the supply.</li>
+<li>P1 begins.</li>
+</ol>
+<div class="box box-ricorda">
+<p class="box-tit">The first player&#x27;s advantage</p>
+<p>Going first is an advantage, so: <strong>nobody attacks in round 1</strong>, <strong>P1 doesn't draw in round 1</strong> and <strong>P2 takes 1 extra gem in rounds 1 and 3</strong> (it's printed on the track).</p>
+</div>
+<h2 id="il-turno">The turn</h2>
+<p>Each turn has four phases, always in this order. The <strong>active player</strong> is the one whose turn it is; the other is the <strong>defender</strong>.</p>
+<figure class="fig fig-turno"><div class="fig-scroll"><svg viewBox="0 0 892 250" role="img" aria-label="The four phases of the turn" class="fig-svg">
+<defs><marker id="punta-tur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<rect x="10" y="10" width="200" height="230" rx="12" class="riq-neutro"/>
+<text x="26" y="42" class="t-tit">1 · Refresh</text>
+<line x1="26" y1="56" x2="194" y2="56" class="divisore"/>
+<text x="26" y="86" style="font-size:17px">P1: round +1</text>
+<text x="26" y="116" style="font-size:17px">Twilight (P1, from 15)</text>
+<text x="26" y="146" style="font-size:17px">Guard → supply</text>
+<text x="26" y="176" style="font-size:17px">Ready yours</text>
+<text x="26" y="206" style="font-size:17px">Take your Embers</text>
+<path d="M213,125 L231,125" class="freccia" marker-end="url(#punta-tur)"/>
+<rect x="234" y="10" width="200" height="230" rx="12" class="riq-neutro"/>
+<text x="250" y="42" class="t-tit">2 · Draw</text>
+<line x1="250" y1="56" x2="418" y2="56" class="divisore"/>
+<text x="250" y="86" style="font-size:17px">Draw 1 card</text>
+<text x="250" y="116" style="font-size:17px">P1 skips round 1</text>
+<text x="250" y="146" style="font-size:17px">Empty deck: −1 Life</text>
+<path d="M437,125 L455,125" class="freccia" marker-end="url(#punta-tur)"/>
+<rect x="458" y="10" width="200" height="230" rx="12" class="riq-att"/>
+<text x="474" y="42" class="t-tit">3 · Main</text>
+<line x1="474" y1="56" x2="642" y2="56" class="divisore"/>
+<text x="474" y="86" style="font-size:17px">Play cards, Stoke</text>
+<text x="474" y="116" style="font-size:17px">Use ⟳ abilities</text>
+<text x="474" y="146" style="font-size:17px">Heal</text>
+<text x="474" y="176" style="font-size:17px">Attack (six steps)</text>
+<text x="474" y="206" style="font-size:17px">Any order</text>
+<path d="M661,125 L679,125" class="freccia" marker-end="url(#punta-tur)"/>
+<rect x="682" y="10" width="200" height="230" rx="12" class="riq-dif"/>
+<text x="698" y="42" class="t-tit">4 · End</text>
+<line x1="698" y1="56" x2="866" y2="56" class="divisore"/>
+<text x="698" y="86" style="font-size:17px">Leftover Embers</text>
+<text x="698" y="116" style="font-size:17px">→ Guard (max 2)</text>
+<text x="698" y="146" style="font-size:17px">Fresh Scars</text>
+<text x="698" y="176" style="font-size:17px">→ upright (everyone's)</text>
+<text x="698" y="206" style="font-size:17px">Hand: max 8</text>
+</svg></div><figcaption>The four phases of the turn, with their steps in order.</figcaption></figure>
+
+<h3 id="1-refresh">1. Refresh</h3>
+<ol>
+<li>If you're P1, <strong>advance the round marker</strong> by one box.</li>
+<li><strong>Twilight</strong>: from round 15, only on P1's turn (see <a href="#la-fine-della-partita">The end of the game</a>).</li>
+<li>Put the <strong>Guard</strong> gems left on your Leader back in the supply.</li>
+<li><strong>Ready</strong> your Leader and your Units.</li>
+<li>Take your <strong>Embers</strong> from the supply: as many gems as the round number, up to a maximum of 8. If you're P2, in rounds 1 and 3 take one more.</li>
+</ol>
+<h3 id="2-draw">2. Draw</h3>
+<p>Draw 1 card. P1 doesn't draw in round 1. If you have to draw and your deck is empty, you lose 1 Life instead (see <a href="#casi-particolari">Special cases</a>).</p>
+<h3 id="3-main-phase">3. Main phase</h3>
+<p>Take as many actions as you like, one at a time and in any order. Each action resolves completely before the next.</p>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play a Unit</td>
+<td>Ember gems</td>
+<td>It enters upright but <strong>Fresh</strong>: it doesn't attack this turn (unless Assault) and doesn't block until your next turn. It can already Flank and use <span class="ic-ruota" aria-label="ruota">⟳</span></td>
+</tr>
+<tr>
+<td>Play a Relic</td>
+<td>Ember gems</td>
+<td>At most 2</td>
+</tr>
+<tr>
+<td>Play a Tactic</td>
+<td>Ember gems</td>
+<td>It resolves and goes to the discard pile</td>
+</tr>
+<tr>
+<td><strong>Stoke</strong></td>
+<td>another card from your hand</td>
+<td>Once per turn. It pays 1 gem of the card you're playing, or you throw away a Reaction just for its Ash (see <a href="#le-combo">Combos</a>)</td>
+</tr>
+<tr>
+<td>Use a <span class="ic-ruota" aria-label="ruota">⟳</span> ability</td>
+<td>rotate the card, plus whatever is printed</td>
+<td>Only if the card is upright</td>
+</tr>
+<tr>
+<td><strong>Heal</strong></td>
+<td>1 Ember gem</td>
+<td>Take one of your upright Scars back into hand. Once per turn</td>
+</tr>
+<tr>
+<td><strong>Break</strong> a Relic</td>
+<td>nothing</td>
+<td>Only if the card says <strong>Break</strong>: it goes to the discard pile and gives its effect</td>
+</tr>
+<tr>
+<td><strong>Attack</strong></td>
+<td>rotate the attacker</td>
+<td>With one of your upright characters, not a Unit that entered this turn (unless Assault). Never in round 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>After an attack you go back to the main phase: you can play more cards and attack again with another upright character.</p>
+<div class="box box-attenzione">
+<p class="box-tit">Costs are paid in full</p>
+<p>An action you can't pay for completely can't be taken. This applies to Life costs too.</p>
+</div>
+<h3 id="4-end">4. End</h3>
+<ol>
+<li>"At end of turn" effects resolve.</li>
+<li><strong>Form your Guard</strong>: move the Ember gems you didn't use onto your Leader, up to your <strong>maximum Guard</strong> (2 on the Base side). The others go back to the supply.</li>
+<li><strong>All fresh Scars</strong> of both players are turned upright.</li>
+<li>If you have more than 8 cards in hand, discard down to 8.</li>
+</ol>
+<p>Then it's the opponent's turn.</p>
+<h2 id="le-combo">Combos</h2>
+<p>Almost every card does something more together with another one. There are five ways to combine them, and in one turn you can use several.</p>
+<h3 id="resonance">Resonance</h3>
+<p>A Unit or Relic on the field with "<strong>Type Resonance</strong>" makes its effect when you play <strong>another</strong> card of that type (Unit, Tactic, Relic or Reaction).</p>
+<ul>
+<li>It triggers <strong>once per turn</strong> per card, after the card played has resolved. It also works on the opponent's turn: a Reaction you play to defend yourself lights up your Reaction Resonances after the fight.</li>
+<li>If it has no target, or its condition isn't met, it doesn't trigger and isn't used up: it can trigger later.</li>
+<li>If more than one triggers, Units first, from the oldest on the field, then Relics.</li>
+<li>Stoking, breaking, dismissing and returning to play from the discard pile are <strong>not</strong> playing a card.</li>
+</ul>
+<h3 id="stoke-and-ash">Stoke and Ash</h3>
+<p>Once per turn you may put a card from your hand into the discard pile:</p>
+<ul>
+<li><strong>while playing another one</strong> (Unit, Tactic or Relic) that costs at least 1: the Stoked card, of any type, pays <strong>1 gem</strong>;</li>
+<li><strong>on its own</strong>, if it's a <strong>Reaction</strong>: it pays nothing and you play nothing else.</li>
+</ul>
+<p>If the Stoked card has an "<strong>Ash</strong>" line, that effect resolves immediately, before the card you're playing. If you play the card normally, its Ash doesn't count.</p>
+<p>P1 doesn't Stoke in round 1. A Stoked card can't return to hand or to play in the same turn.</p>
+<h3 id="kinship">Kinship</h3>
+<p>The effect of a Unit with "<strong>Kinship</strong>" works only if you control <strong>another Unit of the same race</strong>. One is enough.</p>
+<h3 id="flank">Flank</h3>
+<p>At the start of each attack you can rotate another upright Unit of yours with a "<strong>Flank</strong>" line, to help the fighter: see <a href="#lattacco">The attack</a>.</p>
+<h3 id="relics-that-break">Relics that break</h3>
+<p>A Relic with "<strong>Break</strong>" can be thrown away for an effect, and some cards take it back from the discard pile.</p>
+<div class="box box-esempio">
+<p class="box-tit">One hand, many turns</p>
+<p>You have a Unit on the field with "<strong>Tactic Resonance:</strong> draw 1". You play a 2-cost Tactic and Stoke another one with "<strong>Ash:</strong> draw 1": you spend 1 gem, draw for the Ash, the Tactic does its thing and the Unit resonates, so you draw again. Or you keep the second Tactic for the next turn, and this time you pay 2.</p>
+</div>
+<h2 id="le-gemme">Gems</h2>
+<p>Gems are a single resource with two uses: on your turn they're <strong>Embers</strong> (attack and cards), on the opponent's turn they're <strong>Guard</strong> (defense). What you spend to attack doesn't protect you afterwards.</p>
+<figure class="fig fig-gemme"><div class="fig-scroll"><svg viewBox="0 0 860 330" role="img" aria-label="The cycle of the gems" class="fig-svg">
+  <defs><marker id="punta-gem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+  <rect x="0" y="0" width="860" height="150" rx="12" class="riq-att" style="fill-opacity:.4;stroke:none"/>
+  <rect x="0" y="164" width="860" height="150" rx="12" class="riq-dif" style="fill-opacity:.4;stroke:none"/>
+  <text x="16" y="28" class="t-tit t-att">Your turn</text>
+  <text x="16" y="244" class="t-tit t-dif">Turn</text><text x="16" y="266" class="t-tit t-dif">opponent</text>
+
+  <!-- riga 1 -->
+  <rect x="16" y="44" width="130" height="90" rx="10" class="riq-scuro"/>
+  <text x="81" y="84" text-anchor="middle" class="t-tit t-chiaro">Supply</text>
+  <text x="81" y="106" text-anchor="middle" class="t-chiaro" style="font-size:13px">shared</text>
+  <path d="M148,89 L186,89" class="freccia" marker-end="url(#punta-gem)"/>
+  <rect x="190" y="44" width="160" height="90" rx="10" class="riq-neutro"/>
+  <circle cx="212" cy="66" r="9" class="gemma"/><circle cx="234" cy="66" r="9" class="gemma"/><circle cx="256" cy="66" r="9" class="gemma"/>
+  <text x="206" y="100" class="t-tit t-att">Embers</text>
+  <text x="206" y="122" class="t-tenue" style="font-size:13px">round, at most 8</text>
+  <path d="M352,89 L386,89" class="freccia" marker-end="url(#punta-gem)"/>
+  <rect x="390" y="44" width="215" height="90" rx="10" class="riq-neutro"/>
+  <text x="406" y="74" class="t-b" style="font-size:15px">Spend</text>
+  <text x="406" y="96" style="font-size:14px">cards and abilities</text>
+  <text x="406" y="120" class="t-tenue" style="font-size:13px">↩ back to the supply</text>
+  <rect x="625" y="44" width="215" height="90" rx="10" class="riq-neutro"/>
+  <text x="641" y="74" class="t-b" style="font-size:15px">Commit to attack</text>
+  <text x="641" y="96" style="font-size:14px">+1 Power each</text>
+  <text x="641" y="120" class="t-tenue" style="font-size:13px">↩ to the supply after the attack</text>
+
+  <!-- passaggio -->
+  <path d="M270,136 L270,206" class="freccia" marker-end="url(#punta-gem)"/>
+  <text x="258" y="166" text-anchor="end" class="t-b" style="font-size:14px">End of turn:</text>
+  <text x="258" y="184" text-anchor="end" style="font-size:13px">leftover Embers go on the Leader</text>
+  <text x="282" y="166" class="t-tenue" style="font-size:13px">up to maximum Guard,</text>
+  <text x="282" y="184" class="t-tenue" style="font-size:13px">the rest ↩ to the supply</text>
+
+  <!-- riga 2 -->
+  <rect x="190" y="210" width="160" height="90" rx="10" class="riq-neutro"/>
+  <circle cx="212" cy="232" r="9" class="gemma"/><circle cx="234" cy="232" r="9" class="gemma"/>
+  <text x="206" y="266" class="t-tit t-dif">Guard</text>
+  <text x="206" y="288" class="t-tenue" style="font-size:13px">on the Leader</text>
+  <path d="M352,255 L386,255" class="freccia" marker-end="url(#punta-gem)"/>
+  <rect x="390" y="210" width="215" height="90" rx="10" class="riq-neutro"/>
+  <text x="406" y="240" class="t-b" style="font-size:15px">Commit to defense</text>
+  <text x="406" y="262" style="font-size:14px">Parry +2 or pays for a Reaction</text>
+  <text x="406" y="286" class="t-tenue" style="font-size:13px">↩ to the supply after the attack</text>
+  <rect x="625" y="210" width="215" height="90" rx="10" class="riq-neutro"/>
+  <text x="641" y="240" class="t-b" style="font-size:15px">Unused</text>
+  <text x="641" y="262" style="font-size:14px">stays for later attacks</text>
+  <text x="641" y="286" class="t-tenue" style="font-size:13px">↩ to the supply at your Refresh</text>
+</svg></div><figcaption>The cycle of the gems. Every gem always ends up in the common supply.</figcaption></figure>
+
+<ul>
+<li><strong>Spend</strong>: you pay for cards and abilities with Embers. Abilities and cards are <strong>always paid with Embers</strong>, never with Guard.</li>
+<li><strong>Commit to an attack</strong>: each Ember gem you put into one of your attacks gives <strong>+1</strong> to the attacker's Power. After the attack it goes back to the supply.</li>
+<li><strong>Guard</strong>: in your End you move your leftover Embers onto the Leader, up to your maximum Guard. On the opponent's turn each Guard gem you commit gives <strong>+2</strong> to defense (that's <strong>Parry</strong>) or pays the cost of a Reaction.</li>
+</ul>
+<h3 id="maximum-guard">Maximum Guard</h3>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Leader</th>
+<th>Maximum Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base side</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Awakened side</td>
+<td>3</td>
+</tr>
+<tr>
+<td>On the Ropes</td>
+<td>+1 (so 3 on Base, 4 on Awakened)</td>
+</tr>
+<tr>
+<td>Cards that raise it</td>
+<td>as much as printed on the card</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the maximum goes down (for example a card that raised it leaves play), the excess gems go back to the supply right away. If it goes up during the opponent's turn (for example because the Leader Awakens), only the cap rises: you don't get new gems.</p>
+<div class="box box-esempio">
+<p class="box-tit">Embers and Guard in one turn</p>
+<p>Round 4: P1 takes 4 gems. They spend 2 on a Unit and commit 1 to an attack. 1 is left: in the End they put it on the Leader as Guard. On P2's turn they can use it to parry (+2) or to pay for a 1-cost Reaction.</p>
+</div>
+<h2 id="dritto-e-ruotato">Upright and rotated</h2>
+<p>Every card on the field is <strong>upright</strong> (ready) or <strong>rotated</strong> 90°. Rotated only means <strong>"it has already acted"</strong>.</p>
+<figure class="fig fig-pronto_ruotato"><div class="fig-scroll"><svg viewBox="0 0 660 200" role="img" aria-label="Upright card and rotated card" class="fig-svg">
+  <g transform="translate(30,20)">
+    <rect width="96" height="134" rx="9" class="carta-f"/>
+    <text x="48" y="72" text-anchor="middle" class="t-tit">Upright</text>
+    <text x="120" y="40" class="t-b">Ready</text>
+    <text x="120" y="62">can attack</text>
+    <text x="120" y="82">can block, Flank</text>
+    <text x="120" y="102">can use ⟳</text>
+  </g>
+  <g transform="translate(340,40)">
+    <rect width="134" height="96" rx="9" class="carta-f" style="fill:var(--carta)"/>
+    <text x="67" y="54" text-anchor="middle" class="t-tit">Rotated</text>
+    <text x="154" y="20" class="t-b">It has already acted</text>
+    <text x="154" y="42">doesn't attack</text>
+    <text x="154" y="62">doesn't block or Flank</text>
+    <text x="154" y="82">doesn't use ⟳</text>
+  </g>
+  <text x="30" y="186" class="t-tenue">It readies in its controller's Refresh. Rotated doesn't mean attackable.</text>
+</svg></div><figcaption>A card&#x27;s state can be seen at a glance.</figcaption></figure>
+
+<ul>
+<li>A card rotates when it <strong>attacks</strong>, when it <strong>blocks</strong>, when it <strong>Flanks</strong>, when it uses a <span class="ic-ruota" aria-label="ruota">⟳</span> ability or when an effect <strong>Exhausts</strong> it.</li>
+<li>A rotated character can't attack, block, Flank or use <span class="ic-ruota" aria-label="ruota">⟳</span> abilities.</li>
+<li>Units you play <strong>enter upright</strong>, but they're <strong>Fresh</strong>: they don't attack the turn they enter (with <strong>Assault</strong> they do) and don't block until your next turn. Meanwhile they can Flank and use their <span class="ic-ruota" aria-label="ruota">⟳</span> abilities.</li>
+<li>Your characters ready in your Refresh. A card can ready a Unit earlier too, but <strong>only on your turn</strong> and <strong>at most once per turn</strong> for each Unit.</li>
+<li>Being rotated does <strong>not</strong> make a card attackable. You always attack the Leader (except with the Hunt keyword).</li>
+</ul>
+<div class="box box-ricorda">
+<p class="box-tit">Acting costs you defense</p>
+<p>If you attack with a Unit, it stays rotated for the whole of the opponent's turn and won't be able to block their attacks. A Unit you've just played can't block on the opponent's turn either, because it's Fresh: it can still Flank for the defender, though. Every turn, choose who strikes and who stays on guard.</p>
+</div>
+<h2 id="lattacco">The attack</h2>
+<p>An attack is a main-phase action and resolves in <strong>six steps</strong>. The target is <strong>always the enemy Leader</strong>, unless the defender blocks with a Unit.</p>
+<figure class="fig fig-scontro"><div class="fig-scroll"><svg viewBox="0 0 880 512" role="img" aria-label="The six steps of an attack" class="fig-svg">
+<defs><marker id="punta-sco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+<text x="20" y="24" class="t-tit t-att">Attacker</text>
+<text x="860" y="24" class="t-tit t-dif" text-anchor="end">Defender</text>
+<rect x="20" y="40" width="540" height="58" rx="10" class="riq-att"/>
+<text x="36" y="64" class="t-b" style="font-size:17px">1 · Declare</text>
+<text x="36" y="86" style="font-size:15px">rotate one of your upright characters · then one Flank per side</text>
+<path d="M440.0,100 L440.0,115" class="freccia" marker-end="url(#punta-sco)"/>
+<rect x="320" y="118" width="540" height="58" rx="10" class="riq-dif"/>
+<text x="336" y="142" class="t-b" style="font-size:17px">2 · Block</text>
+<text x="336" y="164" style="font-size:15px">optional: rotate one of your upright, non-Fresh Units, it becomes the target</text>
+<path d="M440.0,178 L440.0,193" class="freccia" marker-end="url(#punta-sco)"/>
+<rect x="20" y="196" width="540" height="58" rx="10" class="riq-att"/>
+<text x="36" y="220" class="t-b" style="font-size:17px">3 · Commitment</text>
+<text x="36" y="242" style="font-size:15px">Ember gems face up: +1 each</text>
+<path d="M440.0,256 L440.0,271" class="freccia" marker-end="url(#punta-sco)"/>
+<rect x="320" y="274" width="540" height="58" rx="10" class="riq-dif"/>
+<text x="336" y="298" class="t-b" style="font-size:17px">4 · Answer</text>
+<text x="336" y="320" style="font-size:15px">Guard gems: Parry +2 · at most 1 Reaction</text>
+<path d="M440.0,334 L440.0,349" class="freccia" marker-end="url(#punta-sco)"/>
+<rect x="110" y="352" width="660" height="58" rx="10" class="riq-neutro"/>
+<text x="126" y="376" class="t-b" style="font-size:17px">5 · Comparison</text>
+<text x="126" y="398" style="font-size:15px">attack ≥ defense? On the Leader it hits; between Units the lower one loses</text>
+<path d="M440.0,412 L440.0,427" class="freccia" marker-end="url(#punta-sco)"/>
+<rect x="110" y="430" width="660" height="58" rx="10" class="riq-neutro"/>
+<text x="126" y="454" class="t-b" style="font-size:17px">6 · Outcomes</text>
+<text x="126" y="476" style="font-size:15px">Defeated Units to the discard pile · Life → fresh Scar · gems to the supply</text>
+</svg></div><figcaption>The six steps of an attack: in orange the attacker decides, in blue the defender.</figcaption></figure>
+
+<h3 id="the-steps">The steps</h3>
+<ol>
+<li><strong>Declaration.</strong> Choose one of your upright characters and <strong>rotate it</strong>. "When it attacks" effects resolve.
+    Then comes the <strong>Flank</strong>: first the attacker, then the defender, each may rotate <strong>another</strong> upright Unit of theirs with a "<strong>Flank</strong>" line (even a Fresh one). The fighter on that side gets the +1 Power, if written; the rest of the line resolves immediately. A Unit that Flanked can no longer block.</li>
+<li><strong>Block (defender).</strong> The defender may rotate <strong>one</strong> of their upright, non-Fresh Units: it becomes the target instead of the Leader. The Leader can't block.</li>
+<li><strong>Attacker's commitment.</strong> Put from 0 to all of your Ember gems in the middle, <strong>face up</strong>. Each is worth +1.</li>
+<li><strong>Defender's answer.</strong> After seeing your gems, the defender puts from 0 to all of their Guard gems in the middle and may use <strong>at most one card</strong>: a Reaction, from hand or from one of their upright Scars, or one of their Relics with <strong>Break on defense</strong>. Their gems pay the Reaction's cost first (it's played only if they pay it and if the condition it prints is met, when it has one); each remaining gem is worth +2 (<strong>Parry</strong>).</li>
+<li><strong>Comparison.</strong> The attacker's Power is compared with the target's defense value.</li>
+<li><strong>Outcomes.</strong> Defeated Units go to the discard pile, a Leader that was hit loses a Life, all committed gems go back to the supply and "when it defeats" and "after the fight" effects resolve.</li>
+</ol>
+<h3 id="the-count">The count</h3>
+<div class="griglia">
+<div>
+<h4 id="attack"><span class="att">Attack</span></h4>
+<ul>
+<li>Attacker's Power</li>
+<li>+ 1 for each committed gem</li>
+<li>+ Flank and card bonuses</li>
+</ul>
+</div>
+<div>
+<h4 id="defense_1"><span class="dif">Defense</span></h4>
+<ul>
+<li>The Leader's <strong>Toughness</strong> (4; 3 from round 10) or the target Unit's Power</li>
+<li>+ 2 for each Parry gem</li>
+<li>+ Flank, Reaction and card bonuses</li>
+</ul>
+</div>
+</div>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Attacker</th>
+<th>Defender</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit or Leader</td>
+<td><strong>Leader</strong></td>
+<td>If the attack is <strong>equal to or greater than</strong> the defense, it <strong>hits</strong>: the Leader loses 1 Life. Otherwise nothing happens. The attacker is never defeated</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td><strong>Unit</strong></td>
+<td>The Unit with the lower value is defeated. On a tie <strong>both</strong> are defeated</td>
+</tr>
+<tr>
+<td>Leader</td>
+<td><strong>Unit</strong></td>
+<td>If the attack is equal or greater, the Unit is defeated. Otherwise nothing happens. The Leader is never defeated</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Shield</strong>: a Unit with Shield wins ties when it's the target. Against a Unit on a tie only the attacker is defeated; against a Leader the Unit with Shield is defeated only if the attack is <strong>greater</strong>.</p>
+<div class="box box-esempio">
+<p class="box-tit">An attack on the Leader</p>
+<p>Round 5. P1 attacks with a Power 3 Unit and the defender doesn't block: the target is P2's Leader, Toughness 4. P1 commits 2 gems: attack 3 + 2 = <strong>5</strong>.</p>
+<p>P2 has 2 Guard gems. If they commit 1, defense is 4 + 2 = <strong>6</strong>: the attack is stopped. If they commit nothing, 5 vs 4: the attack hits and P2 loses a Life.</p>
+</div>
+<div class="box box-esempio">
+<p class="box-tit">A Reaction</p>
+<p>P1 attacks the Leader with attack <strong>6</strong>. P2 commits 2 Guard gems and plays a 1-cost Reaction ("The attacker gets −2 in this fight"): the first gem pays for the Reaction, the second is Parry. Attack 6 − 2 = <strong>4</strong>, defense 4 + 2 = <strong>6</strong>. Stopped.</p>
+</div>
+<div class="box box-esempio">
+<p class="box-tit">A Scar pays</p>
+<p>Same attack of 6, but P2 has only one Guard gem and one upright Scar. They put the Scar in the discard pile: it pays for the Reaction, and the gem becomes Parry. Defense is the same as before.</p>
+</div>
+<div class="box box-esempio">
+<p class="box-tit">Blocking with a Unit</p>
+<p>P1 attacks with a Power 4 Unit. P2 blocks with a Power 2 Unit and rotates it. P1 commits 1 gem: 5. P2 commits 1 Parry gem: 2 + 2 = 4. The lower value loses: P2's Unit is defeated, and P2's Leader hasn't lost any Lives.</p>
+</div>
+<div class="box box-esempio">
+<p class="box-tit">A Flank that opens the way</p>
+<p>P1 attacks with a Power 3 Unit and Flanks with another: "<strong>Flank:</strong> on your turn, Exhaust a Ready enemy Unit with cost ≤2". P2's only upright Unit rotates and can no longer block: the blow goes to the Leader.</p>
+</div>
+<p>If a Flank takes the attacker out, the attack fades before any gems are spent. If it takes out the hunted Unit, the attack continues to the Leader.</p>
+<h3 id="who-decides-what">Who decides what</h3>
+<ul>
+<li><strong>Attacker</strong>: who attacks and who Flanks for them (step 1), how many gems to commit (step 3).</li>
+<li><strong>Defender</strong>: who Flanks on their side (step 1); whether and with which Unit to block (step 2); how many Guard gems to commit and whether to play a Reaction (step 4).</li>
+</ul>
+<p>Gems are always face up and choices are made in sequence: the attacker never answers the defender's answer.</p>
+<div class="box box-ricorda">
+<p class="box-tit">No bonus lasts beyond the attack</p>
+<p>All "in this fight" bonuses end when the attack is resolved. There are no "until end of turn" bonuses.</p>
+</div>
+<h2 id="vite-e-cicatrici">Lives and Scars</h2>
+<p>When your Leader loses a Life, the top card of the Life pile turns <strong>face up</strong> and goes among your <strong>Scars</strong>, <strong>fresh</strong> (that is, rotated).</p>
+<figure class="fig fig-cicatrici"><div class="fig-scroll"><svg viewBox="0 0 880 270" role="img" aria-label="From Life to Scar" class="fig-svg">
+  <defs><marker id="punta-cic" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="punta"/></marker></defs>
+  <!-- Vita -->
+  <g transform="translate(30,40)">
+    <rect x="8" y="8" width="80" height="112" rx="8" class="carta-dorso"/><rect x="4" y="4" width="80" height="112" rx="8" class="carta-dorso"/><rect width="80" height="112" rx="8" class="carta-dorso"/>
+    <text x="44" y="146" text-anchor="middle" class="t-tit">Life</text>
+    <text x="44" y="164" text-anchor="middle" class="t-tenue">face down, secret</text>
+  </g>
+  <path d="M128,96 L208,96" class="freccia" marker-end="url(#punta-cic)"/>
+  <text x="168" y="84" text-anchor="middle" class="t-b">hit</text>
+  <!-- fresca -->
+  <g transform="translate(220,56)">
+    <rect width="112" height="80" rx="8" class="carta-cic"/>
+    <text x="56" y="46" text-anchor="middle" class="t-cic">fresh</text>
+    <text x="56" y="110" text-anchor="middle" class="t-tit t-cic">Fresh Scar</text>
+    <text x="56" y="130" text-anchor="middle" class="t-tenue">rotated · counts for the Cap</text>
+    <text x="56" y="148" text-anchor="middle" class="t-tenue">blocks the final blow</text>
+  </g>
+  <path d="M342,96 L428,96" class="freccia" marker-end="url(#punta-cic)"/>
+  <text x="386" y="84" text-anchor="middle" class="t-b">End of turn</text>
+  <!-- dritta -->
+  <g transform="translate(440,40)">
+    <rect width="80" height="112" rx="8" class="carta-cic"/>
+    <text x="40" y="62" text-anchor="middle" class="t-cic">upright</text>
+    <text x="40" y="146" text-anchor="middle" class="t-tit t-cic">Upright</text>
+    <text x="40" y="164" text-anchor="middle" class="t-tenue">public, usable</text>
+  </g>
+  <!-- usi -->
+  <path d="M530,70 L608,46" class="freccia" marker-end="url(#punta-cic)"/>
+  <path d="M530,96 L608,112" class="freccia" marker-end="url(#punta-cic)"/>
+  <path d="M530,122 L608,180" class="freccia" marker-end="url(#punta-cic)"/>
+  <rect x="612" y="18" width="250" height="56" rx="10" class="riq-neutro"/>
+  <text x="626" y="40" class="t-b">Heal → to hand</text><text x="626" y="60" class="t-tenue">1 Ember gem, once per turn</text>
+  <rect x="612" y="86" width="250" height="56" rx="10" class="riq-dif"/>
+  <text x="626" y="108" class="t-b">Reaction → then discard</text><text x="626" y="128" class="t-tenue">if it's a Reaction card, when you defend</text>
+  <rect x="612" y="154" width="250" height="56" rx="10" class="riq-att"/>
+  <text x="626" y="176" class="t-b">Fury counts it</text><text x="626" y="196" class="t-tenue">like all Scars, fresh ones too</text>
+  <text x="30" y="254" class="t-tenue">Cap: at most 2 fresh Scars per Leader (3 from round 10); extra wounds are ignored. Twilight creates Scars already upright.</text>
+</svg></div><figcaption>The path of a lost Life.</figcaption></figure>
+
+<h3 id="fresh-and-upright-scars">Fresh and upright Scars</h3>
+<ul>
+<li>A <strong>fresh</strong> Scar was born this turn. It's kept rotated and is turned upright in the turn's <strong>End</strong>.</li>
+<li>An <strong>upright</strong> Scar can be used: you can play it as a <strong>Reaction</strong> (if it's a Reaction card), use it to <strong>pay</strong> 1 gem of a Reaction or take it back into hand with <strong>Heal</strong>.</li>
+<li>Fresh Scars can't be used, but they protect: as long as the Leader has at least one, the opponent can't deal it the final blow.</li>
+</ul>
+<h3 id="the-cap-how-many-wounds-per-turn">The Cap: how many wounds per turn</h3>
+<p>A Leader can have at most <strong>2 fresh Scars</strong> (from round 10: <strong>3</strong>). That's the <strong>Cap</strong>. If it already has them, any other Life loss that turn <strong>is ignored</strong>. You don't need a counter: just count the rotated Scars.</p>
+<div class="box box-esempio">
+<p class="box-tit">The Cap</p>
+<p>Round 6. P1 hits P2's Leader three times. The first and second blows create two fresh Scars. The third hits, but P2 already has 2 fresh ones: the loss is ignored. In P1's End the two Scars are turned upright.</p>
+</div>
+<h3 id="heal">Heal</h3>
+<blockquote>
+<p>Once per turn, 1 Ember gem: take one of your <strong>upright</strong> Scars back into hand.</p>
+</blockquote>
+<p>Every Leader can do it and it doesn't rotate: it can still attack afterwards. Healing doesn't give you the Life back: you recover the card. You can do it even with 8 or more cards in hand (the excess is discarded in the End).</p>
+<h3 id="the-scar-that-parries">The Scar that parries</h3>
+<blockquote>
+<p>Once per attack, when you play a Reaction you may put one of your <strong>upright</strong> Scars in the discard pile: it pays 1 gem of the cost.</p>
+</blockquote>
+<p>This applies only to Reactions, not to breaking nor to paying for other cards. So you have three ways to use a wound: take it back into hand, play it if it's a Reaction, spend it to defend yourself. Whoever keeps their Scars, though, makes the cards that count them stronger.</p>
+<h3 id="awakening">Awakening</h3>
+<p>When your Leader drops to <strong>2 Lives or fewer</strong> (with 5 starting Lives that means having lost at least 3), it turns to its <strong>Awakened</strong> side: Power 4, Toughness 4 (3 from round 10), maximum Guard 3 and its Awakened-side ability. It happens only once, it's permanent and it can happen on the opponent's turn too. If it was rotated it stays rotated.</p>
+<h2 id="come-si-vince_1">How you win</h2>
+<h3 id="on-the-ropes">On the Ropes</h3>
+<p>A Leader is <strong>On the Ropes</strong> when it has <strong>0 Lives</strong>. From round 13 it is also with <strong>1 Life</strong>. You don't need to mark it: you can tell from the Life and the track.</p>
+<h3 id="the-final-blow">The final blow</h3>
+<p><strong>You win</strong> when one of your attacks hits the enemy Leader while it's <strong>On the Ropes and has no fresh Scars</strong>.</p>
+<p>Since fresh Scars are turned upright only at the end of the turn, whoever goes On the Ropes always has <strong>a whole turn</strong> to react before the final blow.</p>
+<div class="box box-esempio">
+<p class="box-tit">The final blow</p>
+<p>Round 7. P2's Leader has 1 Life. P1 hits it: the Life becomes a fresh Scar and the Leader is at 0, <strong>On the Ropes</strong>. A second blow in the same turn doesn't win, because there's a fresh Scar.</p>
+<p>In P1's End the Scar is turned upright. P2 plays their turn and in their End can put 1 extra Guard gem on the Leader, because it's On the Ropes.</p>
+<p>Round 8: P1's first attack that hits is the <strong>final blow</strong>.</p>
+</div>
+<h3 id="all-the-ways-to-win">All the ways to win</h3>
+<ol>
+<li>The <strong>final blow</strong>.</li>
+<li>The opponent has to draw from an empty deck when they already have 0 Lives.</li>
+<li><strong>Twilight</strong> (from round 15): if the enemy Leader is On the Ropes at the Twilight check, they lose.</li>
+</ol>
+<p>There are no draws and no wins on points. If two conditions happen at the same moment, <strong>the active player loses</strong>.</p>
+<h2 id="la-fine-della-partita">The end of the game</h2>
+<p>The track guarantees that the game ends. The further you go, the riskier it gets:</p>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>From round</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>The Cap rises to 3 fresh Scars</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Both Leaders' Toughness drops to 3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A Leader with 1 Life is already On the Ropes</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Twilight</strong> at every P1 Refresh</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="twilight">Twilight</h3>
+<p>From round 15, at the start of each P1 turn (step 2 of the Refresh), <strong>both Leaders are checked together</strong>:</p>
+<ul>
+<li>if <strong>only one</strong> Leader is On the Ropes, its player <strong>loses</strong>;</li>
+<li>if <strong>both</strong> are, whoever has fewer Lives loses; with equal Lives P1 loses;</li>
+<li>if <strong>neither</strong> is On the Ropes, each loses <strong>2 Lives</strong>. These Scars come in already <strong>upright</strong> and don't count for the Cap.</li>
+</ul>
+<p>On P2's turn Twilight does nothing.</p>
+<div class="box box-esempio">
+<p class="box-tit">A guaranteed end</p>
+<p>At the latest, a player loses in P1's Refresh of these rounds, depending on the Lives they have at the start of round 15:</p>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Loses at the latest in</th>
+<th>Lives at the start of round 15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1's Refresh of round 15</td>
+<td>0 or 1</td>
+</tr>
+<tr>
+<td>P1's Refresh of round 16</td>
+<td>2 or 3</td>
+</tr>
+<tr>
+<td>P1's Refresh of round 17</td>
+<td>4 or 5</td>
+</tr>
+<tr>
+<td>P1's Refresh of round 18</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="il-leader">The Leader</h2>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Power</th>
+<th>Toughness</th>
+<th>Starting Lives</th>
+<th>Maximum Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base side</td>
+<td>3</td>
+<td>4 (3 from round 10)</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Awakened side</td>
+<td>4</td>
+<td>4 (3 from round 10)</td>
+<td>—</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The Leader is always in play: it can't be defeated, removed or Exhausted. It can't block.</li>
+<li>It <strong>attacks</strong> like a Unit, with its Power. Attacking rotates it, so it attacks at most once per turn.</li>
+<li>Against a Leader that doesn't defend (Toughness 4, no Parry), the Base Leader must commit at least 1 gem to hit; the Awakened Leader hits even without gems. From round 10, with Toughness 3, the Base Leader does too.</li>
+<li>Every Leader has <strong>Heal</strong> and one ability of its own per side. The Leader's defense abilities are <strong>always active</strong>: they don't rotate it and cost no gems.</li>
+<li>"<strong>When your Leader attacks</strong>" abilities resolve right after the declaration, <strong>before</strong> the defender chooses whether to block.</li>
+</ul>
+<h2 id="gli-scarti-sono-una-risorsa">The discard pile is a resource</h2>
+<p>The discard pile is face up and <strong>in order</strong>: every new card goes <strong>on top</strong>. It matters for three things.</p>
+<ul>
+<li><strong>Taking back</strong>: several cards return cards from your discard pile to your hand, or put them back into play. If more than one card qualifies, you choose. A card that takes back from the discard pile can't take back another one that does the same.</li>
+<li><strong>Sealing</strong>: some cards take the top card of the opponent's discard pile and put it on the bottom of their deck, before they can take it back.</li>
+<li><strong>Counting</strong>: some Units get +1 Power for each card of a type in your discard pile, up to the maximum written. If those cards leave the discard pile, the Power goes down right away.</li>
+</ul>
+<p>So throwing a card away isn't always losing it: you can Stoke a cheap Unit and take it back on a later turn.</p>
+<h2 id="costruire-il-mazzo">Building your deck</h2>
+<ul>
+<li>Exactly <strong>40 cards</strong>.</li>
+<li>At most <strong>2 copies per name</strong>. Cards with the same printed name (the <strong>twins</strong>: same type, cost, Power and text) count together. A card without a name of its own is counted by ID; two cards with the same text but a different cost have different names.</li>
+<li>A <strong>Legendary</strong> card (only the boss Units) goes in at most <strong>1 copy</strong>.</li>
+<li>Each card must have <strong>all its colors among the Leader's</strong>, or be <strong>Neutral</strong>. For a single-color card that color is enough; a Black/Green card wants a Black/Green Leader.</li>
+<li><strong>Rarity</strong> (Common, Rare, Epic, Legendary) says how complex or unique a card is, not how strong. Beyond the Legendary limit it changes nothing in play.</li>
+<li>Leaders have 1 or 2 colors. There are no resource cards in the deck: the resource is gems.</li>
+</ul>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Play style</th>
+<th>Typical keywords</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="colore rosso"></span><strong>Red</strong></td>
+<td>Pressure: all gems into Power, Units that ready</td>
+<td>Assault, Momentum, Renewal</td>
+</tr>
+<tr>
+<td><span class="colore blu"></span><strong>Blue</strong></td>
+<td>Defense, Guard, counterattack</td>
+<td>Shield, Reactions</td>
+</tr>
+<tr>
+<td><span class="colore nero"></span><strong>Black</strong></td>
+<td>Wounds become power</td>
+<td>Fury, Scars, Life costs</td>
+</tr>
+<tr>
+<td><span class="colore verde"></span><strong>Green</strong></td>
+<td>Hunting Units</td>
+<td>Poacher, Exhaust, Hunt, <span class="ic-ruota" aria-label="ruota">⟳</span></td>
+</tr>
+<tr>
+<td><span class="colore neutro"></span><strong>Neutral</strong></td>
+<td>The glue between colors</td>
+<td>any</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="parole-chiave">Keywords</h2>
+<dl class="chiavi">
+<dt>Assault</dt>
+<dd>The Unit can attack the turn you play it (never in round 1). Like the others, it can't block until your next turn.</dd>
+<dt>Fresh</dt>
+<dd>A Unit that just entered: it doesn't attack this turn and doesn't block until your next turn. It can Flank. A fresh <strong>Scar</strong>, instead, is a Life lost this turn.</dd>
+<dt>Ready</dt>
+<dd>Upright: it can still attack, block, Flank and use abilities. The opposite is <strong>Exhausted</strong>.</dd>
+<dt>Shield</dt>
+<dd>When it's the target, it wins ties: against a Unit on a tie only the attacker is defeated; against a Leader it's defeated only if the attack is greater. It rotates when it blocks, like the others.</dd>
+<dt>Type Resonance</dt>
+<dd>Once per turn, when you play <strong>another</strong> card of that type (Unit, Tactic, Reaction or Relic), this card on the field makes its effect. If it can't, it isn't used up.</dd>
+<dt>Stoke</dt>
+<dd>Once per turn put a card from your hand in the discard pile: it pays 1 gem of another card you're playing. You can also Stoke a Reaction on its own, just for its Ash.</dd>
+<dt>Ash</dt>
+<dd>The effect a card has when you <strong>Stoke</strong> it. If you play it normally it doesn't count.</dd>
+<dt>Kinship</dt>
+<dd>The effect works only if you control another Unit of the same race.</dd>
+<dt>Flank</dt>
+<dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
+<dt>Dismiss</dt>
+<dd>With 5 Units on the field you can play another by putting one of yours in the discard pile. The cost is paid entirely in gems.</dd>
+<dt>Break</dt>
+<dd>On your turn, outside an attack: the Relic gives the written effect, then goes to the discard pile. It costs no gems.</dd>
+<dt>Break on defense</dt>
+<dd>When you answer an attack, <strong>instead of</strong> a Reaction: it costs no gems, goes to the discard pile and gives the written effect; you can use all your Guard for Parry. Its permanent effect no longer counts already in that attack. Breaking is not playing a Reaction.</dd>
+<dt>Momentum N: +X</dt>
+<dd>If you put at least N gems into the attack, +X in this fight. On defense only the gems used for Parry count, not the one that pays for the Reaction.</dd>
+<dt>Hunt</dt>
+<dd>When it attacks, you may target an enemy Unit, <strong>even an exhausted one</strong>, instead of the Leader. The opponent can still block with another Unit, which becomes the target. The hunted Unit defends with its Power, Parry, a Reaction and Shield, but it doesn't "block": its "when it blocks" effects don't trigger.</dd>
+<dt>Fury N: +X</dt>
+<dd>+X in the Comparison if you have at least N Scars, counting <strong>all</strong> Scars, upright and fresh. Healing lowers the number.</dd>
+<dt>Poacher X</dt>
+<dd>When it attacks and its target is a Unit (one that blocks or a hunted one), +X in this fight. It doesn't apply when it's the one blocking.</dd>
+<dt>Renewal</dt>
+<dd>When it attacks and defeats a Unit, it readies: it can attack again.</dd>
+<dt>Exhaust</dt>
+<dd>Rotate an upright enemy Unit: until it readies it can't attack or block. Only on your turn and never on the Leader. As an additional cost, "Exhaust one of your Ready Units" rotates one of your own Units instead.</dd>
+<dt>Ready (verb)</dt>
+<dd>Turns an exhausted Unit upright again. Only on your turn, and at most once per turn for each Unit.</dd>
+<dt>Reaction verbs</dt>
+<dd>The first word of a Reaction says what it does besides changing the numbers. <strong>Replenish</strong>: you draw. <strong>Recall</strong>: you take back a card from the discard pile. <strong>Repel</strong>: the attacker returns to hand. <strong>Crush</strong>: after the fight you defeat the attacker, or a Relic. <strong>Seal</strong>: the top of the enemy discard pile goes to the bottom of their deck. <strong>Parry</strong>: defense only.</dd>
+<dt>⟳</dt>
+<dd>Cost symbol: rotate the card. It can be paid only if the card is upright.</dd>
+</dl>
+<h2 id="casi-particolari">Special cases</h2>
+<p><strong>Several effects at the same moment.</strong> First those of the active player, in the order they choose, then those of the defender. An effect that says "may" is optional.</p>
+<p><strong>"When it defeats" and "after the fight".</strong> They trigger at the end of the attack even if the card that has them was defeated in that same attack (even if both Units were defeated), unless the text asks for it to stay in play.</p>
+<p><strong>Automatic checks.</strong> After every action and at the end of every attack you check, in order: whether the game is over; whether a Leader must Awaken (the active player's first); whether there's Guard above the maximum (it goes back to the supply).</p>
+<p><strong>Empty deck.</strong> If you have to draw and your deck is empty, instead of drawing you lose 1 Life (respecting the Cap). If an effect makes you draw several cards, you still lose only one. If your Leader already has 0 Lives, you lose the game.</p>
+<p><strong>Additional costs.</strong> Some cards ask you, besides gems, to pay a cost when you play them: "your Leader loses N Lives" or "Exhaust one of your Ready Units" (you rotate it). If the card says "or", you choose which one to pay.</p>
+<p><strong>Life costs.</strong> If a card asks you to lose Life as a cost and you can't lose all of it (Cap full, 0 Lives or a threshold written on the card), you can't play it.</p>
+<p><strong>One Reaction per game?</strong> No: at most <strong>one per attack</strong>. You can use one in every enemy attack, if you have the Guard gems to pay for them.</p>
+<p><strong>0-cost Reactions.</strong> Some Reactions cost no gems: you can play them even without committing Guard. They always have a printed condition ("Play it only if…") and have no after-the-fight effects.</p>
+<p><strong>Reaction from the Scars.</strong> A Reaction among your upright Scars is played as if it were in your hand. After use it goes to the discard pile. You can also pay for it with another Scar.</p>
+<p><strong>Cards with a choice.</strong> If a card says "Choose one", choose a single option when you play it.</p>
+<p><strong>Returning to play.</strong> A Unit that returns to play from the discard pile enters rotated, and its "when it enters" triggers. It isn't "played", so it doesn't make anything resonate, and it doesn't attack this turn even if you ready it. You can't do it if you already have 5 Units.</p>
+<p><strong>Exhaust and ready on the opponent's turn.</strong> An effect that Exhausts or readies a Unit works only on your turn: on the opponent's turn it does nothing.</p>
+<p><strong>Empty Tactics.</strong> You can't play a Tactic, or choose one of its options, if it would have nothing to act on.</p>
+<h3 id="what-youll-never-find-on-a-card">What you'll never find on a card</h3>
+<ul>
+<li>Cards that cancel other cards or forbid playing them: Reactions modify an attack, they don't cancel it.</li>
+<li>Forced discards from the opponent's hand.</li>
+<li>Effects on the round track or on the Embers the opponent receives.</li>
+<li>Locks that keep a character from readying for more than one turn.</li>
+<li>Dice or coins: luck is only in the draw.</li>
+<li>Life losses on the opponent's turn: no card makes you lose Lives while you defend and none says "the opponent loses Lives". Life costs are paid only in your main phase.</li>
+<li>Draws outside your turn with an empty deck: a card that makes you draw on the opponent's turn always says "if your deck isn't empty".</li>
+<li><span class="ic-ruota" aria-label="ruota">⟳</span> abilities used outside your main phase: they activate only there.</li>
+</ul>
+<h2 id="riepilogo-rapido">Quick reference</h2>
+<div class="rapido">
+<div>
+<h4 id="turn">Turn</h4>
+<ol>
+<li><strong>Refresh</strong>: (P1) round +1 · Twilight from 15 · Guard to the supply · ready · take your Embers</li>
+<li><strong>Draw</strong> 1 (P1 doesn't draw in round 1)</li>
+<li><strong>Main phase</strong>: cards, Stoke (1 per turn), abilities, Heal (1 per turn), Break, attacks</li>
+<li><strong>End</strong>: Guard (max 2/3, +1 On the Ropes) · fresh Scars upright · hand max 8</li>
+</ol>
+</div>
+<div>
+<h4 id="attack_1">Attack</h4>
+<ol>
+<li>Declare and rotate · one Flank per side, attacker first</li>
+<li><span class="dif">The defender</span> may block with an upright, non-Fresh Unit</li>
+<li><span class="att">Attacker</span>: gems face up, +1</li>
+<li><span class="dif">Defender</span>: Guard, +2 · max 1 Reaction or broken Relic · 1 Scar can pay 1 gem</li>
+<li>Comparison: attack ≥ defense hits</li>
+<li>Outcomes, gems to the supply</li>
+</ol>
+</div>
+<div>
+<h4 id="numbers">Numbers</h4>
+<p>Lives 5 (printed on the Leader) · Toughness 4, 3 from round 10 · Leader Power 3/4</p>
+<p>Embers = round, max 8 · P2 +1 in rounds 1 and 3</p>
+<p>Cap 2 fresh (3 from round 10)</p>
+<p>Awakening at 2 Lives · Units max 5 · Relics max 2</p>
+</div>
+<div>
+<h4 id="victory">Victory</h4>
+<p><strong>On the Ropes</strong>: 0 Lives (1 Life from round 13)</p>
+<p><strong>Final blow</strong>: a hit on a Leader On the Ropes with no fresh Scars</p>
+<p><strong>Twilight</strong> from round 15: whoever is On the Ropes loses, otherwise −2 Lives each</p>
+<p>Tied conditions: the active player loses</p>
+</div>
+</div>
+<h2 id="glossario">Glossary</h2>
+<div class="tab-scroll"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On the Ropes</strong></td>
+<td>Leader with 0 Lives; from round 13 also with 1 Life</td>
+</tr>
+<tr>
+<td><strong>Hit</strong></td>
+<td>An attack on the Leader equal to or greater than its defense</td>
+</tr>
+<tr>
+<td><strong>Stoke</strong></td>
+<td>Once per turn: a card from your hand into the discard pile pays 1 gem of the one you're playing. A Reaction also on its own</td>
+</tr>
+<tr>
+<td><strong>Embers</strong></td>
+<td>The gems you take on your turn to play cards and attack</td>
+</tr>
+<tr>
+<td><strong>Ash</strong></td>
+<td>The effect of a card when you Stoke it</td>
+</tr>
+<tr>
+<td><strong>Scar</strong></td>
+<td>A lost Life, face up. <strong>Fresh</strong> (rotated) on the turn it's born, then <strong>upright</strong></td>
+</tr>
+<tr>
+<td><strong>Final blow</strong></td>
+<td>A hit on a Leader On the Ropes with no fresh Scars: victory</td>
+</tr>
+<tr>
+<td><strong>Dismiss</strong></td>
+<td>With a full field, playing a Unit you put one of yours in the discard pile</td>
+</tr>
+<tr>
+<td><strong>Twilight</strong></td>
+<td>From round 15, in P1's Refresh: whoever is On the Ropes loses, otherwise −2 Lives each</td>
+</tr>
+<tr>
+<td><strong>Defender</strong></td>
+<td>The player whose turn it isn't</td>
+</tr>
+<tr>
+<td><strong>Flank</strong></td>
+<td>At the start of an attack, another upright Unit rotates to help the fighter</td>
+</tr>
+<tr>
+<td><strong>Fresh</strong></td>
+<td>A Unit that just entered: it doesn't attack this turn and doesn't block until your next turn</td>
+</tr>
+<tr>
+<td><strong>Guard</strong></td>
+<td>Gems on the Leader, formed in your End and used on the opponent's turn</td>
+</tr>
+<tr>
+<td><strong>Commitment</strong></td>
+<td>Gems put face up into an attack, by attacker and defender</td>
+</tr>
+<tr>
+<td><strong>Block</strong></td>
+<td>The defender rotates one of their upright Units, which becomes the target</td>
+</tr>
+<tr>
+<td><strong>Parry</strong></td>
+<td>Each committed Guard gem that doesn't pay for a Reaction: +2 to defense</td>
+</tr>
+<tr>
+<td><strong>Character</strong></td>
+<td>A Unit or a Leader</td>
+</tr>
+<tr>
+<td><strong>Heal</strong></td>
+<td>Once per turn, 1 Ember: take an upright Scar back into hand</td>
+</tr>
+<tr>
+<td><strong>Resonance</strong></td>
+<td>An effect that triggers, once per turn, when you play another card of that type</td>
+</tr>
+<tr>
+<td><strong>Awakening</strong></td>
+<td>The Leader turns to its Awakened side when it has 2 Lives or fewer</td>
+</tr>
+<tr>
+<td><strong>Round</strong></td>
+<td>One turn of P1 plus one turn of P2</td>
+</tr>
+<tr>
+<td><strong>Rotated</strong></td>
+<td>It has already acted: it can't attack, block or use <span class="ic-ruota" aria-label="ruota">⟳</span></td>
+</tr>
+<tr>
+<td><strong>Cap</strong></td>
+<td>Maximum fresh Scars: 2, 3 from round 10</td>
+</tr>
+<tr>
+<td><strong>Supply</strong></td>
+<td>The common reserve of gems. Spending = putting back in the supply</td>
+</tr>
+<tr>
+<td><strong>Kinship</strong></td>
+<td>An effect that works if you control another Unit of the same race</td>
+</tr>
+<tr>
+<td><strong>Toughness</strong></td>
+<td>The Leader's defense: 4, 3 from round 10</td>
+</tr>
+</tbody>
+</table></div>
+      <footer class="piede">
+        <p>This manual presents the rules of <strong>rulebook v1.4</strong> (docs/regolamento_v1.0.md, in Italian), which remains the reference text: if the two disagree, the rulebook wins. It is regenerated from <code>docs/manuale/</code> with <code>tools/manuale/build.py</code>.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

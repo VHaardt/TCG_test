@@ -5,7 +5,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const mdish = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const mdish = (t) => esc(trTesto(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const tattile = () => matchMedia("(hover: none)").matches;
 const nodo = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -109,12 +109,12 @@ const arte = (figura, razza) => `<svg class="scena"><use href="#s-${scenaDi(razz
 // "Parola *(spiegazione)*": la parola si sottolinea, la spiegazione va sotto la carta ingrandita.
 const RX_SPIEGA = /([^.;,*]*?)(\s*)\*\(([^*]+)\)\*/g;
 function taglioFrase(f) {
-  const due = f.match(/^.* e (?=Stanca$)/);                    // "ha +1 in questo scontro e Stanca": la parola spiegata è solo l'ultima
+  const due = f.match(/^.* e (?=Stanca$)|^.* and you (?=Exhaust$)/);                    // "ha +1 in questo scontro e Stanca": la parola spiegata è solo l'ultima
   if (due) return due[0].length;
   const k = f.lastIndexOf(":") + 1; return k && !/^\s*[+\-]?\d/.test(f.slice(k)) ? k : 0;
 }
 function testoCarta(t) {
-  return mdish(String(t ?? "").replace(RX_SPIEGA, (_, frase) => {
+  return mdish(String(trTesto(t) ?? "").replace(RX_SPIEGA, (_, frase) => {
     const k = taglioFrase(frase), f = frase.slice(k), lead = f.match(/^\s*/)[0];
     return `${frase.slice(0, k)}${lead}\u0001${f.trim()}\u0002`;
   })).replace(/\u0001([^\u0002]*)\u0002/g, '<span class="kw">$1</span>').replace(/\s*•\s*/g, "<br>• ");
@@ -125,7 +125,7 @@ function spiegazioni(t) {
     const f = m[1].slice(taglioFrase(m[1])).trim().replace(/^•\s*/, "");
     if (!out.some((x) => x[1] === m[3])) out.push([f, m[3]]);
   }
-  for (const [parola, x] of Object.entries(REGOLE?.chiavi || {})) if (new RegExp(`(^|[^\\p{L}])${parola}(?=[\\s.:])`, "u").test(String(t ?? "")) && !(parola === "Spezza" && !/Spezza:/.test(t))) out.push([parola, x]);
+  for (const [parola, x] of Object.entries(REGOLE?.chiavi || {})) if (new RegExp(`(^|[^\\p{L}])${parola}(?=[\\s.:])`, "u").test(String(t ?? "")) && !(/^(Spezza|Break)$/.test(parola) && !new RegExp(`${parola}:`).test(t))) out.push([parola, x]);
   return out;
 }
 const spiegaHTML = (t) => { const sp = spiegazioni(t); return sp.length ? `<dl class="spiega">${sp.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v[0].toUpperCase() + v.slice(1))}</dd></div>`).join("")}</dl>` : ""; };
@@ -195,7 +195,7 @@ function curva(carte) {
   const n = Array(8).fill(0);
   for (const [id, k] of Object.entries(carte)) if (CARTA[id]) n[Math.min(7, CARTA[id].costo)] += k;
   const m = Math.max(1, ...n);
-  return `<div class="curva" role="img" aria-label="Carte per costo: ${n.map((x, i) => `${i}${i === 7 ? " o più" : ""}: ${x}`).join(", ")}">${n.map((x, i) =>
+  return `<div class="curva" role="img" aria-label="Carte per costo: ${n.map((x, i) => `${i}${i === 7 ? "+" : ""}: ${x}`).join(", ")}">${n.map((x, i) =>
     `<div><b>${x || ""}</b><i style="height:${(34 * x) / m}px"></i><span>${i}${i === 7 ? "+" : ""}</span></div>`).join("")}</div>`;
 }
 

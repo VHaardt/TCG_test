@@ -32,5 +32,6 @@ python3 tools/manuale/build.py --pdf --copia /mnt/project-files/tcg/regolamento_
 
 1. **Cambia solo un numero** (per esempio Tempra, Saldo, round del Crepuscolo): aggiorna il preset in `sim/v02/config.py` (o metti il nuovo preset nel front matter) e rigenera. Testo, tabelle, schemi e tracciato si aggiornano da soli.
 2. **Cambia una regola o arriva una nuova versione del regolamento**: lo script avvisa quando `basato_su` non coincide con la versione in testa a `docs/regolamento_v1.4.md` (con `--rigido` si ferma). Leggi il registro modifiche del regolamento, correggi le sezioni toccate di `manuale.md` (e le figure, se serve), aggiorna `basato_su`, alza `versione` e rigenera.
+2b. **Versione inglese**: `docs/manuale/en/` (manuale.md, app.json, figure_testi.json) è la traduzione e genera `app/static/regole_en.json` e `build/regolamento_illustrato_en.html`. Dopo ogni modifica al manuale o ad `app.json` riporta la stessa modifica lì e aggiorna `tradotto_da` (il build avvisa e `tests/test_lingua.py` fallisce finché non lo fai). Procedura: `docs/lingua/LEGGIMI.md`.
 3. **Regole "in prova"**: quando un default aperto viene deciso, togli il riquadro `::: prova` relativo.
 4. Ripubblica l'artifact con `build/regolamento_illustrato.artifact.html` e fai il commit di sorgente e uscite insieme.
