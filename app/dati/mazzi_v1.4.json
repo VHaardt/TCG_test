@@ -153,10 +153,9 @@
    "name": "rif_LDR04_stanca_e_smonta",
    "leader": "LDR-04",
    "tipo": "riferimento",
-   "note": "Thorn 1.4 (Q-035 giro 11): Goblin, Elfi e Pirati che smontano. Risonanza Tattica di BLU-008 (Stanca), Q34-VER-04 e Ceppi Q35-NEU-01, accese dalle Tattiche da 1 (Sciabordio Q35-BLU-11, VER-002). Innesco: Sciabordio e l'Elfa Tracciatrice Q35-VER-11. Fianco che Stanca o finisce (Q34-VER-11, VER-008, VER-014 sugli Scudi, Q35-VER-11); Stirpe Goblin (VER-011, VER-019, Q35-VER-03). Elfi che si coprono: la Cacciatrice Elfica VER-001 e il Druida del Vischio VER-016 (riprende Laccio, Edera o Sciabordio) tengono accese le Elfe del Rovo Q35-VER-14 e la Tracciatrice. Cenere: VER-005, VER-012, Q35-BLU-11.",
+   "note": "giro 16: seconda Cacciatrice Elfica (Ingresso a scelta) al posto del Goblin Sgozzaprede",
    "cards": [
     "VER-002",
-    "VER-008",
     "VER-025",
     "BLU-010",
     "BLU-010",
@@ -194,14 +193,15 @@
     "Q35-VER-14",
     "Q35-VER-14",
     "VER-001",
-    "VER-016"
+    "VER-016",
+    "VER-001"
    ]
   },
   {
    "name": "rif_LDR05_scudi_armati",
    "leader": "LDR-05",
    "tipo": "riferimento",
-   "note": "Salgemma 1.4 (Q-035 giro 14): Tritoni, Nani e Pirati all'arrembaggio. LDR-05 1.4 (Q-035 giro 9): Scudi armati e motore di Tattiche. Il Mantice Q34-ROS-01 (Risonanza Tattica: raddrizza), BLU-008 x2 (Risonanza Tattica: Stanca) e la Sirena Veggente BLU-005 x2 (Risonanza Tattica: pesca) si accendono con la stessa Tattica: Scintilla Q35-ROS-11 x2, Sciabordio Q35-BLU-11 x2, ROS-013 x2, Q34-ROS-12, Q34-BLU-04, Q34-BLU-12, BLU-017. Muro di Tritoni con il Capitano Q35-BLU-13: ogni scontro vinto rimanda una piccola Ruotata. Nani che vincono e si rialzano (ROS-011, ROS-015, Q35-ROS-16). La Fornace ROS-018 trasforma le Cicatrici della Vita bassa in colpi sul Leader. Reazioni: BLU-021 x2, ROS-007, Conchiglia BLU-018 con Portascudo BLU-012 e Diavoletto Q34-ROS-04.",
+   "note": "giro 16: un solo Tritone Scudato a scelta; torna il secondo Mozzo Arpionatore (Pirati)",
    "cards": [
     "BLU-021",
     "BLU-021",
@@ -216,7 +216,6 @@
     "ROS-020",
     "Q34-BLU-04",
     "BLU-005",
-    "BLU-007",
     "BLU-007",
     "BLU-017",
     "Q34-ROS-01",
@@ -242,7 +241,8 @@
     "BLU-006",
     "Q35-ROS-17",
     "Q35-ROS-17",
-    "Q35-ROS-18"
+    "Q35-ROS-18",
+    "BLU-006"
    ]
   },
   {
