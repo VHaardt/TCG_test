@@ -1819,3 +1819,23 @@ def test_q035_valida_stanca_nel_turno_avversario():
     c["abilities"][1]["target"] = {"side": "opp", "ready": True, "cost_le": 2}
     c["abilities"][1]["do"] = [{"op": "stanca", "target": "chosen"}]
     assert any("Q-016" in e for e in validate(raw))
+
+
+def test_q035_giro13_fianco_con_stirpe_sulla_singola_op():
+    """Cacciatrice Elfica (giro 13): il Fianco sconfigge una Ruotata ≤1 solo con un'altra Elfa in campo."""
+    from sim.v02.engine import Unit
+    fz = {"power": 1, "target": {"side": "opp", "ready": False, "power_le": 1},
+          "do": [{"op": "defeat", "target": "chosen", "if": [{"stirpe": True}]}]}
+    for con_elfa in (False, True):
+        s = _q35(fianco=True)
+        att = _card("t35g13_att", cost=0, power=2)
+        cac = _card("t35g13_cac", cost=0, power=2, race="Elfi", fianco=fz)
+        elf = _card("t35g13_elf", cost=0, power=1, race="Elfi" if con_elfa else "Goblin")
+        opp = _card("t35g13_opp", cost=0, power=1)
+        s.p[0].units += [Unit(90, att, True), Unit(91, cac, True), Unit(92, elf, False)]
+        s.p[1].units += [Unit(95, opp, False)]
+        s.step(("attack", 90))
+        acts = [a for a in s.legal_actions() if a[0] == "fianco" and a[1] == 91]
+        assert acts
+        s.step(acts[0] if len(acts) == 1 else [a for a in acts if 95 in a][0])
+        assert (s.unit(1, 95) is None) == con_elfa

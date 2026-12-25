@@ -1,0 +1,68 @@
+{
+ "id": "Q35-F15-tumuli",
+ "carte": {
+  "Q35-NER-03": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "reanimate",
+       "sel": {
+        "cost_le": 3
+       }
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤3 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano."
+  },
+  "Q35-NER-14": {
+   "abilities": [
+    {
+     "trigger": "on_enter",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "reanimate",
+       "sel": {
+        "cost_le": 2
+       }
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤2 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1."
+  },
+  "ROS-015": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "relic",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "do": [
+      {
+       "op": "raddrizza",
+       "target": "self"
+      }
+     ]
+    }
+   ],
+   "text": "**Stirpe — Risonanza Reliquia:** se controlli un altro Nano, raddrizza questo Martellatore."
+  }
+ },
+ "nota": "Q-035 giro 13, dalla validazione 13: i Non-morti di Sanguinella non esumavano mai (0 Esumazioni in 36 partite, nessun bersaglio con costo ≤1 nella lista). Il Re dei Tumuli Q35-NER-03 esuma fino a costo 3 e lo Scheletro Ricomposto Q35-NER-14 fino a costo 2, con lo stesso divieto anti-catena: si sceglie chi riportare (Treant, Spettro, Zombi) in tensione con l'Ingordo. Il Martellatore Nano ROS-015 diventa forgia: con un altro Nano si raddrizza a ogni Reliquia giocata (attacca, Reliquia, attacca di nuovo). forte3 (300 partite): Leader fra 44 e 55 (distanza 1), Nani accesi 72 → 81%, Non-morti 62 → 64%; Crepuscolo 18,7 → 27,7%. Provate e scartate: Cacciatrice Elfica VER-001 con Fianco che sconfigge una Ruotata ≤1 (Thorn 66%) e Sirena dei Relitti che riprende Tattiche (Maera 42%)."
+}

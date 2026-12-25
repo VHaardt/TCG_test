@@ -830,7 +830,8 @@
    "keywords": [],
    "abilities": [
     {
-     "trigger": "on_attack_defeats_unit",
+     "trigger": "on_own_play",
+     "tipo": "relic",
      "if": [
       {
        "stirpe": true
@@ -844,7 +845,7 @@
      ]
     }
    ],
-   "text": "**Stirpe:** quando attacca e sconfigge un'Unità, si raddrizza.",
+   "text": "**Stirpe — Risonanza Reliquia:** se controlli un altro Nano, raddrizza questo Martellatore.",
    "rarity": "C",
    "intent": "Q-035 giro 2 (verbo rosso): con un altro Nano (ROS-005, Q34-ROS-11, Q34-ROS-05, ROS-020) il Martellatore sfonda e riparte: sconfigge chi si oppone o la preda Ruotata e attacca di nuovo. Una volta per turno per effetto di carta.",
    "vanilla_delta": 0,
@@ -6803,13 +6804,13 @@
       {
        "op": "reanimate",
        "sel": {
-        "cost_le": 2
+        "cost_le": 3
        }
       }
      ]
     }
    ],
-   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤2 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤3 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
    "intent": "Q-035 Stirpe Non-morti ed Esumare: il re chiama i suoi dalla tomba. Le Unità cadute nei turni prima tornano in gioco (NER-008, NER-005, Q35-NER-11); una carta Attizzata in questo turno no (passaggio unico), né chi riprende carte (Q34-NER-03, Q35-NER-01, Q35-NER-11). Un Non-morto in campo (NER-005, Q34-NER-04, Q35-NER-02) la accende. Riduce Q34-NER-21 (scelta).",
    "vanilla_delta": "F4 = vanilla−2; Esumare ≤2 condizionato",
    "race": "Non-morti"
@@ -7652,13 +7653,13 @@
       {
        "op": "reanimate",
        "sel": {
-        "cost_le": 1
+        "cost_le": 2
        }
       }
      ]
     }
    ],
-   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤1 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "text": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤2 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
    "intent": "Q-035 giro 8, Non-morti (non restano sepolti): il piccolo caduto torna: un 1-drop sconfitto (Virgulto NER-006, Germoglio NER-004, Ossa Q35-NER-11 con la sua Stirpe Stanca) rientra Ruotato. Vale di più dopo gli scambi: conviene far morire prima i piccoli. Non torna chi riprende carte (niente catene).",
    "vanilla_delta": "F2 a costo 2 con Esumare ≤1 condizionato",
    "race": "Non-morti",
