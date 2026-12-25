@@ -7809,6 +7809,34 @@
    "text": "**Stirpe:** quando attacca, ha +1 in questo scontro e Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
    "intent": "Q-035 giro 9, Arden (Demoni, Ondata): il Demone che attacca con un altro Demone in campo ruota il bloccante più grosso prima delle opposizioni, così il Leader con 3 gemme o Fuliggine Q35-ROS-02 arrivano sul Leader; la Ruotata è la preda del Cacciatore ROS-016, dello Sgozzaprede VER-008 e dello Stendardo Q35-ROS-01. Con il Rapace ROS-006 o il Fulmineo ROS-010 si raddrizza e attacca di nuovo. Da solo è un F2 da 2. Con forte3 vince il 47% quando giocato (Arden 40%), fra le carte migliori della lista.",
    "race": "Demoni"
+  },
+  {
+   "id": "Q35-BLU-15",
+   "name": "Sirena dei Relitti",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "B"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [],
+   "abilities": [],
+   "text": "**Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "intent": "Q-035 giro 12, Sirene (canto): invece di attaccare canta e ridà una Reazione per il turno dopo; è la terza Sirena di Maera, così la Stirpe della Cantatrice Q35-BLU-01 e della Sirena delle Secche Q35-BLU-14 si accende più spesso.",
+   "fianco": {
+    "power": 0,
+    "do": [
+     {
+      "op": "recover",
+      "sel": {
+       "kind": "reaction",
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "race": "Sirene"
   }
  ]
 }
