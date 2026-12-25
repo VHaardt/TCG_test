@@ -426,6 +426,15 @@ class RuleAgent2:
             threat = s.leader_power(a) + pl.brace >= s.tempra(1 - a) + 2 * op.guard - 1 and pl.brace >= s.r.leader_min_gems
             if threat or s.alle_corde(1 - a) or not rim or len(pl.life) >= 4:
                 return lead[0]
+        eco = []                                           # Q-035 giro 19, Eco: la Brace che avanza dopo gli attacchi
+        for act in by_kind.get("eco", []):
+            c = CARDS[act[1]]
+            if pl.brace - c.cost - s.r.eco_costo < reserve or (c.type == "tactic" and not self._tactic_ok(s, act)):
+                continue
+            eco.append((self._target_score(s, act), act))
+        if eco:
+            eco.sort(key=lambda t: t[0], reverse=True)
+            return eco[0][1]
         for act in by_kind.get("spezza", []):               # Q-034: Spezza in fase principale, con un bersaglio o a mano corta
             sp = CARDS[act[1]].spezza
             if act[2] is not None or (any(o["op"] in ("draw", "recover") for o in sp.get("do", [])) and len(pl.hand) <= 2):

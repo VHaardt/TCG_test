@@ -95,6 +95,9 @@ class Rules2:
     ricarica_mano: int = 0             # Q-035 giro 15: carte in più a inizio turno se la mano è corta (0 = spenta)
     ricarica_soglia: int = 1           # ... con al massimo tante carte in mano
     reliquia_azione: bool = False      # Q-035 giro 15: le Reliquie con un'abilità ⟳ la usano una volta per turno (la carta si gira)
+    eco_costo: int = 0                 # Q-035 giro 19, Eco: >0 = una volta per turno rigiochi la Tattica o Reliquia in cima ai tuoi Scarti
+                                       # pagando questo in più; la Tattica poi va in fondo al mazzo (0 = spenta)
+    eco_profondita: int = 1            # Q-035 giro 19: Eco guarda le prime N carte degli Scarti (0 = tutti)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
