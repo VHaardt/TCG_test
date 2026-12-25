@@ -92,6 +92,7 @@ class Rules2:
     raddrizza_solo_tuo_turno: bool = False  # Q-035 giro 6: gli effetti raddrizza valgono solo nel tuo turno (come Stanca, Q-016)
     attizza_senza_giocata: bool = False  # Q-035 giro 5: nella fase principale una Reazione dalla mano va negli Scarti senza giocare
                                        # un'altra carta e si risolve la sua Cenere; conta come l'Attizzare del turno (niente gemma)
+    reliquia_azione: bool = False      # Q-035 giro 15: le Reliquie con un'abilità ⟳ la usano una volta per turno (la carta si gira)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
