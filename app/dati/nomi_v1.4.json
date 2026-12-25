@@ -196,7 +196,9 @@
   "Q35-VER-14": "Elfa del Rovo Cantore",
   "Q35-VER-13": "Goblin Spaccateste",
   "Q35-ROS-14": "Diavoletto Battistrada",
-  "Q35-BLU-15": "Sirena dei Relitti"
+  "Q35-BLU-15": "Sirena dei Relitti",
+  "Q35-ROS-17": "Filibustiera di Brace",
+  "Q35-ROS-18": "Cannoniere del Brigantino"
  },
  "leader": {
   "LDR-01": "Arden, Re delle Forge del Bosco",
@@ -406,7 +408,9 @@
   "Q35-VER-14": "Elfi",
   "Q35-VER-13": "Goblin",
   "Q35-ROS-14": "Demoni",
-  "Q35-BLU-15": "Sirene"
+  "Q35-BLU-15": "Sirene",
+  "Q35-ROS-17": "Pirati",
+  "Q35-ROS-18": "Pirati"
  },
  "rarita": {
   "BLU-001": "R",
