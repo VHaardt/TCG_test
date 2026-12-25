@@ -1,0 +1,1243 @@
+{
+ "nota": "Carte e Leader in inglese, per ID. `it` (e `base_it`, `risvegliato_it`) è il testo italiano tradotto: se il set lo cambia, l'app torna all'italiano per quella carta. Controllo e bozze: tools/lingua/carte.py.",
+ "carte": {
+  "BLU-001": {
+   "nome_it": "Lanciere della Barriera",
+   "nome": "Reef Lancer",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza; nel tuo turno, un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it blocks, +2 in this fight. **Flank:** +1 Power; on your turn, an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
+  },
+  "BLU-002": {
+   "nome_it": "La Boa Salvagente",
+   "nome": "The Lifebuoy",
+   "it": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è una tua Unità e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Replenish.** The target gets +2 in this fight. If the target is one of your Units and your deck isn't empty, draw 1."
+  },
+  "BLU-003": {
+   "nome_it": "Tritone Frangiflutti",
+   "nome": "Breakwater Triton",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando sconfigge un attaccante, se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. When it defeats an attacker, if your deck isn't empty, draw 1."
+  },
+  "BLU-004": {
+   "nome_it": "Scudiero Tritone",
+   "nome": "Triton Squire",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*.",
+   "testo": "Shield *(when it is the target, it wins ties)*."
+  },
+  "BLU-005": {
+   "nome_it": "Sirena Veggente",
+   "nome": "Seer Siren",
+   "it": "**Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "testo": "**Tactic Resonance:** if your deck isn't empty, draw 1. **Ash:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
+  },
+  "BLU-006": {
+   "nome_it": "Mozzo Arpionatore",
+   "nome": "Harpooner Deckhand",
+   "it": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Fianco:** nel tuo turno, un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "testo": "Poacher 1 *(when it attacks and its target is a Unit, even one that blocks, +1 in this fight)*. **Flank:** on your turn, an Exhausted enemy Unit with cost ≤2 returns to its owner's hand."
+  },
+  "BLU-007": {
+   "nome_it": "Tritone Scudato",
+   "nome": "Shielded Triton",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando si oppone, +1 in questo scontro.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it blocks, +1 in this fight."
+  },
+  "BLU-008": {
+   "nome_it": "Baluardo delle Perle",
+   "nome": "Bulwark of Pearls",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "BLU-009": {
+   "nome_it": "Il Remo di Traverso",
+   "nome": "The Oar Across",
+   "it": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2 ed è ancora in gioco, torna in mano al suo proprietario. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤1.",
+   "testo": "**Repel.** The attacker gets −2 in this fight. After the fight, if the attacker is a Unit with cost ≤2 and is still in play, it returns to its owner's hand. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤1."
+  },
+  "BLU-010": {
+   "nome_it": "Abbordatore Corazzato",
+   "nome": "Armored Boarder",
+   "it": "Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. **Stirpe:** quando attacca, un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "testo": "Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. **Kinship:** when it attacks, an Exhausted enemy Unit with cost ≤2 returns to its owner's hand."
+  },
+  "BLU-011": {
+   "nome_it": "Tagliagole del Molo",
+   "nome": "Dockside Cutthroat",
+   "it": "**Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. ⟳, 3 Brace: sconfiggi un'Unità avversaria Ruotata con costo ≤2.",
+   "testo": "**Kinship:** when it enters, Exhaust *(rotate)* a Ready enemy Unit with cost ≤3. ⟳, 3 Embers: defeat an Exhausted enemy Unit with cost ≤2."
+  },
+  "BLU-012": {
+   "nome_it": "Portascudo",
+   "nome": "Shieldbearer",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; return a Reaction with cost ≤1 from your discard pile to your hand. **Reaction Resonance:** if your deck isn't empty, draw 1."
+  },
+  "BLU-013": {
+   "nome_it": "Pesca d'Altura",
+   "nome": "Deep-Sea Haul",
+   "it": "Riprendi in mano dai tuoi Scarti una Reazione con costo ≤2. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤1.",
+   "testo": "Return a Reaction with cost ≤2 from your discard pile to your hand. If you have at least 2 Scars and your deck isn't empty, draw 1. **Ash:** return a Reaction with cost ≤1 from your discard pile to your hand."
+  },
+  "BLU-014": {
+   "nome_it": "Il Corallo Spinoso",
+   "nome": "The Thorned Coral",
+   "it": "Quando difendi, se hai almeno 2 Cicatrici, l'attaccante ha −1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "testo": "When you defend, if you have at least 2 Scars, the attacker gets −1 in this fight. Multiple copies don't stack. **Break on defense:** the attacker gets −2 in this fight."
+  },
+  "BLU-015": {
+   "nome_it": "Bucaniere Sfrontato",
+   "nome": "Brazen Buccaneer",
+   "it": "Quando attacca, +1 in questo scontro.",
+   "testo": "When it attacks, +1 in this fight."
+  },
+  "BLU-016": {
+   "nome_it": "Vedetta di Coffa",
+   "nome": "Crow's Nest Lookout",
+   "it": "**Fianco:** +1 Forza; se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** +1 Power; if your deck isn't empty, draw 1."
+  },
+  "BLU-017": {
+   "nome_it": "Saccheggio della Stiva",
+   "nome": "Plunder the Hold",
+   "it": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con costo ≤3. Pesca 1. • Se il tuo mazzo non è vuoto, pesca 2.",
+   "testo": "Choose one: • Defeat an Exhausted enemy Unit with cost ≤3. Draw 1. • If your deck isn't empty, draw 2."
+  },
+  "BLU-018": {
+   "nome_it": "La Conchiglia dell'Eco",
+   "nome": "The Echo Conch",
+   "it": "**Risonanza Reazione:** un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Più copie non si sommano.",
+   "testo": "**Reaction Resonance:** an Exhausted enemy Unit with cost ≤3 returns to its owner's hand. Multiple copies don't stack."
+  },
+  "BLU-019": {
+   "nome_it": "Arrembaggio all'Ancora",
+   "nome": "Boarding at Anchor",
+   "it": "Sconfiggi un'Unità avversaria Ruotata. **Cenere:** un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "testo": "Defeat an Exhausted enemy Unit. **Ash:** an Exhausted enemy Unit with cost ≤2 returns to its owner's hand."
+  },
+  "BLU-020": {
+   "nome_it": "Quartiermastro",
+   "nome": "Quartermaster",
+   "it": "Quando entra, pesca 2. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "When it enters, draw 2. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "BLU-021": {
+   "nome_it": "Canto che Smarrisce",
+   "nome": "Bewildering Song",
+   "it": "**Attingi.** L'attaccante ha −1 in questo scontro; −2 invece se hai almeno 2 Cicatrici. Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Replenish.** The attacker gets −1 in this fight; −2 instead if you have at least 2 Scars. If your deck isn't empty, draw 1."
+  },
+  "BLU-022": {
+   "nome_it": "Abbraccio della Marea",
+   "nome": "Embrace of the Tide",
+   "it": "**Richiama.** Il bersaglio ha +2 in questo scontro. Se hai almeno 2 Cicatrici, riprendi in mano dai tuoi Scarti una Tattica con costo ≤3.",
+   "testo": "**Recall.** The target gets +2 in this fight. If you have at least 2 Scars, return a Tactic with cost ≤3 from your discard pile to your hand."
+  },
+  "BLU-023": {
+   "nome_it": "Spalla a Spalla",
+   "nome": "Shoulder to Shoulder",
+   "it": "**Richiama.** Il bersaglio ha +2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "**Recall.** The target gets +2 in this fight. Return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "BLU-024": {
+   "nome_it": "Il Maroso",
+   "nome": "The Breaker",
+   "it": "**Rimanda.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤3 ed è ancora in gioco, torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Repel.** The attacker gets −1 in this fight. After the fight, if the attacker is a Unit with cost ≤3 and is still in play, it returns to its owner's hand. If your deck isn't empty, draw 1."
+  },
+  "BLU-025": {
+   "nome_it": "Risucchio dell'Abisso",
+   "nome": "Pull of the Abyss",
+   "it": "**Stritola.** L'attaccante ha −1 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤2, sconfiggila. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Crush.** The attacker gets −1 in this fight. After the fight, if the attacker is a Unit with cost ≤2, defeat it. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "NER-001": {
+   "nome_it": "Treant Intaccato",
+   "nome": "Gashed Treant",
+   "it": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici.",
+   "testo": "Fury 2: +2 *(if you have at least 2 Scars, +2 in this fight)*. **Kinship:** when it attacks, Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars."
+  },
+  "NER-002": {
+   "nome_it": "Obolo di Sangue",
+   "nome": "Blood Toll",
+   "it": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. Pesca 1; con almeno 3 Cicatrici, se il tuo mazzo non è vuoto, pesca 1 in più.",
+   "testo": "Additional cost: your Leader loses 1 Life *(the Cap applies; you can't pay it if it has 1 Life or fewer)* **or** Exhaust *(rotate)* three of your Ready Units. Draw 1; with at least 3 Scars, if your deck isn't empty, draw 1 more."
+  },
+  "NER-003": {
+   "nome_it": "Spina nel Palmo",
+   "nome": "Thorn in the Palm",
+   "it": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice) ed è ancora in gioco, torna in mano al suo proprietario. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "testo": "**Repel.** The attacker gets −2 in this fight. After the fight, if the attacker is a Unit with cost ≤1 (≤3 if you play it from one of your Scars) and is still in play, it returns to its owner's hand. Return a Unit with cost ≤1 from your discard pile to your hand. **Ash:** return a Unit with cost ≤1 from your discard pile to your hand."
+  },
+  "NER-004": {
+   "nome_it": "Germoglio Memore",
+   "nome": "Remembering Sprout",
+   "it": "**Risonanza Unità:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza.",
+   "testo": "**Unit Resonance:** if you have at least 1 Scar and your deck isn't empty, draw 1. **Flank:** +1 Power."
+  },
+  "NER-005": {
+   "nome_it": "Scheletro Lesto",
+   "nome": "Nimble Skeleton",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Kinship:** when it attacks, return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "NER-006": {
+   "nome_it": "Virgulto Scorticato",
+   "nome": "Flayed Sapling",
+   "it": "Furia 1: +1 *(se hai almeno 1 Cicatrice, +1 in questo scontro)*. **Stirpe:** quando entra, riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Fianco:** nel tuo turno, sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤1.",
+   "testo": "Fury 1: +1 *(if you have at least 1 Scar, +1 in this fight)*. **Kinship:** when it enters, return a Reaction with cost ≤1 from your discard pile to your hand. **Flank:** on your turn, defeat an Exhausted enemy Unit with current Power equal to or less than your Scars and cost ≤1."
+  },
+  "NER-007": {
+   "nome_it": "Corteccia Indurita",
+   "nome": "Hardened Bark",
+   "it": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "**Replenish.** The target gets +2 in this fight. If you play it from one of your Scars and your deck isn't empty, draw 1. **Ash:** return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "NER-008": {
+   "nome_it": "Zombi Sfregiato",
+   "nome": "Scarred Zombie",
+   "it": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*. **Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2.",
+   "testo": "Fury 2: +2 *(if you have at least 2 Scars, +2 in this fight)*. **Unit Resonance:** Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. **Ash:** defeat an Exhausted enemy Unit with current Power equal to or less than your Scars and cost ≤2."
+  },
+  "NER-009": {
+   "nome_it": "Segugio d'Ossa",
+   "nome": "Bone Hound",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Additional cost: your Leader loses 1 Life *(the Cap applies; you can't pay it if it has 1 Life or fewer)* **or** Exhaust *(rotate)* three of your Ready Units. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3."
+  },
+  "NER-010": {
+   "nome_it": "Salice Sferzante",
+   "nome": "Lashing Willow",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Furia 3: +2 *(se hai almeno 3 Cicatrici, +2 in questo scontro)*.",
+   "testo": "Assault *(it can attack the turn it enters)*. Fury 3: +2 *(if you have at least 3 Scars, +2 in this fight)*."
+  },
+  "NER-011": {
+   "nome_it": "Brivido di Tomba",
+   "nome": "Grave Chill",
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤4. • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. Then, if you have at least 1 Scar and your deck isn't empty, draw 1."
+  },
+  "NER-012": {
+   "nome_it": "Lumino alla Cripta",
+   "nome": "Crypt Candle",
+   "it": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo)*. Non puoi giocarla se ha 1 Vita o meno. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤4 e una Reazione con costo ≤1.",
+   "testo": "Additional cost: your Leader loses 1 Life *(the Cap applies)*. You can't play it if it has 1 Life or fewer. Return a Unit with cost ≤4 and a Reaction with cost ≤1 from your discard pile to your hand."
+  },
+  "NER-013": {
+   "nome_it": "Treant Nodoso",
+   "nome": "Gnarled Treant",
+   "it": "Furia 3: +3 *(se hai almeno 3 Cicatrici, +3 in questo scontro)*.",
+   "testo": "Fury 3: +3 *(if you have at least 3 Scars, +3 in this fight)*."
+  },
+  "NER-014": {
+   "nome_it": "Vecchio Scorzadura",
+   "nome": "Old Hardbark",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤3 attacks you, defeat it."
+  },
+  "NER-015": {
+   "nome_it": "Spettro che Agghiaccia",
+   "nome": "Chilling Specter",
+   "it": "⟳, 1 Brace: Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤5.",
+   "testo": "⟳, 1 Ember: Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars and cost ≤5."
+  },
+  "NER-016": {
+   "nome_it": "Il Ceppo delle Cento Asce",
+   "nome": "The Block of a Hundred Axes",
+   "it": "Le tue Unità con Furia hanno +1 in questo scontro quando attaccano o si oppongono. **Risonanza Tattica:** raddrizza una tua Unità Ruotata con Furia. Più copie non si sommano.",
+   "testo": "Your Units with Fury get +1 in this fight when they attack or block. **Tactic Resonance:** ready one of your Exhausted Units with Fury. Multiple copies don't stack."
+  },
+  "NER-017": {
+   "nome_it": "Faggio Cacciatore",
+   "nome": "Hunting Beech",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Furia 3: +4 *(se hai almeno 3 Cicatrici, +4 in questo scontro)*. **Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Fury 3: +4 *(if you have at least 3 Scars, +4 in this fight)*. **Kinship:** when it enters, Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3."
+  },
+  "NER-018": {
+   "nome_it": "Olmo Avvinghiatore",
+   "nome": "Clutching Elm",
+   "it": "**Stirpe:** quando entra, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "**Kinship:** when it enters, return a Unit with cost ≤2 from your discard pile to your hand. **Flank:** on your turn, Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "NER-019": {
+   "nome_it": "Sepoltura Anticipata",
+   "nome": "Early Burial",
+   "it": "Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* due tue Unità Pronte. Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1. **Cenere:** sconfiggi un'Unità avversaria Ruotata con costo ≤1.",
+   "testo": "Additional cost: your Leader loses 1 Life *(the Cap applies; you can't pay it if it has 1 Life or fewer)* **or** Exhaust *(rotate)* two of your Ready Units. Defeat an Exhausted enemy Unit with cost ≤4. Draw 1. **Ash:** defeat an Exhausted enemy Unit with cost ≤1."
+  },
+  "NER-020": {
+   "nome_it": "Quercia Fulminata",
+   "nome": "Lightning-Struck Oak",
+   "it": "Furia 4: +3 *(se hai almeno 4 Cicatrici, +3 in questo scontro)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "testo": "Fury 4: +3 *(if you have at least 4 Scars, +3 in this fight)*. **Ash:** return a Unit with cost ≤3 from your discard pile to your hand."
+  },
+  "NER-021": {
+   "nome_it": "La Resina Rovente",
+   "nome": "The Scalding Resin",
+   "it": "Quando giochi una Reazione da una tua Cicatrice, anche l'attaccante ha −2 in questo scontro. Più copie non si sommano.",
+   "testo": "When you play a Reaction from one of your Scars, the attacker also gets −2 in this fight. Multiple copies don't stack."
+  },
+  "NER-022": {
+   "nome_it": "Mietitore Redivivo",
+   "nome": "Risen Reaper",
+   "it": "Quando entra, sconfiggi un'Unità avversaria con Forza attuale pari o inferiore alle tue Cicatrici. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "When it enters, defeat an enemy Unit with current Power equal to or less than your Scars. Then, if you have at least 1 Scar and your deck isn't empty, draw 1."
+  },
+  "NER-023": {
+   "nome_it": "Mano dall'Ossario",
+   "nome": "Hand from the Ossuary",
+   "it": "**Richiama.** L'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti un'Unità con costo pari o inferiore alle tue Cicatrici.",
+   "testo": "**Recall.** The attacker gets −2 in this fight. Return a Unit with cost equal to or less than your Scars from your discard pile to your hand."
+  },
+  "NER-024": {
+   "nome_it": "Muschio sulle Ferite",
+   "nome": "Moss on the Wounds",
+   "it": "Il bersaglio ha +2 in questo scontro; +3 invece se la giochi da una tua Cicatrice. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "The target gets +2 in this fight; +3 instead if you play it from one of your Scars. **Ash:** return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "NER-025": {
+   "nome_it": "La Mannaia del Boia",
+   "nome": "The Headsman's Cleaver",
+   "it": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con Forza attuale pari o inferiore alle tue Cicatrici, sconfiggila. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Crush.** The attacker gets −2 in this fight. After the fight, if the attacker is a Unit with current Power equal to or less than your Scars, defeat it. **Ash:** if you have at least 1 Scar and your deck isn't empty, draw 1."
+  },
+  "NEU-001": {
+   "nome_it": "Scudiero Ostinato",
+   "nome": "Stubborn Squire",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. Se hai almeno 2 Cicatrici, ha +1 in questo scontro.",
+   "testo": "Shield *(when it is the target, it wins ties)*. If you have at least 2 Scars, it gets +1 in this fight."
+  },
+  "NEU-002": {
+   "nome_it": "Il Corno d'Allarme",
+   "nome": "The Alarm Horn",
+   "it": "Il tuo massimo di Guardia aumenta di 1 (in totale mai più di 4, anche Alle Corde). Più copie non si sommano.",
+   "testo": "Your maximum Guard increases by 1 (never more than 4 in total, even On the Ropes). Multiple copies don't stack."
+  },
+  "NEU-003": {
+   "nome_it": "Agguato",
+   "nome": "Ambush",
+   "it": "Sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤3 e costo ≤4.",
+   "testo": "Defeat an Exhausted enemy Unit with current Power ≤3 and cost ≤4."
+  },
+  "NEU-004": {
+   "nome_it": "Picchiere",
+   "nome": "Pikeman",
+   "it": "Quando si oppone, +2 in questo scontro.",
+   "testo": "When it blocks, +2 in this fight."
+  },
+  "NEU-005": {
+   "nome_it": "Staffetta",
+   "nome": "Courier",
+   "it": "Quando entra, pesca 1.",
+   "testo": "When it enters, draw 1."
+  },
+  "NEU-006": {
+   "nome_it": "Stringere i Denti",
+   "nome": "Grit Your Teeth",
+   "it": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è il tuo Leader e il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Replenish.** The target gets +2 in this fight. If the target is your Leader and your deck isn't empty, draw 1. **Ash:** if you have at least 1 Scar and your deck isn't empty, draw 1."
+  },
+  "NEU-007": {
+   "nome_it": "Spadaccino Lesto",
+   "nome": "Nimble Swordsman",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Quando si oppone, +2 in questo scontro.",
+   "testo": "Assault *(it can attack the turn it enters)*. When it blocks, +2 in this fight."
+  },
+  "NEU-008": {
+   "nome_it": "Reduce Sfregiato",
+   "nome": "Scarred Veteran",
+   "it": "Furia 2: +2 *(se hai almeno 2 Cicatrici, +2 in questo scontro)*.",
+   "testo": "Fury 2: +2 *(if you have at least 2 Scars, +2 in this fight)*."
+  },
+  "NEU-009": {
+   "nome_it": "Difensore del Gregge",
+   "nome": "Defender of the Flock",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone a un'Unità con Caccia, +2 in questo scontro.",
+   "testo": "Shield *(when it is the target, it wins ties)*. When it blocks a Unit with Hunt, +2 in this fight."
+  },
+  "NEU-010": {
+   "nome_it": "Retiario",
+   "nome": "Net Fighter",
+   "it": "**Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "**Flank:** on your turn, Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "NEU-011": {
+   "nome_it": "Sgambetto",
+   "nome": "Trip Up",
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤3. • If your deck isn't empty, draw 1. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "NEU-012": {
+   "nome_it": "Cacciatore di Taglie",
+   "nome": "Bounty Hunter",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*."
+  },
+  "NEU-013": {
+   "nome_it": "Portabandiera Scudato",
+   "nome": "Shielded Standard-Bearer",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con costo ≤2, torna in mano al suo proprietario.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Flank:** +1 Power; if a Unit with cost ≤2 attacks you, it returns to its owner's hand."
+  },
+  "NEU-014": {
+   "nome_it": "La Barricata di Strada",
+   "nome": "The Street Barricade",
+   "it": "Quando una tua Unità si oppone, ha +1 in questo scontro. Più copie non si sommano.",
+   "testo": "When one of your Units blocks, it gets +1 in this fight. Multiple copies don't stack."
+  },
+  "NEU-015": {
+   "nome_it": "Veterano di Frontiera",
+   "nome": "Frontier Veteran",
+   "it": "Quando si oppone, se hai almeno 2 Cicatrici e almeno 1 gemma di Parata, +2 in questo scontro.",
+   "testo": "When it blocks, if you have at least 2 Scars and at least 1 Parry gem, +2 in this fight."
+  },
+  "NEU-016": {
+   "nome_it": "Dispacci dal Fronte",
+   "nome": "Dispatches from the Front",
+   "it": "Pesca 2. Se il tuo Leader è Risvegliato, pesca 1 in più. **Cenere:** se il tuo Leader è Risvegliato e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Draw 2. If your Leader is Awakened, draw 1 more. **Ash:** if your Leader is Awakened and your deck isn't empty, draw 1."
+  },
+  "NEU-017": {
+   "nome_it": "Colpo di Grazia",
+   "nome": "Coup de Grâce",
+   "it": "Sconfiggi un'Unità avversaria Ruotata con costo ≤5.",
+   "testo": "Defeat an Exhausted enemy Unit with cost ≤5."
+  },
+  "NEU-018": {
+   "nome_it": "Il Gran Carceriere",
+   "nome": "The Grand Jailer",
+   "it": "Quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta.",
+   "testo": "When it attacks, Exhaust *(rotate)* a Ready enemy Unit."
+  },
+  "NEU-019": {
+   "nome_it": "Folata di Vento",
+   "nome": "Gust of Wind",
+   "it": "**Sigilla.** L'attaccante ha −2 in questo scontro. Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "**Seal.** The attacker gets −2 in this fight. Put the top card of the opponent's discard pile on the bottom of their deck. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "NEU-020": {
+   "nome_it": "La Barella da Campo",
+   "nome": "The Field Stretcher",
+   "it": "**Richiama.** Il bersaglio ha +2 in questo scontro. Se il bersaglio è una tua Unità, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "**Recall.** The target gets +2 in this fight. If the target is one of your Units, return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "NEW-B06": {
+   "nome_it": "Morsangue, Belva del Sottobosco",
+   "nome": "Morsangue, Beast of the Undergrowth",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Quando attacca, se hai almeno 3 Cicatrici, +2 in questo scontro.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. When it attacks, if you have at least 3 Scars, +2 in this fight."
+  },
+  "NEW-I04": {
+   "nome_it": "Coraggio a Mani Vuote",
+   "nome": "Empty-Handed Courage",
+   "it": "**Para.** Giocala solo se il bersaglio è una tua Unità. Il bersaglio ha +1 in questo scontro; +2 invece se hai almeno 2 Cicatrici.",
+   "testo": "**Parry.** Play it only if the target is one of your Units. The target gets +1 in this fight; +2 instead if you have at least 2 Scars."
+  },
+  "NEW-I05": {
+   "nome_it": "Polvere negli Occhi",
+   "nome": "Dust in the Eyes",
+   "it": "**Attingi.** L'attaccante ha −2 in questo scontro. Se la giochi da una tua Cicatrice e il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Replenish.** The attacker gets −2 in this fight. If you play it from one of your Scars and your deck isn't empty, draw 1. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "NEW-I06": {
+   "nome_it": "Stretta del Tronco",
+   "nome": "Grip of the Trunk",
+   "it": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1 (≤3 se la giochi da una tua Cicatrice), sconfiggila. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "**Crush.** The attacker gets −2 in this fight. After the fight, if the attacker is a Unit with cost ≤1 (≤3 if you play it from one of your Scars), defeat it. **Ash:** return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "NEW-V05": {
+   "nome_it": "Rampicante sul Bastione",
+   "nome": "Creeper on the Rampart",
+   "it": "Stanca *(ruota)* un'Unità avversaria Pronta con Scudo.",
+   "testo": "Exhaust *(rotate)* a Ready enemy Unit with Shield."
+  },
+  "Q34-BLU-01": {
+   "nome_it": "Il Fanale dei Naufraghi",
+   "nome": "The Castaways' Lantern",
+   "it": "**Risonanza Unità:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. Più copie non si sommano. **Spezza:** un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "testo": "**Unit Resonance:** return a Reaction with cost ≤1 from your discard pile to your hand. Multiple copies don't stack. **Break:** an Exhausted enemy Unit with cost ≤2 returns to its owner's hand."
+  },
+  "Q34-BLU-02": {
+   "nome_it": "La Polena di Prua",
+   "nome": "The Bow Figurehead",
+   "it": "Quando una tua Unità si oppone, ha +1 in questo scontro. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "When one of your Units blocks, it gets +1 in this fight. Multiple copies don't stack. **Break:** return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "Q34-BLU-03": {
+   "nome_it": "Il Palombaro di Bronzo",
+   "nome": "The Bronze Diver",
+   "it": "**Risonanza Reliquia:** riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "testo": "**Relic Resonance:** return a Relic with cost ≤2 from your discard pile to your hand."
+  },
+  "Q34-BLU-04": {
+   "nome_it": "La Coda del Leviatano",
+   "nome": "The Leviathan's Tail",
+   "it": "Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "An Exhausted enemy Unit with cost ≤3 returns to its owner's hand. If your deck isn't empty, draw 1."
+  },
+  "Q34-BLU-11": {
+   "nome_it": "Sguattero di Banchina",
+   "nome": "Wharf Scullion",
+   "it": "**Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Kinship:** when it enters, if your deck isn't empty, draw 1."
+  },
+  "Q34-BLU-12": {
+   "nome_it": "Il Gorgo delle Secche",
+   "nome": "The Shoals Whirlpool",
+   "it": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "testo": "Choose one: • Put the top card of the opponent's discard pile on the bottom of their deck, then, if your deck isn't empty, draw 1. • An Exhausted enemy Unit with cost ≤2 returns to its owner's hand. **Ash:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
+  },
+  "Q34-NER-01": {
+   "nome_it": "L'Urna delle Ceneri",
+   "nome": "The Urn of Ashes",
+   "it": "**Risonanza Reazione:** sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤2. Più copie non si sommano. **Spezza:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤3.",
+   "testo": "**Reaction Resonance:** defeat an Exhausted enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤2. Multiple copies don't stack. **Break:** return a Unit with cost ≤3 from your discard pile to your hand."
+  },
+  "Q34-NER-02": {
+   "nome_it": "La Gabbia di Radici",
+   "nome": "The Root Cage",
+   "it": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. **Spezza:** sconfiggi un'Unità avversaria Ruotata con costo ≤2. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "testo": "**Unit Resonance:** Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. **Break:** defeat an Exhausted enemy Unit with cost ≤2. **Break on defense:** the attacker gets −2 in this fight."
+  },
+  "Q34-NER-03": {
+   "nome_it": "Becchino Scheletrico",
+   "nome": "Skeletal Gravedigger",
+   "it": "**Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤1.",
+   "testo": "**Flank:** return a Reaction with cost ≤1 from your discard pile to your hand."
+  },
+  "Q34-NER-04": {
+   "nome_it": "Corvo della Forca",
+   "nome": "Gallows Crow",
+   "it": "**Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "**Flank:** +1 Power; put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "Q34-NER-11": {
+   "nome_it": "Palata di Terra",
+   "nome": "Shovelful of Earth",
+   "it": "Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "Put the top card of the opponent's discard pile on the bottom of their deck. If you have at least 2 Scars and your deck isn't empty, draw 1. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "Q34-NER-12": {
+   "nome_it": "Il Sudario Strappato",
+   "nome": "The Torn Shroud",
+   "it": "Rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤3 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
+   "testo": "Return to play Exhausted, from your discard pile, a Unit with cost ≤3 that doesn't take back cards from the discard pile. Its \"when it enters\" effects trigger."
+  },
+  "Q34-NER-21": {
+   "nome_it": "L'Ingordo delle Fosse",
+   "nome": "The Glutton of the Pits",
+   "it": "Ha +1 Forza per ogni Unità nei tuoi Scarti (al massimo +3).",
+   "testo": "Gets +1 Power for each Unit in your discard pile (at most +3)."
+  },
+  "Q34-NEU-01": {
+   "nome_it": "L'Ago del Cerusico",
+   "nome": "The Surgeon's Needle",
+   "it": "Quando il tuo Leader Rimargina, se hai almeno 3 Cicatrici e il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza:** pesca 1; se hai almeno 2 Cicatrici, pesca 1 in più.",
+   "testo": "When your Leader Heals, if you have at least 3 Scars and your deck isn't empty, draw 1. Multiple copies don't stack. **Break:** draw 1; if you have at least 2 Scars, draw 1 more."
+  },
+  "Q34-NEU-02": {
+   "nome_it": "Lo Scudo di Cuoio Bollito",
+   "nome": "The Boiled Leather Shield",
+   "it": "Quando difendi senza gemme nel tuo impegno, il bersaglio ha +1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** il bersaglio ha +2 in questo scontro.",
+   "testo": "When you defend with no gems in your commitment, the target gets +1 in this fight. Multiple copies don't stack. **Break on defense:** the target gets +2 in this fight."
+  },
+  "Q34-NEU-03": {
+   "nome_it": "Borsaiola di Mercato",
+   "nome": "Market Pickpocket",
+   "it": "**Fianco:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** if your deck isn't empty, draw 1."
+  },
+  "Q34-NEU-04": {
+   "nome_it": "Raccoglitrice di Cocci",
+   "nome": "Shard Gatherer",
+   "it": "**Risonanza Reliquia:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Relic Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q34-NEU-05": {
+   "nome_it": "Il Tumulo Scoperchiato",
+   "nome": "The Opened Barrow",
+   "it": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3. Se il tuo Leader è Risvegliato, riprendi anche una Reliquia con costo ≤2.",
+   "testo": "Return a Unit with cost ≤3 from your discard pile to your hand. If your Leader is Awakened, also return a Relic with cost ≤2."
+  },
+  "Q34-ROS-01": {
+   "nome_it": "Il Mantice della Forgia",
+   "nome": "The Forge Bellows",
+   "it": "**Risonanza Tattica:** raddrizza una tua Unità Ruotata con costo ≤3. Più copie non si sommano. **Spezza in difesa:** il bersaglio ha +2 in questo scontro.",
+   "testo": "**Tactic Resonance:** ready one of your Exhausted Units with cost ≤3. Multiple copies don't stack. **Break on defense:** the target gets +2 in this fight."
+  },
+  "Q34-ROS-02": {
+   "nome_it": "Il Tamburo di Guerra",
+   "nome": "The War Drum",
+   "it": "Quando una tua Unità che attacca sconfigge un'Unità, se il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano. **Spezza:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤3.",
+   "testo": "When one of your attacking Units defeats a Unit, if your deck isn't empty, draw 1. Multiple copies don't stack. **Break:** defeat an Exhausted enemy Unit with current Power ≤2 and cost ≤3."
+  },
+  "Q34-ROS-03": {
+   "nome_it": "Il Rastrello del Fuochista",
+   "nome": "The Stoker's Rake",
+   "it": "Riprendi in mano dai tuoi Scarti un'Unità con costo ≤3; se hai almeno 2 Cicatrici, con costo ≤5 invece.",
+   "testo": "Return a Unit with cost ≤3 from your discard pile to your hand; if you have at least 2 Scars, with cost ≤5 instead."
+  },
+  "Q34-ROS-04": {
+   "nome_it": "Diavoletto della Rivalsa",
+   "nome": "Imp of Vengeance",
+   "it": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤2 attacks you, defeat it. **Reaction Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q34-ROS-05": {
+   "nome_it": "Fabbro delle Schegge",
+   "nome": "Splinter Smith",
+   "it": "Quando entra, riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2. **Risonanza Reliquia:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "When it enters, return a Relic with cost ≤2 from your discard pile to your hand. **Relic Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q34-ROS-11": {
+   "nome_it": "Garzone della Fucina",
+   "nome": "Forge Apprentice",
+   "it": "**Fianco:** riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "testo": "**Flank:** return a Relic with cost ≤2 from your discard pile to your hand."
+  },
+  "Q34-ROS-12": {
+   "nome_it": "Il Maglio Spaccaferro",
+   "nome": "The Ironbreaker Maul",
+   "it": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤3. • Raddrizza una tua Unità Ruotata. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** sconfiggi la Reliquia avversaria più cara con costo ≤1.",
+   "testo": "Choose one: • Defeat the most expensive enemy Relic with cost ≤3. • Ready one of your Exhausted Units. • If your deck isn't empty, draw 1. **Ash:** defeat the most expensive enemy Relic with cost ≤1."
+  },
+  "Q34-VER-01": {
+   "nome_it": "Il Cappio tra le Felci",
+   "nome": "The Snare in the Ferns",
+   "it": "Le tue Unità con Caccia che cacciano un'Unità Ruotata hanno +1 in questo scontro. Più copie non si sommano. **Spezza in difesa:** l'attaccante ha −2 in questo scontro.",
+   "testo": "Your Units with Hunt that hunt an Exhausted Unit get +1 in this fight. Multiple copies don't stack. **Break on defense:** the attacker gets −2 in this fight."
+  },
+  "Q34-VER-02": {
+   "nome_it": "Il Totem di Corna",
+   "nome": "The Antler Totem",
+   "it": "**Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. **Spezza:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "testo": "**Unit Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2. **Break:** return a Reaction with cost ≤2 from your discard pile to your hand."
+  },
+  "Q34-VER-03": {
+   "nome_it": "Cavaliera della Lupa",
+   "nome": "Wolf Rider",
+   "it": "**Fianco:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** if your deck isn't empty, draw 1."
+  },
+  "Q34-VER-04": {
+   "nome_it": "Goblin Domaorsi",
+   "nome": "Goblin Bear-Tamer",
+   "it": "**Risonanza Tattica:** raddrizzalo.",
+   "testo": "**Tactic Resonance:** ready it."
+  },
+  "Q34-VER-11": {
+   "nome_it": "Goblin Fischiatore",
+   "nome": "Goblin Whistler",
+   "it": "**Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "**Flank:** on your turn, Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "Q34-VER-12": {
+   "nome_it": "Il Cuculo Beffardo",
+   "nome": "The Mocking Cuckoo",
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤3. • Return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "Q34-VER-21": {
+   "nome_it": "Goblin Rovistatore",
+   "nome": "Goblin Rummager",
+   "it": "Ha +1 Forza per ogni Tattica nei tuoi Scarti (al massimo +3).",
+   "testo": "Gets +1 Power for each Tactic in your discard pile (at most +3)."
+  },
+  "Q35-BLU-01": {
+   "nome_it": "La Cantatrice dello Scoglio",
+   "nome": "The Singer of the Rock",
+   "it": "**Risonanza Reazione:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario. **Stirpe:** costo ≤2 invece di ≤1.",
+   "testo": "**Reaction Resonance:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand. **Kinship:** cost ≤2 instead of ≤1."
+  },
+  "Q35-BLU-02": {
+   "nome_it": "La Capitana dal Tricorno",
+   "nome": "The Tricorn Captain",
+   "it": "**Stirpe:** quando entra, se il tuo mazzo non è vuoto, pesca 1. **Fianco:** nel tuo turno, un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario.",
+   "testo": "**Kinship:** when it enters, if your deck isn't empty, draw 1. **Flank:** on your turn, an Exhausted enemy Unit with cost ≤3 returns to its owner's hand."
+  },
+  "Q35-BLU-11": {
+   "nome_it": "Sciabordio",
+   "nome": "Lapping Waves",
+   "it": "Scegli uno: • Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "testo": "Choose one: • An Exhausted enemy Unit with cost ≤3 returns to its owner's hand. • If your deck isn't empty, draw 1. **Ash:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
+  },
+  "Q35-BLU-12": {
+   "nome_it": "Guardiano della Pozza",
+   "nome": "Tidepool Warden",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando entra, se l'avversario ha almeno tante Unità quante te e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it enters, if the opponent has at least as many Units as you and your deck isn't empty, draw 1."
+  },
+  "Q35-BLU-13": {
+   "nome_it": "Capitano della Barriera",
+   "nome": "Captain of the Reef",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando una tua Unità sconfigge un'Unità in uno scontro, un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario. Più copie non si sommano.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when one of your Units defeats a Unit in a fight, an Exhausted enemy Unit with cost ≤1 returns to its owner's hand. Multiple copies don't stack."
+  },
+  "Q35-BLU-14": {
+   "nome_it": "Sirena delle Secche",
+   "nome": "Siren of the Shoals",
+   "it": "**Stirpe:** quando entra, riprendi in mano dai tuoi Scarti una Reazione con costo ≤1. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Kinship:** when it enters, return a Reaction with cost ≤1 from your discard pile to your hand. **Reaction Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q35-BLU-15": {
+   "nome_it": "Sirena dei Relitti",
+   "nome": "Siren of the Wrecks",
+   "it": "**Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "testo": "**Flank:** return a Reaction with cost ≤2 from your discard pile to your hand."
+  },
+  "Q35-NER-01": {
+   "nome_it": "Rovo dei Sepolcri",
+   "nome": "Sepulcher Bramble",
+   "it": "**Fianco:** +1 Forza; riprendi in mano dai tuoi Scarti un'Unità con costo ≤1. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3.",
+   "testo": "**Flank:** +1 Power; return a Unit with cost ≤1 from your discard pile to your hand. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3."
+  },
+  "Q35-NER-02": {
+   "nome_it": "Campanaro Spettrale",
+   "nome": "Spectral Bell-Ringer",
+   "it": "**Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Tactic Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q35-NER-03": {
+   "nome_it": "Il Re dei Tumuli",
+   "nome": "The Barrow King",
+   "it": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤3 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
+   "testo": "**Kinship:** when it enters, return to play Exhausted, from your discard pile, a Unit with cost ≤3 that doesn't take back cards from the discard pile. Its \"when it enters\" effects trigger."
+  },
+  "Q35-NER-11": {
+   "nome_it": "Ossa Inquiete",
+   "nome": "Restless Bones",
+   "it": "**Stirpe:** quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2. **Cenere:** rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤1 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano.",
+   "testo": "**Kinship:** when it enters, Exhaust *(rotate)* a Ready enemy Unit with current Power equal to or less than your Scars and cost ≤2. **Ash:** return to play Exhausted, from your discard pile, a Unit with cost ≤1 that doesn't take back cards from the discard pile. Its \"when it enters\" effects trigger."
+  },
+  "Q35-NER-12": {
+   "nome_it": "Rintocco Funebre",
+   "nome": "Funeral Knell",
+   "it": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. • If your deck isn't empty, draw 1. **Ash:** if you have at least 1 Scar and your deck isn't empty, draw 1."
+  },
+  "Q35-NER-14": {
+   "nome_it": "Scheletro Ricomposto",
+   "nome": "Reassembled Skeleton",
+   "it": "**Stirpe:** quando entra, rimetti in gioco Ruotata, dai tuoi Scarti, un'Unità con costo ≤2 che non riprende carte dagli Scarti. I suoi effetti \"quando entra\" si attivano. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "testo": "**Kinship:** when it enters, return to play Exhausted, from your discard pile, a Unit with cost ≤2 that doesn't take back cards from the discard pile. Its \"when it enters\" effects trigger. **Ash:** return a Unit with cost ≤1 from your discard pile to your hand."
+  },
+  "Q35-NEU-01": {
+   "nome_it": "I Ceppi di Ferro",
+   "nome": "The Iron Shackles",
+   "it": "**Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. Più copie non si sommano.",
+   "testo": "**Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2. Multiple copies don't stack."
+  },
+  "Q35-NEU-02": {
+   "nome_it": "Il Gong della Ronda",
+   "nome": "The Watch Gong",
+   "it": "**Risonanza Tattica:** raddrizza una tua Unità Ruotata con costo ≤2. Più copie non si sommano.",
+   "testo": "**Tactic Resonance:** ready one of your Exhausted Units with cost ≤2. Multiple copies don't stack."
+  },
+  "Q35-NEU-03": {
+   "nome_it": "Il Vessillo Lacero",
+   "nome": "The Tattered Banner",
+   "it": "**Risonanza Unità:** se il tuo Leader è Risvegliato e il tuo mazzo non è vuoto, pesca 1. Più copie non si sommano.",
+   "testo": "**Unit Resonance:** if your Leader is Awakened and your deck isn't empty, draw 1. Multiple copies don't stack."
+  },
+  "Q35-ROS-01": {
+   "nome_it": "Lo Stendardo dei Tizzoni",
+   "nome": "The Banner of Embers",
+   "it": "**Risonanza Unità:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2. Più copie non si sommano.",
+   "testo": "**Unit Resonance:** defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤2. Multiple copies don't stack."
+  },
+  "Q35-ROS-02": {
+   "nome_it": "Diavoletto di Fuliggine",
+   "nome": "Soot Imp",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Cenere:** riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Ash:** return a Unit with cost ≤1 from your discard pile to your hand."
+  },
+  "Q35-ROS-11": {
+   "nome_it": "Scintilla di Forgia",
+   "nome": "Forge Spark",
+   "it": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1.",
+   "testo": "Choose one: • Ready one of your Exhausted Units with cost ≤2. • If your deck isn't empty, draw 1. **Ash:** ready one of your Exhausted Units with cost ≤1."
+  },
+  "Q35-ROS-12": {
+   "nome_it": "Tizzone Saltellante",
+   "nome": "Hopping Cinder",
+   "it": "**Stirpe:** quando attacca, raddrizza una tua Unità Ruotata con costo ≤1 *(anche questo Tizzone)*. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2.",
+   "testo": "**Kinship:** when it attacks, ready one of your Exhausted Units with cost ≤1 *(this one too)*. **Ash:** defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤2."
+  },
+  "Q35-ROS-14": {
+   "nome_it": "Diavoletto Battistrada",
+   "nome": "Pathfinder Imp",
+   "it": "**Stirpe:** quando attacca, ha +1 in questo scontro e Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "**Kinship:** when it attacks, it gets +1 in this fight and you Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "Q35-ROS-15": {
+   "nome_it": "Diavoletto Aizzafiamme",
+   "nome": "Flame-Fanning Imp",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Kinship:** when it attacks, Exhaust *(rotate)* a Ready enemy Unit with cost ≤2. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "Q35-ROS-16": {
+   "nome_it": "Capomastro dell'Incudine",
+   "nome": "Anvil Foreman",
+   "it": "**Stirpe:** quando una tua Unità che attacca sconfigge un'Unità, raddrizza una tua Unità Ruotata con costo ≤3. Più copie non si sommano. **Fianco:** +1 Forza.",
+   "testo": "**Kinship:** when one of your attacking Units defeats a Unit, ready one of your Exhausted Units with cost ≤3. Multiple copies don't stack. **Flank:** +1 Power."
+  },
+  "Q35-ROS-17": {
+   "nome_it": "Filibustiera di Brace",
+   "nome": "Ember Freebooter",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Kinship:** when it attacks, an Exhausted enemy Unit with cost ≤2 returns to its owner's hand."
+  },
+  "Q35-ROS-18": {
+   "nome_it": "Cannoniere del Brigantino",
+   "nome": "Brigantine Gunner",
+   "it": "**Stirpe:** quando attacca il Leader avversario, ha +2 in questo scontro.",
+   "testo": "**Kinship:** when it attacks the enemy Leader, it gets +2 in this fight."
+  },
+  "Q35-VER-01": {
+   "nome_it": "Ascoltatrice del Canneto",
+   "nome": "Listener in the Reeds",
+   "it": "**Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Reaction Resonance:** if your deck isn't empty, draw 1."
+  },
+  "Q35-VER-02": {
+   "nome_it": "Sentinella del Frassino",
+   "nome": "Ash-Tree Sentinel",
+   "it": "**Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "**Flank:** +1 Power; put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "Q35-VER-03": {
+   "nome_it": "Goblin Lanciasassi",
+   "nome": "Goblin Slinger",
+   "it": "**Stirpe:** quando entra, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2.",
+   "testo": "**Kinship:** when it enters, defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤2."
+  },
+  "Q35-VER-04": {
+   "nome_it": "Arpista dei Salici",
+   "nome": "Willow Harpist",
+   "it": "**Stirpe:** quando entra, raddrizza un'altra tua Unità Ruotata.",
+   "testo": "**Kinship:** when it enters, ready another of your Exhausted Units."
+  },
+  "Q35-VER-11": {
+   "nome_it": "Elfa Tracciatrice",
+   "nome": "Elf Tracker",
+   "it": "**Stirpe — Risonanza Tattica:** se controlli un'altra Elfa e il tuo mazzo non è vuoto, pesca 1. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale ≤1.",
+   "testo": "**Kinship — Tactic Resonance:** if you control another Elf and your deck isn't empty, draw 1. **Flank:** on your turn, Exhaust *(rotate)* a Ready enemy Unit with current Power ≤1."
+  },
+  "Q35-VER-12": {
+   "nome_it": "Tarli nel Legno",
+   "nome": "Woodworms",
+   "it": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "Choose one: • Defeat the most expensive enemy Relic with cost ≤2. • If your deck isn't empty, draw 1. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "Q35-VER-13": {
+   "nome_it": "Goblin Spaccateste",
+   "nome": "Goblin Skullsplitter",
+   "it": "**Stirpe:** quando attacca, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤2. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "**Kinship:** when it attacks, defeat an Exhausted enemy Unit with current Power ≤2 and cost ≤2. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "Q35-VER-14": {
+   "nome_it": "Elfa del Rovo Cantore",
+   "nome": "Elf of the Singing Bramble",
+   "it": "**Stirpe — Risonanza Tattica:** se controlli un'altra Elfa, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 e costo ≤2. **Fianco:** +1 Forza.",
+   "testo": "**Kinship — Tactic Resonance:** if you control another Elf, defeat an Exhausted enemy Unit with current Power ≤2 and cost ≤2. **Flank:** +1 Power."
+  },
+  "ROS-001": {
+   "nome_it": "Portatizzoni Lesto",
+   "nome": "Nimble Brandbearer",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Impeto 1: +2 *(se nell'impegno hai almeno 1 gemma, +2 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
+   "testo": "Assault *(it can attack the turn it enters)*. Momentum 1: +2 *(if you have at least 1 gem in your commitment, +2 in this fight; when it is the target only Parry gems count)*."
+  },
+  "ROS-002": {
+   "nome_it": "Riprendere Fiato",
+   "nome": "Catch Your Breath",
+   "it": "Raddrizza una tua Unità Ruotata. Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Ready one of your Exhausted Units. If your deck isn't empty, draw 1."
+  },
+  "ROS-003": {
+   "nome_it": "Campione dei Tre Tizzoni",
+   "nome": "Champion of the Three Brands",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Impeto 3: +4 *(se nell'impegno hai almeno 3 gemme, +4 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
+   "testo": "Assault *(it can attack the turn it enters)*. Momentum 3: +4 *(if you have at least 3 gems in your commitment, +4 in this fight; when it is the target only Parry gems count)*."
+  },
+  "ROS-004": {
+   "nome_it": "Avanguardia Lesta",
+   "nome": "Swift Vanguard",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*.",
+   "testo": "Assault *(it can attack the turn it enters)*."
+  },
+  "ROS-005": {
+   "nome_it": "Attizzatore Nano",
+   "nome": "Dwarf Stoker",
+   "it": "**Fianco:** +1 Forza. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** +1 Power. **Reaction Resonance:** if your deck isn't empty, draw 1. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "ROS-006": {
+   "nome_it": "Diavoletto Rapace",
+   "nome": "Rapacious Imp",
+   "it": "**Stirpe:** quando entra, raddrizza un'altra tua Unità Ruotata con costo ≤2.",
+   "testo": "**Kinship:** when it enters, ready another of your Exhausted Units with cost ≤2."
+  },
+  "ROS-007": {
+   "nome_it": "Testata Rabbiosa",
+   "nome": "Furious Headbutt",
+   "it": "**Stritola.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se l'attaccante è un'Unità con costo ≤1, sconfiggila. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Crush.** The attacker gets −2 in this fight. After the fight, if the attacker is a Unit with cost ≤1, defeat it. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "ROS-008": {
+   "nome_it": "Diavoletto del Patto",
+   "nome": "Imp of the Pact",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Costo aggiuntivo: il tuo Leader perde 1 Vita *(rispetta il Saldo; non puoi pagarlo se ha 1 Vita o meno)* **oppure** Stanca *(ruota)* tre tue Unità Pronte.",
+   "testo": "Assault *(it can attack the turn it enters)*. Additional cost: your Leader loses 1 Life *(the Cap applies; you can't pay it if it has 1 Life or fewer)* **or** Exhaust *(rotate)* three of your Ready Units."
+  },
+  "ROS-009": {
+   "nome_it": "Demone Disarmatore",
+   "nome": "Disarming Demon",
+   "it": "Quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤3. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "When it attacks, Exhaust *(rotate)* a Ready enemy Unit with Shield and cost ≤3. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "ROS-010": {
+   "nome_it": "Demone Fulmineo",
+   "nome": "Lightning Demon",
+   "it": "**Stirpe:** quando entra, raddrizza un'altra tua Unità Ruotata con costo ≤2. **Fianco:** nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "**Kinship:** when it enters, ready another of your Exhausted Units with cost ≤2. **Flank:** on your turn, Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "ROS-011": {
+   "nome_it": "Minatore Rancoroso",
+   "nome": "Grudging Miner",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Stirpe:** quando attacca e sconfigge un'Unità, si raddrizza. **Fianco:** +1 Forza.",
+   "testo": "Shield *(when it is the target, it wins ties)*. **Kinship:** when it attacks and defeats a Unit, it readies. **Flank:** +1 Power."
+  },
+  "ROS-012": {
+   "nome_it": "Fendere la Testuggine",
+   "nome": "Split the Tortoise",
+   "it": "Sconfiggi un'Unità avversaria Ruotata con Scudo e costo ≤3. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con Scudo e costo ≤4.",
+   "testo": "Defeat an Exhausted enemy Unit with Shield and cost ≤3. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with Shield and cost ≤4."
+  },
+  "ROS-013": {
+   "nome_it": "Ferro sul Caduto",
+   "nome": "Steel on the Fallen",
+   "it": "Sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤2 (≤3 se hai almeno 1 Cicatrice) e costo ≤4.",
+   "testo": "Defeat an Exhausted enemy Unit with current Power ≤2 (≤3 if you have at least 1 Scar) and cost ≤4."
+  },
+  "ROS-014": {
+   "nome_it": "Demone Scuoiatore",
+   "nome": "Flaying Demon",
+   "it": "Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. **Stirpe:** quando attacca e sconfigge un'Unità, riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. **Kinship:** when it attacks and defeats a Unit, return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "ROS-015": {
+   "nome_it": "Martellatore Nano",
+   "nome": "Dwarf Hammerer",
+   "it": "**Stirpe — Risonanza Reliquia:** se controlli un altro Nano, raddrizza questo Martellatore.",
+   "testo": "**Kinship — Relic Resonance:** if you control another Dwarf, ready this Hammerer."
+  },
+  "ROS-016": {
+   "nome_it": "Cacciatore Infernale",
+   "nome": "Infernal Hunter",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 1 *(when it attacks and its target is a Unit, even one that blocks, +1 in this fight)*."
+  },
+  "ROS-017": {
+   "nome_it": "Demone del Tributo",
+   "nome": "Demon of the Tribute",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Costo aggiuntivo: il tuo Leader perde 2 Vite *(rispetta il Saldo)*. Non puoi giocarla se ha 2 Vite o meno.",
+   "testo": "Assault *(it can attack the turn it enters)*. Additional cost: your Leader loses 2 Lives *(the Cap applies)*. You can't play it if it has 2 Lives or fewer."
+  },
+  "ROS-018": {
+   "nome_it": "La Fornace dei Padri",
+   "nome": "The Forefathers' Furnace",
+   "it": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
+   "testo": "Your Units attacking the enemy Leader get +1 in this fight, if you have at least 2 Scars. Multiple copies don't stack. **Reaction Resonance:** if your deck isn't empty, draw 1. **Break:** ready one of your Exhausted Units with cost ≤3."
+  },
+  "ROS-019": {
+   "nome_it": "Vendicatore Nano",
+   "nome": "Dwarf Avenger",
+   "it": "Furia 2: +3 *(se hai almeno 2 Cicatrici, +3 in questo scontro)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila.",
+   "testo": "Fury 2: +3 *(if you have at least 2 Scars, +3 in this fight)*. **Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤2 attacks you, defeat it."
+  },
+  "ROS-020": {
+   "nome_it": "Sfondatore",
+   "nome": "Breacher",
+   "it": "**Fianco:** nel tuo turno, sconfiggi un'Unità avversaria Ruotata con costo ≤2 *(se è la preda della Caccia, l'attacco prosegue sul Leader)*.",
+   "testo": "**Flank:** on your turn, defeat an Exhausted enemy Unit with cost ≤2 *(if it is the Hunt's prey, the attack continues to the Leader)*."
+  },
+  "ROS-021": {
+   "nome_it": "Fonditore Nano",
+   "nome": "Dwarf Smelter",
+   "it": "**Stirpe:** quando entra, sconfiggi la Reliquia avversaria più cara con costo ≤3. **Risonanza Unità:** raddrizza un'altra tua Unità Ruotata con costo ≤2.",
+   "testo": "**Kinship:** when it enters, defeat the most expensive enemy Relic with cost ≤3. **Unit Resonance:** ready another of your Exhausted Units with cost ≤2."
+  },
+  "ROS-022": {
+   "nome_it": "Battiferro Nano",
+   "nome": "Dwarf Ironbeater",
+   "it": "Rinnovo *(quando attacca e sconfigge un'Unità, si raddrizza)*. **Fianco:** +1 Forza; se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Renewal *(when it attacks and defeats a Unit, it readies)*. **Flank:** +1 Power; if your deck isn't empty, draw 1."
+  },
+  "ROS-023": {
+   "nome_it": "Demone della Vampata",
+   "nome": "Demon of the Blaze",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. Impeto 2: +3 *(se nell'impegno hai almeno 2 gemme, +3 in questo scontro; quando è il bersaglio contano solo le gemme di Parata)*.",
+   "testo": "Assault *(it can attack the turn it enters)*. Momentum 2: +3 *(if you have at least 2 gems in your commitment, +3 in this fight; when it is the target only Parry gems count)*."
+  },
+  "ROS-024": {
+   "nome_it": "Il Ghigno sotto l'Incudine",
+   "nome": "The Grin under the Anvil",
+   "it": "**Attingi.** L'attaccante ha −2 in questo scontro. Se hai almeno 2 Cicatrici e il tuo mazzo non è vuoto, pesca 1; con almeno 4 Cicatrici, pesca 2 invece. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Replenish.** The attacker gets −2 in this fight. If you have at least 2 Scars and your deck isn't empty, draw 1; with at least 4 Scars, draw 2 instead. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "ROS-025": {
+   "nome_it": "Tenaglie Arroventate",
+   "nome": "Red-Hot Tongs",
+   "it": "**Richiama.** L'attaccante ha −2 in questo scontro. Riprendi in mano dai tuoi Scarti una Reliquia con costo ≤2.",
+   "testo": "**Recall.** The attacker gets −2 in this fight. Return a Relic with cost ≤2 from your discard pile to your hand."
+  },
+  "VER-001": {
+   "nome_it": "Cacciatrice Elfica",
+   "nome": "Elven Huntress",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*."
+  },
+  "VER-002": {
+   "nome_it": "Laccio di Rovo",
+   "nome": "Bramble Snare",
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤4. • If your deck isn't empty, draw 1."
+  },
+  "VER-003": {
+   "nome_it": "Il Capobanda dei Trofei",
+   "nome": "The Trophy Chief",
+   "it": "Quando una tua Unità sconfigge un'Unità in uno scontro (anche se è sconfitta anch'essa), se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "When one of your Units defeats a Unit in a fight (even if it is defeated too), if your deck isn't empty, draw 1."
+  },
+  "VER-004": {
+   "nome_it": "Goblin di Fossa",
+   "nome": "Pit Goblin",
+   "it": "**Stirpe:** quando entra, se in questo turno è già entrato un altro tuo Goblin e il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; se ti attacca un'Unità con costo ≤1, torna in mano al suo proprietario.",
+   "testo": "**Kinship:** when it enters, if another of your Goblins has already entered this turn and your deck isn't empty, draw 1. **Flank:** +1 Power; if a Unit with cost ≤1 attacks you, it returns to its owner's hand."
+  },
+  "VER-005": {
+   "nome_it": "Goblin Scattante",
+   "nome": "Darting Goblin",
+   "it": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando entra, se l'avversario ha almeno tante Unità quante te e il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "Assault *(it can attack the turn it enters)*. **Kinship:** when it enters, if the opponent has at least as many Units as you and your deck isn't empty, draw 1. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "VER-006": {
+   "nome_it": "Goblin Sgozzatopi",
+   "nome": "Goblin Ratcatcher",
+   "it": "⟳, 1 Brace: sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1. **Cenere:** sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤1.",
+   "testo": "⟳, 1 Ember: defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤1. **Ash:** defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤1."
+  },
+  "VER-007": {
+   "nome_it": "Il Ramo Teso",
+   "nome": "The Outstretched Branch",
+   "it": "**Attingi.** Il bersaglio ha +2 in questo scontro. Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "**Replenish.** The target gets +2 in this fight. If your deck isn't empty, draw 1. **Ash:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "VER-008": {
+   "nome_it": "Goblin Sgozzaprede",
+   "nome": "Goblin Preycutter",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. **Fianco:** nel tuo turno, sconfiggi un'Unità avversaria Ruotata con Forza attuale ≤1 e costo ≤2. **Risonanza Unità:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤1.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. **Flank:** on your turn, defeat an Exhausted enemy Unit with current Power ≤1 and cost ≤2. **Unit Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤1."
+  },
+  "VER-009": {
+   "nome_it": "Elfa del Laccio",
+   "nome": "Elf of the Snare",
+   "it": "Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. **Stirpe:** costo ≤5 invece di ≤3.",
+   "testo": "When it enters, Exhaust *(rotate)* a Ready enemy Unit with cost ≤3. **Kinship:** cost ≤5 instead of ≤3."
+  },
+  "VER-010": {
+   "nome_it": "Goblin Trappolaio",
+   "nome": "Goblin Trapper",
+   "it": "Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5.",
+   "testo": "Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. When it enters, Exhaust *(rotate)* a Ready enemy Unit with cost ≤5."
+  },
+  "VER-011": {
+   "nome_it": "Goblin a Cinghiale",
+   "nome": "Boar-Riding Goblin",
+   "it": "Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2.",
+   "testo": "Poacher 1 *(when it attacks and its target is a Unit, even one that blocks, +1 in this fight)*. **Kinship:** when it attacks, Exhaust *(rotate)* a Ready enemy Unit with cost ≤2."
+  },
+  "VER-012": {
+   "nome_it": "Edera alle Caviglie",
+   "nome": "Ivy at the Ankles",
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤5. • If your deck isn't empty, draw 1. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
+  },
+  "VER-013": {
+   "nome_it": "Il Flauto di Canna",
+   "nome": "The Reed Flute",
+   "it": "Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3. Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2.",
+   "testo": "Exhaust *(rotate)* a Ready enemy Unit with cost ≤3. Return a Unit with cost ≤2 from your discard pile to your hand."
+  },
+  "VER-014": {
+   "nome_it": "Scudiera della Radura",
+   "nome": "Glade Shieldmaiden",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*. Quando si oppone, +2 in questo scontro. **Fianco:** +1 Forza; nel tuo turno, Stanca *(ruota)* un'Unità avversaria Pronta con Scudo. **Risonanza Tattica:** raddrizzala; se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Shield *(when it is the target, it wins ties)*. When it blocks, +2 in this fight. **Flank:** +1 Power; on your turn, Exhaust *(rotate)* a Ready enemy Unit with Shield. **Tactic Resonance:** ready it; if your deck isn't empty, draw 1."
+  },
+  "VER-015": {
+   "nome_it": "Scudiero dei Pini",
+   "nome": "Pine Squire",
+   "it": "Scudo *(quando è il bersaglio, vince i pareggi)*.",
+   "testo": "Shield *(when it is the target, it wins ties)*."
+  },
+  "VER-016": {
+   "nome_it": "Druida del Vischio",
+   "nome": "Mistletoe Druid",
+   "it": "**Fianco:** riprendi in mano dai tuoi Scarti una Tattica con costo ≤2.",
+   "testo": "**Flank:** return a Tactic with cost ≤2 from your discard pile to your hand."
+  },
+  "VER-017": {
+   "nome_it": "Il Sonno della Selva",
+   "nome": "Slumber of the Wildwood",
+   "it": "Stanca *(ruota)* un'Unità avversaria Pronta. Pesca 1.",
+   "testo": "Exhaust *(rotate)* a Ready enemy Unit. Draw 1."
+  },
+  "VER-018": {
+   "nome_it": "La Cote dei Predoni",
+   "nome": "The Raiders' Whetstone",
+   "it": "Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità, se nell'impegno hai almeno 1 gemma. Più copie non si sommano.",
+   "testo": "Your Units get +1 in this fight when they attack and their target is a Unit, if you have at least 1 gem in your commitment. Multiple copies don't stack."
+  },
+  "VER-019": {
+   "nome_it": "Goblin Sfondaporte",
+   "nome": "Goblin Doorbreaker",
+   "it": "Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Stirpe:** quando attacca, Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "When it enters, if your deck isn't empty, draw 1. **Kinship:** when it attacks, Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "VER-020": {
+   "nome_it": "Bracconiere Sfregiato",
+   "nome": "Scarred Poacher",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Se hai almeno 2 Cicatrici, il suo Bracconiere dà +3 invece di +2. **Risonanza Unità:** se l'Unità giocata costa 2 o più e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. If you have at least 2 Scars, its Poacher gives +3 instead of +2. **Unit Resonance:** if the Unit played costs 2 or more and your deck isn't empty, draw 1."
+  },
+  "VER-021": {
+   "nome_it": "Coltellata nel Sonno",
+   "nome": "Stab in the Night",
+   "it": "Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1.",
+   "testo": "Defeat an Exhausted enemy Unit with cost ≤4. Draw 1."
+  },
+  "VER-022": {
+   "nome_it": "La Collana di Zanne",
+   "nome": "The Fang Necklace",
+   "it": "Quando una tua Unità che attacca sconfigge un'Unità (anche se è sconfitta anch'essa), Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. Più copie non si sommano. **Spezza:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤3.",
+   "testo": "When one of your attacking Units defeats a Unit (even if it is defeated too), Exhaust *(rotate)* a Ready enemy Unit with cost ≤4. Multiple copies don't stack. **Break:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤3."
+  },
+  "VER-023": {
+   "nome_it": "Il Mastro delle Tagliole",
+   "nome": "The Trapmaster",
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Reliquia:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. When it enters, if your deck isn't empty, draw 1. **Relic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤4."
+  },
+  "VER-024": {
+   "nome_it": "Rete di Liane",
+   "nome": "Vine Net",
+   "it": "**Rimanda.** L'attaccante ha −2 in questo scontro. Dopo lo scontro, se il bersaglio era una tua Unità e l'attaccante è un'Unità con costo ≤3, l'attaccante torna in mano al suo proprietario. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Repel.** The attacker gets −2 in this fight. After the fight, if the target was one of your Units and the attacker is a Unit with cost ≤3, the attacker returns to its owner's hand. **Ash:** if your deck isn't empty, draw 1."
+  },
+  "VER-025": {
+   "nome_it": "La Carica dell'Alce",
+   "nome": "The Elk's Charge",
+   "it": "**Stritola.** L'attaccante ha −2 in questo scontro. Subito, sconfiggi la Reliquia avversaria più cara con costo ≤2. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Crush.** The attacker gets −2 in this fight. Immediately, defeat the most expensive enemy Relic with cost ≤2. **Ash:** if your deck isn't empty, draw 1."
+  }
+ },
+ "leader": {
+  "LDR-01": {
+   "nome_it": "Arden, Re delle Forge del Bosco",
+   "nome": "Arden, King of the Forest Forges",
+   "base_it": [
+    "Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno 3 gemme."
+   ],
+   "risvegliato_it": [
+    "Le tue Unità con Assalto hanno +1 Forza."
+   ],
+   "base": [
+    "Each of your attacking characters gets +1 in this fight, if you have at least 3 gems in your commitment."
+   ],
+   "risvegliato": [
+    "Your Units with Assault have +1 Power."
+   ]
+  },
+  "LDR-02": {
+   "nome_it": "Maera, Regina dell'Abisso",
+   "nome": "Maera, Queen of the Abyss",
+   "base_it": [
+    "Quando difendi, se hai almeno 2 gemme di Parata, l'attaccante ha −2 in questo scontro."
+   ],
+   "risvegliato_it": [
+    "Le tue gemme di Parata valgono +3 invece di +2."
+   ],
+   "base": [
+    "When you defend, if you have at least 2 Parry gems, the attacker gets −2 in this fight."
+   ],
+   "risvegliato": [
+    "Your Parry gems are worth +3 instead of +2."
+   ]
+  },
+  "LDR-03": {
+   "nome_it": "Vey, Regina delle Ceneri",
+   "nome": "Vey, Queen of Ashes",
+   "base_it": [
+    "Le tue carte con Furia contano 1 Cicatrice in più."
+   ],
+   "risvegliato_it": [
+    "Rimarginare non costa gemme."
+   ],
+   "base": [
+    "Your cards with Fury count 1 extra Scar."
+   ],
+   "risvegliato": [
+    "Healing costs no gems."
+   ]
+  },
+  "LDR-04": {
+   "nome_it": "Rovenna, Regina dei Rovi",
+   "nome": "Rovenna, Queen of Brambles",
+   "base_it": [
+    "Quando il tuo Leader attacca, Stanca un'Unità avversaria Pronta con costo ≤3."
+   ],
+   "risvegliato_it": [
+    "Le tue Unità hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità."
+   ],
+   "base": [
+    "When your Leader attacks, Exhaust a Ready enemy Unit with cost ≤3."
+   ],
+   "risvegliato": [
+    "Your Units get +1 in this fight when they attack and their target is a Unit."
+   ]
+  },
+  "LDR-05": {
+   "nome_it": "Salgemma, Re Corsaro",
+   "nome": "Salgemma, Corsair King",
+   "base_it": [
+    "Le tue Unità con Scudo hanno +1 in questo scontro quando attaccano, se nell'impegno hai almeno 1 gemma."
+   ],
+   "risvegliato_it": [
+    "Le tue Unità con Impeto hanno +1 in questo scontro quando attaccano."
+   ],
+   "base": [
+    "Your Units with Shield get +1 in this fight when they attack, if you have at least 1 gem in your commitment."
+   ],
+   "risvegliato": [
+    "Your Units with Momentum get +1 in this fight when they attack."
+   ]
+  },
+  "LDR-06": {
+   "nome_it": "Sanguinella, Regina Esangue",
+   "nome": "Sanguinella, the Bloodless Queen",
+   "base_it": [
+    "⟳, il tuo Leader perde 1 Vita *(rispetta il Saldo)* oppure Stanca una tua Unità Pronta: Stanca un'Unità avversaria Pronta con Forza attuale inferiore alle tue Cicatrici. Non puoi pagare in Vita se il tuo Leader ha 2 Vite o meno."
+   ],
+   "risvegliato_it": [
+    "Le tue Unità con Caccia hanno +1 in questo scontro quando attaccano e il loro bersaglio è un'Unità."
+   ],
+   "base": [
+    "⟳, your Leader loses 1 Life *(the Cap applies)* or Exhaust one of your Ready Units: Exhaust a Ready enemy Unit with current Power less than your Scars. You can't pay with Life if your Leader has 2 Lives or fewer."
+   ],
+   "risvegliato": [
+    "Your Units with Hunt get +1 in this fight when they attack and their target is a Unit."
+   ]
+  }
+ }
+}

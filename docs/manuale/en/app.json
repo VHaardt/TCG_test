@@ -1,0 +1,286 @@
+{
+ "nota": "English version of docs/manuale/app.json: same keys and ids, texts translated. tools/manuale/build.py writes app/static/regole_en.json from it and docs/manuale/en/manuale.md (whose `tradotto_da` holds the fingerprints of the Italian manuale.md and app.json it was translated from).",
+ "idee": [
+  [
+   "Leader and Lives",
+   "vita",
+   "Your **Leader** is always in play. It has {{life}} **Lives**, face down beside it."
+  ],
+  [
+   "Scars",
+   "sconfitta",
+   "Every hit on the Leader turns a Life face up: it becomes a **Scar**. It stays yours: you can take it back into hand, play it if it's a Reaction, or use it to pay for one."
+  ],
+  [
+   "How you win",
+   "vittoria",
+   "With no Lives the Leader is **On the Ropes**. The first hit, if it hasn't already taken Scars this turn, is the **final blow**."
+  ],
+  [
+   "Gems",
+   "gemma",
+   "Each turn you take as many **Ember** gems as the round number (at most {{brace_max}}). They pay for cards, and each gem put into an attack gives **+{{forza_per_gemma}}**."
+  ],
+  [
+   "Guard",
+   "tempra",
+   "The gems you have left become **Guard** (at most {{guard_max}}). On the opponent's turn each one gives **+{{parata_per_gemma}}** to defense."
+  ],
+  [
+   "Rotating",
+   "rinnovo",
+   "Whoever attacks **rotates** and can't defend you until your next turn. Units you just played are **Fresh**: they attack and block from your next turn."
+  ],
+  [
+   "The fight",
+   "forza",
+   "You attack the enemy Leader, but the defender can **block** with one of their Units. Attack **equal to or greater than** the defense: it hits."
+  ],
+  [
+   "Combos",
+   "risonanza",
+   "Cards help each other: some **resonate** when you play others, some **Flank** the fighters, some are at their best if you **Stoke** them. With **Kinship** race matters: two Goblins together do more than any two Units. The order you play in matters."
+  ]
+ ],
+ "aiuti": {
+  "main": {
+   "testo": "Play the highlighted cards, attack with your upright Units, then pass the turn. Tap a card to see what it combos with.",
+   "capitolo": "il-turno"
+  },
+  "gemme": {
+   "testo": "Each gem gives +{{forza_per_gemma}} to the attack, but the ones you spend here don't end up in Guard.",
+   "capitolo": "lattacco"
+  },
+  "opposizione": {
+   "testo": "If you block with a Unit, it takes the blow: it rotates and, if it loses the fight, goes to the discard pile. If you don't block, you decide afterwards how much Guard to use.",
+   "capitolo": "lattacco"
+  },
+  "parata": {
+   "testo": "Each Guard gem gives +{{parata_per_gemma}}. Unused Guard is lost at the start of your turn. On a tie a blow to the Leader hits; between Units both fall, unless **Shield**.",
+   "capitolo": "le-gemme"
+  },
+  "mulligan": {
+   "testo": "You can put up to {{mulligan_max}} cards on the bottom of your deck and draw as many. Keep some cheap cards.",
+   "capitolo": "preparazione"
+  },
+  "vite": {
+   "testo": "",
+   "capitolo": "vite-e-cicatrici"
+  }
+ },
+ "lezioni": [
+  {
+   "id": "leader",
+   "titolo": "Two Leaders, one winner",
+   "testo": "At the bottom is your Leader, at the top the one to bring down. The heart counts the **Lives**: take them all, then hit it once more. The sword is Power, the shield is defense (**Toughness**).",
+   "indica": "leader-avv"
+  },
+  {
+   "id": "gioca",
+   "titolo": "Play your first Unit",
+   "testo": "**Units** stay on the field, attack and defend you. They're paid in gems: each turn you take as many as the round number says. Top left is the cost, bottom right the Power.",
+   "azione": "Play the highlighted Unit.",
+   "capitolo": "le-gemme",
+   "scoperti": [
+    "gemme-io"
+   ]
+  },
+  {
+   "id": "fine",
+   "titolo": "Just arrived, it's Fresh",
+   "testo": "A Unit you just played doesn't attack and doesn't block: it can from your next turn. Only Units with **Assault** attack right away.",
+   "azione": "Pass the turn.",
+   "capitolo": "dritto-e-ruotato"
+  },
+  {
+   "id": "attacca",
+   "titolo": "The first attack",
+   "testo": "Any upright character of yours can attack, the Leader too. The target is the enemy Leader: Units fight each other only if they step in, or with **Hunt**. Theirs just entered, so it can't.",
+   "azione": "Tap your Leader and attack.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "rinforza",
+   "titolo": "Strengthen the blow",
+   "testo": "Each gem gives **+{{forza_per_gemma}}** to the attack. Under each choice you can read attack vs defense: against the Leader, **on a tie the attack wins**.",
+   "azione": "Put in 1 gem: 4 vs 4, it hits.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "guardia",
+   "titolo": "A hit! Now think about defending",
+   "testo": "The enemy Leader lost a Life: the card turned over is one of its **Scars**. The **Ember** gems you don't spend become **Guard** (at most {{guard_max}}) and protect you on the opponent's turn.",
+   "azione": "Pass the turn with 1 gem left over.",
+   "capitolo": "le-gemme"
+  },
+  {
+   "id": "opposizione",
+   "titolo": "You're attacked: who takes the blow?",
+   "testo": "The arrow shows the target. You can **block** with one of your upright Units, which takes the blow instead. But this time you have Guard.",
+   "azione": "Don't block with anyone.",
+   "capitolo": "lattacco",
+   "scoperti": [
+    "gemme-io",
+    "gemme-avv"
+   ]
+  },
+  {
+   "id": "parata",
+   "titolo": "Parry the blow",
+   "testo": "Each Guard gem gives **+{{parata_per_gemma}}** to defense. That's **Parry**: see how the result changes.",
+   "azione": "Parry with 1 gem.",
+   "capitolo": "le-gemme",
+   "scoperti": [
+    "gemme-io",
+    "gemme-avv"
+   ]
+  },
+  {
+   "id": "tattica",
+   "titolo": "A Tactic opens the way",
+   "testo": "Stopped! But now their Unit can block. **Tactics** take effect immediately and then go to the discard pile. This one offers two effects to choose from: you need the one that **Exhausts**, that is rotates.",
+   "azione": "Play the Tactic, then tap the enemy Unit."
+  },
+  {
+   "id": "attizza",
+   "titolo": "A single gem, a 2-cost card",
+   "testo": "The Demon costs 2 and you have 1 gem left. Once per turn you can **Stoke**: you throw away another card from your hand, which pays 1 gem for you.",
+   "azione": "Play the highlighted Demon.",
+   "capitolo": "le-combo"
+  },
+  {
+   "id": "cenere",
+   "titolo": "Throw it away well",
+   "testo": "Choose what to Stoke. Some cards have an **Ash**, an effect they give only this way: this one makes you draw. You haven't lost anything, and you have one more Unit.",
+   "azione": "Stoke the highlighted card.",
+   "capitolo": "le-combo"
+  },
+  {
+   "id": "opponi",
+   "titolo": "Your turn to try: save the Life",
+   "testo": "You have no Guard and the Demon just entered: it can't block. The blow will surely get through: who can take it instead of the Leader?",
+   "azione": "Your choice.",
+   "capitolo": "lattacco",
+   "prova": true,
+   "aiuto": "Block with your Unit: it's weaker and will go to the discard pile, but the Life is saved.",
+   "scoperti": [
+    "campo-io"
+   ]
+  },
+  {
+   "id": "sotto_colpo",
+   "titolo": "You can't stop this one",
+   "testo": "This one has **Assault**: it attacks as soon as it enters. You have neither Guard nor Units that can block. It happens: the lost Life becomes a **Scar**, and soon you'll see what it's for.",
+   "azione": "Continue."
+  },
+  {
+   "id": "reliquia",
+   "titolo": "A Relic stays on the table",
+   "testo": "**Relics** don't attack: they give an effect as long as they stay in play. This one **resonates** when you play a Tactic: it readies one of your Units, which can then attack again.",
+   "azione": "Play the Relic.",
+   "capitolo": "le-combo",
+   "scoperti": [
+    "campo-io"
+   ]
+  },
+  {
+   "id": "risonanza",
+   "titolo": "One card, two effects",
+   "testo": "The Demon has **Tactic Resonance** too: it rotates an enemy Unit. Play a Tactic that only draws and watch: the new card arrives, and the defender is out of the game.",
+   "azione": "Play the highlighted Tactic.",
+   "capitolo": "le-combo",
+   "scoperti": [
+    "campo-io",
+    "campo-avv"
+   ]
+  },
+  {
+   "id": "prova_gemme",
+   "titolo": "Your turn to try: how many gems?",
+   "testo": "The opponent has no Guard and nobody can block. What's the minimum to hit? The gems you keep will defend you.",
+   "azione": "Your choice.",
+   "prova": true,
+   "aiuto": "1 gem is enough: 4 vs 4, and on a tie the attack wins.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "cicatrice_paga",
+   "titolo": "A Scar that parries",
+   "testo": "5 vs 4, and you have no Guard. But you have a **Reaction**, which is played only while you're attacked, and an upright Scar: by throwing it away it pays the gem. On top of that this Reaction makes you draw.",
+   "azione": "Tap the Reaction and confirm.",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "non_opporre",
+   "titolo": "Let this one through",
+   "testo": "The Demon could step in, but you'd lose it, and you need it next turn. You still have 3 Lives: this time it's worth it.",
+   "azione": "Don't block with anyone.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "risveglio",
+   "titolo": "The enemy Leader has Awakened",
+   "testo": "It happens at {{awaken_at_life}} Lives or fewer: +1 Power, +1 maximum Guard and a new ability instead of the old one. The wounded hit harder. It will happen to yours too.",
+   "indica": "leader-avv",
+   "capitolo": "il-leader"
+  },
+  {
+   "id": "rimargina",
+   "titolo": "Take back a Scar",
+   "testo": "This is called **Healing**: once per turn you pay 1 gem and take a Scar back into hand. The Life doesn't come back, the card does, and it's a Reaction you'll need.",
+   "azione": "Tap the highlighted Scar.",
+   "capitolo": "vite-e-cicatrici"
+  },
+  {
+   "id": "fianco",
+   "titolo": "Call a Flank",
+   "testo": "At the start of an attack another upright Unit of yours can rotate to help the fighter: that's the **Flank**. It can do it even if it just entered, and this one gives +1 Power. The defender can call one too.",
+   "azione": "Call the highlighted Flank.",
+   "capitolo": "lattacco",
+   "scoperti": [
+    "campo-io"
+   ]
+  },
+  {
+   "id": "avv_oppone",
+   "titolo": "The opponent blocks",
+   "testo": "Their Unit stepped in: now you're fighting it. You're already much stronger, so don't waste gems: you need them for the next attack.",
+   "azione": "Don't put in any gems.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "corde",
+   "titolo": "It's On the Ropes",
+   "testo": "The enemy Leader has no more Lives, but the last wound is **fresh** and protects it until the end of the turn. Each turn a Leader loses at most **2 Lives**: the **final blow** comes from next turn.",
+   "azione": "Pass the turn.",
+   "capitolo": "come-si-vince_1"
+  },
+  {
+   "id": "reazione",
+   "titolo": "Stop it with a Reaction",
+   "testo": "The gem alone would be enough to parry. But if you use it for the Reaction you took back you get more: it takes 2 off the attack and **Crushes** the attacker, which goes to the discard pile. And your Stoker has **Reaction Resonance**: you draw a card.",
+   "azione": "Tap the Reaction and confirm with 1 gem.",
+   "capitolo": "lattacco"
+  },
+  {
+   "id": "turno_tuo",
+   "titolo": "Your turn",
+   "testo": "You have 6 gems and the opponent is On the Ropes: **one hit on the Leader and you've won**. First, if you like, try the combos: a Tactic makes the Demon and the Gong resonate, and the **Rapacious Imp**, thanks to the Demon's **Kinship**, readies whoever has already attacked. So attack with the Demon **before** playing it.",
+   "azione": "Play, then deal the final blow.",
+   "capitolo": "come-si-vince_1"
+  }
+ ],
+ "promemoria": {
+  "gioca": "**Play** the highlighted card.",
+  "attacca": "**Attack**: tap the highlighted attacker.",
+  "turno": "**Pass the turn.**",
+  "opposizione": "**Choose** the highlighted answer.",
+  "parata": "**Choose** the highlighted answer.",
+  "gemme": "**Choose** how many gems to put in: follow the highlighted border.",
+  "rimargina": "**Tap** the highlighted Scar.",
+  "libero_scontro": "**Your choice:** one hit on the Leader is enough to win.",
+  "libero": "**Your turn:** play more cards, or attack and win.",
+  "fianco": "**Choose** the highlighted answer.",
+  "attizza": "**Stoke** the highlighted card."
+ }
+}

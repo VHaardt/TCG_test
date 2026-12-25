@@ -130,9 +130,9 @@ const SCHERMATE = {
     const m = ultimoMazzo() || CAT.mazzi[0], id = m.leader;
     el.innerHTML = `<div class="casa"><div class="casa-testo"><h1 class="logo">Cicatrici</h1><p class="motto">Un duello di carte in cui ogni ferita diventa un'arma.</p>
         <nav class="casa-menu">${PREF.guida_fatta ? '<a href="#gioca" class="primo">Gioca contro il computer</a>' : '<button data-v="guida" class="primo">Impara giocando</button><a href="#gioca">Gioca contro il computer</a>'}<a href="#amico">Sfida un amico</a><a href="#arena">Arena</a><a href="#mazzi">I miei mazzi</a><a href="#collezione">Collezione</a></nav>
-        <nav class="casa-sotto">${PREF.guida_fatta ? '<button data-v="guida">Partita guidata</button>' : ""}<button data-v="idee">Le 8 idee di base</button><button data-v="regole">Regole</button><a href="#impostazioni">Impostazioni</a><a href="#crediti">Crediti</a></nav></div>
+        <nav class="casa-sotto">${PREF.guida_fatta ? '<button data-v="guida">Partita guidata</button>' : ""}<button data-v="idee">Le 8 idee di base</button><button data-v="regole">Regole</button><a href="#impostazioni">Impostazioni</a><button data-lingua="${INGLESE ? "it" : "en"}" translate="no">${INGLESE ? "Italiano" : "English"}</button><a href="#crediti">Crediti</a></nav></div>
       <div class="casa-leader" data-senza-zoom>${ritratto(id, 5, 5)}<p><b>${esc(breveL(id))}</b>${esc(nomeL(id).split(",").slice(1).join(","))}</p></div></div>`;
-    el.onclick = (e) => { const v = e.target.closest("[data-v]")?.dataset.v; if (v === "guida") nuovaStanza("guidata", true); if (v === "idee") apriIdee(); if (v === "regole") apriRegole(); };
+    el.onclick = (e) => { const lg = e.target.closest("[data-lingua]")?.dataset.lingua; if (lg) return cambiaLingua(lg); const v = e.target.closest("[data-v]")?.dataset.v; if (v === "guida") nuovaStanza("guidata", true); if (v === "idee") apriIdee(); if (v === "regole") apriRegole(); };
   },
   gioca: (el) => {
     const speciali = CAT.mazzi.filter((m) => m.gruppo === "sfida"), livelli = [["normale", "Normale", "Per imparare e provare mazzi"], ["difficile", "Difficile", "Ragiona più a lungo"]];
@@ -201,7 +201,7 @@ const SCHERMATE = {
     el.innerHTML = testata("Crediti") + `<div class="riquadro stretto testo-lungo"><h2>Il gioco</h2><p>Cicatrici, ${esc(CAT.etichetta || CAT.versione)}. Regole ${esc(CAT.regole)}, set ${esc(CAT.set.version || CAT.versione)}.</p>
       <h2>Illustrazioni</h2><p>Le figure di carte, Leader e simboli vengono da <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, disegnate da Lorc, Delapouite e altri autori, con licenza <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Qui sono ricolorate e composte con fondali originali.</p>
       <h2>Caratteri</h2><p>Grenze Gotisch (Omnibus-Type) e Alegreya Sans (Huerta Tipográfica), con licenza SIL Open Font.</p>
-      <h2>Da stampare</h2><p><a href="cicatrici_print_and_play.pdf" target="_blank">Carte e mazzi da ritagliare (PDF)</a><br><a href="regolamento.html" target="_blank">Regolamento completo su una pagina</a></p></div>`;
+      <h2>Da stampare</h2><p><a href="cicatrici_print_and_play.pdf" target="_blank">Carte e mazzi da ritagliare (PDF)</a><br><a href="${INGLESE ? "regolamento_en.html" : "regolamento.html"}" target="_blank">Regolamento completo su una pagina</a></p></div>`;
   },
 };
 
@@ -310,12 +310,14 @@ async function copia(t) { try { await navigator.clipboard.writeText(t); return t
 // ------------------------------------------------------------------ impostazioni
 function impostazioniHTML() {
   const v = ["lenta", "normale", "veloce", "istantanea"];
-  return `${campoNome()}<fieldset class="opzioni in-fila"><legend>Velocità delle animazioni</legend>${v.map((x) => `<label><input type="radio" name="velocita" value="${x}" ${PREF.velocita === x ? "checked" : ""}><span>${x}</span></label>`).join("")}</fieldset>
+  return `${campoNome()}<fieldset class="opzioni in-fila"><legend>Lingua · Language</legend>${Object.entries(LINGUE).map(([k, n]) => `<label translate="no"><input type="radio" name="lingua" value="${k}" ${LINGUA === k ? "checked" : ""}><span>${n}</span></label>`).join("")}</fieldset>
+    <fieldset class="opzioni in-fila"><legend>Velocità delle animazioni</legend>${v.map((x) => `<label><input type="radio" name="velocita" value="${x}" ${PREF.velocita === x ? "checked" : ""}><span>${x}</span></label>`).join("")}</fieldset>
     <label class="interruttore"><input type="checkbox" id="i-suoni" ${PREF.suoni ? "checked" : ""}><span>Suoni</span></label><label class="campo-t">Volume<input type="range" id="i-volume" min="0.1" max="1" step="0.05" value="${PREF.volume}"></label>
     <label class="interruttore"><input type="checkbox" id="i-aiuti" ${PREF.aiuti ? "checked" : ""}><span>Suggerimenti durante la partita</span></label>`;
 }
 function collegaImpostazioni(el) {
   $(".c-nome-g", el).onchange = (e) => preferisci("nome", e.target.value.trim());
+  $$('[name="lingua"]', el).forEach((x) => (x.onchange = () => cambiaLingua(x.value)));
   $$('[name="velocita"]', el).forEach((x) => (x.onchange = () => preferisci("velocita", x.value)));
   $("#i-suoni", el).onchange = (e) => { preferisci("suoni", e.target.checked); $("#tavolo")?.dispatchEvent(new Event("suoni")); suono("gemma"); };
   $("#i-volume", el).onchange = (e) => { preferisci("volume", +e.target.value); suono("gemma", 2); };

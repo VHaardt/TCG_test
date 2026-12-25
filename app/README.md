@@ -17,6 +17,7 @@ Il gioco nel browser, su computer e telefono, contro il computer o con un amico.
 | `js/regole.js` | pannello delle regole con ricerca, le 8 idee, definizioni dei termini |
 | `js/tavolo.js` | la partita: fotogrammi, disegno del tavolo, scelte, trascinamento, fine partita |
 | `js/schermate.js` | menu, mazzi, editor, collezione, stanze, Arena, impostazioni, crediti |
+| `js/lingua.js` | italiano o inglese: in inglese traduce quello che il client mostra (vedi «Lingue») |
 | `js/avvio.js` | avvio e interrogazione periodica del server |
 | `stile.css` | colori, carte, tavolo; il telefono sta in fondo |
 
@@ -54,7 +55,12 @@ Per prove locali le variabili `CICATRICI_SET`, `CICATRICI_NOMI`, `CICATRICI_MAZZ
 ## Regole dentro l'app
 
 - `static/regole.json` è generato da `tools/manuale/build.py`: capitoli e glossario dal manuale (`docs/manuale/manuale.md`), le 8 idee e i suggerimenti di partita da `docs/manuale/app.json`, tutti con i numeri del preset. **Se cambiano regole o preset basta rilanciarlo**; non si corregge a mano e un test controlla che il preset sia quello di `versione.json`.
+- `static/regole_en.json` e `static/regolamento_en.html` sono la versione inglese, generata dallo stesso script da `docs/manuale/en/`.
 - `static/regolamento.html` (manuale su una pagina) e `static/cicatrici_print_and_play.pdf` (`tools/stampa/genera_pnp.py`) si aprono dai Crediti.
+
+## Lingue
+
+L'app è in italiano e in inglese (Impostazioni, menu iniziale o `?lingua=en`; di base la lingua del browser). Server e dati parlano italiano; in inglese `js/lingua.js` sostituisce carte e Leader con `static/lingua/en_carte.json` (solo se il testo italiano è ancora quello tradotto), usa `static/regole_en.json` per regole e lezioni e traduce ogni altra scritta con `static/lingua/en.json`. Una carta o una regola cambiata senza inglese aggiornato fa fallire `tests/test_lingua.py`. Come si aggiorna: `docs/lingua/LEGGIMI.md`.
 
 ## Diario delle partite (playtest)
 

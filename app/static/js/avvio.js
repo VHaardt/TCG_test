@@ -110,7 +110,9 @@ function giro() {
 }
 
 async function avvio() {
-  const [cat, art, reg] = await Promise.all([call("/api/catalogo"), call("/arte.json"), call("/regole.json").catch(() => null)]);
+  osservaPagina();
+  const [cat, art, reg] = await Promise.all([call("/api/catalogo"), call("/arte.json"), call(INGLESE ? "/regole_en.json" : "/regole.json").catch(() => null), caricaLingua()]);
+  traduciCatalogo(cat);
   CAT = cat; ARTE = art; REGOLE = reg;
   CAT.carte.forEach((c) => (CARTA[c.id] = c));
   CAT.leader.forEach((l) => (LEAD[l.id] = l));
