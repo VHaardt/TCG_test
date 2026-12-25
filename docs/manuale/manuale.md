@@ -52,7 +52,7 @@ Il colore della carta dice quali Leader possono usarla: Rosso, Blu, Nero, Verde;
 
 [[figura:anatomia_carta|Una Unità del set. Il costo si paga in gemme; la Forza serve per attaccare e per difendere.]]
 
-Le Unità colorate hanno anche una **razza**, scritta accanto al tipo: Nani e Demoni (Rosso), Tritoni, Sirene e Pirati (Blu), Non-morti e Treant (Nero), Elfi e Goblin (Verde). Conta per la **Stirpe**.
+Le Unità colorate hanno anche una **razza**, scritta accanto al tipo: Nani e Demoni (Rosso), Tritoni e Sirene (Blu), Pirati (Blu e Rosso), Non-morti e Treant (Nero), Elfi e Goblin (Verde). Conta per la **Stirpe**, qualunque sia il colore.
 
 Ci sono quattro tipi di carta nel mazzo:
 
