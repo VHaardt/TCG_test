@@ -7838,6 +7838,76 @@
     ]
    },
    "race": "Sirene"
+  },
+  {
+   "id": "Q35-ROS-17",
+   "name": "Filibustiera di Brace",
+   "type": "unit",
+   "cost": 2,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "power": 2,
+   "keywords": [
+    "assalto"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "if": [
+      {
+       "stirpe": true
+      }
+     ],
+     "target": {
+      "side": "opp",
+      "ready": false,
+      "cost_le": 2
+     },
+     "do": [
+      {
+       "op": "bounce",
+       "target": "chosen"
+      }
+     ]
+    }
+   ],
+   "text": "Assalto *(può attaccare nel turno in cui entra)*. **Stirpe:** quando attacca, un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario.",
+   "intent": "Q-035 giro 14, Pirati rossi (le razze su più colori, Vittorio 12-25): l'arrembaggio di corsa. Entra e attacca; con un altro Pirata rimanda in mano chi hai già Stancato o chi ha attaccato.",
+   "race": "Pirati"
+  },
+  {
+   "id": "Q35-ROS-18",
+   "name": "Cannoniere del Brigantino",
+   "type": "unit",
+   "cost": 3,
+   "colors": [
+    "R"
+   ],
+   "rarity": "C",
+   "power": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "static": "power",
+     "if": [
+      {
+       "stirpe": true
+      },
+      {
+       "attacking": true
+      },
+      {
+       "target_is_unit": false
+      }
+     ],
+     "value": 2
+    }
+   ],
+   "text": "**Stirpe:** quando attacca il Leader avversario, ha +2 in questo scontro.",
+   "intent": "Q-035 giro 14, Pirati rossi: la bordata sul Leader. Con un altro Pirata colpisce il Leader con Forza 5, così le partite non si fermano al Crepuscolo; l'avversario deve tenere un bloccante Pronto o perdere Vite.",
+   "race": "Pirati"
   }
  ]
 }
