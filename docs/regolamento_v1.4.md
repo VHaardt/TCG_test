@@ -544,6 +544,7 @@ Ogni Reazione apre con un **verbo in grassetto** seguito da un punto: "**Verbo.*
 - **Sigilla**: la carta in cima agli Scarti avversari va in fondo al mazzo del suo proprietario. Il mazzo non si rimescola.
 - **Tattiche "Scegli uno"**: la Tattica stampa due o più modi, separati da •. **Scegli un modo quando la giochi** (bersagli compresi) e risolvi solo quello. Le parti fuori dall'elenco (per esempio una frase prima di "Poi scegli uno", o una Cenere) si risolvono come scritto.
 - **Ingresso a scelta** (1.4, Q-035 giro 16): un'Unità con "Ingresso a scelta" stampa due modi, separati da •, come una Tattica "Scegli uno". **Quando la giochi scegli un modo** (bersagli compresi) e lo risolvi appena entra, dopo i suoi effetti "quando entra". Non si sceglie un modo che non ha nulla su cui agire; se nessun modo può agire, l'Unità entra senza effetto. [`play.modes` sulle Unità]
+- **Eco** (1.4, Q-035 giro 20): una carta con Eco si può giocare anche **dai tuoi Scarti**, nella tua fase principale, pagando il suo costo **più 1 gemma**. Attizzare e Cicatrice non pagano questa giocata. **Una sola Eco per turno**. Una Tattica giocata con Eco, dopo l'effetto, va **in fondo al tuo mazzo** invece che negli Scarti. Un'Unità o una Reliquia entra in gioco come sempre. [`eco_costo` 1, `eco_solo_parola`]
 - **"Per ogni"** *(1.3, Q-034 giro 8)*: "ha +1 Forza per ogni Unità nei tuoi Scarti (al massimo +3)" conta le carte di quel tipo nei tuoi Scarti in ogni momento; il tetto è sempre stampato. Una carta che lascia i tuoi Scarti (Esumare, Riprendi, Sigilla avversario) abbassa il conto.
 - **Niente giocate a vuoto** [`no_giocate_a_vuoto`]: non puoi giocare una Tattica senza bersaglio, o sceglierne un modo, se nessuno dei suoi effetti ha qualcosa su cui agire: nessuna carta da riprendere o da Esumare nei tuoi Scarti (o hai già 5 Unità), nessuna Reliquia avversaria che rispetta il filtro, Scarti avversari vuoti, mazzo vuoto per una pesca. Un effetto con una condizione spenta (per esempio una Stirpe) non conta. Una Tattica con un bersaglio si gioca come sempre.
 
@@ -678,6 +679,7 @@ Il simulatore controlla le leggi 12, 13 e 15 in `valida` e rifiuta le carte che 
 | **Saldo** | Massimo di Cicatrici fresche di un Leader: 2, 3 dal round 10. Le perdite oltre si ignorano. |
 | **Scegli uno** | Tattica con più modi: scegli un modo quando la giochi; non si sceglie un modo che non ha nulla su cui agire (§12.5). |
 | **Ingresso a scelta** | Unità con due modi: scegli un modo quando la giochi e lo risolvi quando entra (§12.5). |
+| **Eco** | Parola chiave: la carta si gioca anche dagli Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica poi va in fondo al mazzo (§12.5). |
 | **Scontro** | Un attacco da C1 a C6. |
 | **Sconfiggere** | Mandare un'Unità o una Reliquia negli Scarti del suo proprietario per esito di scontro o per effetto. |
 | **Scorta** | Riserva comune delle gemme. Spendere = rimettere nella scorta. |

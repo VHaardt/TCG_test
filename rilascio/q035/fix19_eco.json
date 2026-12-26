@@ -1,0 +1,57 @@
+{
+ "id": "Q35-F20-eco",
+ "nota": "Q-035 giro 20: Eco come parola chiave (validazione19, proposta 1; il 'Riarde' del giro 1). Una carta per lista, due per Vey e Sanguinella; solo carte da 2 gemme in su e di una sola lista rif.",
+ "carte": {
+  "ROS-016": {
+   "keywords": [
+    "bracconiere",
+    "caccia",
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1."
+  },
+  "Q35-BLU-15": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. **Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2."
+  },
+  "NER-011": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1."
+  },
+  "Q34-NER-04": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti."
+  },
+  "VER-021": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1."
+  },
+  "NER-014": {
+   "keywords": [
+    "eco",
+    "scudo"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1."
+  },
+  "VER-012": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti."
+  },
+  "Q34-BLU-04": {
+   "keywords": [
+    "eco"
+   ],
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1."
+  }
+ }
+}

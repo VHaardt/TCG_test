@@ -1970,6 +1970,12 @@ def _etichetta(s, q, act):
             out["modo"] = voci[i] if i < len(voci) else f"Effetto {i + 1}"
             out["testo"] += ": " + out["modo"]
         return out
+    if k == "eco":                                          # Q-035 giro 20: Eco, la stessa giocata ma dagli Scarti
+        out = _etichetta(s, q, ("play",) + tuple(act[1:]))
+        out.pop("vuota", None)
+        out["eco"] = True
+        out["testo"] = "Eco dagli Scarti: " + out["testo"].replace(f"({CARDS[act[1]].cost} Brace)", f"({CARDS[act[1]].cost + s.r.eco_costo} Brace)")
+        return out
     if k == "spezza":
         c = CARDS[act[1]]
         effetto = parte(c.text, "Spezza")

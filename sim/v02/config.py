@@ -190,7 +190,9 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       fresca=True, raddrizza_solo_tuo_turno=True,   # Q-035 giro 6: contro lo stallo con il gioco forte
                          # Q-035 giro 4: si pesca 1 (Vittorio: la pesca sta nelle carte); Congedo a campo pieno
                       mazzo_vuoto_per_turno=True,   # Q-035 giro 3
-                      scintilla_extra_rounds=())   # Q-035 giro 9: con forte3 G1 39% → 50,7% senza la gemma dei dispari dal 7
+                      scintilla_extra_rounds=(),   # Q-035 giro 9: con forte3 G1 39% → 50,7% senza la gemma dei dispari dal 7
+                      eco_costo=1, eco_profondita=0, eco_solo_parola=True,   # Q-035 giro 20: Eco come parola chiave
+                      eco_tipi=("tactic", "relic", "unit"))
 
 
 def rules_from(spec, base=B0):

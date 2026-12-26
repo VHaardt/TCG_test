@@ -1,6 +1,7 @@
 {
 "nota": "Scritte dell'app in inglese. Chiave = la frase italiana com'è sullo schermo; {1} = un pezzo che si traduce a sua volta (un nome, un'altra frase), {#1} = un numero. Nella traduzione {=1} lascia il pezzo com'è e {s:1} scrive \"s\" se il pezzo 1 non è 1. Le frasi senza voce restano in italiano: tools/lingua/controlla.py dice quali.",
 "frasi": {
+"Eco dagli Scarti": "Echo from the discard pile",
 "Unità": "Unit",
 "Tattica": "Tactic",
 "Reazione": "Reaction",
