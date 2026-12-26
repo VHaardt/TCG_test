@@ -1913,3 +1913,19 @@ def test_q035_giro19_eco_rigioca_la_tattica_in_cima_agli_scarti():
     assert len(s.p[a].hand) == hand + 1
     assert not any(x[0] == "eco" for x in s.legal_actions())
     assert s.clone().eco_usato
+
+
+def test_q035_giro20_eco_su_unita_con_ingresso_a_scelta():
+    """Un'Unità con Eco e Ingresso a scelta giocata dagli Scarti fa scegliere il modo come dalla mano."""
+    u = _card("t35g20_u", cost=1, power=2, keywords=("eco",),
+              play={"modes": [{"target": {"side": "opp", "ready": True, "cost_le": 5}, "do": [{"op": "stanca", "target": "chosen"}]},
+                              {"do": [{"op": "draw", "n": 1, "if": [{"deck_nonempty": True}]}]}]})
+    s = _q35(eco_costo=1, eco_profondita=0, eco_solo_parola=True, eco_tipi=("tactic", "relic", "unit"))
+    a = s.active
+    s.p[a].discard.append(u)
+    s.p[a].brace = 5
+    eco = [x for x in s.legal_actions() if x[0] == "eco" and x[1] == u]
+    assert eco and all(isinstance(x[2], tuple) and x[2][0] == "modo" for x in eco)
+    hand = len(s.p[a].hand)
+    s.step([x for x in eco if x[2][1] == 1][0])
+    assert len(s.p[a].hand) == hand + 1 and any(x.cid == u for x in s.p[a].units)
