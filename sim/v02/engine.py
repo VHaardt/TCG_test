@@ -1049,7 +1049,9 @@ class GameState:
                 continue
             if c.type == "unit":
                 if len(pl.units) < self.r.max_units:
-                    out += [("eco", cid, None) + _plan(pp) for pp in self.cost_plans(a, tuple(c.costs or ()))]
+                    out += [("eco", cid, tt) + _plan(pp) for tt in self._unit_modes(a, c)   # Ingresso a scelta anche con Eco
+                            for pp in self.cost_plans(a, tuple(c.costs or ()))
+                            if tt is None or tt[2] is None or pp is None or ("sacrifica", tt[2]) not in pp]
                 continue
             spec = (c.play or {}) if c.type == "tactic" else {}
             plans = self.cost_plans(a, tuple(c.costs or ()) + tuple(spec.get("costs") or ()))
