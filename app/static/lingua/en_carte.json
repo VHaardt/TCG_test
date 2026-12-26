@@ -1179,13 +1179,13 @@
    "nome_it": "Vey, Regina delle Ceneri",
    "nome": "Vey, Queen of Ashes",
    "base_it": [
-    "Le tue carte con Furia contano 1 Cicatrice in più."
+    "Le tue carte con Furia contano 2 Cicatrici in più."
    ],
    "risvegliato_it": [
     "Rimarginare non costa gemme."
    ],
    "base": [
-    "Your cards with Fury count 1 extra Scar."
+    "Your cards with Fury count 2 extra Scars."
    ],
    "risvegliato": [
     "Healing costs no gems."

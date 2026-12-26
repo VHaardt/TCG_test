@@ -362,7 +362,10 @@ class RuleAgent2:
                     continue
             burn = len(act) > 4 and act[4] == "brucia"       # R-028: Bruciare se serve per pagare o con la mano piena
             sfregio = len(act) > 4 and act[4] == "cicatrice"  # Q-033: Cicatrice che paga, solo se serve per pagare
-            eff = c.cost - burn - sfregio
+            pot = len(act) > 4 and act[4] == "potenzia"     # Q-035 giro 23: Potenziare solo tenendo la riserva
+            eff = c.cost - burn - sfregio + (s.r.potenzia_extra if pot else 0)
+            if pot and pl.brace - eff < reserve:
+                continue
             if pl.brace - eff < reserve and eff > 1:
                 continue
             cenere = any(CARDS[x].cenere for x in pl.hand if x != act[1])   # Q-035: Attizzare anche per la Cenere
@@ -371,7 +374,7 @@ class RuleAgent2:
             if sfregio and not pl.brace - c.cost < reserve:
                 continue
             plays.append((c.cost, self._target_score(s, act), self._plan_score(s, act[3] if len(act) > 3 else None),
-                          int(burn and len(pl.hand) >= 6), act))
+                          int(burn and len(pl.hand) >= 6) + int(pot), act))
         if plays:
             res = {ab.get("tipo") for key, cid in [(("U", u.uid), u.cid) for u in pl.units] + [(("R", r), r) for r in pl.relics]
                    if key not in s.risonati for ab in CARDS[cid].abilities if ab.get("trigger") == "on_own_play"}

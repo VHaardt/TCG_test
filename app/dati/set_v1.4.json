@@ -86,8 +86,8 @@
    "base": [
     {
      "static": "furia_bonus",
-     "value": 1,
-     "text": "Le tue carte con Furia contano 1 Cicatrice in più."
+     "value": 2,
+     "text": "Le tue carte con Furia contano 2 Cicatrici in più."
     }
    ],
    "awakened": [

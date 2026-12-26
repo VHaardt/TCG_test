@@ -207,6 +207,7 @@ def new_stats():
         "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
         "modi": [{}, {}],
+        "potenziate": [{}, {}],         # Q-035 giro 23: carte Potenziate
         "eco": [{}, {}],                # Q-035 giro 19: carte rigiocate con Eco               # Q-035 giro 16: "<carta>|<modo>" scelto (Tattiche modali e Ingresso a scelta)
         "stirpe": [{}, {}],             # Q-035 giro 8: "<razza>|<carta>|accesa" / "|spenta", ogni volta che una Stirpe conta
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
@@ -242,6 +243,7 @@ class GameState:
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
         self.reliquie_usate = set()  # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.eco_usato = False       # Q-035 giro 19: Eco già usato in questo turno
+        self.potenziato = False      # Q-035 giro 23: Potenziare già usato in questo turno
         self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
         self.rsconto = False        # Q-034: sconto della Reazione già usato in questo turno
@@ -267,6 +269,7 @@ class GameState:
         s.raddrizzate = set(self.raddrizzate)
         s.reliquie_usate = set(self.reliquie_usate)
         s.eco_usato = self.eco_usato
+        s.potenziato = self.potenziato
         s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
         s.rimmed = self.rimmed
@@ -663,6 +666,7 @@ class GameState:
         self.passati, self.raddrizzate, self.entrate = [], set(), set()
         self.reliquie_usate = set()                         # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.eco_usato = False                              # Q-035 giro 19: Eco, una volta per turno
+        self.potenziato = False                             # Q-035 giro 23: Potenziare, una volta per turno
         self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
         self.sfregiato = False                              # Q-033: Cicatrice che paga, una volta per turno
@@ -989,6 +993,8 @@ class GameState:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("brucia",) for x in plays]
             if sfregio:
                 acts += [(x if len(x) > 3 else x + (None,)) + ("cicatrice",) for x in plays]
+            if normal and self.can_potenziare(a, c):       # Q-035 giro 23: Potenziare, la stessa giocata + la sua Cenere
+                acts += [(x if len(x) > 3 else x + (None,)) + ("potenzia",) for x in plays if len(x) <= 4]
         acts += self._eco_actions(a)                        # Q-035 giro 19: Eco
         if self.r.attizza_senza_giocata and self.can_attizzare(a):   # Q-035 giro 5: Attizzare una Reazione da sola
             acts += [("attizza", cid) for cid in sorted({x for x in pl.hand if CARDS[x].type == "reaction"})]
@@ -1076,6 +1082,12 @@ class GameState:
         pl = self.p[a]
         return (self.can_attizzare(a) and c.cost >= 1 and c.cost - 1 <= pl.brace
                 and len(pl.hand) >= max(2, self.r.bruciare_min_mano))
+
+    def can_potenziare(self, a, c):
+        """Q-035 giro 23, Potenziare: una volta per turno, una carta con Cenere si gioca pagando
+        potenzia_extra gemme in più, e dopo il suo effetto si risolve anche la sua Cenere."""
+        return (self.r.potenzia_extra > 0 and not self.potenziato and bool(c.cenere)
+                and c.cost + self.r.potenzia_extra <= self.p[a].brace)
 
     def can_attizzare(self, a):
         """Q-035: l'Attizzare del turno è ancora libero (G1 mai nel round 1 con attizzare_no_g1_r1)."""
@@ -1243,6 +1255,13 @@ class GameState:
                 self.stat_add("congedi", a)
                 self.say(f"  P{a+1} congeda {CARDS[u.cid].name} per far posto")
                 self._play(a, act[1], act[2], act[3])
+            elif len(act) > 4 and act[4] == "potenzia":     # Q-035 giro 23: effetto, poi la Cenere
+                self.potenziato = True
+                pl.brace -= self.r.potenzia_extra
+                self.stat_add("potenziate", a, act[1])
+                self.say(f"  P{a+1} potenzia {CARDS[act[1]].name}")
+                self._play(a, act[1], act[2], act[3])
+                self._cenere(a, act[1])
             elif len(act) > 4 and act[4] == "brucia":       # R-028: prima si sceglie la carta da bruciare
                 self.pending = (act[1], act[2], act[3])
                 self.phase = "brucia"
@@ -1370,7 +1389,7 @@ class GameState:
         uso = ("play:" + CARDS[act[1]].type if act[0] == "play" else act[0]) if act[0] in ("play", "attizza", "ability", "spezza", "eco") else None
         if uso:                                             # Q-035 giro 16: usi diversi della mano nello stesso turno
             us = (uso,) + (("modo",) if act[0] == "play" and isinstance(act[2], tuple) and act[2] and act[2][0] == "modo" else ()) \
-                + (("attizza",) if "brucia" in act[3:] else ())
+                + (("attizza",) if "brucia" in act[3:] else ()) + (("potenzia",) if "potenzia" in act[3:] else ())
             for u_ in us:
                 if u_ not in t[4]:
                     t[4].add(u_)
@@ -1397,7 +1416,11 @@ class GameState:
         self.passati.append(cid)
         self.stat_add("ritmo", a, "bruciate")
         self.say(f"  P{a+1} brucia {CARDS[cid].name}" + (" senza giocare altro" if sola else ""))
-        ce = CARDS[cid].cenere                              # Q-035 Cenere: effetto della carta Attizzata
+        self._cenere(a, cid)
+
+    def _cenere(self, a, cid):
+        """Q-035 Cenere: l'effetto della carta Attizzata (o Potenziata, giro 23), se ha un bersaglio."""
+        ce = CARDS[cid].cenere
         if ce:
             ctx = {}
             cands = self._targets(a, ce.get("target"), ce.get("do")) if "target" in ce else [None]
