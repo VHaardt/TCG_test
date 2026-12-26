@@ -557,7 +557,7 @@ Sono le carte di v0.1 convertite con la tabella del §12.3, così come le usa il
 **Leader** (tutti F3 / Tempra 4, 3 dal round 10 / Vita 5; Risvegliati F4 / Tempra 4, 3 dal round 10). Nel set la Vita iniziale è scritta sul Leader: 5, salvo LDR-05 4 e LDR-06 6 (§2.2).
 - **Arden, Fabbro di Guerra** (Rosso/Verde). Base: ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno **3** gemme (1.4, Q-035 giro 6: prima 2). Risvegliato: le tue Unità con Assalto hanno +1 Forza.
 - **Maera, Custode del Passo** (Blu/Nero). Base, statica: quando difendi, se nell'impegno hai almeno **2** gemme di Parata, l'attaccante ha −2 in questo scontro (1.4, Q-035 giro 9: prima bastava 1 gemma). Risvegliato, statica: le tue gemme di Parata valgono +3 invece di +2.
-- **Sorella Vey, la Segnata** (Nero/Rosso). Base: la tua Furia conta 1 Cicatrice in più. Risvegliato: Rimarginare non costa gemme (resta una volta per turno).
+- **Sorella Vey, la Segnata** (Nero/Rosso). Base: la tua Furia conta 2 Cicatrici in più. Risvegliato: Rimarginare non costa gemme (resta una volta per turno).
 - **Thorn, Voce del Branco** (Verde/Blu). Base: ⟳, 2 gemme: Stanca un'Unità avversaria Pronta con costo ≤ 2. Risvegliato: le tue Unità con Bracconiere hanno +1 Forza.
 
 **Rosso**

@@ -1929,3 +1929,27 @@ def test_q035_giro20_eco_su_unita_con_ingresso_a_scelta():
     hand = len(s.p[a].hand)
     s.step([x for x in eco if x[2][1] == 1][0])
     assert len(s.p[a].hand) == hand + 1 and any(x.cid == u for x in s.p[a].units)
+
+
+def test_q035_giro23_potenziare_risolve_anche_la_cenere():
+    """Potenziare (giro 23, spento di default): una volta per turno una carta con Cenere si gioca pagando
+    potenzia_extra gemme in più, e dopo il suo effetto si risolve anche la sua Cenere."""
+    t = _card("t35g23_t", type="tactic", cost=1, power=None, play={"do": [{"op": "draw", "n": 1}]},
+              cenere={"do": [{"op": "draw", "n": 1}]})
+    s = _q35()
+    a = s.active
+    s.p[a].hand.append(t)
+    s.p[a].brace = 5
+    assert not any("potenzia" in x[3:] for x in s.legal_actions())
+    s = _q35(potenzia_extra=2)
+    a = s.active
+    s.p[a].hand.append(t)
+    s.p[a].brace = 5
+    pot = [x for x in s.legal_actions() if x[0] == "play" and x[1] == t and "potenzia" in x[3:]]
+    assert pot
+    hand = len(s.p[a].hand)
+    s.step(pot[0])
+    assert s.p[a].brace == 2 and len(s.p[a].hand) == hand + 1     # -1 giocata, +1 effetto, +1 Cenere
+    assert s.clone().potenziato
+    s.p[a].hand.append(t)
+    assert not any("potenzia" in x[3:] for x in s.legal_actions())
