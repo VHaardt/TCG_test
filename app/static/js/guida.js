@@ -52,6 +52,7 @@ const Guida = {
     const quadro = (x) => $(".l-quadro", x || document.body) || x;      // del Leader si illumina il ritratto, non tutto il pannello
     if (mira && a.bersaglio) return a.bersaglio.uid === "L" ? quadro(entita(a.bersaglio.lato, "L")) : entita(a.bersaglio.lato, a.bersaglio.uid);
     if (a.gruppo === "turno") return $("#fine-turno");
+    if (a.gruppo === "gioca" && a.eco) return $("#leader-io [data-scarti]");
     if (a.gruppo === "gioca") return $(`[data-mano="${a.carta}"]`);
     if (a.gruppo === "rimargina") return $(`#leader-io [data-scar="${a.carta}"]`);
     if (a.gruppo === "parata") {                                // prima la linguetta, poi chi paga, poi la conferma

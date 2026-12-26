@@ -139,6 +139,7 @@ def scheda_turno(p):
 <li>Un'Unità appena giocata è <b>Fresca</b>: non attacca in questo turno (salvo Assalto) e non si oppone fino al tuo prossimo turno, ma può fare Fianco</li>
 <li><b>Attizzare</b>, una volta per turno: una carta dalla mano va negli Scarti e paga 1 gemma di quella che giochi; se ha <b>Cenere</b>, ne hai l'effetto. Una Reazione si può Attizzare anche da sola, senza gemma. G1 non Attizza nel round 1</li>
 <li><b>Risonanza</b>: scatta la prima volta in ogni turno in cui giochi un'altra carta di quel tipo. <b>Stirpe</b>: vale se controlli un'altra Unità della stessa razza. <b>Ingresso a scelta</b>: quando giochi l'Unità scegli una delle voci con il pallino, che si risolve appena entra</li>
+<li><b>Eco</b>: puoi giocare la carta anche dai tuoi Scarti con 1 gemma in più, una volta per turno; una Tattica va poi in fondo al mazzo</li>
 <li><b>Congedo</b>: a campo pieno puoi mettere una tua Unità negli Scarti per far posto alla nuova, pagata per intero con gemme</li>
 <li>Un'Unità si raddrizza per un effetto solo nel tuo turno e una volta sola. Mazzo vuoto: invece di pescare perdi 1 Vita</li>
 </ul>

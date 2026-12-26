@@ -184,6 +184,10 @@ L'effetto di un'Unità con "**Stirpe**" vale solo se controlli **un'altra Unità
 
 All'inizio di ogni attacco si può ruotare un'altra propria Unità dritta con una riga "**Fianco**", per aiutare chi combatte: vedi [L'attacco](#lattacco).
 
+### Eco
+
+Una carta con "**Eco**" si può giocare anche **dai tuoi Scarti**, pagando il suo costo **più 1 gemma**. Una sola Eco per turno, tutta in gemme: qui non puoi Attizzare. Una Tattica giocata così va poi in fondo al tuo mazzo; un'Unità entra in gioco come sempre.
+
 ### Le Reliquie che si spezzano
 
 Una Reliquia con "**Spezza**" si può buttare per un effetto, e certe carte la riprendono dagli Scarti.
@@ -465,6 +469,8 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 <dd>All'inizio di un attacco ruoti questa Unità dritta, che non sia chi attacca: chi combatte dalla tua parte prende il +1 Forza, se c'è scritto, e il resto della riga si risolve subito. Un Fianco per parte in ogni attacco. Chi lo fa non può più opporsi.</dd>
 <dt>Ingresso a scelta</dt>
 <dd>Quando giochi l'Unità scegli una delle voci con il pallino, che si risolve appena entra. Non puoi scegliere una voce che non farebbe niente; se non ne resta nessuna, l'Unità entra e basta.</dd>
+<dt>Eco</dt>
+<dd>Puoi giocare la carta anche dai tuoi Scarti, pagando 1 gemma in più e senza Attizzare. Una sola Eco per turno. Una Tattica giocata così va poi in fondo al tuo mazzo.</dd>
 <dt>Congedo</dt>
 <dd>Con {{max_units}} Unità in campo ne puoi giocare un'altra mettendo negli Scarti una delle tue. Il costo si paga tutto in gemme.</dd>
 <dt>Spezza</dt>
@@ -579,6 +585,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 | **Congedo** | A campo pieno, giocando un'Unità ne metti una tua negli Scarti |
 | **Crepuscolo** | Dal round {{crepuscolo_round}}, nel Ripristino di G1: chi è Alle Corde perde, altrimenti −{{crepuscolo_loss}} Vite a testa |
 | **Difensore** | Il giocatore che non è di turno |
+| **Eco** | Una carta che puoi giocare anche dai tuoi Scarti, pagando 1 gemma in più. Una volta per turno |
 | **Fianco** | All'inizio di un attacco, un'altra Unità dritta si ruota per aiutare chi combatte |
 | **Fresca** | Unità appena entrata: non attacca in questo turno e non si oppone fino al tuo prossimo turno |
 | **Guardia** | Gemme sul Leader, formate nella tua Fine e usate nel turno avversario |

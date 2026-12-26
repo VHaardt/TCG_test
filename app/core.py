@@ -784,8 +784,8 @@ class Stanza:
             self._scatta()
             return False
         act, su = att["act"], None
-        if act[0] in ("play", "spezza") and act[2] is not None:
-            spec, t = engine.split_target(act[1], act[2]) if act[0] == "play" else (CARDS[act[1]].spezza, act[2])
+        if act[0] in ("play", "eco", "spezza") and act[2] is not None:
+            spec, t = engine.split_target(act[1], act[2]) if act[0] != "spezza" else (CARDS[act[1]].spezza, act[2])
             sel, q = spec.get("target") or {}, s.decider()
             su = (q if sel.get("side", "own") == "own" else 1 - q, t) if t is not None else None
         m["mosse"].append([att["act"], list(att["scelte"])])
@@ -1068,7 +1068,7 @@ def vista_partita(stanza, i, leggera=False):
         "combattimento": vista_scontro(s, q), "azioni": [], "in_gioco": s.pending[0] if s.phase == "brucia" and s.pending and dec == q else None,
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
                    "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
-                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "reliquie": s.r.max_relics, "mano": s.r.hand_limit, "scia": max(1, s.r.scia_profondita)},
+                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "reliquie": s.r.max_relics, "mano": s.r.hand_limit, "scia": max(1, s.r.scia_profondita), "eco": bool(s.r.eco_costo) and not s.eco_usato},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -1298,11 +1298,11 @@ def prova(s, act, scelte):
         if len(cands) == 1 or senza_effetto and not fonti:
             extra.append(cands[0])
             return cands[0]
-        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "rim", "spezza", "brucia", "attizza") else c.unit(q, act[1]).cid if act[0] == "fianco" and act[1] is not None and c.unit(q, act[1]) else act[2][0] if act[0] == "parry" and act[2] else None)
+        fonte = fonti[-1] if fonti else (act[1] if act[0] in ("play", "eco", "rim", "spezza", "brucia", "attizza") else c.unit(q, act[1]).cid if act[0] == "fianco" and act[1] is not None and c.unit(q, act[1]) else act[2][0] if act[0] == "parry" and act[2] else None)
         testo = CARDS[fonte].text if fonte in CARDS else ""
         if act[0] in ("fianco", "brucia", "attizza") and len(fonti) == 0:     # della carta conta solo la riga che sta agendo
             testo = parte(testo, "Fianco" if act[0] == "fianco" else "Cenere") or testo
-        if act[0] == "play" and not fonti and isinstance(act[2], tuple) and act[2][1] < len(modi(testo)):
+        if act[0] in ("play", "eco") and not fonti and isinstance(act[2], tuple) and act[2][1] < len(modi(testo)):
             testo = modi(testo)[act[2][1]]                  # di una carta con scelta conta solo la voce scelta
         if eventi_ and eventi_[-1] == "on_own_play" and fonte in CARDS:
             testo = "Risuona: " + (riga_eco(testo)[:1].lower() + riga_eco(testo)[1:]) if riga_eco(testo) else testo
@@ -1365,6 +1365,7 @@ def esegui_con_scelte(s, act, scelte):
 EVENTI = [
     ("turno", re.compile(r"^--- Round (?P<round>\d+), P(?P<p>[12])")),
     ("gioca", re.compile(r"^  P(?P<p>[12]) gioca (?P<carta>.+)$")),
+    ("eco", re.compile(r"^  P(?P<p>[12]) fa Eco: (?P<carta>.+) dagli Scarti$")),
     ("paga_cicatrice", re.compile(r"^ +P(?P<p>[12]) spende la Cicatrice (?P<carta>.+?)(?: per pagare 1 gemma)?$")),
     ("scarta", re.compile(r"^  P(?P<p>[12]) scarta (?P<carta>.+?): (?:ha più di|mano oltre)")),
     ("rimargina", re.compile(r"^  P(?P<p>[12]) Rimargina (?P<carta>.+)$")),
@@ -1910,7 +1911,7 @@ def pagamento(s, q, plan):
 def costi_fissi(s, q, act):
     """Costi aggiuntivi senza alternative di un'azione (carta giocata o abilità ⟳)."""
     try:
-        if act[0] == "play":
+        if act[0] in ("play", "eco"):
             c = CARDS[act[1]]
             return tuple(c.costs or ()) + tuple(((c.play or {}).get("costs") or ()) if c.type == "tactic" else ())
         if act[0] == "ability":
@@ -1925,7 +1926,7 @@ def etichetta(s, q, act):
     """Testo leggibile di un'azione legale, con il gruppo per l'interfaccia. Un'azione con più modi di
     pagare il costo porta "pagamento": ogni modo è un'azione a parte."""
     out = _etichetta(s, q, act)
-    plan = act[3] if act[0] == "play" and len(act) > 3 else act[4] if act[0] == "ability" and len(act) > 4 else None
+    plan = act[3] if act[0] in ("play", "eco") and len(act) > 3 else act[4] if act[0] == "ability" and len(act) > 4 else None
     if plan is None:                          # costo fisso in Vita (es. il ⟳ "perdi 1 Vita" accanto al suo gemello "Stanca")
         vita = sum(c.get("lose_life", 0) for c in costi_fissi(s, q, act))
         plan = (("vita", vita, 0),) if vita else None
@@ -1973,7 +1974,7 @@ def _etichetta(s, q, act):
     if k == "eco":                                          # Q-035 giro 20: Eco, la stessa giocata ma dagli Scarti
         out = _etichetta(s, q, ("play",) + tuple(act[1:]))
         out.pop("vuota", None)
-        out["eco"] = True
+        out["eco"] = CARDS[act[1]].cost + s.r.eco_costo    # quante gemme costa in tutto
         out["testo"] = "Eco dagli Scarti: " + out["testo"].replace(f"({CARDS[act[1]].cost} Brace)", f"({CARDS[act[1]].cost + s.r.eco_costo} Brace)")
         return out
     if k == "spezza":
