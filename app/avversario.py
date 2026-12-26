@@ -74,7 +74,7 @@ class Avversario(MCTSAgent2):
         def vana(act):
             if act[0] == "rim":                             # la Reazione si gioca anche da lì, e la Furia si spegnerebbe
                 return CARDS[act[1]].type == "reaction" or len(me.scars) <= furia
-            if in_bilico and (act[0] == "attack" and scopre_attaccando(act) or act[0] == "play" and scopre(act)):
+            if in_bilico and (act[0] == "attack" and scopre_attaccando(act) or act[0] in ("play", "eco") and scopre(act)):
                 return True
             if act[0] == "spezza":                          # riprende una carta che negli Scarti non c'è
                 rec = [x.get("sel") or {} for x in CARDS[act[1]].spezza.get("do", ()) if x.get("op") == "recover"]

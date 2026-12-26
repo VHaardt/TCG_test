@@ -423,3 +423,6 @@ body:has(#assente) #tavolo { height: calc(100dvh - 2.1rem); min-height: 0; } @me
 .u-nome { font-size: max(10cqw, 10px); } .cl-nome b { overflow-wrap: anywhere; }
 @container (max-width: 80px) { .u-corpo > .u-nome { display: none; } .u-corpo > .c-forza { min-width: 40cqw; height: 36cqw; } .u-corpo > .c-forza b { font-size: 36cqw; } .u-segni span { width: 27cqw; height: 27cqw; } .u-segni .ico { width: 21cqw; height: 21cqw; } }
 @media (max-width: 860px) and (orientation: portrait) { .m-sfida .cl-nome b, .leader-scelta .cl-nome b { font-size: clamp(.95rem, 4.6vw, 1.4rem); overflow-wrap: normal; } }
+/* Eco: una carta degli Scarti si può giocare adesso */
+.l-pile .con-eco { color: var(--oro-chiaro); } .l-pile .con-eco::after { content: attr(data-eco-voce); padding: .05em .45em; border-radius: 4px; background: var(--oro); color: #241a06; font-size: .8em; line-height: 1.35; }
+section.con-eco { display: grid; gap: .5rem; margin-bottom: .8rem; } section.con-eco .m-voce { border-color: var(--oro); } .voce-eco { display: grid; gap: .4rem; align-content: start; } .voce-eco .bottoni { margin: 0; } .voce-eco .btn { flex: 1 1 auto; }

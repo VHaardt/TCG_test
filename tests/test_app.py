@@ -1376,3 +1376,20 @@ def test_unita_con_ingresso_a_scelta_un_azione_per_voce_e_domanda_corta():
     assert len(voci) == 2 and voci[0].startswith("Riprendi") and "pesca" in voci[1] and not any("Fianco" in v for v in voci)
     _, need = core.prova(s, acts[0], [])
     assert need["tipo"] == "recupero" and need["testo"] == voci[0]      # chiede quale carta con la sola voce scelta
+
+
+def test_eco_si_gioca_dagli_scarti_con_i_suoi_modi():
+    s, q = _campo()
+    s.p[q].hand[:] = ["VER-012"]
+    s.p[q].discard[:] = ["VER-005", "Q34-NER-04", "VER-012"]
+    _unita(s, 1 - q, "BLU-001", True)
+    voci = [(a, core.etichetta(s, q, a)) for a in s.legal_actions() if a[0] in ("play", "eco")]
+    eco = [e for a, e in voci if a[0] == "eco"]
+    assert {e["carta"] for e in eco} == {"VER-012", "Q34-NER-04"} and all(e["gruppo"] == "gioca" and e["eco"] == 3 for e in eco)
+    assert sum(e["carta"] == "Q34-NER-04" for e in eco) == 2 and all(e.get("modo") for e in eco)      # anche con Eco si sceglie la voce
+    assert not any(e.get("eco") for a, e in voci if a[0] == "play")
+    s.log = s.log or []
+    k = len(s.log)
+    core.passo(s, next(a for a, e in voci if e.get("eco") and e["carta"] == "VER-012" and e["bersaglio"]))
+    assert [e["t"] for e in core.eventi(s.log, q, k)][:2] == ["eco", "gioca"]
+    assert "VER-012" not in s.p[q].discard and s.p[q].deck[0] == "VER-012" and not any(a[0] == "eco" for a in s.legal_actions())

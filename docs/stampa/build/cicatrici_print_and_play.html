@@ -79,6 +79,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
 <li>Un'Unità appena giocata è <b>Fresca</b>: non attacca in questo turno (salvo Assalto) e non si oppone fino al tuo prossimo turno, ma può fare Fianco</li>
 <li><b>Attizzare</b>, una volta per turno: una carta dalla mano va negli Scarti e paga 1 gemma di quella che giochi; se ha <b>Cenere</b>, ne hai l'effetto. Una Reazione si può Attizzare anche da sola, senza gemma. G1 non Attizza nel round 1</li>
 <li><b>Risonanza</b>: scatta la prima volta in ogni turno in cui giochi un'altra carta di quel tipo. <b>Stirpe</b>: vale se controlli un'altra Unità della stessa razza. <b>Ingresso a scelta</b>: quando giochi l'Unità scegli una delle voci con il pallino, che si risolve appena entra</li>
+<li><b>Eco</b>: puoi giocare la carta anche dai tuoi Scarti con 1 gemma in più, una volta per turno; una Tattica va poi in fondo al mazzo</li>
 <li><b>Congedo</b>: a campo pieno puoi mettere una tua Unità negli Scarti per far posto alla nuova, pagata per intero con gemme</li>
 <li>Un'Unità si raddrizza per un effetto solo nel tuo turno e una volta sola. Mazzo vuoto: invece di pescare perdi 1 Vita</li>
 </ul>
@@ -290,14 +291,14 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
     <div class="nome">Cacciatore Infernale</div></div>
   <div class="tipo">Unità, <b>Demoni</b> · Rosso · Rara</div>
-  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.</div>
   <div class="forza"><small>Forza</small>3</div>
   <div class="piede">ROS-016 · anteprima playtest 1.4</div>
 </div><div class="carta">
   <div class="testa" style="background:#b3372b"><div class="costo" title="costo in gemme">3</div>
     <div class="nome">Cacciatore Infernale</div></div>
   <div class="tipo">Unità, <b>Demoni</b> · Rosso · Rara</div>
-  <div class="testo">Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Caccia <span class="spieg">(quando attacca, puoi scegliere come bersaglio un&#x27;Unità avversaria, anche Ruotata, invece del Leader; l&#x27;avversario può ancora opporsi con un&#x27;altra Unità, che diventa il bersaglio)</span>. Bracconiere 1 <span class="spieg">(quando attacca e il suo bersaglio è un&#x27;Unità, anche una che si oppone, +1 in questo scontro)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.</div>
   <div class="forza"><small>Forza</small>3</div>
   <div class="piede">ROS-016 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -669,7 +670,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">La Coda del Leviatano</div></div>
   <div class="tipo">Tattica · Blu · Comune</div>
-  <div class="testo">Un&#x27;Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Un&#x27;Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.</div>
   
   <div class="piede">Q34-BLU-04 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -792,7 +793,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Corvo della Forca</div></div>
   <div class="tipo">Unità, <b>Non-morti</b> · Nero · Comune</div>
-  <div class="testo"><b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. <b>Fianco:</b> +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. <b>Fianco:</b> +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
   <div class="forza"><small>Forza</small>2</div>
   <div class="piede">Q34-NER-04 · anteprima playtest 1.4</div>
 </div></section>
@@ -800,7 +801,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Corvo della Forca</div></div>
   <div class="tipo">Unità, <b>Non-morti</b> · Nero · Comune</div>
-  <div class="testo"><b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. <b>Fianco:</b> +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. <b>Fianco:</b> +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
   <div class="forza"><small>Forza</small>2</div>
   <div class="piede">Q34-NER-04 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -949,7 +950,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Brivido di Tomba</div></div>
   <div class="tipo">Tattica, <b>Non-morti</b> · Nero · Rara</div>
-  <div class="testo">Scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.</div>
   
   <div class="piede">NER-011 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -1285,7 +1286,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Edera alle Caviglie</div></div>
   <div class="tipo">Tattica, <b>Elfi</b> · Verde · Comune</div>
-  <div class="testo">Scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. <b>Cenere:</b> metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Scegli uno: • Stanca <span class="spieg">(ruota)</span> un&#x27;Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. <b>Cenere:</b> metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.</div>
   
   <div class="piede">VER-012 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -1451,14 +1452,14 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Sirena dei Relitti</div></div>
   <div class="tipo">Unità, <b>Sirene</b> · Blu · Comune</div>
-  <div class="testo"><b>Fianco:</b> riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. <b>Fianco:</b> riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.</div>
   <div class="forza"><small>Forza</small>2</div>
   <div class="piede">Q35-BLU-15 · anteprima playtest 1.4</div>
 </div><div class="carta">
   <div class="testa" style="background:#2a62b0"><div class="costo" title="costo in gemme">2</div>
     <div class="nome">Sirena dei Relitti</div></div>
   <div class="tipo">Unità, <b>Sirene</b> · Blu · Comune</div>
-  <div class="testo"><b>Fianco:</b> riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. <b>Fianco:</b> riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.</div>
   <div class="forza"><small>Forza</small>2</div>
   <div class="piede">Q35-BLU-15 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -1788,14 +1789,14 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
     <div class="nome">Vecchio Scorzadura</div></div>
   <div class="tipo">Unità, <b>Treant</b> · Nero · Rara</div>
-  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. <b>Fianco:</b> +1 Forza; se ti attacca un&#x27;Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. <b>Fianco:</b> +1 Forza; se ti attacca un&#x27;Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤1.</div>
   <div class="forza"><small>Forza</small>3</div>
   <div class="piede">NER-014 · anteprima playtest 1.4</div>
 </div><div class="carta">
   <div class="testa" style="background:#4b3d5e"><div class="costo" title="costo in gemme">3</div>
     <div class="nome">Vecchio Scorzadura</div></div>
   <div class="tipo">Unità, <b>Treant</b> · Nero · Rara</div>
-  <div class="testo">Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. <b>Fianco:</b> +1 Forza; se ti attacca un&#x27;Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Scudo <span class="spieg">(quando è il bersaglio, vince i pareggi)</span>. <b>Fianco:</b> +1 Forza; se ti attacca un&#x27;Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. <b>Ingresso a scelta:</b> quando la giochi, scegli uno: • Sconfiggi un&#x27;Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un&#x27;Unità con costo ≤1.</div>
   <div class="forza"><small>Forza</small>3</div>
   <div class="piede">NER-014 · anteprima playtest 1.4</div>
 </div><div class="carta">
@@ -1894,7 +1895,7 @@ body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1a15
   <div class="testa" style="background:#2f8a3d"><div class="costo" title="costo in gemme">4</div>
     <div class="nome">Coltellata nel Sonno</div></div>
   <div class="tipo">Tattica, <b>Goblin</b> · Verde · Rara</div>
-  <div class="testo">Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤4. Pesca 1.</div>
+  <div class="testo">Eco <span class="spieg">(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)</span>. Sconfiggi un&#x27;Unità avversaria Ruotata con costo ≤4. Pesca 1.</div>
   
   <div class="piede">VER-021 · anteprima playtest 1.4</div>
 </div><div class="carta">

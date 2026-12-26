@@ -2,7 +2,7 @@
 versione: 4.0
 basato_su: v1.4
 preset: V14
-tradotto_da: 7ed88c034b40 da707dfe6451
+tradotto_da: c180e294cb4f da707dfe6451
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
@@ -184,6 +184,10 @@ The effect of a Unit with "**Kinship**" works only if you control **another Unit
 ### Flank
 
 At the start of each attack you can rotate another upright Unit of yours with a "**Flank**" line, to help the fighter: see [The attack](#lattacco).
+
+### Echo
+
+A card with "**Echo**" can also be played **from your discard pile**, paying its cost **plus 1 gem**. Only one Echo per turn, all in gems: you can't Stoke here. A Tactic played this way then goes to the bottom of your deck; a Unit enters play as usual.
 
 ### Relics that break
 
@@ -466,6 +470,8 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
 <dt>Choice on entry</dt>
 <dd>When you play the Unit, choose one of the bulleted options: it resolves as soon as the Unit enters. You can't choose an option that would do nothing; if none is left, the Unit simply enters.</dd>
+<dt>Echo</dt>
+<dd>You can also play the card from your discard pile, paying 1 more gem and without Stoking. Only one Echo per turn. A Tactic played this way then goes to the bottom of your deck.</dd>
 <dt>Dismiss</dt>
 <dd>With {{max_units}} Units on the field you can play another by putting one of yours in the discard pile. The cost is paid entirely in gems.</dd>
 <dt>Break</dt>
@@ -583,6 +589,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 | **Flank** | At the start of an attack, another upright Unit rotates to help the fighter |
 | **Fresh** | A Unit that just entered: it doesn't attack this turn and doesn't block until your next turn |
 | **Guard** | Gems on the Leader, formed in your End and used on the opponent's turn |
+| **Echo** | A card you can also play from your discard pile, paying 1 more gem. Once per turn |
 | **Commitment** | Gems put face up into an attack, by attacker and defender |
 | **Choice on entry** | A Unit with two options: you choose one when you play it and it resolves as soon as it enters |
 | **Block** | The defender rotates one of their upright Units, which becomes the target |
