@@ -1045,7 +1045,7 @@ class GameState:
         out = []
         for cid in sorted(set(pl.discard[-d:] if d else pl.discard)):
             c = CARDS[cid]
-            if c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.r.eco_costo > pl.brace:
+            if (self.r.eco_solo_parola and not c.has("eco")) or c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.r.eco_costo > pl.brace:
                 continue
             if c.type == "unit":
                 if len(pl.units) < self.r.max_units:

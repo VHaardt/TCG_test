@@ -863,13 +863,14 @@
    ],
    "power": 3,
    "keywords": [
+    "bracconiere",
     "caccia",
-    "bracconiere"
+    "eco"
    ],
    "kw_params": {
     "bracconiere": 1
    },
-   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 1 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +1 in questo scontro)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1.",
    "rarity": "R",
    "intent": "Gancio R/V (Arden): caccia l'Unità ferma o stancata dal Verde (VER-002/009) a F4 + gemme.",
    "vanilla_delta": 1,
@@ -2874,9 +2875,12 @@
      }
     ]
    },
-   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤4. • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. Poi, se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Q-035 giro 5 (validazione4 p.6): la soglia di 2 Cicatrici non arrivava in tempo; pesca con 1.",
-   "vanilla_delta": "Tattica 2 = Stanca condizionata (≤3); conta nella Stanca economica"
+   "vanilla_delta": "Tattica 2 = Stanca condizionata (≤3); conta nella Stanca economica",
+   "keywords": [
+    "eco"
+   ]
   },
   {
    "id": "NER-012",
@@ -2955,13 +2959,14 @@
    ],
    "power": 3,
    "keywords": [
+    "eco",
     "scudo"
    ],
    "abilities": [],
    "tags": [
     "ponte"
    ],
-   "text": "Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scudo *(quando è il bersaglio, vince i pareggi)*. **Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3, sconfiggila. **Ingresso a scelta:** quando la giochi, scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤3. • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤1.",
    "intent": "Q-035 Fianco (era pesca quando si oppone): il vecchio muro resta indietro e spinge chi combatte, anche in difesa (dopo aver visto il Fianco avversario). Con NER-001 (Stirpe Treant) e le Reazioni nere la carta pescata è la Reazione del turno dopo; Q34-NER-01 la ripaga. Giro 3 Q-035: Fianco di difesa (era 'pesca 1 con 3 Cicatrici'): il vecchio muro stritola l'attaccante quando sei ferito. Treant con NER-001, NER-006, Q35-NER-01.",
    "vanilla_delta": "3 = 4−1 Scudo −1 frase +1 NC; pesca 3b",
    "fianco": {
@@ -4090,7 +4095,7 @@
      }
     ]
    },
-   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤5. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
    "intent": "Q-035 giro 4: l'Edera Stanca un grosso o pesca.",
    "vanilla_delta": 0,
    "cenere": {
@@ -4099,7 +4104,10 @@
       "op": "seal"
      }
     ]
-   }
+   },
+   "keywords": [
+    "eco"
+   ]
   },
   {
    "id": "VER-013",
@@ -4465,9 +4473,12 @@
      }
     ]
    },
-   "text": "Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Sconfiggi un'Unità avversaria Ruotata con costo ≤4. Pesca 1.",
    "intent": "Rimozione forte su chi ha agito, entro la regola 9 (costo ≤4).",
-   "vanilla_delta": 0
+   "vanilla_delta": 0,
+   "keywords": [
+    "eco"
+   ]
   },
   {
    "id": "VER-022",
@@ -5809,8 +5820,11 @@
      }
     ]
    },
-   "text": "Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
-   "intent": "Q-035 giro 4: rimanda e pesca; accende il Baluardo BLU-008 e il Mantice Q34-ROS-01 (Risonanza Tattica)."
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. Un'Unità avversaria Ruotata con costo ≤3 torna in mano al suo proprietario. Se il tuo mazzo non è vuoto, pesca 1.",
+   "intent": "Q-035 giro 4: rimanda e pesca; accende il Baluardo BLU-008 e il Mantice Q34-ROS-01 (Risonanza Tattica).",
+   "keywords": [
+    "eco"
+   ]
   },
   {
    "id": "Q34-NER-01",
@@ -5953,9 +5967,11 @@
    ],
    "rarity": "C",
    "power": 2,
-   "keywords": [],
+   "keywords": [
+    "eco"
+   ],
    "abilities": [],
-   "text": "**Ingresso a scelta:** quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. **Ingresso a scelta:** quando la giochi, scegli uno: • Riprendi in mano dai tuoi Scarti un'Unità con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Fianco:** +1 Forza; metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
    "intent": "Q-035 Fianco (ex Scia Tattica): il corvo si posa accanto a chi combatte e becca la tomba avversaria, togliendo il bersaglio a Esumare, Riarde e ai recuperi dell'avversario (lo stesso verbo di Q34-NER-11). Non-morto per la Stirpe di NER-005 e Q35-NER-03.",
    "fianco": {
     "power": 1,
@@ -7996,9 +8012,11 @@
    ],
    "rarity": "C",
    "power": 2,
-   "keywords": [],
+   "keywords": [
+    "eco"
+   ],
    "abilities": [],
-   "text": "**Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
+   "text": "Eco *(puoi giocarla anche dai tuoi Scarti pagando 1 gemma in più; una sola Eco per turno; una Tattica giocata così va poi in fondo al tuo mazzo)*. **Fianco:** riprendi in mano dai tuoi Scarti una Reazione con costo ≤2.",
    "intent": "Q-035 giro 12, Sirene (canto): invece di attaccare canta e ridà una Reazione per il turno dopo; è la terza Sirena di Maera, così la Stirpe della Cantatrice Q35-BLU-01 e della Sirena delle Secche Q35-BLU-14 si accende più spesso.",
    "fianco": {
     "power": 0,
