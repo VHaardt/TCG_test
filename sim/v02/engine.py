@@ -1086,7 +1086,7 @@ class GameState:
     def can_potenziare(self, a, c):
         """Q-035 giro 23, Potenziare: una volta per turno, una carta con Cenere si gioca pagando
         potenzia_extra gemme in più, e dopo il suo effetto si risolve anche la sua Cenere."""
-        return (self.r.potenzia_extra > 0 and not self.potenziato and bool(c.cenere)
+        return (self.r.potenzia_extra > 0 and not self.potenziato and bool(c.cenere) and c.type in self.r.potenzia_tipi
                 and c.cost + self.r.potenzia_extra <= self.p[a].brace)
 
     def can_attizzare(self, a):
