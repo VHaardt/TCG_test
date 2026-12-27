@@ -1953,3 +1953,31 @@ def test_q035_giro23_potenziare_risolve_anche_la_cenere():
     assert s.clone().potenziato
     s.p[a].hand.append(t)
     assert not any("potenzia" in x[3:] for x in s.legal_actions())
+
+
+def test_q035_giro27_richiamo_seconda_carta_costa_uno_in_meno():
+    """Richiamo (giro 27, spento di default): una volta per turno, dalla seconda carta giocata nel turno, 1 gemma in meno."""
+    u1 = _card("t35g27_a", cost=1, power=1)
+    u2 = _card("t35g27_b", cost=2, power=2)
+    s = _q35(richiamo="seconda")
+    a = s.active
+    s.p[a].units.clear()
+    s.p[a].hand += [u1, u2]
+    s.p[a].brace = 2
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u1 and len(x) <= 4][0])
+    assert s.p[a].brace == 1
+    assert any(x[0] == "play" and x[1] == u2 for x in s.legal_actions())
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u2 and len(x) <= 4][0])
+    assert s.p[a].brace == 0 and s.richiamo_usato and s.clone().giocate_turno == 2
+
+
+def test_q035_giro27_richiamo_razza():
+    u1 = _card("t35g27_c", cost=1, power=1, race="Nani")
+    u2 = _card("t35g27_d", cost=2, power=2, race="Nani")
+    s = _q35(richiamo="razza")
+    a = s.active
+    s.p[a].hand += [u1, u2]
+    s.p[a].brace = 2
+    assert not s.richiamo_ok(a, E.CARDS[u2])
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u1 and len(x) <= 4][0])
+    assert s.richiamo_ok(a, E.CARDS[u2])
