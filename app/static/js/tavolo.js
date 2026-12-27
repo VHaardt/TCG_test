@@ -247,6 +247,13 @@ function stirpeHTML(el) {
   const amici = [...new Set(g.unita.filter((u) => CARTA[u.id].razza === c.razza && `${ent?.split(":")[0]}:${u.uid}` !== ent && (!insieme || u.nuova)).map((u) => nomeC(u.id)))];
   return `<p class="scia-perche ${amici.length ? "si" : ""}"><b>Stirpe ${amici.length ? "accesa" : "spenta"}.</b> ${amici.length ? `La accende ${esc(amici[0])}.` : insieme ? `Prima deve entrare, in questo turno, un'altra Unità di razza ${esc(c.razza)}.` : `Serve un'altra Unità in campo di razza ${esc(c.razza)}.`}</p>`;
 }
+// Richiamo: una volta per turno la seconda Unità della stessa razza costa 1 gemma in meno
+function richiamoHTML(el) {
+  const id = el.dataset.mano;
+  if (!id || !(id in P_costi) || !P || P.fine || !el.closest("#tavolo")) return "";
+  const amica = P.io.unita.find((u) => CARTA[u.id].razza === CARTA[id].razza);
+  return `<p class="scia-perche si"><b>Richiamo: adesso costa ${plurale(P_costi[id], "gemma", "gemme")}, 1 in meno.</b>${amica ? ` La chiama ${esc(nomeC(amica.id))}.` : ""}</p>`;
+}
 // un'Unità che, giocata adesso, sprecherebbe il suo effetto d'entrata
 function avuotoHTML(el) {
   const xs = el.dataset.mano && attivo() ? P.azioni.filter((a) => a.gruppo === "gioca" && !a.eco && a.carta === el.dataset.mano) : [];
@@ -316,14 +323,14 @@ function spiegaVite(g) {
   else if (fresche >= Rg.saldo) t = `In questo turno non perde altre Vite`;
   return t ? `<p class="l-stato ${rosso ? "rosso" : ""}">${t}</p>` : "";
 }
-let P_eco = [], P_regole = { saldo: 2 }, P_forze = {}, P_scarti = { io: [], avv: [] };      // Scarti dalla cima in giù
+let P_eco = [], P_regole = { saldo: 2 }, P_forze = {}, P_costi = {}, P_scarti = { io: [], avv: [] };      // Scarti dalla cima in giù
 
 function disponiMano(mano, prime) {
   const visti = {}, n = mano.length;
   riconcilia($("#mano"), mano.map((id, k) => {
     visti[id] = (visti[id] || 0) + 1;
     const off = k - (n - 1) / 2;
-    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""} ${P_eco.includes(id) ? "fa-eco" : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)) + '<i class="zona"></i>',
+    return { k: `${id}/${visti[id]}`, cl: `in-mano ${CARTA[id]?.scia?.length ? (CARTA[id].scia.some((t) => prime.includes(t)) ? "scia-si" : "scia-no") : ""} ${P_eco.includes(id) ? "fa-eco" : ""}`, dati: { mano: id, card: id, spiega: "1" }, html: cartaHTML(id).replace(` data-card="${id}"`, "").replace(/<div class="c-forza" title="Forza"><b>\d+/, (x) => (P_forze[id] ? `<div class="c-forza su" title="La Forza con cui entrerebbe adesso"><b>${P_forze[id]}` : x)).replace(/<div class="c-costo" title="Costo"><b>\d+/, (x) => (id in P_costi ? `<div class="c-costo meno" title="Con Richiamo costa 1 gemma in meno"><b>${P_costi[id]}` : x)) + '<i class="zona"></i>',
       stile: `--o:${off};--n:${Math.max(n, 1)};z-index:${k + 1}` };
   }));
   $$("#mano .nata").forEach((el, k) => { el.classList.remove("nata"); muovi(el, [{ translate: "40vw -10vh", rotate: "25deg", opacity: 0 }, { translate: "0 0", rotate: "0deg", opacity: 1 }], 420, { delay: k * 60 * ritmo(), fill: "backwards" }); });
@@ -331,7 +338,7 @@ function disponiMano(mano, prime) {
 
 function disegna(p, scelte, prima = P) {
   P_eco = p.risuonano || [];
-  P_regole = p.regole; P_forze = p.io.forza_mano || {}; P_scarti = { io: [...p.io.scarti].reverse(), avv: [...p.avversario.scarti].reverse() };
+  P_regole = p.regole; P_forze = p.io.forza_mano || {}; P_costi = p.io.costo_mano || {}; P_scarti = { io: [...p.io.scarti].reverse(), avv: [...p.avversario.scarti].reverse() };
   mira = null; chiudiMenu(); nascondiAnteprima();
   const stesso = prima && prima.io ? prima : null;
   pannelloLeader(p.avversario, p.nomi.avversario, "avv", stesso && stesso.avversario);
@@ -552,7 +559,7 @@ function intenzioni(azioni) {
     if (!k || a.bloccata) continue;
     const base = pulito(a.testo.split("→")[0].split(" · paghi")[0]).trim();
     const sub = (a.gruppo === "abilita" ? `abilita:${base}` : a.gruppo) + (a.modo ? `|${a.modo}` : "") + (a.pagamento ? `|${a.pagamento}` : "");
-    const m = a.eco || CARTA[a.carta] && CARTA[a.carta].costo - (a.cicatrice || a.attizza ? 1 : 0);
+    const m = a.gruppo === "gioca" ? a.costo : null;
     const paga = (a.pagamento || "").replace(/(, )?Attizzi una carta al posto di 1 gemma/, "");      // lo dice già «Gioca Attizzando»
     const titolo = ({ gioca: `Gioca${a.eco ? " con Eco" : ""}${a.attizza ? " Attizzando" : ""}${m != null ? ` (${m} ${m === 1 ? "gemma" : "gemme"})` : ""}${a.modo ? `: ${breve(a.modo)}` : ""}${a.congedo != null ? " al posto di una tua Unità" : ""}`, spezza: `Spezza e perdi la Reliquia: ${a.effetto}${a.vuota ? " Ora però non c'è niente da riprendere." : ""}`, attacca: "Attacca", attizza: a.sola ? `Attizza senza giocarla${a.effetto ? `: ${a.effetto}` : ": va negli Scarti e basta."}${a.vuota ? " Adesso non farebbe niente." : ""}` : `Attizza ${nomeC(a.carta)}`, rimargina: `Rimargina${/(\d+) Brace/.test(a.testo) ? ` (${plurale(+a.testo.match(/(\d+) Brace/)[1], "gemma", "gemme")})` : ""}: torna in mano`, opposizione: "Opponi" }[a.gruppo] || base.replace(/^⟳ .*?\((\d+) Brace\):?\s*/, (_, n) => `Usa l'abilità${+n ? ` (${n} Brace)` : ""}: `).replace(/: $/, ""))
       + (paga ? `, ${pulito(paga)}` : "");
@@ -679,7 +686,8 @@ function percheNo(el) {
   if (c) {
     if (c.tipo === "Reazione") return `Si gioca mentre vieni attaccato e si paga con la Guardia (${c.costo}).`;
     if (!P.attivo_sei_tu || P.combattimento) return "Si gioca nel tuo turno, fuori dagli attacchi.";
-    if (c.costo > P.io.brace) return `Costa ${plurale(c.costo, "gemma", "gemme")} e ne hai ${P.io.brace}.`;
+    const costo = P_costi[id] ?? c.costo;
+    if (costo > P.io.brace) return `Costa ${plurale(costo, "gemma", "gemme")} e ne hai ${P.io.brace}.`;
     if (c.tipo === "Reliquia" && P.io.reliquie.length >= P.regole.reliquie) return `Hai già ${P.io.reliquie.length} Reliquie, il massimo.`;
     if (/^Raddrizza (?:una|un'altra) tua Unità/.test(c.testo) && P.io.unita.every((x) => x.pronta)) return "Adesso manca il bersaglio. Serve una tua Unità Ruotata.";
     const serve = c.tipo === "Tattica" && c.testo.replace(/\s*\*\([^)]*\)\*/g, "").match(/(?:^|\. )(?:Stanca |Sconfiggi )?(un'Unità avversaria(?: Pronta| Ruotata)?(?: con costo ≤\d+)?)/i);
