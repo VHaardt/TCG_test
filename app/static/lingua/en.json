@@ -3,6 +3,10 @@
 "frasi": {
 "Eco dagli Scarti": "Echo from the discard pile",
 "Eco": "Echo",
+"Con Richiamo costa 1 gemma in meno": "With Rally it costs 1 gem less",
+"Richiamo: adesso costa {1}, 1 in meno.": "Rally: it now costs {1}, 1 less.",
+"La chiama {1}.": "Called by {1}.",
+"Richiamo: {1} paga 1 gemma in meno": "Rally: {1} pays 1 gem less",
 "Eco dagli Scarti: Gioca {1} ({#2} Brace)": "Echo from the discard pile: Play {1} ({2} Embers)",
 "Gioca con Eco": "Play with Echo",
 "{1} gioca con Eco": "{1} plays with Echo",

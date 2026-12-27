@@ -1385,7 +1385,7 @@ def test_eco_si_gioca_dagli_scarti_con_i_suoi_modi():
     _unita(s, 1 - q, "BLU-001", True)
     voci = [(a, core.etichetta(s, q, a)) for a in s.legal_actions() if a[0] in ("play", "eco")]
     eco = [e for a, e in voci if a[0] == "eco"]
-    assert {e["carta"] for e in eco} == {"VER-012", "Q34-NER-04"} and all(e["gruppo"] == "gioca" and e["eco"] == 3 for e in eco)
+    assert {e["carta"] for e in eco} == {"VER-012", "Q34-NER-04"} and all(e["gruppo"] == "gioca" and e["costo"] == 3 for e in eco)
     assert sum(e["carta"] == "Q34-NER-04" for e in eco) == 2 and all(e.get("modo") for e in eco)      # anche con Eco si sceglie la voce
     assert not any(e.get("eco") for a, e in voci if a[0] == "play")
     s.log = s.log or []
@@ -1393,3 +1393,22 @@ def test_eco_si_gioca_dagli_scarti_con_i_suoi_modi():
     core.passo(s, next(a for a, e in voci if e.get("eco") and e["carta"] == "VER-012" and e["bersaglio"]))
     assert [e["t"] for e in core.eventi(s.log, q, k)][:2] == ["eco", "gioca"]
     assert "VER-012" not in s.p[q].discard and s.p[q].deck[0] == "VER-012" and not any(a[0] == "eco" for a in s.legal_actions())
+
+
+def test_richiamo_il_costo_scontato_e_quello_che_si_paga():
+    s, q = _campo()
+    s.log = []
+    s.p[q].hand[:] = ["ROS-005", "ROS-011", "ROS-015", "VER-005"]
+    assert core.vista_giocatore(s, q, True)["costo_mano"] == {}
+    _unita(s, q, "ROS-011", True)
+    assert core.vista_giocatore(s, q, True)["costo_mano"] == {"ROS-005": 0, "ROS-011": 1, "ROS-015": 2}
+    for act in [a for a in s.legal_actions() if a[0] == "play"]:             # l'etichetta dice sempre quello che si paga
+        c = s.clone()
+        prima = c.p[q].brace
+        c.step(act)
+        if c.phase == "brucia":
+            c.step(c.legal_actions()[0])
+        assert core.etichetta(s, q, act)["costo"] == prima - c.p[q].brace, act
+    core.passo(s, next(a for a in s.legal_actions() if a[0] == "play" and a[1] == "ROS-015"))
+    assert "Richiamo: Anna paga 1 gemma in meno" in [x["testo"] for x in core.cronaca(s.log, ["Anna", "Anna"], q)]
+    assert core.vista_giocatore(s, q, True)["costo_mano"] == {}

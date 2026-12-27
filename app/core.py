@@ -1199,11 +1199,16 @@ def passo(s, act):
         if accesa and _impronta(s) != prima:
             s.log.insert(n0, f"    P{q + 1}: {CARDS[cid].name} attiva la Stirpe")
     s.fire = fire
+    richiamo = s.richiamo_usato
     try:
         s.step(act)
     finally:
         del s.fire
     log = s.log
+    if s.richiamo_usato and not richiamo:                   # il motore tace lo sconto: lo dice la riga dopo la giocata
+        n = next((n for n in range(k, len(log)) if EVENTI_RX["gioca"].search(log[n])), None)
+        if n is not None:
+            log.insert(n + 1, f"    Richiamo: {log[n].split()[0]} paga 1 gemma in meno")
     if conto:
         n = next((n for n in range(k, len(log)) if EVENTI_RX["scontro"].search(log[n])), None)
         if n is not None:
@@ -1539,6 +1544,7 @@ def vista_giocatore(s, q, mio):
     if mio:
         out["mano"] = list(pl.hand)
         out["forza_mano"] = forza_mano(s, q)
+        out["costo_mano"] = {x: s.cost_of(q, CARDS[x]) for x in set(pl.hand) if s.richiamo_ok(q, CARDS[x])} if s.active == q else {}
     return out
 
 
@@ -1951,6 +1957,15 @@ def etichetta(s, q, act):
     return out
 
 
+def costo_giocata(s, act):
+    """(gemme che la giocata costa davvero, se c'è lo sconto di Richiamo): conta anche chi Attizza, paga con una
+    Cicatrice o fa Eco."""
+    c = CARDS[act[1]]
+    paga = int(len(act) > 4 and act[4] in ("brucia", "cicatrice"))
+    sconto = c.cost - paga >= 1 and s.richiamo_ok(s.active, c)
+    return c.cost - paga - sconto + (s.r.eco_costo if act[0] == "eco" else 0), sconto
+
+
 def _etichetta(s, q, act):
     k = act[0]
     a = s.active
@@ -1962,8 +1977,8 @@ def _etichetta(s, q, act):
         spec, bers = engine.split_target(c.id, act[2])
         if bers is not None:
             t = _verso(s, q, spec, bers)
-        out = {"gruppo": "gioca", "testo": f"Gioca {c.name} ({c.cost} Brace){t}", "carta": c.id,
-               "bersaglio": _ref(q, spec, bers)}
+        out = {"gruppo": "gioca", "testo": f"Gioca {c.name} ({costo_giocata(s, act)[0]} Brace){t}", "carta": c.id,
+               "bersaglio": _ref(q, spec, bers), "costo": costo_giocata(s, act)[0]}
         if entra_a_vuoto(s, act):
             out["vuota"] = True
         if (c.play or {}).get("modes") and isinstance(act[2], tuple):   # carta con scelta: ogni voce è un'azione a parte
@@ -1974,8 +1989,9 @@ def _etichetta(s, q, act):
     if k == "eco":                                          # Q-035 giro 20: Eco, la stessa giocata ma dagli Scarti
         out = _etichetta(s, q, ("play",) + tuple(act[1:]))
         out.pop("vuota", None)
-        out["eco"] = CARDS[act[1]].cost + s.r.eco_costo    # quante gemme costa in tutto
-        out["testo"] = "Eco dagli Scarti: " + out["testo"].replace(f"({CARDS[act[1]].cost} Brace)", f"({CARDS[act[1]].cost + s.r.eco_costo} Brace)")
+        out["eco"] = True
+        out["costo"] = costo_giocata(s, act)[0]             # quante gemme costa in tutto
+        out["testo"] = "Eco dagli Scarti: " + out["testo"].replace(f"({costo_giocata(s, ('play',) + tuple(act[1:]))[0]} Brace)", f"({out['costo']} Brace)")
         return out
     if k == "spezza":
         c = CARDS[act[1]]
