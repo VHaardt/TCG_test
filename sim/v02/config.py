@@ -103,6 +103,7 @@ class Rules2:
     eco_solo_parola: bool = False      # Q-035 giro 20: Eco solo sulle carte con la parola chiave "eco"
     potenzia_extra: int = 0            # Q-035 giro 23, Potenziare: >0 = una volta per turno, giocando una carta con Cenere paghi N gemme in più e ne risolvi anche la Cenere
     potenzia_tipi: tuple = ("unit", "relic", "tactic")   # Q-035 giro 24: tipi di carta che si possono Potenziare
+    richiamo: str = ""                 # Q-035 giro 27, Richiamo: una volta per turno 1 gemma in meno: "seconda" = dalla seconda carta giocata nel turno; "razza" = un'Unità se controlli già un'Unità della sua razza
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
@@ -194,7 +195,8 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       mazzo_vuoto_per_turno=True,   # Q-035 giro 3
                       scintilla_extra_rounds=(),   # Q-035 giro 9: con forte3 G1 39% → 50,7% senza la gemma dei dispari dal 7
                       eco_costo=1, eco_profondita=0, eco_solo_parola=True,   # Q-035 giro 20: Eco come parola chiave
-                      eco_tipi=("tactic", "relic", "unit"))
+                      eco_tipi=("tactic", "relic", "unit"),
+                      richiamo="razza")   # Q-035 giro 27: Richiamo, un'Unità della razza di una tua Unità in campo costa 1 in meno (una volta per turno)
 
 
 def rules_from(spec, base=B0):

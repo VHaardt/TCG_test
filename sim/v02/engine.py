@@ -207,7 +207,8 @@ def new_stats():
         "setacci": [0, 0], "congedi": [0, 0], "attizza_sola": [0, 0],
         "fianco": [{}, {}], "risonanze": [{}, {}], "cenere": [{}, {}],   # Q-035
         "modi": [{}, {}],
-        "potenziate": [{}, {}],         # Q-035 giro 23: carte Potenziate
+        "potenziate": [{}, {}],
+        "richiamo": [{}, {}],           # Q-035 giro 27: carte giocate con lo sconto di Richiamo         # Q-035 giro 23: carte Potenziate
         "eco": [{}, {}],                # Q-035 giro 19: carte rigiocate con Eco               # Q-035 giro 16: "<carta>|<modo>" scelto (Tattiche modali e Ingresso a scelta)
         "stirpe": [{}, {}],             # Q-035 giro 8: "<razza>|<carta>|accesa" / "|spenta", ogni volta che una Stirpe conta
         "scia": [{}, {}],               # Q-034: carte con Scia giocate a Scia accesa / spenta              # Q-034 giro 5: Setaccio usato
@@ -243,6 +244,9 @@ class GameState:
         self.raddrizzate = set()    # Q-035: Unità già raddrizzate da un effetto in questo turno
         self.reliquie_usate = set()  # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.eco_usato = False       # Q-035 giro 19: Eco già usato in questo turno
+        self.richiamo_usato = False   # Q-035 giro 27: sconto di Richiamo già usato in questo turno
+        self._rich = None            # Q-035 giro 27: Richiamo deciso quando si sceglie la giocata (prima di Congedo o sacrifici)
+        self.giocate_turno = 0       # Q-035 giro 27: carte giocate in questo turno
         self.potenziato = False      # Q-035 giro 23: Potenziare già usato in questo turno
         self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
@@ -269,6 +273,9 @@ class GameState:
         s.raddrizzate = set(self.raddrizzate)
         s.reliquie_usate = set(self.reliquie_usate)
         s.eco_usato = self.eco_usato
+        s.richiamo_usato = self.richiamo_usato
+        s._rich = self._rich
+        s.giocate_turno = self.giocate_turno
         s.potenziato = self.potenziato
         s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
@@ -666,6 +673,7 @@ class GameState:
         self.passati, self.raddrizzate, self.entrate = [], set(), set()
         self.reliquie_usate = set()                         # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.eco_usato = False                              # Q-035 giro 19: Eco, una volta per turno
+        self.richiamo_usato, self.giocate_turno = False, 0   # Q-035 giro 27: Richiamo
         self.potenziato = False                             # Q-035 giro 23: Potenziare, una volta per turno
         self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
@@ -958,7 +966,7 @@ class GameState:
             c = CARDS[cid]
             if c.type == "reaction":
                 continue
-            normal = c.cost <= pl.brace
+            normal = self.cost_of(a, c) <= pl.brace
             burn = self.can_burn(a, c)                      # R-028: la stessa giocata, con 1 gemma pagata da una carta bruciata
             sfregio = self.can_sfregio(a, c)                # Q-033: la stessa giocata, con 1 gemma pagata da una Cicatrice dritta
             if not (normal or burn or sfregio):
@@ -1082,6 +1090,21 @@ class GameState:
         pl = self.p[a]
         return (self.can_attizzare(a) and c.cost >= 1 and c.cost - 1 <= pl.brace
                 and len(pl.hand) >= max(2, self.r.bruciare_min_mano))
+
+    def richiamo_ok(self, a, c):
+        """Q-035 giro 27, Richiamo: una volta per turno una carta costa 1 gemma in meno ("seconda": se hai già
+        giocato una carta in questo turno; "razza": un'Unità, se controlli già un'Unità della sua razza)."""
+        m = self.r.richiamo
+        if not m or self.richiamo_usato or c.cost < 1 or c.type == "reaction":
+            return False
+        if m == "seconda":
+            return self.giocate_turno >= 1
+        if m == "razza":
+            return c.type == "unit" and bool(c.race) and any(CARDS[u.cid].race == c.race for u in self.p[a].units)
+        return False
+
+    def cost_of(self, a, c):
+        return c.cost - int(self.richiamo_ok(a, c))
 
     def can_potenziare(self, a, c):
         """Q-035 giro 23, Potenziare: una volta per turno, una carta con Cenere si gioca pagando
@@ -1240,6 +1263,7 @@ class GameState:
         if k == "end":
             self.end_turn()
         elif k == "play":
+            self._rich = self.richiamo_ok(a, CARDS[act[1]])  # Q-035 giro 27: lo sconto vale com'era quando l'hai scelta
             if len(act) > 4 and act[4] == "cicatrice":      # Q-033: una Cicatrice dritta paga 1 gemma
                 sc = self.scar_to_spend(a)
                 pl.scars.remove(sc)
@@ -1434,7 +1458,13 @@ class GameState:
         pl = self.p[a]
         c = CARDS[cid]
         pl.hand.remove(cid)
-        pl.brace -= c.cost - burn
+        sl = (self.richiamo_ok(a, c) if self._rich is None else self._rich) and c.cost - burn >= 1   # Q-035 giro 27: Richiamo
+        self._rich = None
+        if sl:
+            self.richiamo_usato = True
+            self.stat_add("richiamo", a, cid)
+        pl.brace -= c.cost - burn - int(sl)
+        self.giocate_turno += 1
         self.stat_add("cards_played", a, cid)
         if self.stats is not None:                          # Q-034: la Scia della carta è accesa quando la giochi?
             for t in scia_types(cid):

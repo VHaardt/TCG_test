@@ -2,7 +2,7 @@
 versione: 4.0
 basato_su: v1.4
 preset: V14
-tradotto_da: c180e294cb4f da707dfe6451
+tradotto_da: cbb3efdf0e86 da707dfe6451
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
@@ -180,6 +180,10 @@ P1 doesn't Stoke in round 1. A Stoked card can't return to hand or to play in th
 ### Kinship
 
 The effect of a Unit with "**Kinship**" works only if you control **another Unit of the same race**. One is enough.
+
+### Rally
+
+Race also matters for cost: **once per turn**, a Unit costs **1 gem less** if you already control a Unit of **its same race**. Two Dwarves in a row, two Sirens in a row: the second one arrives sooner.
 
 ### Flank
 
@@ -466,6 +470,8 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 <dd>The effect a card has when you <strong>Stoke</strong> it. If you play it normally it doesn't count.</dd>
 <dt>Kinship</dt>
 <dd>The effect works only if you control another Unit of the same race.</dd>
+<dt>Rally</dt>
+<dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race.</dd>
 <dt>Flank</dt>
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
 <dt>Choice on entry</dt>
@@ -596,6 +602,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 | **Parry** | Each committed Guard gem that doesn't pay for a Reaction: +{{parata_per_gemma}} to defense |
 | **Character** | A Unit or a Leader |
 | **Heal** | Once per turn, 1 Ember: take an upright Scar back into hand |
+| **Rally** | Once per turn, a Unit costs 1 gem less if you already control a Unit of its race |
 | **Resonance** | An effect that triggers, once per turn, when you play another card of that type |
 | **Awakening** | The Leader turns to its Awakened side when it has {{awaken_at_life}} Lives or fewer |
 | **Round** | One turn of P1 plus one turn of P2 |
