@@ -99,6 +99,7 @@ class Rules2:
                                        # pagando questo in più; la Tattica poi va in fondo al mazzo (0 = spenta)
     eco_profondita: int = 1            # Q-035 giro 19: Eco guarda le prime N carte degli Scarti (0 = tutti)
     eco_tipi: tuple = ("tactic", "relic")   # Q-035 giro 19: tipi di carta che Eco può rigiocare
+    eco_extra: int = -1                # Q-035 giro 31: gemme in più per Eco (-1 = eco_costo; 0 = Eco al costo stampato)
     eco_costo_min: int = 0             # Q-035 giro 19: Eco solo su carte con costo stampato ≥ questo
     eco_solo_parola: bool = False      # Q-035 giro 20: Eco solo sulle carte con la parola chiave "eco"
     potenzia_extra: int = 0            # Q-035 giro 23, Potenziare: >0 = una volta per turno, giocando una carta con Cenere paghi N gemme in più e ne risolvi anche la Cenere

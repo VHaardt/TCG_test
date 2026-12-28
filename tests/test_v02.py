@@ -2010,3 +2010,8 @@ def test_q035_giro29_intesa_modo_che_si_apre_con_la_razza():
     assert modi() == {0, 1}
     s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u and len(x) <= 4][0])
     assert modi() == {0, 1, 2}
+
+
+def test_q035_giro31_eco_extra_zero_rigioca_al_costo_stampato():
+    assert _q35(eco_costo=1).eco_extra() == 1
+    assert _q35(eco_costo=1, eco_extra=0).eco_extra() == 0
