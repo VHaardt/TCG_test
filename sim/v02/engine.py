@@ -879,6 +879,10 @@ class GameState:
                         acts.append(("parry", k, r))
         return acts
 
+    def eco_extra(self):
+        """Q-035 giro 31: gemme in più di una giocata con Eco."""
+        return self.r.eco_costo if self.r.eco_extra < 0 else self.r.eco_extra
+
     def _unit_modes(self, a, c):
         """Q-035 giro 16, Ingresso a scelta: un'Unità con play.modes entra con uno dei modi, a scelta.
         Se nessun modo ha effetto entra senza (None)."""
@@ -1066,7 +1070,7 @@ class GameState:
         out = []
         for cid in sorted(set(pl.discard[-d:] if d else pl.discard)):
             c = CARDS[cid]
-            if (self.r.eco_solo_parola and not c.has("eco")) or c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.r.eco_costo > pl.brace:
+            if (self.r.eco_solo_parola and not c.has("eco")) or c.type not in self.r.eco_tipi or c.type == "reaction" or c.cost < self.r.eco_costo_min or c.cost + self.eco_extra() > pl.brace:
                 continue
             if c.type == "unit":
                 if len(pl.units) < self.r.max_units:
@@ -1304,7 +1308,7 @@ class GameState:
             cid = act[1]
             del pl.discard[len(pl.discard) - 1 - pl.discard[::-1].index(cid)]   # la copia più in alto
             pl.hand.append(cid)
-            pl.brace -= self.r.eco_costo
+            pl.brace -= self.eco_extra()
             self.eco_usato = True
             self.stat_add("eco", a, cid)
             self.say(f"  P{a+1} fa Eco: {CARDS[cid].name} dagli Scarti")
@@ -1419,6 +1423,10 @@ class GameState:
             R["giocata_carta"] = R.get("giocata_carta", 0) + 1
         if act[0] == "end":                                 # Q-035 giro 19: Brace rimasta a fine fase principale
             R["brace_fine"] = R.get("brace_fine", 0) + self.p[a].brace
+            if any(x[0] == "eco" for x in legal):           # Q-035 giro 31: Eco possibile ma non usata a fine turno
+                R["eco_lasciata"] = R.get("eco_lasciata", 0) + 1
+            if any(CARDS[x].has("eco") for x in self.p[a].discard):
+                R["eco_in_scarti"] = R.get("eco_in_scarti", 0) + 1
         uso = ("play:" + CARDS[act[1]].type if act[0] == "play" else act[0]) if act[0] in ("play", "attizza", "ability", "spezza", "eco") else None
         if uso:                                             # Q-035 giro 16: usi diversi della mano nello stesso turno
             us = (uso,) + (("modo",) if act[0] == "play" and isinstance(act[2], tuple) and act[2] and act[2][0] == "modo" else ()) \
