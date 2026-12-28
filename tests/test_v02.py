@@ -1981,3 +1981,32 @@ def test_q035_giro27_richiamo_razza():
     assert not s.richiamo_ok(a, E.CARDS[u2])
     s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u1 and len(x) <= 4][0])
     assert s.richiamo_ok(a, E.CARDS[u2])
+
+
+def test_q035_giro28_richiamo_intreccio_dopo_una_tattica():
+    u1 = _card("t35g28_a", cost=1, power=1, race="Nani")
+    u2 = _card("t35g28_b", cost=2, power=2, race="Nani")
+    t = _card("t35g28_t", type="tactic", cost=0, power=None, play={"do": [{"op": "draw", "n": 1}]})
+    s = _q35(richiamo="intreccio")
+    a = s.active
+    s.p[a].hand += [u1, u2, t]
+    s.p[a].brace = 3
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u1 and len(x) <= 4][0])
+    assert not s.richiamo_ok(a, E.CARDS[u2])
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == t][0])
+    assert s.richiamo_ok(a, E.CARDS[u2]) and s.clone().tipi_turno >= {"tactic"}
+
+
+def test_q035_giro29_intesa_modo_che_si_apre_con_la_razza():
+    u = _card("t35g29_u", cost=1, power=1, race="Nani")
+    t = _card("t35g29_t", type="tactic", cost=0, power=None, play={"modes": [
+        {"do": [{"op": "draw", "n": 1}]}, {"do": [{"op": "draw", "n": 2}]},
+        {"if": [{"has_race": "Nani"}], "do": [{"op": "draw", "n": 3}]}]})
+    s = _q35()
+    a = s.active
+    s.p[a].hand += [u, t]
+    s.p[a].brace = 3
+    modi = lambda: {x[2][1] for x in s.legal_actions() if x[0] == "play" and x[1] == t and isinstance(x[2], tuple)}
+    assert modi() == {0, 1}
+    s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == u and len(x) <= 4][0])
+    assert modi() == {0, 1, 2}

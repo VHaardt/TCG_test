@@ -247,6 +247,7 @@ class GameState:
         self.richiamo_usato = False   # Q-035 giro 27: sconto di Richiamo già usato in questo turno
         self._rich = None            # Q-035 giro 27: Richiamo deciso quando si sceglie la giocata (prima di Congedo o sacrifici)
         self.giocate_turno = 0       # Q-035 giro 27: carte giocate in questo turno
+        self.tipi_turno = set()      # Q-035 giro 28: tipi di carta giocati in questo turno
         self.potenziato = False      # Q-035 giro 23: Potenziare già usato in questo turno
         self.fresche = set()        # Q-035 giro 6, Fresca: (owner, uid) entrate dopo l'ultimo turno del proprietario
         self.entrate = set()        # Q-035 giro 5: Unità entrate in questo turno (condizione stirpe_turno)
@@ -276,6 +277,7 @@ class GameState:
         s.richiamo_usato = self.richiamo_usato
         s._rich = self._rich
         s.giocate_turno = self.giocate_turno
+        s.tipi_turno = set(self.tipi_turno)
         s.potenziato = self.potenziato
         s.fresche = set(self.fresche)
         s.entrate = set(self.entrate)
@@ -495,6 +497,8 @@ class GameState:
                 return False
             if k == "played_cost_ge" and ctx.get("played_cost", -1) < v:
                 return False
+            if k == "has_race" and not any(CARDS[u.cid].race == v for u in self.p[q].units):   # Q-035 giro 29
+                return False
             if k not in CONDS:
                 raise ValueError(f"condizione sconosciuta in v0.2: {k}")
         return True
@@ -674,6 +678,7 @@ class GameState:
         self.reliquie_usate = set()                         # Q-035 giro 15: ⟳ delle Reliquie usate in questo turno
         self.eco_usato = False                              # Q-035 giro 19: Eco, una volta per turno
         self.richiamo_usato, self.giocate_turno = False, 0   # Q-035 giro 27: Richiamo
+        self.tipi_turno = set()
         self.potenziato = False                             # Q-035 giro 23: Potenziare, una volta per turno
         self.fresche = {f for f in self.fresche if f[0] != a}   # Q-035 giro 6: le tue Unità non sono più Fresche
         self.rimmed = False                                 # Q-032: Rimarginare, una volta per turno se non ruota
@@ -888,6 +893,8 @@ class GameState:
         """Q-034: a Tactic (or a mode) can't be played to no effect. Always for Esumare / Stritola una Reliquia / Sigilla;
         with no_giocate_a_vuoto (1.3) also for Riprendi, pescate and ops whose condition (e.g. Scia) is off."""
         ops = sp.get("do", [])
+        if not self.cond_ok(a, sp.get("if"), {}):           # Q-035 giro 29: modo che si apre solo con una condizione
+            return False
         if "target" in sp:
             return True
         full = self.r.no_giocate_a_vuoto
@@ -1099,7 +1106,9 @@ class GameState:
             return False
         if m == "seconda":
             return self.giocate_turno >= 1
-        if m == "razza":
+        if m in ("razza", "intreccio"):                     # giro 28, "intreccio": solo dopo una Tattica o una Reliquia nel turno
+            if m == "intreccio" and not self.tipi_turno & {"tactic", "relic"}:
+                return False
             return c.type == "unit" and bool(c.race) and any(CARDS[u.cid].race == c.race for u in self.p[a].units)
         return False
 
@@ -1465,6 +1474,7 @@ class GameState:
             self.stat_add("richiamo", a, cid)
         pl.brace -= c.cost - burn - int(sl)
         self.giocate_turno += 1
+        self.tipi_turno.add(c.type)
         self.stat_add("cards_played", a, cid)
         if self.stats is not None:                          # Q-034: la Scia della carta è accesa quando la giochi?
             for t in scia_types(cid):
