@@ -105,6 +105,8 @@ class Rules2:
     potenzia_extra: int = 0            # Q-035 giro 23, Potenziare: >0 = una volta per turno, giocando una carta con Cenere paghi N gemme in più e ne risolvi anche la Cenere
     potenzia_tipi: tuple = ("unit", "relic", "tactic")   # Q-035 giro 24: tipi di carta che si possono Potenziare
     richiamo: str = ""                 # Q-035 giro 27, Richiamo: una volta per turno 1 gemma in meno: "seconda" = dalla seconda carta giocata nel turno; "razza" = un'Unità se controlli già un'Unità della sua razza; "intreccio" (giro 28) = come "razza", ma solo dopo una Tattica o Reliquia giocata nel turno
+    richiamo_sconto: int = 1           # Q-035 giro 36: gemme di sconto di Richiamo
+    richiamo_pesca: int = 0            # Q-035 giro 36: carte pescate quando scatta Richiamo (se il mazzo non è vuoto)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta

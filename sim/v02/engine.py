@@ -1117,7 +1117,7 @@ class GameState:
         return False
 
     def cost_of(self, a, c):
-        return c.cost - int(self.richiamo_ok(a, c))
+        return c.cost - self.r.richiamo_sconto * int(self.richiamo_ok(a, c))
 
     def can_potenziare(self, a, c):
         """Q-035 giro 23, Potenziare: una volta per turno, una carta con Cenere si gioca pagando
@@ -1475,12 +1475,15 @@ class GameState:
         pl = self.p[a]
         c = CARDS[cid]
         pl.hand.remove(cid)
-        sl = (self.richiamo_ok(a, c) if self._rich is None else self._rich) and c.cost - burn >= 1   # Q-035 giro 27: Richiamo
+        sc = self.r.richiamo_sconto
+        sl = (self.richiamo_ok(a, c) if self._rich is None else self._rich) and c.cost - burn >= sc   # Q-035 giro 27: Richiamo
         self._rich = None
         if sl:
             self.richiamo_usato = True
             self.stat_add("richiamo", a, cid)
-        pl.brace -= c.cost - burn - int(sl)
+        pl.brace -= c.cost - burn - sc * int(sl)
+        if sl and self.r.richiamo_pesca and pl.deck:        # Q-035 giro 36: Richiamo che pesca
+            self.draw(a, self.r.richiamo_pesca)
         self.giocate_turno += 1
         self.tipi_turno.add(c.type)
         self.stat_add("cards_played", a, cid)
