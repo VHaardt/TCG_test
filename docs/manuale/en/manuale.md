@@ -2,7 +2,7 @@
 versione: 4.0
 basato_su: v1.4
 preset: V14
-tradotto_da: cbb3efdf0e86 da707dfe6451
+tradotto_da: cbb3efdf0e86 6a290eac56ab
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
