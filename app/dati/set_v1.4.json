@@ -3613,10 +3613,37 @@
         ]
        }
       ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Elfi"
+       }
+      ],
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 4
+      }
      }
     ]
    },
-   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un'Elfa, puoi scegliere entrambi.",
    "intent": "Q-035 giro 4: Tattica da 1 che non resta mai in mano: apre la strada (con VER-008, VER-020, ROS-016) o pesca e accende le Risonanze Tattica (BLU-008, Q34-VER-04, BLU-005). Giro 5: Stanca fino a costo 4, così il modo che pesca è più spesso una scelta.",
    "vanilla_delta": 0,
    "_ex": "Esca"
@@ -6485,10 +6512,40 @@
         "target": "chosen"
        }
       ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Sirene"
+       }
+      ],
+      "do": [
+       {
+        "op": "seal"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       },
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      }
      }
     ]
    },
-   "text": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "text": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Intesa:** se controlli una Sirena, puoi scegliere entrambi. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
    "intent": "Q-034 fix1, giro 2 Q-035: modale blu; toglie dagli Scarti avversari la carta da riprendere o Esumare e pesca, oppure rimanda in mano l'Unità Ruotata. Accende BLU-008 (Risonanza Tattica). Giro 3 Q-035: Cenere blu: giocarla (pesca o rimanda ≤2) o Attizzarla per rimandare un piccolo; così il carburante blu non è il Remo BLU-009.",
    "name": "Il Gorgo delle Secche",
    "cenere": {
@@ -7261,10 +7318,37 @@
         ]
        }
       ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Nani"
+       }
+      ],
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "own",
+       "ready": false,
+       "cost_le": 2
+      }
      }
     ]
    },
-   "text": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1.",
+   "text": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Nano, puoi scegliere entrambi. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1.",
    "intent": "Q-035 giro 5 (validazione4 p.5): a inizio turno non c'era niente da raddrizzare e restava in mano; ora pesca, oppure dopo l'attacco raddrizza un piccolo (ROS-006, Q35-ROS-12, VER-005), anche Attizzata.",
    "cenere": {
     "target": {
@@ -7518,6 +7602,39 @@
         ]
        }
       ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Non-morti"
+       }
+      ],
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      }
      }
     ]
    },
@@ -7537,7 +7654,7 @@
      }
     ]
    },
-   "text": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "text": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Non-morto, puoi scegliere entrambi. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Q-035 giro 4: il Rintocco finisce un piccolo o pesca; accende le Risonanze Tattica nere (Q35-NER-02, NER-009, NER-017, Q35-NER-01). Giro 5: sconfigge fino a costo 3, così il modo che pesca è più spesso una scelta."
   },
   {
@@ -7624,6 +7741,30 @@
         ]
        }
       ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Demoni"
+       }
+      ],
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 2
+        }
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
      }
     ]
    },
@@ -7634,7 +7775,7 @@
      }
     ]
    },
-   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Demone, puoi scegliere entrambi. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
    "intent": "Q-035 giro 4: contro chi non gioca Reliquie i Tarli pescano invece di restare in mano."
   },
   {

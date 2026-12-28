@@ -1,0 +1,318 @@
+{
+ "id": "fix21_intesa",
+ "nota": "Q-035 giro 29 (validazione27): Intesa. Cinque Tattiche modali, una per lista, fanno scegliere entrambi i modi se controlli un'Unità della razza della lista.",
+ "carte": {
+  "Q35-VER-12": {
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 2
+        }
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Demoni"
+       }
+      ],
+      "do": [
+       {
+        "op": "defeat_relic",
+        "sel": {
+         "cost_le": 2
+        }
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Demone, puoi scegliere entrambi. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti."
+  },
+  "Q34-BLU-12": {
+   "play": {
+    "modes": [
+     {
+      "do": [
+       {
+        "op": "seal"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Sirene"
+       }
+      ],
+      "do": [
+       {
+        "op": "seal"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       },
+       {
+        "op": "bounce",
+        "target": "chosen"
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Intesa:** se controlli una Sirena, puoi scegliere entrambi. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario."
+  },
+  "Q35-NER-12": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      },
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Non-morti"
+       }
+      ],
+      "do": [
+       {
+        "op": "defeat",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": false,
+       "cost_le": 3,
+       "power_le": {
+        "n": {
+         "scars": "own"
+        },
+        "plus": 1
+       }
+      }
+     }
+    ]
+   },
+   "text": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Non-morto, puoi scegliere entrambi. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1."
+  },
+  "VER-002": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 4
+      },
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Elfi"
+       }
+      ],
+      "do": [
+       {
+        "op": "stanca",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "opp",
+       "ready": true,
+       "cost_le": 4
+      }
+     }
+    ]
+   },
+   "text": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un'Elfa, puoi scegliere entrambi."
+  },
+  "Q35-ROS-11": {
+   "play": {
+    "modes": [
+     {
+      "target": {
+       "side": "own",
+       "ready": false,
+       "cost_le": 2
+      },
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       }
+      ]
+     },
+     {
+      "do": [
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": [
+       {
+        "has_race": "Nani"
+       }
+      ],
+      "do": [
+       {
+        "op": "raddrizza",
+        "target": "chosen"
+       },
+       {
+        "op": "draw",
+        "n": 1,
+        "if": [
+         {
+          "deck_nonempty": true
+         }
+        ]
+       }
+      ],
+      "target": {
+       "side": "own",
+       "ready": false,
+       "cost_le": 2
+      }
+     }
+    ]
+   },
+   "text": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Nano, puoi scegliere entrambi. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1."
+  }
+ }
+}

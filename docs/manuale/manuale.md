@@ -184,6 +184,10 @@ L'effetto di un'Unità con "**Stirpe**" vale solo se controlli **un'altra Unità
 
 La razza conta anche per il costo: **una volta per turno**, un'Unità costa **1 gemma in meno** se controlli già un'Unità della **sua stessa razza**. Due Nani di fila, due Sirene di fila: il secondo arriva prima.
 
+### Intesa
+
+Alcune carte "Scegli uno" hanno una riga **Intesa**: se controlli un'Unità della razza indicata, invece di scegliere fai **entrambe le cose**. Prima schieri l'Unità giusta, poi la Tattica rende il doppio.
+
 ### Fianco
 
 All'inizio di ogni attacco si può ruotare un'altra propria Unità dritta con una riga "**Fianco**", per aiutare chi combatte: vedi [L'attacco](#lattacco).
@@ -471,6 +475,8 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 <dd>L'effetto vale solo se controlli un'altra Unità della stessa razza.</dd>
 <dt>Richiamo</dt>
 <dd>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza.</dd>
+<dt>Intesa</dt>
+<dd>Su una carta "Scegli uno": se controlli un'Unità della razza indicata, risolvi entrambi i modi.</dd>
 <dt>Fianco</dt>
 <dd>All'inizio di un attacco ruoti questa Unità dritta, che non sia chi attacca: chi combatte dalla tua parte prende il +1 Forza, se c'è scritto, e il resto della riga si risolve subito. Un Fianco per parte in ogni attacco. Chi lo fa non può più opporsi.</dd>
 <dt>Ingresso a scelta</dt>
@@ -602,6 +608,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 | **Personaggio** | Un'Unità o un Leader |
 | **Rimarginare** | Una volta per turno, 1 Brace: riprendi in mano una Cicatrice dritta |
 | **Richiamo** | Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza |
+| **Intesa** | Su una carta "Scegli uno", se controlli un'Unità della razza indicata risolvi entrambi i modi |
 | **Risonanza** | Un effetto che scatta, una volta per turno, quando giochi un'altra carta di quel tipo |
 | **Risveglio** | Il Leader passa al lato Risvegliato quando ha {{awaken_at_life}} Vite o meno |
 | **Round** | Un turno di G1 più un turno di G2 |

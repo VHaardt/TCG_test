@@ -484,8 +484,8 @@
   "Q34-BLU-12": {
    "nome_it": "Il Gorgo delle Secche",
    "nome": "The Shoals Whirlpool",
-   "it": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
-   "testo": "Choose one: • Put the top card of the opponent's discard pile on the bottom of their deck, then, if your deck isn't empty, draw 1. • An Exhausted enemy Unit with cost ≤2 returns to its owner's hand. **Ash:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
+   "it": "Scegli uno: • Metti in fondo al mazzo avversario la carta in cima ai suoi Scarti, poi, se il tuo mazzo non è vuoto, pesca 1. • Un'Unità avversaria Ruotata con costo ≤2 torna in mano al suo proprietario. **Intesa:** se controlli una Sirena, puoi scegliere entrambi. **Cenere:** un'Unità avversaria Ruotata con costo ≤1 torna in mano al suo proprietario.",
+   "testo": "Choose one: • Put the top card of the opponent's discard pile on the bottom of their deck, then, if your deck isn't empty, draw 1. • An Exhausted enemy Unit with cost ≤2 returns to its owner's hand. **Accord:** if you control a Siren, you may choose both. **Ash:** an Exhausted enemy Unit with cost ≤1 returns to its owner's hand."
   },
   "Q34-NER-01": {
    "nome_it": "L'Urna delle Ceneri",
@@ -712,8 +712,8 @@
   "Q35-NER-12": {
    "nome_it": "Rintocco Funebre",
    "nome": "Funeral Knell",
-   "it": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
-   "testo": "Choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. • If your deck isn't empty, draw 1. **Ash:** if you have at least 1 Scar and your deck isn't empty, draw 1."
+   "it": "Scegli uno: • Sconfiggi un'Unità avversaria Ruotata con Forza attuale pari o inferiore alle tue Cicatrici più 1 e costo ≤3. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Non-morto, puoi scegliere entrambi. **Cenere:** se hai almeno 1 Cicatrice e il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "Choose one: • Defeat an Exhausted enemy Unit with current Power equal to or less than your Scars plus 1 and cost ≤3. • If your deck isn't empty, draw 1. **Accord:** if you control an Undead, you may choose both. **Ash:** if you have at least 1 Scar and your deck isn't empty, draw 1."
   },
   "Q35-NER-14": {
    "nome_it": "Scheletro Ricomposto",
@@ -754,8 +754,8 @@
   "Q35-ROS-11": {
    "nome_it": "Scintilla di Forgia",
    "nome": "Forge Spark",
-   "it": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1.",
-   "testo": "Choose one: • Ready one of your Exhausted Units with cost ≤2. • If your deck isn't empty, draw 1. **Ash:** ready one of your Exhausted Units with cost ≤1."
+   "it": "Scegli uno: • Raddrizza una tua Unità Ruotata con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Nano, puoi scegliere entrambi. **Cenere:** raddrizza una tua Unità Ruotata con costo ≤1.",
+   "testo": "Choose one: • Ready one of your Exhausted Units with cost ≤2. • If your deck isn't empty, draw 1. **Accord:** if you control a Dwarf, you may choose both. **Ash:** ready one of your Exhausted Units with cost ≤1."
   },
   "Q35-ROS-12": {
    "nome_it": "Tizzone Saltellante",
@@ -826,8 +826,8 @@
   "Q35-VER-12": {
    "nome_it": "Tarli nel Legno",
    "nome": "Woodworms",
-   "it": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
-   "testo": "Choose one: • Defeat the most expensive enemy Relic with cost ≤2. • If your deck isn't empty, draw 1. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
+   "it": "Scegli uno: • Sconfiggi la Reliquia avversaria più cara con costo ≤2. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un Demone, puoi scegliere entrambi. **Cenere:** metti in fondo al mazzo avversario la carta in cima ai suoi Scarti.",
+   "testo": "Choose one: • Defeat the most expensive enemy Relic with cost ≤2. • If your deck isn't empty, draw 1. **Accord:** if you control a Demon, you may choose both. **Ash:** put the top card of the opponent's discard pile on the bottom of their deck."
   },
   "Q35-VER-13": {
    "nome_it": "Goblin Spaccateste",
@@ -1000,8 +1000,8 @@
   "VER-002": {
    "nome_it": "Laccio di Rovo",
    "nome": "Bramble Snare",
-   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1.",
-   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤4. • If your deck isn't empty, draw 1."
+   "it": "Scegli uno: • Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4. • Se il tuo mazzo non è vuoto, pesca 1. **Intesa:** se controlli un'Elfa, puoi scegliere entrambi.",
+   "testo": "Choose one: • Exhaust *(rotate)* a Ready enemy Unit with cost ≤4. • If your deck isn't empty, draw 1. **Accord:** if you control an Elf, you may choose both."
   },
   "VER-003": {
    "nome_it": "Il Capobanda dei Trofei",

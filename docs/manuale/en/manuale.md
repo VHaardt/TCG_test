@@ -2,7 +2,7 @@
 versione: 4.0
 basato_su: v1.4
 preset: V14
-tradotto_da: cbb3efdf0e86 da707dfe6451
+tradotto_da: 7216bb8cd14b da707dfe6451
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
@@ -184,6 +184,10 @@ The effect of a Unit with "**Kinship**" works only if you control **another Unit
 ### Rally
 
 Race also matters for cost: **once per turn**, a Unit costs **1 gem less** if you already control a Unit of **its same race**. Two Dwarves in a row, two Sirens in a row: the second one arrives sooner.
+
+### Accord
+
+Some "Choose one" cards have an **Accord** line: if you control a Unit of the named race, instead of choosing you do **both**. Deploy the right Unit first, and the Tactic pays off twice.
 
 ### Flank
 
@@ -472,6 +476,8 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 <dd>The effect works only if you control another Unit of the same race.</dd>
 <dt>Rally</dt>
 <dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race.</dd>
+<dt>Accord</dt>
+<dd>On a "Choose one" card: if you control a Unit of the named race, resolve both modes.</dd>
 <dt>Flank</dt>
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
 <dt>Choice on entry</dt>
@@ -603,6 +609,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 | **Character** | A Unit or a Leader |
 | **Heal** | Once per turn, 1 Ember: take an upright Scar back into hand |
 | **Rally** | Once per turn, a Unit costs 1 gem less if you already control a Unit of its race |
+| **Accord** | On a "Choose one" card, if you control a Unit of the named race, resolve both modes |
 | **Resonance** | An effect that triggers, once per turn, when you play another card of that type |
 | **Awakening** | The Leader turns to its Awakened side when it has {{awaken_at_life}} Lives or fewer |
 | **Round** | One turn of P1 plus one turn of P2 |
