@@ -2,8 +2,8 @@
 
 | Campo | Valore |
 |---|---|
-| Versione | **v1.4, bozza (2026-12-23)**: regole della 1.3 più la rifondazione per le combo di Q-035 (riquadro "Cosa cambia dalla 1.3"); carte del set `tcg/set/v1.4/` (da `rilascio/congela_v14.sh`, patch in `rilascio/q035/`). Prima: v1.3 (2026-12-22, Q-034, bozza), v1.2 (2026-12-22, Q-033), v1.1 (2026-12-22, solo carte), v1.0 (2026-11-18, le regole di v0.2.12, congelate). Storia: v0.2.12 (nucleo di v0.2.6 con Tempra 3 dal round 10 da Q-028/Q-031; costruzione del mazzo da Q-026; leggi di design, P6, P7 e P9b confermate da Q-029; Vita iniziale per Leader da Q-031) |
-| Data | 2026-12-23 (1.3: 2026-12-22; 1.0: 2026-11-18) |
+| Versione | **v1.4, bozza (aggiornata al 2026-12-28, Q-035 fino al giro 32)**: regole della 1.3 più la rifondazione per le combo di Q-035 (riquadro "Cosa cambia dalla 1.3"); carte del set `tcg/set/v1.4/` (da `rilascio/congela_v14.sh`, patch in `rilascio/q035/`). Prima: v1.3 (2026-12-22, Q-034, bozza), v1.2 (2026-12-22, Q-033), v1.1 (2026-12-22, solo carte), v1.0 (2026-11-18, le regole di v0.2.12, congelate). Storia: v0.2.12 (nucleo di v0.2.6 con Tempra 3 dal round 10 da Q-028/Q-031; costruzione del mazzo da Q-026; leggi di design, P6, P7 e P9b confermate da Q-029; Vita iniziale per Leader da Q-031) |
+| Data | 2026-12-23, aggiornata il 2026-12-28 (1.3: 2026-12-22; 1.0: 2026-11-18) |
 | Stato | **1.4 in prova: non è congelata.** Le regole possono ancora cambiare con le prossime iterazioni di Q-035 e con i playtest. Nel simulatore è il preset `V14`; il set è `tcg/set/v1.4/` (regole `regole_v1.4.json` = `V14`). La 1.0 resta congelata in `regolamento_v1.0.md`; la 1.2 e la 1.3 restano in `regolamento_v1.2.md` e `regolamento_v1.3.md`. Nucleo ratificato dallo swarm (Q-013, 8/8 APPROVO); pilastri 2, 3, 4 e 6 già riscritti per v0.2 (Q-013 e Q-017, `pilastri_design_v0.2.md`); P6, P7 e P9b confermate da Q-029 (§17) |
 | Fonte normativa | `swarm/questioni/Q-013_rework_nucleo_v0.2/esito.md`, sezione A "Specifica consolidata"; per la 1.3 `swarm/questioni/Q-034_tavolo_combo/esito_voto.md` ed `esito_voto_2.md`; per la 1.4 `swarm/questioni/Q-035_rifondazione_combo/esito_voto.md` e `guida_carte.md`, con il motore `sim/v02/engine.py` (preset `V14`) come riferimento. Dati: `swarm/esperimenti/E-014/sintesi_r3.md`; per la 1.4 `Q-035_rifondazione_combo/ab_q35_pacchetto.md`, `ab_giro2_pesca2.md`, `ab_liste_pesca2.md` |
 | Sostituisce | `regolamento_v0.1.md`. Le parti di v0.1 non toccate da Q-013 restano valide e sono riportate qui |
@@ -19,6 +19,10 @@
 > 6. **Stirpe** (§12.2): l'effetto vale se controlli un'altra Unità della stessa **razza**; la razza è stampata sulle Unità (§7.1).
 > 7. **Raddrizzare una volta** (§7.2): un'Unità si raddrizza per effetto di carta al massimo una volta per turno. [`raddrizza_una_volta` sì]
 > 8. **Esce la Scia** (con le prime 2 carte degli Scarti tenute sfalsate). **Resta la Cicatrice che para** (§9.9) [A/B di Q-035: senza, le Reazioni scendevano da 1,6 a 0,7 a partita].
+> 9. **Vita 5 per tutti i Leader** (§2.2) e la gemma in più di G2 solo nei round 1 e 3 (§6.1) [Q-035 giro 9].
+> 10. **Ingresso a scelta** (§12.5): alcune Unità stampano due modi; quando le giochi ne scegli uno [Q-035 giro 16].
+> 11. **Eco** (§12.5): una carta con Eco si gioca anche dai tuoi Scarti pagando 1 gemma in più, una volta per turno [`eco_costo` 1, Q-035 giro 20].
+> 12. **Richiamo** (§12.5): una volta per turno un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza [`richiamo` "razza", Q-035 giro 27].
 >
 > Nessun segnalino nuovo: Ingresso pronto, Risonanza, Attizzare e Raddrizzare una volta valgono "per questo turno" e si ricordano a voce come il Rimarginare.
 
