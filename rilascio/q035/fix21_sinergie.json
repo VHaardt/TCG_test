@@ -1,0 +1,147 @@
+{
+ "id": "fix21_sinergie",
+ "nota": "Q-035 giro 32 (validazione31): carte morte. Arden e Salgemma: tre Risonanze che pescano passano da Reazione a Tattica (ROS-005, ROS-018, Q34-ROS-04). Thorn: Mastro delle Tagliole Risonanza Tattica. Liste: Vey 2 Tizzone -> 2 Ossa Inquiete; Salgemma Rivalsa -> 2o Cannoniere del Brigantino; Maera Gong -> 2a Gabbia di Radici.",
+ "carte": {
+  "ROS-005": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1."
+  },
+  "ROS-018": {
+   "abilities": [
+    {
+     "static": "power",
+     "applies_to": {
+      "side": "own",
+      "attacker": true,
+      "kind": "unit"
+     },
+     "if": [
+      {
+       "target_is_unit": false
+      },
+      {
+       "scars_ge": 2
+      }
+     ],
+     "value": 1,
+     "stack": false
+    },
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ],
+     "stack": false
+    }
+   ],
+   "text": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3."
+  },
+  "Q34-ROS-04": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1."
+  },
+  "VER-023": {
+   "abilities": [
+    {
+     "trigger": "on_own_play",
+     "tipo": "tactic",
+     "target": {
+      "side": "opp",
+      "ready": true,
+      "cost_le": 4
+     },
+     "do": [
+      {
+       "op": "stanca",
+       "target": "chosen"
+      }
+     ]
+    },
+    {
+     "trigger": "on_enter",
+     "do": [
+      {
+       "op": "draw",
+       "n": 1,
+       "if": [
+        {
+         "deck_nonempty": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4."
+  }
+ },
+ "mazzi": {
+  "rif_LDR03_sanguinare_per_accendere": {
+   "-": [
+    "Q35-ROS-12",
+    "Q35-ROS-12"
+   ],
+   "+": [
+    "Q35-NER-11",
+    "Q35-NER-11"
+   ]
+  },
+  "rif_LDR05_scudi_armati": {
+   "-": [
+    "Q34-ROS-04"
+   ],
+   "+": [
+    "Q35-ROS-18"
+   ]
+  },
+  "rif_LDR02_muro_di_parata": {
+   "-": [
+    "Q35-NEU-02"
+   ],
+   "+": [
+    "Q34-NER-02"
+   ]
+  }
+ }
+}
