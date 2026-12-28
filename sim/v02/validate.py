@@ -31,7 +31,8 @@ CONDITIONS = {"furia": int, "scars_ge": int, "awakened": bool, "attacking": bool
               "stirpe": bool,                                              # Q-035: controlli un'altra Unità della stessa razza
               "stirpe_turno": bool,      # Q-035 giro 5: un'altra tua Unità della stessa razza è entrata in questo turno
               "units_le_opp": bool,      # Q-035 giro 5: controlli al più tante Unità quante l'avversario
-              "played_cost_ge": int}     # Q-035 giro 5 (Risonanza): la carta giocata che la fa scattare costa almeno N                                              # Q-035: controlli un'altra Unità della stessa razza                                                 # Q-034: tipo della carta in cima ai tuoi Scarti
+              "played_cost_ge": int,
+              "has_race": str}           # Q-035 giro 29: controlli un'Unità di questa razza     # Q-035 giro 5 (Risonanza): la carta giocata che la fa scattare costa almeno N                                              # Q-035: controlli un'altra Unità della stessa razza                                                 # Q-034: tipo della carta in cima ai tuoi Scarti
 SELECTOR = {"side", "cost_le", "ready", "power_le", "keyword", "attacker", "kind", "any", "if"}
 OPS = {"draw": {"n"}, "att_mod": {"n"}, "def_mod": {"n"},
        "stanca": {"target", "sel"}, "defeat": {"target", "sel"}, "raddrizza": {"target", "sel"},
@@ -303,7 +304,7 @@ class _V:
                 self.ops(cid + ".play.do", p.get("do", []), "target" in p, False)
                 for i, m in enumerate(p.get("modes") or []):     # Q-034 F10: carta modale, scegli uno
                     w = f"{cid}.play.modes[{i}]"
-                    if self.keys(w, m, {"target", "do"}):
+                    if self.keys(w, m, {"target", "do", "if"}):   # Q-035 giro 29: "if" = il modo si sceglie solo se vale
                         if "target" in m:
                             self.selector(w + ".target", m["target"])
                         self.ops(w + ".do", m.get("do", []), "target" in m, False)

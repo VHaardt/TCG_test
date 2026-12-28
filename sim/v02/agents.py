@@ -540,14 +540,15 @@ class RuleAgent2:
 
     def _target_score(self, s, act):
         sp, tg = split_target(act[1], act[2])
+        bonus = 0.5 if "if" in sp else 0                        # Q-035 giro 29: il modo Intesa (entrambi) vale di più
         if tg is None:
-            return 0
+            return bonus
         side = s.active if sp.get("target", {}).get("side", "own") == "own" else 1 - s.active
         u = s.unit(side, tg)
         if not u:
             return 0
         ops = {o.get("op") for o in sp.get("do", [])}         # Q-035 giro 5: fra i modi, sconfiggere vale più di Stancare
-        return s.unit_power(side, u) + (3 if "defeat" in ops else 1 if "bounce" in ops else 0)
+        return s.unit_power(side, u) + (3 if "defeat" in ops else 1 if "bounce" in ops else 0) + bonus
 
 
 class BestResponseAgent(RuleAgent2):
