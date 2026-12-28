@@ -19,7 +19,7 @@
 > 6. **Stirpe** (§12.2): l'effetto vale se controlli un'altra Unità della stessa **razza**; la razza è stampata sulle Unità (§7.1).
 > 7. **Raddrizzare una volta** (§7.2): un'Unità si raddrizza per effetto di carta al massimo una volta per turno. [`raddrizza_una_volta` sì]
 > 8. **Esce la Scia** (con le prime 2 carte degli Scarti tenute sfalsate). **Resta la Cicatrice che para** (§9.9) [A/B di Q-035: senza, le Reazioni scendevano da 1,6 a 0,7 a partita].
-> 9. **Vita 5 per tutti i Leader** (§2.2) e la gemma in più di G2 solo nei round 1 e 3 (§6.1) [Q-035 giro 9].
+> 9. **Vita 5 per tutti i Leader** (§2.2) e la gemma in più di G2 solo nei round 1 e 3 (§5.2) [Q-035 giro 9].
 > 10. **Ingresso a scelta** (§12.5): alcune Unità stampano due modi; quando le giochi ne scegli uno [Q-035 giro 16].
 > 11. **Eco** (§12.5): una carta con Eco si gioca anche dai tuoi Scarti pagando 1 gemma in più, una volta per turno [`eco_costo` 1, Q-035 giro 20].
 > 12. **Richiamo** (§12.5): una volta per turno un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza [`richiamo` "razza", Q-035 giro 27].
