@@ -258,14 +258,14 @@
   {
    "id": "reazione",
    "titolo": "Stop it with a Reaction",
-   "testo": "The gem alone would be enough to parry. But if you use it for the Reaction you took back you get more: it takes 2 off the attack and **Crushes** the attacker, which goes to the discard pile. And your Stoker has **Reaction Resonance**: you draw a card.",
+   "testo": "The gem alone would be enough to parry. But if you use it for the Reaction you took back you get more: it takes 2 off the attack and **Crushes** the attacker, which goes to the discard pile.",
    "azione": "Tap the Reaction and confirm with 1 gem.",
    "capitolo": "lattacco"
   },
   {
    "id": "turno_tuo",
    "titolo": "Your turn",
-   "testo": "You have 6 gems and the opponent is On the Ropes: **one hit on the Leader and you've won**. First, if you like, try the combos: a Tactic makes the Demon and the Gong resonate, and the **Rapacious Imp**, thanks to the Demon's **Kinship**, readies whoever has already attacked. So attack with the Demon **before** playing it.",
+   "testo": "You have 6 gems and the opponent is On the Ropes: **one hit on the Leader and you've won**. First, if you like, try the combos: a Tactic makes the Demon, the Gong and the Stoker resonate together, and the **Rapacious Imp**, thanks to the Demon's **Kinship**, readies whoever has already attacked. So attack with the Demon **before** playing it.",
    "azione": "Play, then deal the final blow.",
    "capitolo": "come-si-vince_1"
   }
