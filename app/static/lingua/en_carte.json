@@ -580,8 +580,8 @@
   "Q34-ROS-04": {
    "nome_it": "Diavoletto della Rivalsa",
    "nome": "Imp of Vengeance",
-   "it": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
-   "testo": "**Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤2 attacks you, defeat it. **Reaction Resonance:** if your deck isn't empty, draw 1."
+   "it": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** +1 Power; if a Unit with current Power equal to or less than your Scars and cost ≤2 attacks you, defeat it. **Tactic Resonance:** if your deck isn't empty, draw 1."
   },
   "Q34-ROS-05": {
    "nome_it": "Fabbro delle Schegge",
@@ -868,8 +868,8 @@
   "ROS-005": {
    "nome_it": "Attizzatore Nano",
    "nome": "Dwarf Stoker",
-   "it": "**Fianco:** +1 Forza. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
-   "testo": "**Flank:** +1 Power. **Reaction Resonance:** if your deck isn't empty, draw 1. **Ash:** if your deck isn't empty, draw 1."
+   "it": "**Fianco:** +1 Forza. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "testo": "**Flank:** +1 Power. **Tactic Resonance:** if your deck isn't empty, draw 1. **Ash:** if your deck isn't empty, draw 1."
   },
   "ROS-006": {
    "nome_it": "Diavoletto Rapace",
@@ -946,8 +946,8 @@
   "ROS-018": {
    "nome_it": "La Fornace dei Padri",
    "nome": "The Forefathers' Furnace",
-   "it": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
-   "testo": "Your Units attacking the enemy Leader get +1 in this fight, if you have at least 2 Scars. Multiple copies don't stack. **Reaction Resonance:** if your deck isn't empty, draw 1. **Break:** ready one of your Exhausted Units with cost ≤3."
+   "it": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
+   "testo": "Your Units attacking the enemy Leader get +1 in this fight, if you have at least 2 Scars. Multiple copies don't stack. **Tactic Resonance:** if your deck isn't empty, draw 1. **Break:** ready one of your Exhausted Units with cost ≤3."
   },
   "ROS-019": {
    "nome_it": "Vendicatore Nano",
@@ -1126,8 +1126,8 @@
   "VER-023": {
    "nome_it": "Il Mastro delle Tagliole",
    "nome": "The Trapmaster",
-   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Reliquia:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
-   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. When it enters, if your deck isn't empty, draw 1. **Relic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤4."
+   "it": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
+   "testo": "Hunt *(when it attacks, you may target an enemy Unit, even an Exhausted one, instead of the Leader; the opponent can still block with another Unit, which becomes the target)*. Poacher 2 *(when it attacks and its target is a Unit, even one that blocks, +2 in this fight)*. When it enters, if your deck isn't empty, draw 1. **Tactic Resonance:** Exhaust *(rotate)* a Ready enemy Unit with cost ≤4."
   },
   "VER-024": {
    "nome_it": "Rete di Liane",

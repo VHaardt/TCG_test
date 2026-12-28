@@ -404,7 +404,7 @@
    "abilities": [
     {
      "trigger": "on_own_play",
-     "tipo": "reaction",
+     "tipo": "tactic",
      "do": [
       {
        "op": "draw",
@@ -418,7 +418,7 @@
      ]
     }
    ],
-   "text": "**Fianco:** +1 Forza. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "**Fianco:** +1 Forza. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Cenere:** se il tuo mazzo non è vuoto, pesca 1.",
    "rarity": "C",
    "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Reazione non lo raddrizza più (turno avversario): pesca.",
    "vanilla_delta": 0,
@@ -964,7 +964,7 @@
     },
     {
      "trigger": "on_own_play",
-     "tipo": "reaction",
+     "tipo": "tactic",
      "do": [
       {
        "op": "draw",
@@ -979,7 +979,7 @@
      "stack": false
     }
    ],
-   "text": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
+   "text": "Le tue Unità che attaccano il Leader avversario hanno +1 in questo scontro, se hai almeno 2 Cicatrici. Più copie non si sommano. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1. **Spezza:** raddrizza una tua Unità Ruotata con costo ≤3.",
    "rarity": "E",
    "intent": "Q-035 giro 9, ponte Rosso: le ferite diventano colpi sul Leader a metà partita (R8–R13, dove le partite forti si fermano). Arden e Salgemma la accendono dopo i primi colpi subiti: è la rimonta delle liste a Vita bassa. La Risonanza Reazione fa pescare chi para (Testata, Ghigno, Carica dell'Alce, Canto). Lo Spezza dà un attacco in più nel turno decisivo, una volta sola. Non vale contro le Unità. Il Saldo (2, 3 dal round 10) esclude l'OTK. Con forte3 vince il 47% quando giocata in Arden (lista 40%).",
    "vanilla_delta": 0,
@@ -4540,7 +4540,7 @@
    "abilities": [
     {
      "trigger": "on_own_play",
-     "tipo": "relic",
+     "tipo": "tactic",
      "target": {
       "side": "opp",
       "ready": true,
@@ -4568,7 +4568,7 @@
      ]
     }
    ],
-   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Reliquia:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
+   "text": "Caccia *(quando attacca, puoi scegliere come bersaglio un'Unità avversaria, anche Ruotata, invece del Leader; l'avversario può ancora opporsi con un'altra Unità, che diventa il bersaglio)*. Bracconiere 2 *(quando attacca e il suo bersaglio è un'Unità, anche una che si oppone, +2 in questo scontro)*. Quando entra, se il tuo mazzo non è vuoto, pesca 1. **Risonanza Tattica:** Stanca *(ruota)* un'Unità avversaria Pronta con costo ≤4.",
    "intent": "Q-035 giro 5 (validazione4 p.7): pesca 1 invece di 2; vinceva il 66% quando giocato.",
    "vanilla_delta": 1,
    "kw_params": {
@@ -5604,7 +5604,7 @@
    "abilities": [
     {
      "trigger": "on_own_play",
-     "tipo": "reaction",
+     "tipo": "tactic",
      "do": [
       {
        "op": "draw",
@@ -5618,7 +5618,7 @@
      ]
     }
    ],
-   "text": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Reazione:** se il tuo mazzo non è vuoto, pesca 1.",
+   "text": "**Fianco:** +1 Forza; se ti attacca un'Unità con Forza attuale pari o inferiore alle tue Cicatrici e costo ≤2, sconfiggila. **Risonanza Tattica:** se il tuo mazzo non è vuoto, pesca 1.",
    "intent": "Q-035 giro 6 (raddrizza solo nel tuo turno): la Reazione non lo raddrizza più (turno avversario): pesca.",
    "race": "Demoni",
    "fianco": {
