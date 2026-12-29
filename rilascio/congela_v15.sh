@@ -33,7 +33,7 @@ with open(f"{dst}/set_v1.5.csv", "w", newline="", encoding="utf-8") as f:
     for c in s["cards"]:
         w.writerow([c["id"], c.get("name", ""), c["type"], c["cost"], "".join(c.get("colors", [])), c.get("power") or "",
                     c.get("race", ""), c.get("text", "")])
-json.dump({"base": "V15", "_nota": "CICATRICI 1.5 sperimentale (Q-035 giro 36): V14 + il Richiamo fa pescare 1 carta, a mazzo vuoto non si perde Vita"},
+json.dump({"base": "V15", "_nota": "CICATRICI 1.5 sperimentale (Q-035 giro 36): V14 + il Richiamo fa pescare 1 carta (con al massimo 4 carte in mano), a mazzo vuoto non si perde Vita; Arden +1 con 2 gemme"},
           open(f"{dst}/regole_v1.5.json", "w"), ensure_ascii=False)
 PY
 rm -rf "$TMP"

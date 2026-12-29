@@ -6,7 +6,7 @@ Si gioca con il regolamento della 1.4, con **tre differenze**.
 
 ## 1. Il Richiamo fa pescare (§12.5)
 
-> **Richiamo**: **una volta per turno**, nella tua fase principale, un'Unità costa **1 gemma in meno** se controlli già un'Unità della **sua stessa razza**. **Quando la giochi così, pesca 1 carta**, se il tuo mazzo non è vuoto e se, giocata l'Unità, hai **al massimo 4 carte in mano**. Peschi subito, prima di pagare gli altri costi della carta e prima che l'Unità entri in campo.
+> **Richiamo**: **una volta per turno**, nella tua fase principale, un'Unità costa **1 gemma in meno** se controlli già un'Unità della **sua stessa razza**. **Quando la giochi così, pesca 1 carta**, se il tuo mazzo non è vuoto e se, giocata l'Unità, hai **al massimo 4 carte in mano**. Peschi subito, prima di pagare gli altri costi della carta e prima che l'Unità entri in campo. Le 4 carte si contano dopo che l'Unità e l'eventuale carta Attizzata hanno lasciato la mano.
 
 Tutto il resto del Richiamo resta com'è: conta l'Unità in campo nel momento in cui scegli di giocare la carta, non vale per le Reazioni e non porta il costo sotto 0. [`richiamo` "razza", `richiamo_pesca` 1, `richiamo_pesca_mano` 4; preset `V15`]
 
@@ -22,7 +22,7 @@ Nel glossario: **Richiamo**: una volta per turno un'Unità costa 1 gemma in meno
 
 > Se devi pescare e il tuo mazzo è vuoto, **non peschi e basta**: non perdi Vite e non perdi la partita. [`mazzo_vuoto_innocuo`]
 
-Sparisce quindi la seconda condizione di vittoria del §9.7 (vincere quando l'avversario pesca da un mazzo vuoto a 0 Vite): si vince col colpo finale o col Crepuscolo. Le carte che dicono "se il tuo mazzo non è vuoto" restano come sono.
+Sparisce quindi la seconda condizione di vittoria del §9.7 (vincere quando l'avversario pesca da un mazzo vuoto a 0 Vite): si vince col colpo finale o col Crepuscolo. Le carte che dicono "se il tuo mazzo non è vuoto" (65 su 190) restano come sono e restano vere: non vanno ristampate.
 
 ## Perché
 
