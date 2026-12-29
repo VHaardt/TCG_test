@@ -1332,7 +1332,8 @@ def test_the_log_says_when_a_race_bonus_fires():
             s.next_uid += 1
         s.p[q].hand[:], s.p[q].brace = ["VER-005"], 3
         core.passo(s, next(a for a in s.legal_actions() if a[0] == "play" and a[1] == "VER-005"))
-        assert any("attiva la Stirpe" in x for x in s.log) == compagno == (len(s.p[q].hand) == 1)
+        assert any("attiva la Stirpe" in x for x in s.log) == compagno
+        assert len(s.p[q].hand) == 2 * compagno             # una carta dalla Stirpe e una dal Richiamo
         assert "fire" not in s.__dict__
     assert core.riga_eco(E.CARDS["Q35-VER-11"].text) and core.riga_eco(E.CARDS["Q35-VER-14"].text)
 
@@ -1395,6 +1396,29 @@ def test_eco_si_gioca_dagli_scarti_con_i_suoi_modi():
     assert "VER-012" not in s.p[q].discard and s.p[q].deck[0] == "VER-012" and not any(a[0] == "eco" for a in s.legal_actions())
 
 
+def test_richiamo_pesca_solo_con_poche_carte_in_mano():
+    for altre, pesca in ((4, True), (5, False)):
+        s, q = _campo()
+        s.log = []
+        s.p[q].hand[:] = ["ROS-015"] + ["VER-005"] * altre
+        _unita(s, q, "ROS-011", True)
+        mazzo = len(s.p[q].deck)
+        core.passo(s, next(a for a in s.legal_actions() if a[0] == "play" and a[1] == "ROS-015" and "brucia" not in a))
+        assert (mazzo - len(s.p[q].deck) == 1) is pesca
+        righe = [x["testo"] for x in core.cronaca(s.log, ["Anna", "Anna"], q)]
+        assert ("Richiamo: Anna paga 1 gemma in meno e pesca 1 carta" in righe) is pesca
+        assert core.vista_giocatore(s, q, True)["costo_mano"] == {}
+
+
+def test_una_partita_salvata_con_un_altra_versione_non_riprende():
+    st = core.Stanza("pronti", "Anna", contro_ia=True)
+    assert core.Stanza.riprendi(st.salva())
+    d = st.salva()
+    d["partita"] = {"gioco": "1.4"}
+    with pytest.raises(ValueError, match="aggiornato"):
+        core.Stanza.riprendi(d)
+
+
 def test_richiamo_il_costo_scontato_e_quello_che_si_paga():
     s, q = _campo()
     s.log = []
@@ -1410,5 +1434,5 @@ def test_richiamo_il_costo_scontato_e_quello_che_si_paga():
             c.step(c.legal_actions()[0])
         assert core.etichetta(s, q, act)["costo"] == prima - c.p[q].brace, act
     core.passo(s, next(a for a in s.legal_actions() if a[0] == "play" and a[1] == "ROS-015"))
-    assert "Richiamo: Anna paga 1 gemma in meno" in [x["testo"] for x in core.cronaca(s.log, ["Anna", "Anna"], q)]
+    assert "Richiamo: Anna paga 1 gemma in meno e pesca 1 carta" in [x["testo"] for x in core.cronaca(s.log, ["Anna", "Anna"], q)]
     assert core.vista_giocatore(s, q, True)["costo_mano"] == {}

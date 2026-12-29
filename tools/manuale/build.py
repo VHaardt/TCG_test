@@ -36,7 +36,7 @@ from sim.v02.config import rules_from  # noqa: E402
 
 SORGENTE = os.path.join(RADICE, "docs", "manuale")
 USCITA = os.path.join(SORGENTE, "build")
-REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.4.md")
+REGOLAMENTO = os.path.join(RADICE, "docs", "regolamento_v1.5_variante.md")   # la 1.4 più tre differenze
 NOME = "regolamento_illustrato"
 TESTI_APP = os.path.join(RADICE, "docs", "manuale", "app.json")
 REGOLE_APP = os.path.join(RADICE, "app", "static", "regole.json")
@@ -259,8 +259,8 @@ def front_matter(testo):
 
 def versione_regolamento():
     with open(REGOLAMENTO, encoding="utf-8") as fh:
-        m = re.search(r"^\| Versione \| \**(v[0-9.]+)", fh.read(), re.M)
-    return m.group(1) if m else "?"
+        m = re.search(r"^# CICATRICI ([0-9.]+[0-9])", fh.read(), re.M)
+    return "v" + m.group(1) if m else "?"
 
 
 def indice(corpo_html):
@@ -338,7 +338,7 @@ def costruisci(args, lingua="it"):
     reg = versione_regolamento()
     if meta.get("basato_su") != reg:
         msg = (f"ATTENZIONE: manuale.md dice basato_su {meta.get('basato_su')}, "
-               f"ma docs/regolamento_v1.4.md è {reg}. Rileggi il registro modifiche del regolamento "
+               f"ma {os.path.relpath(REGOLAMENTO, RADICE)} è {reg}. Rileggi il registro modifiche del regolamento "
                f"e aggiorna il testo (LEGGIMI.md, passo 2).")
         if args.rigido:
             raise SystemExit(msg)

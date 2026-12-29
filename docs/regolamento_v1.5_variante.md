@@ -1,6 +1,6 @@
 # CICATRICI 1.5 sperimentale: variante della 1.4
 
-*Bozza del 2026-12-29 (Q-035 giri 36–38). È una variante separata per le prove: la 1.4 (`docs/regolamento_v1.4.md`) resta il regolamento di riferimento e l'app continua a usarla. Per tornare indietro basta giocare la 1.4.*
+*Bozza del 2026-12-29 (Q-035 giri 36–38). È una variante separata per le prove: il testo completo resta quello della 1.4 (`docs/regolamento_v1.4.md`), e dal 2026-12-29 l'app usa la 1.5 al posto della 1.4 (deciso da Vittorio).*
 
 Si gioca con il regolamento della 1.4, con **tre differenze**.
 

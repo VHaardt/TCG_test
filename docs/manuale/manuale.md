@@ -1,7 +1,7 @@
 ---
-versione: 4.0
-basato_su: v1.4
-preset: V14
+versione: 5.0
+basato_su: v1.5
+preset: V15
 ---
 
 ## La partita in un minuto
@@ -120,7 +120,7 @@ Ogni turno ha quattro fasi, sempre in quest'ordine. Il **giocatore attivo** è q
 
 ### 2. Pesca
 
-Pesca 1 carta. G1 non pesca nel round 1. Se devi pescare e il mazzo è vuoto, perdi invece 1 Vita (vedi [Casi particolari](#casi-particolari)).
+Pesca 1 carta. G1 non pesca nel round 1. Se il mazzo è vuoto non peschi, e non succede altro.
 
 ### 3. Fase principale
 
@@ -182,7 +182,7 @@ L'effetto di un'Unità con "**Stirpe**" vale solo se controlli **un'altra Unità
 
 ### Richiamo
 
-La razza conta anche per il costo: **una volta per turno**, un'Unità costa **1 gemma in meno** se controlli già un'Unità della **sua stessa razza**. Due Nani di fila, due Sirene di fila: il secondo arriva prima.
+La razza conta anche per il costo: **una volta per turno**, un'Unità costa **1 gemma in meno** se controlli già un'Unità della **sua stessa razza**. E **quando la giochi così peschi 1 carta**, se in mano te ne restano **al massimo 4** (contate dopo aver messo giù l'Unità e l'eventuale carta Attizzata). Due Nani di fila, due Sirene di fila: il secondo costa meno e porta una carta nuova.
 
 ### Fianco
 
@@ -376,8 +376,7 @@ Round 8: il primo attacco di G1 che va a segno è il **colpo finale**.
 ### Tutti i modi di vincere
 
 1. Il **colpo finale**.
-2. L'avversario deve pescare da un mazzo vuoto quando ha già 0 Vite.
-3. Il **Crepuscolo** (dal round {{crepuscolo_round}}): se il Leader avversario è Alle Corde nel controllo del Crepuscolo, perde.
+2. Il **Crepuscolo** (dal round {{crepuscolo_round}}): se il Leader avversario è Alle Corde nel controllo del Crepuscolo, perde.
 
 Non esistono patte né vittorie ai punti. Se due condizioni capitano nello stesso momento, **perde il giocatore attivo**.
 
@@ -470,7 +469,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 <dt>Stirpe</dt>
 <dd>L'effetto vale solo se controlli un'altra Unità della stessa razza.</dd>
 <dt>Richiamo</dt>
-<dd>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza.</dd>
+<dd>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza, e ti fa pescare 1 carta se poi in mano ne hai al massimo 4.</dd>
 <dt>Fianco</dt>
 <dd>All'inizio di un attacco ruoti questa Unità dritta, che non sia chi attacca: chi combatte dalla tua parte prende il +1 Forza, se c'è scritto, e il resto della riga si risolve subito. Un Fianco per parte in ogni attacco. Chi lo fa non può più opporsi.</dd>
 <dt>Ingresso a scelta</dt>
@@ -511,7 +510,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 
 **Controlli automatici.** Dopo ogni azione e alla fine di ogni attacco si controlla, in ordine: se la partita è finita; se un Leader deve Risvegliarsi (prima quello del giocatore attivo); se c'è Guardia oltre il massimo (torna nella scorta).
 
-**Mazzo vuoto.** Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita (rispettando il Saldo). Se un effetto ti fa pescare più carte, ne perdi comunque una sola. Se il tuo Leader ha già 0 Vite, perdi la partita.
+**Mazzo vuoto.** Se devi pescare e il mazzo è vuoto, non peschi: non perdi Vite e non perdi la partita.
 
 **Costi aggiuntivi.** Alcune carte chiedono, oltre alle gemme, di pagare un costo quando le giochi: "il tuo Leader perde N Vite" oppure "Stanca una tua Unità Pronta" (la ruoti tu). Se la carta dice "oppure", scegli tu quale pagare.
 
@@ -539,7 +538,6 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 - Blocchi che impediscono a un personaggio di raddrizzarsi per più di un turno.
 - Dadi o monete: il caso sta solo nella pescata.
 - Perdite di Vita nel turno avversario: nessuna carta ti fa perdere Vite mentre difendi e nessuna dice "l'avversario perde Vite". I costi in Vita si pagano solo nella tua fase principale.
-- Pescate fuori dal tuo turno a mazzo vuoto: una carta che fa pescare nel turno avversario dice sempre "se il tuo mazzo non è vuoto".
 - Abilità :ruota: usate fuori dalla tua fase principale: si attivano solo lì.
 
 ## Riepilogo rapido
@@ -601,7 +599,7 @@ Buttare una carta quindi non è sempre perderla: puoi Attizzare un'Unità da poc
 | **Parata** | Ogni gemma di Guardia impegnata che non paga una Reazione: +{{parata_per_gemma}} alla difesa |
 | **Personaggio** | Un'Unità o un Leader |
 | **Rimarginare** | Una volta per turno, 1 Brace: riprendi in mano una Cicatrice dritta |
-| **Richiamo** | Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza |
+| **Richiamo** | Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza; peschi 1 carta se poi in mano ne hai al massimo 4 |
 | **Risonanza** | Un effetto che scatta, una volta per turno, quando giochi un'altra carta di quel tipo |
 | **Risveglio** | Il Leader passa al lato Risvegliato quando ha {{awaken_at_life}} Vite o meno |
 | **Round** | Un turno di G1 più un turno di G2 |

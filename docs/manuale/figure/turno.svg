@@ -14,7 +14,7 @@
 <line x1="250" y1="56" x2="418" y2="56" class="divisore"/>
 <text x="250" y="86" style="font-size:17px">Pesca 1 carta</text>
 <text x="250" y="116" style="font-size:17px">G1 salta il round 1</text>
-<text x="250" y="146" style="font-size:17px">Mazzo vuoto: −1 Vita</text>
+<text x="250" y="146" style="font-size:17px">Mazzo vuoto: non peschi</text>
 <path d="M437,125 L455,125" class="freccia" marker-end="url(#punta-tur)"/>
 <rect x="458" y="10" width="200" height="230" rx="12" class="riq-att"/>
 <text x="474" y="42" class="t-tit">3 · Principale</text>
