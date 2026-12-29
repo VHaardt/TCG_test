@@ -203,9 +203,9 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       eco_tipi=("tactic", "relic", "unit"),
                       richiamo="razza")   # Q-035 giro 27: Richiamo, un'Unità della razza di una tua Unità in campo costa 1 in meno (una volta per turno)
 # CICATRICI 1.5 sperimentale (Q-035 giro 36, variante separata: la 1.4 resta com'è): più carte in gioco ogni turno.
-# Il Richiamo fa anche pescare 1 carta; il set tcg/set/v1.5 (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden
-# e a 1 gemma di Parata il −2 di Maera (giro 37).
-PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1,
+# Il Richiamo fa anche pescare 1 carta (giro 38: se poi hai al massimo 4 carte in mano); il set tcg/set/v1.5
+# (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden. La correzione di Maera del giro 37 è tolta nel giro 38.
+PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1, richiamo_pesca_mano=4,   # giro 38: pesca solo con al massimo 4 carte in mano
                       mazzo_vuoto_innocuo=True)   # giro 37: a mazzo vuoto non peschi e basta (con la pesca in più il 9% delle partite finiva a mazzo vuoto)
 
 
