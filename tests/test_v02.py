@@ -1999,6 +1999,30 @@ def test_q035_giro36_richiamo_che_pesca():
         assert s.p[a].brace == brace_dopo
 
 
+def test_q035_giro37_richiamo_pesca_solo_con_la_mano_corta():
+    u1 = _card("t35g37_a", cost=1, power=1, race="Nani")
+    u2 = _card("t35g37_b", cost=2, power=2, race="Nani")
+    for extra, pesca in ((0, 1), (5, 0)):
+        s = _q35(richiamo="razza", richiamo_pesca=1, richiamo_pesca_mano=3)
+        a = s.active
+        s.p[a].hand = [u1, u2] + s.p[a].deck[:extra]
+        s.p[a].brace = 3
+        gioca = lambda c: s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == c and len(x) <= 4][0])
+        gioca(u1)
+        mazzo = len(s.p[a].deck)
+        gioca(u2)
+        assert len(s.p[a].deck) == mazzo - pesca
+
+
+def test_q035_giro37_mazzo_vuoto_innocuo():
+    s = _q35(mazzo_vuoto_innocuo=True)
+    a = s.active
+    s.p[a].deck = []
+    vite, mano = len(s.p[a].life), len(s.p[a].hand)
+    s.draw(a, 2)
+    assert len(s.p[a].life) == vite and len(s.p[a].hand) == mano
+
+
 def test_q035_giro28_richiamo_intreccio_dopo_una_tattica():
     u1 = _card("t35g28_a", cost=1, power=1, race="Nani")
     u2 = _card("t35g28_b", cost=2, power=2, race="Nani")

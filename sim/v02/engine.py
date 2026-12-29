@@ -601,6 +601,8 @@ class GameState:
             if pl.deck:
                 pl.hand.append(pl.deck.pop())
                 self.stat_add("drawn", q, pl.hand[-1])          # E-000: carte viste
+            elif self.r.mazzo_vuoto_innocuo:                 # Q-035 giro 37: niente pesca, niente danno
+                return
             elif vuoto and self.r.mazzo_vuoto_per_turno:     # Q-035 giro 3: una sola perdita per pesca
                 return
             elif not pl.life:
@@ -1482,7 +1484,7 @@ class GameState:
             self.richiamo_usato = True
             self.stat_add("richiamo", a, cid)
         pl.brace -= c.cost - burn - sc * int(sl)
-        if sl and self.r.richiamo_pesca and pl.deck:        # Q-035 giro 36: Richiamo che pesca
+        if sl and self.r.richiamo_pesca and pl.deck and len(pl.hand) <= self.r.richiamo_pesca_mano:   # giro 36-37: Richiamo che pesca
             self.draw(a, self.r.richiamo_pesca)
         self.giocate_turno += 1
         self.tipi_turno.add(c.type)
