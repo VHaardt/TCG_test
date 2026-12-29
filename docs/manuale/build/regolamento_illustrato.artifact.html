@@ -277,7 +277,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
       <p class="occhiello">Gioco di carte 1 contro 1 · regolamento per giocatori</p>
       <h1 class="marchio">CICATRICI<span class="cucitura" aria-hidden="true"></span></h1>
       <p class="sottotitolo">Ogni ferita resta sul tavolo. Usala.</p>
-      <p class="meta">Manuale 4.0 · regole <strong>v1.4</strong> · numeri dal preset V14 · generato il 2026-12-28</p>
+      <p class="meta">Manuale 5.0 · regole <strong>v1.5</strong> · numeri dal preset V15 · generato il 2026-12-29</p>
     </div>
   </header>
   <div class="corpo">
@@ -666,7 +666,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <line x1="250" y1="56" x2="418" y2="56" class="divisore"/>
 <text x="250" y="86" style="font-size:17px">Pesca 1 carta</text>
 <text x="250" y="116" style="font-size:17px">G1 salta il round 1</text>
-<text x="250" y="146" style="font-size:17px">Mazzo vuoto: −1 Vita</text>
+<text x="250" y="146" style="font-size:17px">Mazzo vuoto: non peschi</text>
 <path d="M437,125 L455,125" class="freccia" marker-end="url(#punta-tur)"/>
 <rect x="458" y="10" width="200" height="230" rx="12" class="riq-att"/>
 <text x="474" y="42" class="t-tit">3 · Principale</text>
@@ -696,7 +696,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Prendi dalla scorta la tua <strong>Brace</strong>: tante gemme quanto il numero del round, fino a un massimo di 8. Se sei G2, nei round 1 e 3 prendine una in più.</li>
 </ol>
 <h3 id="2-pesca">2. Pesca</h3>
-<p>Pesca 1 carta. G1 non pesca nel round 1. Se devi pescare e il mazzo è vuoto, perdi invece 1 Vita (vedi <a href="#casi-particolari">Casi particolari</a>).</p>
+<p>Pesca 1 carta. G1 non pesca nel round 1. Se il mazzo è vuoto non peschi, e non succede altro.</p>
 <h3 id="3-fase-principale">3. Fase principale</h3>
 <p>Fai quante azioni vuoi, una alla volta e in qualsiasi ordine. Ogni azione si risolve per intero prima della successiva.</p>
 <div class="tab-scroll"><table>
@@ -784,7 +784,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="stirpe">Stirpe</h3>
 <p>L'effetto di un'Unità con "<strong>Stirpe</strong>" vale solo se controlli <strong>un'altra Unità della stessa razza</strong>. Ne basta una.</p>
 <h3 id="richiamo">Richiamo</h3>
-<p>La razza conta anche per il costo: <strong>una volta per turno</strong>, un'Unità costa <strong>1 gemma in meno</strong> se controlli già un'Unità della <strong>sua stessa razza</strong>. Due Nani di fila, due Sirene di fila: il secondo arriva prima.</p>
+<p>La razza conta anche per il costo: <strong>una volta per turno</strong>, un'Unità costa <strong>1 gemma in meno</strong> se controlli già un'Unità della <strong>sua stessa razza</strong>. E <strong>quando la giochi così peschi 1 carta</strong>, se in mano te ne restano <strong>al massimo 4</strong> (contate dopo aver messo giù l'Unità e l'eventuale carta Attizzata). Due Nani di fila, due Sirene di fila: il secondo costa meno e porta una carta nuova.</p>
 <h3 id="fianco">Fianco</h3>
 <p>All'inizio di ogni attacco si può ruotare un'altra propria Unità dritta con una riga "<strong>Fianco</strong>", per aiutare chi combatte: vedi <a href="#lattacco">L'attacco</a>.</p>
 <h3 id="eco">Eco</h3>
@@ -1116,7 +1116,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="tutti-i-modi-di-vincere">Tutti i modi di vincere</h3>
 <ol>
 <li>Il <strong>colpo finale</strong>.</li>
-<li>L'avversario deve pescare da un mazzo vuoto quando ha già 0 Vite.</li>
 <li>Il <strong>Crepuscolo</strong> (dal round 15): se il Leader avversario è Alle Corde nel controllo del Crepuscolo, perde.</li>
 </ol>
 <p>Non esistono patte né vittorie ai punti. Se due condizioni capitano nello stesso momento, <strong>perde il giocatore attivo</strong>.</p>
@@ -1293,7 +1292,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <dt>Stirpe</dt>
 <dd>L'effetto vale solo se controlli un'altra Unità della stessa razza.</dd>
 <dt>Richiamo</dt>
-<dd>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza.</dd>
+<dd>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza, e ti fa pescare 1 carta se poi in mano ne hai al massimo 4.</dd>
 <dt>Fianco</dt>
 <dd>All'inizio di un attacco ruoti questa Unità dritta, che non sia chi attacca: chi combatte dalla tua parte prende il +1 Forza, se c'è scritto, e il resto della riga si risolve subito. Un Fianco per parte in ogni attacco. Chi lo fa non può più opporsi.</dd>
 <dt>Ingresso a scelta</dt>
@@ -1329,7 +1328,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <p><strong>Più effetti nello stesso momento.</strong> Prima quelli del giocatore attivo, nell'ordine che sceglie, poi quelli del difensore. Un effetto che dice "puoi" è facoltativo.</p>
 <p><strong>"Quando sconfigge" e "dopo lo scontro".</strong> Scattano alla fine dell'attacco anche se la carta che li ha è stata sconfitta in quello stesso attacco (anche se sono state sconfitte entrambe le Unità), salvo che il testo chieda che resti in gioco.</p>
 <p><strong>Controlli automatici.</strong> Dopo ogni azione e alla fine di ogni attacco si controlla, in ordine: se la partita è finita; se un Leader deve Risvegliarsi (prima quello del giocatore attivo); se c'è Guardia oltre il massimo (torna nella scorta).</p>
-<p><strong>Mazzo vuoto.</strong> Se devi pescare e il mazzo è vuoto, invece di pescare perdi 1 Vita (rispettando il Saldo). Se un effetto ti fa pescare più carte, ne perdi comunque una sola. Se il tuo Leader ha già 0 Vite, perdi la partita.</p>
+<p><strong>Mazzo vuoto.</strong> Se devi pescare e il mazzo è vuoto, non peschi: non perdi Vite e non perdi la partita.</p>
 <p><strong>Costi aggiuntivi.</strong> Alcune carte chiedono, oltre alle gemme, di pagare un costo quando le giochi: "il tuo Leader perde N Vite" oppure "Stanca una tua Unità Pronta" (la ruoti tu). Se la carta dice "oppure", scegli tu quale pagare.</p>
 <p><strong>Costi in Vita.</strong> Se una carta ti chiede di perdere Vita come costo e non puoi perderla tutta (Saldo pieno, 0 Vite o una soglia scritta sulla carta), non puoi giocarla.</p>
 <p><strong>Una Reazione a partita?</strong> No: al massimo <strong>una per attacco</strong>. Puoi usarne una in ogni attacco avversario, se hai le gemme di Guardia per pagarle.</p>
@@ -1347,7 +1346,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Blocchi che impediscono a un personaggio di raddrizzarsi per più di un turno.</li>
 <li>Dadi o monete: il caso sta solo nella pescata.</li>
 <li>Perdite di Vita nel turno avversario: nessuna carta ti fa perdere Vite mentre difendi e nessuna dice "l'avversario perde Vite". I costi in Vita si pagano solo nella tua fase principale.</li>
-<li>Pescate fuori dal tuo turno a mazzo vuoto: una carta che fa pescare nel turno avversario dice sempre "se il tuo mazzo non è vuoto".</li>
 <li>Abilità <span class="ic-ruota" aria-label="ruota">⟳</span> usate fuori dalla tua fase principale: si attivano solo lì.</li>
 </ul>
 <h2 id="riepilogo-rapido">Riepilogo rapido</h2>
@@ -1478,7 +1476,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Richiamo</strong></td>
-<td>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza</td>
+<td>Una volta per turno, un'Unità costa 1 gemma in meno se controlli già un'Unità della sua razza; peschi 1 carta se poi in mano ne hai al massimo 4</td>
 </tr>
 <tr>
 <td><strong>Risonanza</strong></td>
@@ -1515,7 +1513,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tbody>
 </table></div>
       <footer class="piede">
-        <p>Questo manuale presenta le regole del <strong>regolamento v1.4</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
+        <p>Questo manuale presenta le regole del <strong>regolamento v1.5</strong> (docs/regolamento_v1.0.md), che resta il testo di riferimento: se i due non dicono la stessa cosa, vale il regolamento. Si rigenera da <code>docs/manuale/</code> con <code>tools/manuale/build.py</code>.</p>
       </footer>
     </main>
   </div>

@@ -1147,13 +1147,13 @@
    "nome_it": "Arden, Re delle Forge del Bosco",
    "nome": "Arden, King of the Forest Forges",
    "base_it": [
-    "Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno 3 gemme."
+    "Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno 2 gemme."
    ],
    "risvegliato_it": [
     "Le tue Unità con Assalto hanno +1 Forza."
    ],
    "base": [
-    "Each of your attacking characters gets +1 in this fight, if you have at least 3 gems in your commitment."
+    "Each of your attacking characters gets +1 in this fight, if you have at least 2 gems in your commitment."
    ],
    "risvegliato": [
     "Your Units with Assault have +1 Power."

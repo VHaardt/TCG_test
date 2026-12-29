@@ -247,12 +247,21 @@ function stirpeHTML(el) {
   const amici = [...new Set(g.unita.filter((u) => CARTA[u.id].razza === c.razza && `${ent?.split(":")[0]}:${u.uid}` !== ent && (!insieme || u.nuova)).map((u) => nomeC(u.id)))];
   return `<p class="scia-perche ${amici.length ? "si" : ""}"><b>Stirpe ${amici.length ? "accesa" : "spenta"}.</b> ${amici.length ? `La accende ${esc(amici[0])}.` : insieme ? `Prima deve entrare, in questo turno, un'altra Unità di razza ${esc(c.razza)}.` : `Serve un'altra Unità in campo di razza ${esc(c.razza)}.`}</p>`;
 }
-// Richiamo: una volta per turno la seconda Unità della stessa razza costa 1 gemma in meno
+// Richiamo: una volta per turno la seconda Unità della stessa razza costa 1 gemma in meno e, con poche carte in mano, fa pescare
+function pescaRichiamo(costo) {
+  const max = P.regole.richiamo_mano, resto = P.io.mano.length - 1;      // tolta l'Unità che stai giocando
+  if (max == null) return "";
+  if (!P.io.mazzo) return " Non peschi: il mazzo è vuoto.";
+  if (resto <= max) return "";                                          // lo dice già la prima riga
+  if (resto === max + 1 && P.regole.attizzi && costo > 0) return " Peschi 1 carta solo se la paghi Attizzando.";
+  return ` Non peschi: in mano te ne restano più di ${max}.`;
+}
 function richiamoHTML(el) {
   const id = el.dataset.mano;
   if (!id || !(id in P_costi) || !P || P.fine || !el.closest("#tavolo")) return "";
   const amica = P.io.unita.find((u) => CARTA[u.id].razza === CARTA[id].razza);
-  return `<p class="scia-perche si"><b>Richiamo: adesso costa ${plurale(P_costi[id], "gemma", "gemme")}, 1 in meno.</b>${amica ? ` La chiama ${esc(nomeC(amica.id))}.` : ""}</p>`;
+  const pesca = P.regole.richiamo_mano != null && P.io.mazzo && P.io.mano.length - 1 <= P.regole.richiamo_mano;
+  return `<p class="scia-perche si"><b>Richiamo: adesso costa ${plurale(P_costi[id], "gemma", "gemme")}, 1 in meno${pesca ? ", e peschi 1 carta" : ""}.</b>${amica ? ` La chiama ${esc(nomeC(amica.id))}.` : ""}${pescaRichiamo(P_costi[id])}</p>`;
 }
 // un'Unità che, giocata adesso, sprecherebbe il suo effetto d'entrata
 function avuotoHTML(el) {
@@ -887,7 +896,6 @@ function lezioneFinale(p, vinta) {
   const c = p.fine.colpo;
   if (vinta) return "";
   if (p.fine.causa === "crepuscolo") return `<p class="consiglio">Dal round ${p.regole.crepuscolo}, quando il round comincia, chi è Alle Corde perde. Con partite lunghe conviene chiudere prima, o arrivarci con più Vite dell'altro.</p>`;
-  if (p.fine.causa === "mazzo_vuoto") return `<p class="consiglio">Dovevi pescare, ma il mazzo era vuoto e non avevi più Vite. A mazzo vuoto ogni pescata costa 1 Vita: guarda quante carte restano prima di usare effetti che fanno pescare.</p>`;
   if (!c) return "";
   if (p.fine.potevi) return `<p class="consiglio">Questo colpo si poteva fermare: ${esc(p.fine.potevi)}. In difesa, sotto ogni scelta leggi se il colpo è fermato.</p>`;
   const punti = c.fa - c.db + 1, ruotate = p.io.unita.filter((u) => !u.pronta).length;

@@ -1,8 +1,8 @@
 ---
-versione: 4.0
-basato_su: v1.4
-preset: V14
-tradotto_da: cbb3efdf0e86 6a290eac56ab
+versione: 5.0
+basato_su: v1.5
+preset: V15
+tradotto_da: c365c5ab0271 a8872db86e67
 ---
 
 ## The game in a minute {#la-partita-in-un-minuto}
@@ -121,7 +121,7 @@ Each turn has four phases, always in this order. The **active player** is the on
 
 ### 2. Draw
 
-Draw 1 card. P1 doesn't draw in round 1. If you have to draw and your deck is empty, you lose 1 Life instead (see [Special cases](#casi-particolari)).
+Draw 1 card. P1 doesn't draw in round 1. If your deck is empty you don't draw, and nothing else happens.
 
 ### 3. Main phase
 
@@ -183,7 +183,7 @@ The effect of a Unit with "**Kinship**" works only if you control **another Unit
 
 ### Rally
 
-Race also matters for cost: **once per turn**, a Unit costs **1 gem less** if you already control a Unit of **its same race**. Two Dwarves in a row, two Sirens in a row: the second one arrives sooner.
+Race also matters for cost: **once per turn**, a Unit costs **1 gem less** if you already control a Unit of **its same race**. And **when you play it this way you draw 1 card**, if you're left with **at most 4** in hand (counted after the Unit and any Stoked card have left it). Two Dwarves in a row, two Sirens in a row: the second one costs less and brings a new card.
 
 ### Flank
 
@@ -377,8 +377,7 @@ Round 8: P1's first attack that hits is the **final blow**.
 ### All the ways to win
 
 1. The **final blow**.
-2. The opponent has to draw from an empty deck when they already have 0 Lives.
-3. **Twilight** (from round {{crepuscolo_round}}): if the enemy Leader is On the Ropes at the Twilight check, they lose.
+2. **Twilight** (from round {{crepuscolo_round}}): if the enemy Leader is On the Ropes at the Twilight check, they lose.
 
 There are no draws and no wins on points. If two conditions happen at the same moment, **the active player loses**.
 
@@ -471,7 +470,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 <dt>Kinship</dt>
 <dd>The effect works only if you control another Unit of the same race.</dd>
 <dt>Rally</dt>
-<dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race.</dd>
+<dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race, and you draw 1 card if you then have at most 4 in hand.</dd>
 <dt>Flank</dt>
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
 <dt>Choice on entry</dt>
@@ -512,7 +511,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 
 **Automatic checks.** After every action and at the end of every attack you check, in order: whether the game is over; whether a Leader must Awaken (the active player's first); whether there's Guard above the maximum (it goes back to the supply).
 
-**Empty deck.** If you have to draw and your deck is empty, instead of drawing you lose 1 Life (respecting the Cap). If an effect makes you draw several cards, you still lose only one. If your Leader already has 0 Lives, you lose the game.
+**Empty deck.** If you have to draw and your deck is empty, you don't draw: you lose no Lives and you don't lose the game.
 
 **Additional costs.** Some cards ask you, besides gems, to pay a cost when you play them: "your Leader loses N Lives" or "Exhaust one of your Ready Units" (you rotate it). If the card says "or", you choose which one to pay.
 
@@ -540,7 +539,6 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 - Locks that keep a character from readying for more than one turn.
 - Dice or coins: luck is only in the draw.
 - Life losses on the opponent's turn: no card makes you lose Lives while you defend and none says "the opponent loses Lives". Life costs are paid only in your main phase.
-- Draws outside your turn with an empty deck: a card that makes you draw on the opponent's turn always says "if your deck isn't empty".
 - :ruota: abilities used outside your main phase: they activate only there.
 
 ## Quick reference {#riepilogo-rapido}
@@ -602,7 +600,7 @@ So throwing a card away isn't always losing it: you can Stoke a cheap Unit and t
 | **Parry** | Each committed Guard gem that doesn't pay for a Reaction: +{{parata_per_gemma}} to defense |
 | **Character** | A Unit or a Leader |
 | **Heal** | Once per turn, 1 Ember: take an upright Scar back into hand |
-| **Rally** | Once per turn, a Unit costs 1 gem less if you already control a Unit of its race |
+| **Rally** | Once per turn, a Unit costs 1 gem less if you already control a Unit of its race; you draw 1 card if you then have at most 4 in hand |
 | **Resonance** | An effect that triggers, once per turn, when you play another card of that type |
 | **Awakening** | The Leader turns to its Awakened side when it has {{awaken_at_life}} Lives or fewer |
 | **Round** | One turn of P1 plus one turn of P2 |

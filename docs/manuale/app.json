@@ -39,7 +39,7 @@
   [
    "Le combo",
    "risonanza",
-   "Le carte si aiutano: alcune **risuonano** quando ne giochi altre, alcune fanno **Fianco** a chi combatte, alcune danno il meglio se le **Attizzi**. Con la **Stirpe** conta la razza: due Goblin insieme fanno più di due Unità qualsiasi. L'ordine in cui giochi conta."
+   "Le carte si aiutano: alcune **risuonano** quando ne giochi altre, alcune fanno **Fianco** a chi combatte, alcune danno il meglio se le **Attizzi**. Con la **Stirpe** conta la razza: due Goblin insieme fanno più di due Unità qualsiasi, e una volta per turno il secondo costa meno e ti fa pescare (**Richiamo**). L'ordine in cui giochi conta."
   ]
  ],
  "aiuti": {
@@ -246,9 +246,16 @@
    "capitolo": "lattacco"
   },
   {
+   "id": "richiamo",
+   "titolo": "Chiama un compagno",
+   "testo": "Hai già un Demone in campo, quindi un secondo Demone costa **1 gemma in meno** e **ti fa pescare una carta**: è il **Richiamo**, una volta per turno, per ogni razza. Si pesca solo se poi in mano hai al massimo 4 carte, quindi giocane qualcuna prima.",
+   "azione": "Gioca il Demone illuminato e scegli di pescare ancora.",
+   "capitolo": "le-combo"
+  },
+  {
    "id": "turno_tuo",
    "titolo": "Il turno è tuo",
-   "testo": "Hai 6 gemme e l'avversario è Alle Corde: **un colpo a segno sul Leader e hai vinto**. Prima, se vuoi, prova le combo: una Tattica fa risuonare insieme il Demone, il Gong e l'Attizzatore, e il **Diavoletto Rapace**, grazie alla **Stirpe** del Demone, raddrizza chi ha già attaccato. Quindi attacca col Demone **prima** di giocarlo.",
+   "testo": "Hai ancora 5 gemme e l'avversario è Alle Corde: **un colpo a segno sul Leader e hai vinto**. Prima, se vuoi, prova le combo: una Tattica fa risuonare insieme il Demone, il Gong e l'Attizzatore, e il **Diavoletto Rapace**, grazie alla **Stirpe** del Demone, raddrizza chi ha già attaccato. Quindi attacca col Demone **prima** di giocarlo.",
    "azione": "Gioca, poi dai il colpo finale.",
    "capitolo": "come-si-vince_1"
   }

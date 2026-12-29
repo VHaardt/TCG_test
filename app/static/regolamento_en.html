@@ -283,7 +283,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
       <p class="occhiello">1 vs 1 card game · rules for players</p>
       <h1 class="marchio">CICATRICI<span class="cucitura" aria-hidden="true"></span></h1>
       <p class="sottotitolo">Every wound stays on the table. Use it.</p>
-      <p class="meta">Manual 4.0 · rules <strong>v1.4</strong> · numbers from preset V14 · generated on 2026-12-28</p>
+      <p class="meta">Manual 5.0 · rules <strong>v1.5</strong> · numbers from preset V15 · generated on 2026-12-29</p>
     </div>
   </header>
   <div class="corpo">
@@ -672,7 +672,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <line x1="250" y1="56" x2="418" y2="56" class="divisore"/>
 <text x="250" y="86" style="font-size:17px">Draw 1 card</text>
 <text x="250" y="116" style="font-size:17px">P1 skips round 1</text>
-<text x="250" y="146" style="font-size:17px">Empty deck: −1 Life</text>
+<text x="250" y="146" style="font-size:17px">Empty deck: no draw</text>
 <path d="M437,125 L455,125" class="freccia" marker-end="url(#punta-tur)"/>
 <rect x="458" y="10" width="200" height="230" rx="12" class="riq-att"/>
 <text x="474" y="42" class="t-tit">3 · Main</text>
@@ -702,7 +702,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Take your <strong>Embers</strong> from the supply: as many gems as the round number, up to a maximum of 8. If you're P2, in rounds 1 and 3 take one more.</li>
 </ol>
 <h3 id="2-draw">2. Draw</h3>
-<p>Draw 1 card. P1 doesn't draw in round 1. If you have to draw and your deck is empty, you lose 1 Life instead (see <a href="#casi-particolari">Special cases</a>).</p>
+<p>Draw 1 card. P1 doesn't draw in round 1. If your deck is empty you don't draw, and nothing else happens.</p>
 <h3 id="3-main-phase">3. Main phase</h3>
 <p>Take as many actions as you like, one at a time and in any order. Each action resolves completely before the next.</p>
 <div class="tab-scroll"><table>
@@ -790,7 +790,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="kinship">Kinship</h3>
 <p>The effect of a Unit with "<strong>Kinship</strong>" works only if you control <strong>another Unit of the same race</strong>. One is enough.</p>
 <h3 id="rally">Rally</h3>
-<p>Race also matters for cost: <strong>once per turn</strong>, a Unit costs <strong>1 gem less</strong> if you already control a Unit of <strong>its same race</strong>. Two Dwarves in a row, two Sirens in a row: the second one arrives sooner.</p>
+<p>Race also matters for cost: <strong>once per turn</strong>, a Unit costs <strong>1 gem less</strong> if you already control a Unit of <strong>its same race</strong>. And <strong>when you play it this way you draw 1 card</strong>, if you're left with <strong>at most 4</strong> in hand (counted after the Unit and any Stoked card have left it). Two Dwarves in a row, two Sirens in a row: the second one costs less and brings a new card.</p>
 <h3 id="flank">Flank</h3>
 <p>At the start of each attack you can rotate another upright Unit of yours with a "<strong>Flank</strong>" line, to help the fighter: see <a href="#lattacco">The attack</a>.</p>
 <h3 id="echo">Echo</h3>
@@ -1122,7 +1122,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <h3 id="all-the-ways-to-win">All the ways to win</h3>
 <ol>
 <li>The <strong>final blow</strong>.</li>
-<li>The opponent has to draw from an empty deck when they already have 0 Lives.</li>
 <li><strong>Twilight</strong> (from round 15): if the enemy Leader is On the Ropes at the Twilight check, they lose.</li>
 </ol>
 <p>There are no draws and no wins on points. If two conditions happen at the same moment, <strong>the active player loses</strong>.</p>
@@ -1299,7 +1298,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <dt>Kinship</dt>
 <dd>The effect works only if you control another Unit of the same race.</dd>
 <dt>Rally</dt>
-<dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race.</dd>
+<dd>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race, and you draw 1 card if you then have at most 4 in hand.</dd>
 <dt>Flank</dt>
 <dd>At the start of an attack you rotate this upright Unit, which isn't the attacker: the fighter on your side gets the +1 Power, if written, and the rest of the line resolves immediately. One Flank per side in each attack. A Unit that Flanks can no longer block.</dd>
 <dt>Choice on entry</dt>
@@ -1335,7 +1334,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <p><strong>Several effects at the same moment.</strong> First those of the active player, in the order they choose, then those of the defender. An effect that says "may" is optional.</p>
 <p><strong>"When it defeats" and "after the fight".</strong> They trigger at the end of the attack even if the card that has them was defeated in that same attack (even if both Units were defeated), unless the text asks for it to stay in play.</p>
 <p><strong>Automatic checks.</strong> After every action and at the end of every attack you check, in order: whether the game is over; whether a Leader must Awaken (the active player's first); whether there's Guard above the maximum (it goes back to the supply).</p>
-<p><strong>Empty deck.</strong> If you have to draw and your deck is empty, instead of drawing you lose 1 Life (respecting the Cap). If an effect makes you draw several cards, you still lose only one. If your Leader already has 0 Lives, you lose the game.</p>
+<p><strong>Empty deck.</strong> If you have to draw and your deck is empty, you don't draw: you lose no Lives and you don't lose the game.</p>
 <p><strong>Additional costs.</strong> Some cards ask you, besides gems, to pay a cost when you play them: "your Leader loses N Lives" or "Exhaust one of your Ready Units" (you rotate it). If the card says "or", you choose which one to pay.</p>
 <p><strong>Life costs.</strong> If a card asks you to lose Life as a cost and you can't lose all of it (Cap full, 0 Lives or a threshold written on the card), you can't play it.</p>
 <p><strong>One Reaction per game?</strong> No: at most <strong>one per attack</strong>. You can use one in every enemy attack, if you have the Guard gems to pay for them.</p>
@@ -1353,7 +1352,6 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 <li>Locks that keep a character from readying for more than one turn.</li>
 <li>Dice or coins: luck is only in the draw.</li>
 <li>Life losses on the opponent's turn: no card makes you lose Lives while you defend and none says "the opponent loses Lives". Life costs are paid only in your main phase.</li>
-<li>Draws outside your turn with an empty deck: a card that makes you draw on the opponent's turn always says "if your deck isn't empty".</li>
 <li><span class="ic-ruota" aria-label="ruota">⟳</span> abilities used outside your main phase: they activate only there.</li>
 </ul>
 <h2 id="riepilogo-rapido">Quick reference</h2>
@@ -1484,7 +1482,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tr>
 <tr>
 <td><strong>Rally</strong></td>
-<td>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race</td>
+<td>Once per turn, a Unit costs 1 gem less if you already control a Unit of its race; you draw 1 card if you then have at most 4 in hand</td>
 </tr>
 <tr>
 <td><strong>Resonance</strong></td>
@@ -1521,7 +1519,7 @@ figcaption { margin-top: .5rem; font-size: .88rem; color: var(--tenue); max-widt
 </tbody>
 </table></div>
       <footer class="piede">
-        <p>This manual presents the rules of <strong>rulebook v1.4</strong> (docs/regolamento_v1.0.md, in Italian), which remains the reference text: if the two disagree, the rulebook wins. It is regenerated from <code>docs/manuale/</code> with <code>tools/manuale/build.py</code>.</p>
+        <p>This manual presents the rules of <strong>rulebook v1.5</strong> (docs/regolamento_v1.0.md, in Italian), which remains the reference text: if the two disagree, the rulebook wins. It is regenerated from <code>docs/manuale/</code> with <code>tools/manuale/build.py</code>.</p>
       </footer>
     </main>
   </div>

@@ -75,6 +75,7 @@
   {"io": "para 1 con ROS-007", "lezioni": ["reazione"]},
   {"avv": "gioca NEU-015"},
   {"avv": "fine"},
+  {"io": "gioca Q35-ROS-02 modo 2", "lezioni": ["richiamo"]},
   {"io": "libero", "lezioni": ["turno_tuo"]}
  ]
 }

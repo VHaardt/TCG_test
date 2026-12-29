@@ -39,7 +39,7 @@
   [
    "Combos",
    "risonanza",
-   "Cards help each other: some **resonate** when you play others, some **Flank** the fighters, some are at their best if you **Stoke** them. With **Kinship** race matters: two Goblins together do more than any two Units. The order you play in matters."
+   "Cards help each other: some **resonate** when you play others, some **Flank** the fighters, some are at their best if you **Stoke** them. With **Kinship** race matters: two Goblins together do more than any two Units, and once per turn the second one costs less and lets you draw (**Rally**). The order you play in matters."
   ]
  ],
  "aiuti": {
@@ -263,9 +263,16 @@
    "capitolo": "lattacco"
   },
   {
+   "id": "richiamo",
+   "titolo": "Call a companion",
+   "testo": "You already have a Demon in play, so a second Demon costs **1 gem less** and **draws you a card**: this is **Rally**, once per turn, for any race. You draw only if you then have at most 4 cards in hand, so play a few first.",
+   "azione": "Play the highlighted Demon and choose to draw again.",
+   "capitolo": "le-combo"
+  },
+  {
    "id": "turno_tuo",
    "titolo": "Your turn",
-   "testo": "You have 6 gems and the opponent is On the Ropes: **one hit on the Leader and you've won**. First, if you like, try the combos: a Tactic makes the Demon, the Gong and the Stoker resonate together, and the **Rapacious Imp**, thanks to the Demon's **Kinship**, readies whoever has already attacked. So attack with the Demon **before** playing it.",
+   "testo": "You still have 5 gems and the opponent is On the Ropes: **one hit on the Leader and you've won**. First, if you like, try the combos: a Tactic makes the Demon, the Gong and the Stoker resonate together, and the **Rapacious Imp**, thanks to the Demon's **Kinship**, readies whoever has already attacked. So attack with the Demon **before** playing it.",
    "azione": "Play, then deal the final blow.",
    "capitolo": "come-si-vince_1"
   }

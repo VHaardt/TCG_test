@@ -932,7 +932,7 @@ class Stanza:
         if m:
             out["partita"] = {"seats": m["seats"], "mazzi": m["mazzi"], "seed": m["seed"], "mulligan": m["mulligan"],
                               "mosse": m["mosse"], "versione": m["versione"], "fot_n": m["fot_n"],
-                              "inizio": int(m["inizio"]), "registrata": m["registrata"]}
+                              "inizio": int(m["inizio"]), "registrata": m["registrata"], "gioco": VERSIONE["versione"]}
         return out
 
     @classmethod
@@ -963,6 +963,8 @@ class Stanza:
         if not g:
             return st
         aggiornato = ValueError("il gioco è stato aggiornato e questa partita non può continuare")
+        if g.get("gioco") != VERSIONE["versione"]:              # le stesse mosse con altre regole darebbero un'altra partita
+            raise aggiornato
         try:
             st._nuova_partita(g["seats"], [(l, c) for l, c in g["mazzi"]], g["seed"])
             m = st.partita
@@ -1068,7 +1070,7 @@ def vista_partita(stanza, i, leggera=False):
         "combattimento": vista_scontro(s, q), "azioni": [], "in_gioco": s.pending[0] if s.phase == "brucia" and s.pending and dec == q else None,
         "regole": {"saldo": s.saldo_cap(), "crepuscolo": s.r.crepuscolo_round, "round_max": s.r.max_rounds,
                    "corde_a_1": s.r.corde_one_life_round, "marea": s.r.marea_round, "forza_gemma": gemma_attacco(s),
-                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "reliquie": s.r.max_relics, "mano": s.r.hand_limit, "scia": max(1, s.r.scia_profondita), "eco": bool(s.r.eco_costo) and not s.eco_usato},
+                   "parata": s.parata_per_gemma(1 - s.active), "fianco": getattr(s.r, "fianco", False), "reliquie": s.r.max_relics, "mano": s.r.hand_limit, "scia": max(1, s.r.scia_profondita), "richiamo_mano": s.r.richiamo_pesca_mano if s.r.richiamo_pesca else None, "attizzi": s.can_attizzare(s.active), "eco": bool(s.r.eco_costo) and not s.eco_usato},
         "puoi_annullare": False if leggera else stanza.annullabile(i),
     }
     if not leggera:
@@ -1199,16 +1201,23 @@ def passo(s, act):
         if accesa and _impronta(s) != prima:
             s.log.insert(n0, f"    P{q + 1}: {CARDS[cid].name} attiva la Stirpe")
     s.fire = fire
-    richiamo = s.richiamo_usato
+    richiamo, giocate, pescate, base_draw = s.richiamo_usato, s.giocate_turno, [], s.draw
+
+    def draw(q, n=1):
+        """La pesca del Richiamo arriva prima che la giocata sia contata: così si distingue da quelle delle carte."""
+        if s.richiamo_usato and not richiamo and s.giocate_turno == giocate:
+            pescate.append(n)
+        return base_draw(q, n)
+    s.draw = draw
     try:
         s.step(act)
     finally:
-        del s.fire
+        del s.fire, s.draw
     log = s.log
     if s.richiamo_usato and not richiamo:                   # il motore tace lo sconto: lo dice la riga dopo la giocata
         n = next((n for n in range(k, len(log)) if EVENTI_RX["gioca"].search(log[n])), None)
         if n is not None:
-            log.insert(n + 1, f"    Richiamo: {log[n].split()[0]} paga 1 gemma in meno")
+            log.insert(n + 1, f"    Richiamo: {log[n].split()[0]} paga 1 gemma in meno" + (" e pesca 1 carta" if pescate else ""))
     if conto:
         n = next((n for n in range(k, len(log)) if EVENTI_RX["scontro"].search(log[n])), None)
         if n is not None:

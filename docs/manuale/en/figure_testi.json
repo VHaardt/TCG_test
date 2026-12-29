@@ -61,7 +61,7 @@
   "Mano": "Hand",
   "Mano: max {{hand_limit}}": "Hand: max {{hand_limit}}",
   "Mazzo": "Deck",
-  "Mazzo vuoto: −1 Vita": "Empty deck: −1 Life",
+  "Mazzo vuoto: non peschi": "Empty deck: no draw",
   "Non usata": "Unused",
   "Ordine libero": "Any order",
   "Parata +{{parata_per_gemma}} o paga una Reazione": "Parry +{{parata_per_gemma}} or pays for a Reaction",
