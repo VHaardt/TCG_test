@@ -1,0 +1,1 @@
+{"id": "g36_arden", "leader": {"LDR-01": {"base": [{"static": "power", "applies_to": {"side": "own", "attacker": true}, "if": [{"pugno_ge": 2}], "value": 1, "text": "Ogni tuo personaggio che attacca ha +1 in questo scontro, se nell'impegno hai almeno 2 gemme."}]}}}

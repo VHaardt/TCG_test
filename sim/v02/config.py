@@ -200,6 +200,9 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       eco_costo=1, eco_profondita=0, eco_solo_parola=True,   # Q-035 giro 20: Eco come parola chiave
                       eco_tipi=("tactic", "relic", "unit"),
                       richiamo="razza")   # Q-035 giro 27: Richiamo, un'Unità della razza di una tua Unità in campo costa 1 in meno (una volta per turno)
+# CICATRICI 1.5 sperimentale (Q-035 giro 36, variante separata: la 1.4 resta com'è): più carte in gioco ogni turno.
+# Il Richiamo fa anche pescare 1 carta; il set tcg/set/v1.5 (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden.
+PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1)
 
 
 def rules_from(spec, base=B0):
