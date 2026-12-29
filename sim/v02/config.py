@@ -105,6 +105,8 @@ class Rules2:
     potenzia_extra: int = 0            # Q-035 giro 23, Potenziare: >0 = una volta per turno, giocando una carta con Cenere paghi N gemme in più e ne risolvi anche la Cenere
     potenzia_tipi: tuple = ("unit", "relic", "tactic")   # Q-035 giro 24: tipi di carta che si possono Potenziare
     richiamo: str = ""                 # Q-035 giro 27, Richiamo: una volta per turno 1 gemma in meno: "seconda" = dalla seconda carta giocata nel turno; "razza" = un'Unità se controlli già un'Unità della sua razza; "intreccio" (giro 28) = come "razza", ma solo dopo una Tattica o Reliquia giocata nel turno
+    richiamo_sconto: int = 1           # Q-035 giro 36: gemme di sconto di Richiamo
+    richiamo_pesca: int = 0            # Q-035 giro 36: carte pescate quando scatta Richiamo (se il mazzo non è vuoto)
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
@@ -198,6 +200,9 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       eco_costo=1, eco_profondita=0, eco_solo_parola=True,   # Q-035 giro 20: Eco come parola chiave
                       eco_tipi=("tactic", "relic", "unit"),
                       richiamo="razza")   # Q-035 giro 27: Richiamo, un'Unità della razza di una tua Unità in campo costa 1 in meno (una volta per turno)
+# CICATRICI 1.5 sperimentale (Q-035 giro 36, variante separata: la 1.4 resta com'è): più carte in gioco ogni turno.
+# Il Richiamo fa anche pescare 1 carta; il set tcg/set/v1.5 (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden.
+PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1)
 
 
 def rules_from(spec, base=B0):

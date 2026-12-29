@@ -1983,6 +1983,22 @@ def test_q035_giro27_richiamo_razza():
     assert s.richiamo_ok(a, E.CARDS[u2])
 
 
+def test_q035_giro36_richiamo_che_pesca():
+    u1 = _card("t35g36_a", cost=1, power=1, race="Nani")
+    u2 = _card("t35g36_b", cost=2, power=2, race="Nani")
+    for sconto, brace_dopo in ((1, 1), (0, 0)):
+        s = _q35(richiamo="razza", richiamo_pesca=1, richiamo_sconto=sconto)
+        a = s.active
+        s.p[a].hand += [u1, u2]
+        s.p[a].brace = 3
+        gioca = lambda c: s.step([x for x in s.legal_actions() if x[0] == "play" and x[1] == c and len(x) <= 4][0])
+        gioca(u1)
+        mano, mazzo = len(s.p[a].hand), len(s.p[a].deck)
+        gioca(u2)
+        assert len(s.p[a].hand) == mano and len(s.p[a].deck) == mazzo - 1   # giocata la seconda Nana, pescata una carta
+        assert s.p[a].brace == brace_dopo
+
+
 def test_q035_giro28_richiamo_intreccio_dopo_una_tattica():
     u1 = _card("t35g28_a", cost=1, power=1, race="Nani")
     u2 = _card("t35g28_b", cost=2, power=2, race="Nani")
