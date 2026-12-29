@@ -107,9 +107,11 @@ class Rules2:
     richiamo: str = ""                 # Q-035 giro 27, Richiamo: una volta per turno 1 gemma in meno: "seconda" = dalla seconda carta giocata nel turno; "razza" = un'Unità se controlli già un'Unità della sua razza; "intreccio" (giro 28) = come "razza", ma solo dopo una Tattica o Reliquia giocata nel turno
     richiamo_sconto: int = 1           # Q-035 giro 36: gemme di sconto di Richiamo
     richiamo_pesca: int = 0            # Q-035 giro 36: carte pescate quando scatta Richiamo (se il mazzo non è vuoto)
+    richiamo_pesca_mano: int = 99      # Q-035 giro 37: ... solo se dopo averla giocata hai al massimo N carte in mano
     pesca_turno: int = 1               # Q-035 giro 2 (A/B): carte pescate a inizio turno ...
     pesca_turno_fino: int = 0          # Q-035 giro 3 (A/B): ... fino al round N (0 = sempre)
     mazzo_vuoto_per_turno: bool = False  # Q-035 giro 3 (A/B): a mazzo vuoto si perde 1 Vita per pesca, non per carta
+    mazzo_vuoto_innocuo: bool = False  # Q-035 giro 37 (A/B): a mazzo vuoto semplicemente non peschi (niente Vita persa)
     pesca_turno_dal: int = 1           # ... dal round N (prima 1)         # Q-035 giro 2 (A/B): quante volte per turno si Attizza   # Q-035 Attizzare (= bruciare): G1 non Attizza nel round 1
     scia_profondita_reazione: int = 0  # Q-034 giro 11: la Scia Reazione guarda N carte (0 = come scia_profondita)
     scia_profondita: int = 1           # Q-034 giro 9: la Scia guarda le prime N carte dei tuoi Scarti
@@ -201,8 +203,10 @@ PRESETS["V14"] = dict(PRESETS["V13"], fianco=True, entra_pronta=True, bruciare=T
                       eco_tipi=("tactic", "relic", "unit"),
                       richiamo="razza")   # Q-035 giro 27: Richiamo, un'Unità della razza di una tua Unità in campo costa 1 in meno (una volta per turno)
 # CICATRICI 1.5 sperimentale (Q-035 giro 36, variante separata: la 1.4 resta com'è): più carte in gioco ogni turno.
-# Il Richiamo fa anche pescare 1 carta; il set tcg/set/v1.5 (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden.
-PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1)
+# Il Richiamo fa anche pescare 1 carta; il set tcg/set/v1.5 (rilascio/congela_v15.sh) abbassa a 2 gemme il +1 di Arden
+# e a 1 gemma di Parata il −2 di Maera (giro 37).
+PRESETS["V15"] = dict(PRESETS["V14"], richiamo_pesca=1,
+                      mazzo_vuoto_innocuo=True)   # giro 37: a mazzo vuoto non peschi e basta (con la pesca in più il 9% delle partite finiva a mazzo vuoto)
 
 
 def rules_from(spec, base=B0):

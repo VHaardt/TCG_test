@@ -1,0 +1,1 @@
+{"id": "g37_maera", "leader": {"LDR-02": {"base": [{"static": "combat", "role": "defense", "if": [{"pugno_ge": 1}], "att_mod": -2, "text": "Quando difendi, se hai almeno 1 gemma di Parata, l'attaccante ha −2 in questo scontro."}]}}}
